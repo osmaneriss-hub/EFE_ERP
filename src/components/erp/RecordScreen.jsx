@@ -6,7 +6,8 @@ import { Input } from "@/components/ui/input";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
 import StatusBadge from "@/components/StatusBadge";
 import EntityFormDialog from "@/components/EntityFormDialog";
-import { formatTRY } from "@/lib/format";
+import { formatTRY, METHOD_LABEL } from "@/lib/format";
+import DocumentDetails from "@/components/erp/DocumentDetails";
 import { listPurchaseGrid, listRecords } from "@/lib/catalog-fns";
 import { purchaseGridFields } from "@/lib/purchase-grid";
 import { permits } from "@/lib/permissions";
@@ -14,10 +15,11 @@ import { useAuth } from "@/lib/AuthContext";
 import {filterGrid,gridCsv,gridViewKey,normalizeGridView,parseGridViews} from "@/lib/grid-tools";
 
 export function useRecords(entity, offset = 0, limit = 50) {
+  const { user } = useAuth();
   return useQuery({
-    queryKey: ["record-list", entity, offset, limit],
+    queryKey: ["record-list", entity, offset, limit, user?.company_id, user?.id, user?.role],
     queryFn: () => listRecords({ data: { entity, limit, offset } }),
-    enabled: Boolean(entity),
+    enabled: Boolean(entity && user),
   });
 }
 
@@ -27,6 +29,7 @@ function Cell({ column, row }) {
   if (column.link && permits(user,"ledger:read")) return <Link className="text-primary underline" to={column.link} params={{ partyId: row.id }}>{value}</Link>;
   if (value == null || value === "") return "—";
   if (column.key === "status") return <StatusBadge status={value} />;
+  if (column.key === "method") return METHOD_LABEL[value] ?? String(value);
   if (column.money) return formatTRY(value);
   return typeof value === "boolean" ? (value ? "Evet" : "Hayır") : String(value);
 }
@@ -198,6 +201,7 @@ export function RecordScreen({ title, entity, columns, create, actions = [], cus
     </Table></div>
     {!loading&&!query.error&&!visible.length&&<p className="text-sm text-muted-foreground">Kayıt bulunamadı.</p>}
     {detail&&<div className="rounded border"><div className="flex items-center justify-between bg-secondary px-3 py-1"><strong className="text-sm">Seçili kayıt · {detail.code??detail.doc_no??detail.name??"Detay"}</strong><Button size="sm" variant="ghost" onClick={()=>setSelected(null)}>Kapat</Button></div><dl className="grid gap-x-4 gap-y-1 p-3 sm:grid-cols-2 xl:grid-cols-3 text-xs">{columns.map(c=><div key={c.key} className="flex justify-between gap-2 border-b py-1"><dt className="text-muted-foreground">{c.label}</dt><dd><Cell column={c} row={detail}/></dd></div>)}</dl></div>}
+    {detail&&<DocumentDetails entity={entity} row={detail}/>}
     {detail&&DetailComponent&&permits(user,"system:admin")&&<DetailComponent key={detail.id} row={detail}/> }
     {!read&&<div className="flex flex-wrap items-center gap-2 text-xs"><Button size="sm" variant="outline" disabled={loading||currentPage===0} onClick={()=>setPage(currentPage-1)}>Önceki</Button><span>Sayfa {currentPage+1}{serverGrid?` / ${lastPage+1}`:""}</span><Button size="sm" variant="outline" disabled={loading||(serverGrid?currentPage>=lastPage:items.length<size)} onClick={()=>setPage(currentPage+1)}>Sonraki</Button><select aria-label="Sayfa boyutu" className="rounded border bg-card p-1" value={size} onChange={e=>{setSize(Number(e.target.value));setPage(0);}}>{[25,50,100,250,500].map(n=><option key={n} value={n}>{n} / sayfa</option>)}</select></div>}
     {!readonly && Custom && <Custom open={Boolean(editor && !editor.action)} onOpenChange={v => { if (!v) setEditor(null); }} onDone={reload} />}

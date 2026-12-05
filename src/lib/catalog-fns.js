@@ -22,7 +22,7 @@ const financialEntities = [
 ];
 const masterEntities = {
   Party: z.object({
-    code, legal_name: name, party_type: z.enum(["customer", "supplier", "both"]),
+    code, legal_name: name, short_name: z.string().trim().max(80).optional(), party_type: z.enum(["customer", "supplier", "both"]),
     tax_number: smallText, tax_office: smallText, billing_address: smallText, phone: smallText,
     email: z.union([z.literal(""),z.email().max(254)]).optional(),
     representative_id:optionalRef, region_id:optionalRef, party_group_id:optionalRef,
@@ -30,7 +30,7 @@ const masterEntities = {
     is_active: z.boolean().default(true),
   }),
   Product: z.object({
-    code, name, unit: z.enum(["adet", "kg", "lt", "koli", "paket"]).default("adet"),
+    code, name, short_name: z.string().trim().max(80).optional(), unit: z.enum(["adet", "kg", "lt", "koli", "paket"]).default("adet"),
     category_id:optionalRef, subcategory_id:optionalRef, product_group_id:optionalRef, brand_id:optionalRef, responsible_id:optionalRef, representative_id:optionalRef,
     barcode:z.string().trim().max(64).optional(), manufacturer_code:smallText, description:smallText,
     purchase_price: balance.default(0), selling_price: balance.default(0),
@@ -45,8 +45,8 @@ const masterEntities = {
 };
 
 const fields = {
-  Party: ["id","code","legal_name","party_type","is_active","payment_term_days"],
-  Product: ["id","code","name","unit","selling_price","sale_price","vat_rate","is_active","serial_required"],
+  Party: ["id","code","legal_name","short_name","party_type","is_active","payment_term_days"],
+  Product: ["id","code","name","short_name","unit","selling_price","sale_price","vat_rate","is_active","serial_required"],
 };
 function publicRecord(entity, row) {
   return Object.fromEntries(fields[entity].filter(k => k in row).map(k => [k, row[k]]));

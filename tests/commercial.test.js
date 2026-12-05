@@ -4291,3 +4291,19 @@ test('URN-002 ürün temsilcisi: kayıt, tür, şirket kapsamı ve pasifleştirm
   assert.equal((await read(sr=>sr.entities.Product.get(product.id))).representative_id,'');
   await write(sr=>saveDefinition(sr,{...rep,is_active:false},rep.id));
 });
+
+
+test('Panorama ana kart kısa ad: kayıt, temizleme ve şirket kapsamı', async t=>{
+  const {product,party,write,read,user}=await setup(t);
+  const {saveCatalogMaster}=await import('../src/lib/master-data.server.js');
+  await write(async sr=>{
+    await saveCatalogMaster(sr,'Product',{short_name:'Ürün kısa'},product.id);
+    await saveCatalogMaster(sr,'Party',{short_name:'Cari kısa'},party.id);
+  });
+  assert.equal((await read(sr=>sr.entities.Product.get(product.id))).short_name,'Ürün kısa');
+  assert.equal((await read(sr=>sr.entities.Party.get(party.id))).short_name,'Cari kısa');
+  const foreign=await user('b','admin','short-name@b.test');
+  await assert.rejects(write(sr=>saveCatalogMaster(sr,'Product',{short_name:'Yanlış'},product.id),foreign),/bulunamadı/);
+  await write(sr=>saveCatalogMaster(sr,'Party',{short_name:''},party.id));
+  assert.equal((await read(sr=>sr.entities.Party.get(party.id))).short_name,'');
+});
