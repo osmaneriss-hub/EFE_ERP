@@ -35,6 +35,8 @@ export async function reconcileStatementLine(sr, { id, movement_id }) {
   const line = await sr.entities.BankStatementLine.get(id);
   if (line.movement_id) throw new Error("Ekstre satırı zaten eşleştirilmiş.");
   const movement = await sr.entities.CashMovement.get(movement_id);
+  const consumed=await sr.entities.BankStatementLine.filter({movement_id},{limit:1});
+  if(consumed.length)throw new Error("Kasa hareketi başka bir ekstre satırına bağlı.");
   const [foreign]=await sr.entities.ForeignMovement.filter({cash_movement_id:movement.id},{limit:1});
   const currency=foreign?.currency??"TRY";
   const amount=foreign?.foreign_amount??movement.amount;

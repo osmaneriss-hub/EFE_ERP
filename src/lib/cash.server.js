@@ -80,7 +80,7 @@ export async function cashOverviewImpl(sr) {
     .sort((a, b) => (b.movement_date || "").localeCompare(a.movement_date || "") || (b.doc_no || "").localeCompare(a.doc_no || ""))
     .slice(0, 100);
   return {
-    accounts: accounts.map((a) => ({ id: a.id, code: a.code, name: a.name, kind: a.kind, iban: a.iban, gl_code: a.gl_code, balance: fmt(bal.get(a.id) ?? 0n) })),
+    accounts: accounts.map((a) => ({ id: a.id, code: a.code, name: a.name, kind: a.kind, is_active: a.is_active, currency:a.currency??"TRY", iban: a.iban, gl_code: a.gl_code, balance: fmt(bal.get(a.id) ?? 0n) })),
     movements,movementCount:all.length,
   };
 }

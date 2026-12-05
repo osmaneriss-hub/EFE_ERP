@@ -243,6 +243,13 @@ export const postCash = createServerFn({ method: "POST" })
     return recordManualCash(sr(context), data).then((m) => ({ doc_no: m.doc_no }));
   });
 
+export const transferCashAccounts=createServerFn({method:"POST"})
+  .middleware([permissionWrite("cash:write")])
+  .validator(z.object({from_id:id,to_id:id,movement_date:date,
+    amount:z.number().min(.01).max(1e9),reference:z.string().trim().min(2).max(80),
+    description:z.string().trim().min(3).max(240)}))
+  .handler(async({data,context})=>(await import("./cash-transfer.server.js")).postCashTransfer(sr(context),data));
+
 export const createCheque = createServerFn({ method: "POST" })
   .middleware([permissionWrite("cash:write")])
   .validator(z.object({

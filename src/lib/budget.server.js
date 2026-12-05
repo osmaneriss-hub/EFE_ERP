@@ -1,3 +1,4 @@
+import {inspectCashTransfers,tlCashAccount,transferSource} from "./cash-transfer-check.js";
 const revenueScope="company_revenue";
 const cashScope="company_cash";
 const cashCodes=["cash_in","cash_out"];
@@ -469,28 +470,26 @@ export async function cashBudgetAnnual(store,year,asOf=cashToday(),includeActual
   if(!/^20\d{2}$/.test(year)||!cashDate(asOf))
     throw new Error("Geçersiz nakit bütçesi dönemi.");
 
-  const [revisions,accounts,movements,foreign]=await Promise.all([
+  const [revisions,accounts,movements,foreign,transferJournals]=await Promise.all([
     store.entities.BudgetRevision.filter({
       center_id:cashScope,month:{$regex:"^"+year+"-"}
     }),
     includeActuals?store.entities.CashAccount.filter():[],
     includeActuals?store.entities.CashMovement.filter():[],
-    includeActuals?store.entities.ForeignMovement.filter():[]
+    includeActuals?store.entities.ForeignMovement.filter():[],
+    includeActuals?store.entities.JournalEntry.filter({source:transferSource}):[]
   ]);
 
   const foreignIds=new Set(foreign.map(row=>row.account_id));
   const known=new Map(accounts.map(row=>[row.id,row]));
-  const included=new Set(accounts.filter(row=>
-    ["cash","bank"].includes(row.kind)&&
-    row.is_active===true&&
-    (row.currency??"TRY")==="TRY"&&
-    !foreignIds.has(row.id)
-  ).map(row=>row.id));
+  const included=new Set(accounts.filter(row=>tlCashAccount(row,foreignIds)).map(row=>row.id));
+  const transfers=inspectCashTransfers(movements,transferJournals,known,included,year,asOf);
 
   const actual=new Map();
-  let issues=0,excluded=0;
+  let issues=transfers.issues,excluded=0;
 
   for(const movement of movements){
+    if(movement.source===transferSource)continue;
     if(!cashDate(movement.movement_date)){
       issues++;
       continue;
@@ -557,6 +556,7 @@ export async function cashBudgetAnnual(store,year,asOf=cashToday(),includeActual
       cash_actual_in:value(actualIn),
       cash_actual_out:value(actualOut),
       cash_actual_net:value(actualNet),
+      cash_transfer_volume:available?fmt(transfers.monthly.get(month)??0n):null,
       cash_variance_in:value(diff(actualIn,incoming)),
       cash_variance_out:value(diff(outgoing,actualOut)),
       cash_variance_net:value(diff(actualNet,plannedNet))

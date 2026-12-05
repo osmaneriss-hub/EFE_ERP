@@ -4101,3 +4101,60 @@ test("R86 geçersiz nakit bütçesi girdisi ve tutarsız hareket reddi",async t=
   assert.ok(report.issues>0);
   assert.equal(report.net.cash_actual_out,null);
 });
+
+
+test("R88 virman: iki hareket tek fiş, bakiye, dış nakit ayrımı, tekrar ve dönem kilidi",async t=>{
+  const {write,read,admin,bank,user}=await setup(t);
+  const {postCashTransfer}=await import("../src/lib/cash-transfer.server.js");
+  const {cashBudgetReport,setBudgetPeriod}=await import("../src/lib/budget.server.js");
+  const {recordManualCash,cashOverviewImpl}=await import("../src/lib/cash.server.js");
+  const {istanbulToday}=await import("../src/lib/stock.server.js");
+  const date=istanbulToday(),month=date.slice(0,7);
+  const [cash]=await read(sr=>sr.entities.CashAccount.filter({kind:"cash"}));
+  await write(sr=>recordManualCash(sr,{account_id:bank.id,direction:"in",amount:100.25,
+    movement_date:date,counter_code:"120",description:"Sentetik tahsilat"}));
+  const input={from_id:bank.id,to_id:cash.id,movement_date:date,amount:40.15,
+    reference:"R88-REF",description:"Sentetik virman"};
+  const run=()=>write(sr=>postCashTransfer(sr,input));
+  const results=await Promise.allSettled([run(),run()]);
+  assert.equal(results.filter(r=>r.status==="fulfilled").length,1);
+  const saved=results.find(r=>r.status==="fulfilled").value;
+  const overview=await read(sr=>cashOverviewImpl(sr));
+  assert.equal(overview.accounts.find(a=>a.id===bank.id).balance,60.10);
+  assert.equal(overview.accounts.find(a=>a.id===cash.id).balance,40.15);
+  const moves=await read(sr=>sr.entities.CashMovement.filter({source:"cash_transfer",source_id:saved.source_id}));
+  assert.equal(moves.length,2);
+  const journals=await read(sr=>sr.entities.JournalEntry.filter({source:"cash_transfer",source_id:saved.source_id}));
+  assert.equal(journals.length,1);
+  assert.deepEqual([journals[0].total_debit,journals[0].total_credit],[40.15,40.15]);
+  const report=await read(sr=>cashBudgetReport(sr,month));
+  assert.deepEqual([report.net.cash_actual_in,report.net.cash_actual_out,report.net.cash_actual_net,report.net.cash_transfer_volume],[100.25,0,100.25,40.15]);
+  await assert.rejects(write(sr=>postCashTransfer(sr,{...input,amount:100,reference:"R88-OVER"})),/yetersiz/);
+  const outsider=await user("b","admin","r88-outsider@b.test");
+  await assert.rejects(write(sr=>postCashTransfer(sr,{...input,reference:"R88-OTHER"}),outsider),/bulunamadı/);
+  await write(sr=>setBudgetPeriod(sr,admin,{month,locked:true,base_version:0,reason:"Virman dönem kilidi"}));
+  await assert.rejects(write(sr=>postCashTransfer(sr,{...input,reference:"R88-LOCK"})),/kilitli/);
+  assert.equal((await read(sr=>sr.entities.CashMovement.filter({source:"cash_transfer"}))).length,2);
+  await write(sr=>sr.entities.CashMovement.update(moves[0].id,{amount:40.16}));
+  const broken=await read(sr=>cashBudgetReport(sr,month));
+  assert.ok(broken.issues>0);
+  assert.equal(broken.net.cash_actual_in,null);
+  assert.equal(broken.net.cash_transfer_volume,null);
+});
+
+test("R88 banka ekstresi aynı kasa hareketini ikinci kez tüketemez",async t=>{
+  const {write,read,bank}=await setup(t);
+  const {recordManualCash}=await import("../src/lib/cash.server.js");
+  const {reconcileStatementLine}=await import("../src/lib/reports.server.js");
+  const movement=await write(sr=>recordManualCash(sr,{account_id:bank.id,direction:"in",
+    amount:20,movement_date:today,counter_code:"120",description:"Ekstre testi"}));
+  const [first,second]=await write(async sr=>{
+    const create=external_key=>sr.entities.BankStatementLine.create({account_id:bank.id,
+      date:today,direction:"in",amount:20,external_key,currency:"TRY"});
+    return [await create("R88-BANK-A"),await create("R88-BANK-B")];
+  });
+  const results=await Promise.allSettled([first,second].map(row=>
+    write(sr=>reconcileStatementLine(sr,{id:row.id,movement_id:movement.id}))));
+  assert.equal(results.filter(r=>r.status==="fulfilled").length,1);
+  assert.equal((await read(sr=>sr.entities.BankStatementLine.filter({movement_id:movement.id}))).length,1);
+});
