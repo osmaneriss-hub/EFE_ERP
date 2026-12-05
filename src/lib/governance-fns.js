@@ -66,6 +66,17 @@ export const reopenVatClose=createServerFn({method:"POST"}).middleware([permissi
   .validator(z.object({month:vatPeriod,reference:z.string().trim().min(2).max(100),reason:z.string().trim().min(5).max(200)}))
   .handler(({data,context})=>reopenVatMonth(context.store,context.db,context.user.company_id,data));
 
+export const getCashLedgerReconciliation=createServerFn({method:"GET"})
+  .middleware([permissionRead("cash:read")])
+  .handler(async({context})=>{
+    if(!permits(context.user,"ledger:read")){
+      const {setResponseStatus}=await import("@tanstack/react-start/server");
+      setResponseStatus(403);
+      throw new Error("Mizan karşılaştırması için muhasebe okuma yetkisi gerekir.");
+    }
+    return (await import("./cash-reconcile.server.js")).cashLedgerReconciliation(context.store);
+  });
+
 export const addBankLine = createServerFn({ method:"POST" }).middleware([permissionWrite("cash:write")])
   .validator(z.object({ account_id:z.uuid(), external_key:z.string().trim().min(1).max(80),
     date:z.iso.date(), direction:z.enum(["in","out"]), currency:z.enum(["TRY","USD","EUR","GBP"]).optional(), amount:z.number().min(0.01).max(1e9), description:z.string().max(200).optional(),

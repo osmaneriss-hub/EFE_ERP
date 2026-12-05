@@ -109,6 +109,11 @@ test("Üretim derlemesi: HTTP oturum, yetki, tekrar, izolasyon ve kaynak denetim
   assert.equal((await rpc("transferCashAccounts",{data:transferInput,cookie:dealer})).status,403);
   assert.equal((await rpc("transferCashAccounts",{data:transferInput,cookie:r87Accounting})).status,403);
   t.diagnostic("R88 kasa virmanı yazma yetkisi kontrolü.");
+  const r89Finance=await login("finance@a.test");
+  for(const [cookie,status] of [[undefined,401],[dealer,403],[r87Accounting,403],[r89Finance,403],[admin,200]]){
+    assert.equal((await rpc("getCashLedgerReconciliation",{method:"GET",cookie})).status,status);
+  }
+  t.diagnostic("R89 mizan farkı için kasa ve muhasebe okuma yetkisi birlikte gerekir.");
 
   assert.equal((await rpc("getDashboard",{method:"GET",cookie:sales})).status,403);
   assert.equal((await rpc("opportunities",{method:"GET",cookie:dealer})).status,403);

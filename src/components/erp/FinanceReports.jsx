@@ -12,9 +12,10 @@ import { useAuth } from "@/lib/AuthContext";
 import { permits } from "@/lib/permissions";
 import { getPosChannelTotals } from "@/lib/commercial-fns";
 import { formatTRY } from "@/lib/format";
+import {gridCsv} from "@/lib/grid-tools";
 import TradePicker from "@/components/TradePicker";
 import { getLedger, getMizan, getPartyStatement, listEDocPage, queuePendingEDocs } from "@/lib/server-fns";
-import { addBankLine, getFinanceReports, matchBankLine, matchBankReference, matchBankAccount, importBankFile } from "@/lib/governance-fns";
+import { addBankLine, getFinanceReports, matchBankLine, matchBankReference, matchBankAccount, importBankFile, getCashLedgerReconciliation } from "@/lib/governance-fns";
 
 export function ResultTable({ columns, rows }) {
   return <Table>
@@ -180,5 +181,52 @@ export function BankReconciliation() {
     {name:"currency",label:"Para birimi",type:"select",options:select({TRY:"TRY",USD:"USD",EUR:"EUR",GBP:"GBP"}),required:false},
     {name:"amount",label:"Tutar",type:"number",required:true},{name:"description",label:"Açıklama"},
   ],run:(_,data)=>addBankLine({data}), permission:"cash:write"};
-  return <><RecordScreen title="Banka mutabakatı" entity="BankStatementLine" columns={columns} actions={actions} create={create} readonly={!write} writePermission="cash:write" />{write&&<BankImport/>}</>;
+  return <><RecordScreen title="Banka mutabakatı" entity="BankStatementLine" columns={columns} actions={actions} create={create} readonly={!write} writePermission="cash:write" />{write&&<BankImport/>}{permits(user,"cash:read")&&permits(user,"ledger:read")&&<CashLedgerPanel key={user.id} user={user}/>}</>;
+}
+
+
+function CashLedgerPanel({user}){
+  const q=useQuery({queryKey:["cash-ledger-reconciliation",user.company_id,user.id,user.role],
+    queryFn:()=>getCashLedgerReconciliation(),enabled:false});
+  const report=q.data;
+  const groups=[["code","Muhasebe kodu"],["name","Hesap"],["accounts","Alt hesap sayısı"],
+    ["opening","Kayıtlı açılış TL",true],["cashBalance","Alt kayıt bakiye TL",true],["ledgerBalance","Yevmiye bakiye TL",true],
+    ["difference","Alt kayıt - yevmiye TL",true],["issues","Veri sorunu"],["status","Karşılaştırma"]];
+  const bank=[["code","Banka"],["name","Hesap"],["rows","Ekstre satırı"],["matched","Geçerli eşleşme"],
+    ["pending","Bekleyen"],["invalid","Hatalı bağlantı"],["dateDifference","Tarih farklı"],["unmatchedMovements","Eşleşmemiş hareket"]];
+  function download(columns,rows,name){
+    const url=URL.createObjectURL(new Blob(["\uFEFF"+gridCsv(columns.map(([key,label])=>({key,label})),rows)],
+      {type:"text/csv;charset=utf-8"}));
+    const a=document.createElement("a");a.href=url;a.download=name;a.click();
+    setTimeout(()=>URL.revokeObjectURL(url),1000);
+  }
+  function table(columns,rows){
+    return <div className="overflow-auto border rounded"><table className="w-full text-xs whitespace-nowrap">
+      <thead className="bg-muted"><tr>{columns.map(([key,label])=><th key={key} scope="col" className="text-left p-2">{label}</th>)}</tr></thead>
+      <tbody>{rows.map(row=><tr key={row.id??row.code} className="border-t">
+        {columns.map(([key,,money])=><td key={key} className={"p-2 tabular-nums "+(key==="difference"&&row[key]!==null&&row[key]!==0?"text-destructive":"")}>
+          {row[key]==null?"—":money?formatTRY(row[key]):String(row[key])}</td>)}
+      </tr>)}</tbody></table></div>;
+  }
+  return <section className="grid gap-2 border rounded p-2 text-sm">
+    <header className="flex flex-wrap items-center gap-2 justify-between">
+      <strong>Kasa / banka alt kayıt – mizan fark incelemesi</strong>
+      <Button variant="outline" size="sm" onClick={()=>q.refetch()} disabled={q.isFetching}>{q.isFetching?"Hesaplanıyor…":"Hesapla / yenile"}</Button>
+    </header>
+    <p className="text-xs text-muted-foreground">Bugünkü kayıtlı açılış ve hareket bakiyesi, muhasebe kodu bazında kesinleşmiş yevmiye ile karşılaştırılır. Açılış kaydının tarihi doğrulanmaz. Döviz/değerleme gruplarında fark hesaplanmaz. Ekstre satırı eşleşmesi banka kapanış bakiyesi kanıtı değildir. Bu ekran hiçbir fişi değiştirmez. Her değişiklikten sonra yeniden hesaplayın.</p>
+    {q.error&&<p role="alert">{q.error.message}</p>}
+    {report&&<>
+      <div className="flex flex-wrap gap-2 text-xs">
+        <span>Rapor: {report.asOf}</span><span>Sahipsiz hareket: {report.orphanMovements}</span>
+        <span>Eşlemesiz hesap: {report.unmappedAccounts}</span><span>Geçersiz fiş: {report.invalidJournals}</span>
+        <span>Sahipsiz ekstre: {report.orphanStatements}</span>
+      </div>
+      <div className="flex justify-between items-center"><strong>Muhasebe kodu toplamları</strong>
+        <Button size="sm" variant="outline" onClick={()=>download(groups,report.rows,"efe-kasa-mizan-fark.csv")}>CSV aktar</Button></div>
+      {table(groups,report.rows)}
+      <div className="flex justify-between items-center"><strong>Banka ekstre bağlantı denetimi</strong>
+        <Button size="sm" variant="outline" onClick={()=>download(bank,report.bankRows,"efe-ekstre-baglanti.csv")}>CSV aktar</Button></div>
+      {table(bank,report.bankRows)}
+    </>}
+  </section>;
 }

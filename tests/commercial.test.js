@@ -4158,3 +4158,40 @@ test("R88 banka ekstresi aynı kasa hareketini ikinci kez tüketemez",async t=>{
   assert.equal(results.filter(r=>r.status==="fulfilled").length,1);
   assert.equal((await read(sr=>sr.entities.BankStatementLine.filter({movement_id:movement.id}))).length,1);
 });
+
+
+test("R89 kasa mizan fark raporu hareketleri ve ekstre bağlantısını salt okunur karşılaştırır",async t=>{
+  const {write,read,bank,user}=await setup(t);
+  const {cashLedgerReconciliation}=await import("../src/lib/cash-reconcile.server.js");
+  const {recordManualCash}=await import("../src/lib/cash.server.js");
+  const {postJournal}=await import("../src/lib/accounting.server.js");
+  const {reconcileStatementLine}=await import("../src/lib/reports.server.js");
+  const {istanbulToday}=await import("../src/lib/stock.server.js");
+  const date=istanbulToday();
+  const movement=await write(sr=>recordManualCash(sr,{account_id:bank.id,direction:"in",amount:100.15,
+    movement_date:date,counter_code:"120",description:"R89 tahsilat"}));
+  const [first,second]=await write(async sr=>{
+    const create=external_key=>sr.entities.BankStatementLine.create({account_id:bank.id,date,direction:"in",
+      amount:100.15,external_key,currency:"TRY"});
+    return [await create("R89-1"),await create("R89-2")];
+  });
+  await write(sr=>reconcileStatementLine(sr,{id:first.id,movement_id:movement.id}));
+  const report=()=>read(sr=>cashLedgerReconciliation(sr,date));
+  let result=await report();
+  const balance=d=>d.rows.find(r=>r.code===bank.gl_code);
+  const bankRow=d=>d.bankRows.find(r=>r.id===bank.id);
+  assert.deepEqual([balance(result).cashBalance,balance(result).ledgerBalance,balance(result).difference],[100.15,100.15,0]);
+  assert.deepEqual([bankRow(result).matched,bankRow(result).pending,bankRow(result).invalid],[1,1,0]);
+  await write(sr=>postJournal(sr,{entry_date:date,description:"R89 alt kayıt dışı fiş",
+    lines:[{account_code:bank.gl_code,debit:10,credit:0},{account_code:"120",debit:0,credit:10}]}));
+  result=await report();
+  assert.equal(balance(result).difference,-10);
+  await write(sr=>sr.entities.BankStatementLine.update(second.id,{movement_id:movement.id}));
+  result=await report();
+  assert.equal(bankRow(result).invalid,2);
+  assert.equal(bankRow(result).matched,0);
+  const other=await user("b","admin","r89-other@b.test");
+  const isolated=await read(sr=>cashLedgerReconciliation(sr,date),other);
+  assert.equal(isolated.rows.find(r=>r.code===bank.gl_code)?.cashBalance??0,0);
+  assert.ok(isolated.bankRows.every(r=>r.rows===0));
+});
