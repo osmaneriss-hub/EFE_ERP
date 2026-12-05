@@ -1,0 +1,124 @@
+{
+  "name": "StockMovement",
+  "type": "object",
+  "description": "Stok defteri. Yaln\u0131zca eklenir, d\u00fczeltme ters kay\u0131tla yap\u0131l\u0131r.",
+  "properties": {
+    "movement_date": {
+      "type": "string",
+      "format": "date"
+    },
+    "product_id": {
+      "type": "string"
+    },
+    "product_name": {
+      "type": "string"
+    },
+    "warehouse_id": {
+      "type": "string"
+    },
+    "warehouse_name": {
+      "type": "string"
+    },
+    "lot_no": {
+      "type": "string"
+    },
+    "serial_no": {
+      "type": "string",
+      "maxLength": 55
+    },
+    "serial_sequence": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "source_lot_no": {
+      "type": "string"
+    },
+    "source_issue_id": {
+      "type": "string"
+    },
+    "expiry_date": {
+      "type": "string",
+      "format": "date"
+    },
+    "movement_type": {
+      "type": "string",
+      "enum": [
+        "goods_receipt",
+        "sale_issue",
+        "customer_return_in",
+        "count_gain",
+        "count_loss",
+        "scrap",
+        "expiry_destroy",
+        "transfer_out",
+        "quality_split_out",
+        "quality_split_in",
+        "transfer_in",
+        "production_issue",
+        "production_issue_reversal",
+        "production_receipt",
+        "production_receipt_reversal",
+        "purchase_return_out",
+        "sales_return_reversal_out"
+      ]
+    },
+    "qty": {
+      "type": "number",
+      "description": "Giri\u015f +, \u00e7\u0131k\u0131\u015f -"
+    },
+    "unit_cost": {
+      "type": "number"
+    },
+    "total_cost": {
+      "type": "number"
+    },
+    "doc_type": {
+      "type": "string"
+    },
+    "doc_no": {
+      "type": "string"
+    },
+    "note": {
+      "type": "string"
+    }
+  },
+  "required": [
+    "movement_date",
+    "product_id",
+    "warehouse_id",
+    "lot_no",
+    "movement_type",
+    "qty"
+  ],
+  "rls": {
+    "read": {
+      "$or": [
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        },
+        {
+          "user_condition": {
+            "role": "user"
+          }
+        }
+      ]
+    },
+    "create": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "update": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "delete": {
+      "user_condition": {
+        "role": "admin"
+      }
+    }
+  }
+}

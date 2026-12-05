@@ -1,0 +1,18 @@
+{
+  "title": "MarketplaceOrder",
+  "type": "object",
+  "properties": {
+    "channel": {
+      "type": "string"
+    },
+    "external_ref": {
+      "type": "string"
+    },
+    "fingerprint": {
+      "type": "string"
+    },
+    "order_id": {
+      "type": "string"
+    }
+  }
+}

@@ -1,0 +1,36 @@
+{
+  "title": "BankStatementLine",
+  "type": "object",
+  "properties": {
+    "currency": {"type":"string","enum":["TRY","USD","EUR","GBP"]},
+    "account_id": {
+      "type": "string"
+    },
+    "external_key": {
+      "type": "string"
+    },
+    "date": {
+      "type": "string",
+      "format": "date"
+    },
+    "direction": {
+      "enum": [
+        "in",
+        "out"
+      ]
+    },
+    "amount": {
+      "type": "number"
+    },
+    "movement_id": {
+      "type": "string"
+    }
+  },
+  "required": [
+    "account_id",
+    "external_key",
+    "date",
+    "direction",
+    "amount"
+  ]
+}

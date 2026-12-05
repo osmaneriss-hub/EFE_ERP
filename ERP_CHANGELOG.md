@@ -1,0 +1,218 @@
+# EFE ERP değişiklik geçmişi
+
+## R83
+
+Yıllık bütçe tablosu ve CSV aynı aylarda onaylı gelir hedefini, kesinleşmiş net geliri ve gelir sapmasını gider bütçesiyle birlikte gösterir. Bekleyen gelir revizyonları hedefe katılmaz.
+
+## R82
+
+Gelir bütçesi sekmesi şirket düzeyinde aylık hesap hedefi, bağımsız onay ve ret geçmişi sunar. Kesinleşmiş yevmiyeden alacak eksi borç olarak net gelir hesaplanır. Hedef ve gerçekleşme mevcut gider bütçesiyle aynı dönemde sunulur.
+
+## R81
+
+Bağımsız onaylanan harcama talebi birden fazla gider belgesiyle gerçekleşebilir. Her kaydın kasa hareketi ve yevmiye fişi kaynak talebe bağlanır. Bütçe yalnız açık kalanı rezerve eder. İptal açık miktarı serbest bırakır. Kesinleşen giderin iadesi bütçe gerçekleşmesini düzeltir, eski talebi yeniden açmaz.
+
+## R80
+
+Manuel kasa çıkışı ve yevmiye giderleri mevcut bütçe politikasına bağlandı. Aynı merkez ve gider hesabındaki borç satırları işlemden önce topluca denetlenir. Bir fişin bütçe ataması kayıtla aynı işlemde kalıcı olur.
+
+## R79
+
+Kesinleşmiş gider için gerçekleşen geri ödeme, referans ve gerekçeyle kaydedilebilir. Kaynak gider, kasa ve fiş doğrulanır. Kasa girişi ile ters yevmiye aynı işlemde oluşur. Giderin masraf merkezi korunur. Kilitli dönem ve üretim maliyeti yüklemesi bulunan gider engellenir.
+
+## R78
+
+Ana depoda seçilen seri numaraları yeni takip lotuna gruplanabilir. Fiziki seri konumu aynı kalır. Çıkış ve giriş hareketleri tek işlemde seri sırasına eklenir ve toplam maliyeti değiştirmez. Yeni gruptan geri çağırma yalnız seçilmiş serileri kapsar. Stok çıkışında fiziksel seri lotu kullanılır.
+
+## R77
+
+Ana depoda aynı ürünün serisiz lotları bölünebilir veya birleştirilebilir. Kaynak ve hedef hareketleri aynı işlemde kaydedilir. Miktar ve maliyet toplamı korunur. İleri ve geri lot izleme hareketleri bağlar. Karışmış lotun sevki olası kapsamda görünür ve bu sevkte kesin kaynak miktarı gösterilmez.
+
+## R76
+
+İade deposundaki kayıtlı satış iadesi lotu, fiziki kontrol gerekçesiyle ana depoya aktarılabilir. Süresi geçmiş veya zorunlu SKT bilgisi eksik lotlar aktarılamaz. Kaynak lotu doğrulanan yeni iadeler kaynak SKT bilgisini taşır.
+
+## R75
+
+Bir satış iade satırı birden fazla kaynak lota bağlanabilir. Girilen miktarlar fatura ve kaynak stok hareketlerinin kalan miktarlarıyla doğrulanır. Bütün kalan miktar iade edildiğinde ve kaynak hareketleri tam mutabıksa sistem kaynakları otomatik bağlar. Belirsiz eski kayıtlar için kesin miktar üretilmez.
+
+## R74
+
+Ürün ve cari kartlarının sınıflandırma seçicilerindeki 500 kayıt sınırı kaldırıldı. Tanım türü ve varsa üst kategori sunucuda sayfalama öncesi uygulanır. Kod ve adla arama desteklenir.
+
+## R73
+
+Pazaryeri içe aktarımında 500 cari ve aktarım geçmişinde 100 kayıt tavanı kaldırıldı. Müşteri seçimi sunucuda sayfalanır, aktarım geçmişi şirket kapsamında aranır ve sıralanır. CSV mevcut sayfayı içerir.
+
+## R72
+
+Kasa ekranı arama, filtreleme ve sıralamayı şirketin yetkili hareketlerinin tamamında uygular. Kasa özetinin son 100 hareket önizlemesi korunur ve toplam hareket sayısı yanıta eklenir. CSV mevcut liste sayfasını içerir.
+
+## R71
+
+Ürün kartı stok hareketlerindeki 100 kayıt sınırı kaldırıldı. 50 satırlık sunucu sayfaları ürün ve şirket kapsamında çalışır. Hareket sayısı ve net miktar tüm hareketler üzerinden hesaplanır.
+
+## R70
+
+CRM satış fırsatlarında ilk 100 kayıt sınırı kaldırıldı. Arama, filtre ve sıralama sunucuda yetkili kayıtların tamamına uygulanır. Satış temsilcisi kendi fırsatlarını, yöneticiler şirket fırsatlarını görür. CSV mevcut sayfayı içerir.
+
+## R69
+
+Depo toplama ekranındaki 100 kayıt sınırları kaldırıldı. Uygun siparişler ve toplama geçmişi şirket kapsamında bağımsız 50 satırlık sayfalarda açılır ve tam sipariş numarasıyla aranır.
+
+## R68 · 5 Aralık 2026
+
+Satış iadesi fatura seçicisindeki 200 kayıt tavanı kaldırıldı. Kesinleşmiş TL stok faturaları şirket kapsamında 50 satırlık sayfalarla ve tam belge numarasıyla bulunur. Arama değişince seçim ve satır sırası korunur.
+
+## R67 · 5 Aralık 2026
+
+I zinciri PASS. Bayiye özel 40 TL birim fiyatla iki adet ürün sipariş edildi. 50 TL cari limitine karşı 96 TL sipariş bağımsız onaya düştü. Rezervasyon ikinci siparişi engelledi. Sevk ve fatura sonrası 96 TL açık sipariş, çift sayım olmadan açık faturaya geçti. Bayi yalnızca kendi siparişine bağlı belgeleri açabildi.
+
+## R66 · 5 Aralık 2026
+
+Kalite yetkilisi açık iş emrinde reddedilen miktarı talimatla operatöre gönderir. Atanmış operatör kurtarılan miktarı ve yaptığı işlemi kaydeder. Bağımsız kalite onayı stok ve maliyet fişini oluşturur. Tam emir ve kısmi parti desteklenir. Kararların kaynak bildirimleri ile operatör ve onaylayan kimlikleri korunur.
+
+## R65 · 5 Aralık 2026
+
+Kapasite planında serbest bırakılmış iş emirlerinin 200 kayıt sınırı kaldırıldı. Planlama yetkilisi ürün adı veya emir numarasıyla arayabilir. Tam kod sorgusu belge numarası indeksini kullanır. Vardiya çizelgesi ve seçici ayrı sorgulanır.
+
+## R64 · 5 Aralık 2026
+
+Mizan, yevmiye ve muavinde hesap kapsamı genişletildi. Kritik stok ve son kullanma tarihi listeleri bağımsız sayfalanır, panel başlıkları tüm eşleşmelerin sayısını gösterir.
+
+## R63 · 4 Aralık 2026
+
+Teklif, satış siparişi ve alış siparişi formlarında müşteri/tedarikçi ve ürün seçimi için uygulanan altı adet 500 kayıt tavanı kaldırıldı. 50 satırlık sunucu sayfaları ad veya kodla aramayı ve indeksli tam kod eşleşmesini destekler. Alış maliyeti yalnız satın alma yetkisiyle okunur. Belge kaydı seçilen ürünleri şirket ve kimlik üzerinden okur.
+
+## R62 · 4 Aralık 2026
+
+Çalışma alanı geçmişindeki 80 sürüm tavanı kaldırıldı. Yönetici şirket ve rol bazında bütün sürümlere ulaşabilir, numarayla arayabilir ve geçmiş sürümü yayınlayabilir.
+
+## R61 · 4 Aralık 2026
+
+E-belge ekranındaki ilk 100 taslak sınırı kaldırıldı. Şirketin bütün taslaklarında ilk ve son sayfaya geçilebilir. Kaynak belge numarası ve ETTN araması şirket kapsamındaki SQLite indekslerini kullanır. XML içeriği belge açıldığında ayrıca yüklenir.
+
+## R60 · 4 Aralık 2026
+
+Seçilen tekliften çok ürünlü sözleşme, bağımsız fiyat revizyonu, kalem bazında taahhüt ve sözleşmeden bağlı sipariş. Eski sipariş kendi fiyat sürümünü kullanır.
+
+## R59 · 4 Aralık 2026
+
+- Gerekçeli satın alma talebi, karar, iptal ve onaylı talepten tek RFQ oluşturma. Kaynak talep seçilen tekliften doğan siparişe bağlanır.
+
+## R58 · 4 Aralık 2026
+
+- POS karma iadeleri asıl ödeme limitlerini kullanır. Kapanmış kasa satışının iadesi aktif kasa oturumunda kaydedilir. Kalan satış iptali stok ve mali kayıtlardan izlenir.
+- Finansal raporlara dönem bazlı POS satış, iade, maliyet ve brüt kâr tablosu eklendi.
+
+## R57 · 4 Aralık 2026
+
+- POS kasası açılış ve sayım, nakit/kart bölünmüş tahsilat, fatura ve stok, bağımsız kısmi iade ve ödeme/yevmiye mutabakatıyla kapanış.
+
+## R56 · 4 Aralık 2026
+
+- Kalite beklemeli mal kabul, bağımsız miktar kararı, kısmi karantina serbest bırakma ve kaynak faturaya bağlı ret lotu iadesi.
+- Kalite alt lotları ve tasfiye talebi, stok planlama ekranında izlenir. SQLite 041, yalnız bağlı ve bir defalık kalite çıkışlarına izin verir.
+
+## R55 · 4 Aralık 2026
+
+- Reçeteye göre birikimli kısmi malzeme sarfı ve parti maliyeti. Kalan ihtiyaç planı fiili sarfı düşer.
+- Açık emirde uygun son mamul ve malzeme sarfı için gerekçeli ters stok hareketi ve yevmiye. Üretim maliyet ekranında sarf ve ters fiş takibi.
+
+## R54 · 4 Aralık 2026
+
+- POS ve bayi katalogları şirket kapsamlı sunucu sayfaları ve barkod araması kullanır. Seri, tahsilat ve banka seçicileri sayfalanır.
+- Kasa açılış toplamı tüm hesapları kapsar. Yerel e-belge taslağı aday ve eşleme tavanı kaldırıldı.
+
+## R53 · 4 Aralık 2026
+
+- Fişli tasfiyede bağımsız muhasebe kullanıcısı gerekçeli gider hesabı düzeltmesi kaydedebilir. Düzeltme yeni yevmiye fişidir ve ilk tasfiye hareketine dokunmaz.
+
+## R52 · 4 Aralık 2026
+
+- Ortak işlem formlarında kayıt referansı seçicileri 100 kayıtlık sayfalarla gezinir. Sayfa değişince seçili kayıt korunur.
+
+## R51 · 4 Aralık 2026
+
+- Denetim izi SQL imleci ve iki yönlü sayfa gezinmesiyle 250 satır tavanının ötesine erişir. SQLite 040 şirket ve kimlik indeksini ekler.
+- Genel kayıt API'si 100.000 üzerindeki güvenli tamsayı ofsetlerini kabul eder.
+
+## R50 · 3 Aralık 2026
+
+- Bağımsız onaylı karantina tasfiyesi, 039 geçişi, atomik stok ve yevmiye.
+- Ürün bazında lot miktar mutabakatı ve doğrulanamayan sevkin görünürlüğü.
+- 151 parti mutabakatı, gerekçeli sözleşme yeniden etkinleştirme ve sona erdirme.
+- Satıştan tahsilata bütünleşik kabul ve genişletilmiş tasfiye yetki kabulü.
+
+## R49 · 3 Aralık 2026
+
+- Tek kaynaklı serisiz iade netlemesi ve belirsiz sevk işareti.
+- Gerekçeli tedarikçi sözleşmesi askısı, onaylanmış sipariş koşullarının korunması.
+- Şema 038, bordro taslağı bağımsız iç incelemesi ve reddedilen taslağın geçmişini koruyarak yeniden hazırlama.
+- İK ve satışa uygun depo kapsamı sınırlarının kaldırılması; HTTP yazma rol kabulü ve üç tekrarlı CSV karşılaştırması.
+
+## R48 · 3 Aralık 2026
+
+- Kalite onaylı üretim partileri, düzeltmeye iade, normal ve anormal fire ile 151 kapanış mutabakatı.
+- Onaylı tek ürünlü TL tedarikçi sözleşmesinden satın alma siparişi, sözleşme miktar takibi ve fatura vadesi.
+- Şema 037 ile blokajı koruyan yetkili karantina transferi.
+- Yerel model için yetki kapsamındaki bütçe ölçüleri ve model yokken özet. İş emri listesinden toplam 100 kayıt sınırı kaldırıldı.
+
+## R47 · 3 Aralık 2026
+
+- Tam reçete 151 sarfı üzerinden 153 mamul hesabına kısmi üretim girişleri.
+- Lot ve seri lotunda karantina/blokaj, sevk ve diğer stok çıkışlarında sunucu ve SQLite engeli.
+- Geri lot izi, alış kaynağı ve açıkça bağlı seri iadesinde net sevk.
+- Yetkili ERP ölçülerinden yerel stok yorumu ve CSV eşzamanlılık denetimi. Şema 036.
+
+## R46 · 3 Aralık 2026
+
+- Hammaddeden iş emrine, mamul lotuna ve olası sevklere uzanan lot izleme.
+- Yerel Ollama sağlık kontrolü ve yöneticiye sabit sentetik çıkarım.
+- Alış belgelerinde filtreli, parçalı HTTP CSV indirme.
+- Ayrı aday ve geri dönüş kopyalarıyla tek komutlu SQLite güncelleme provası. Şema 035.
+
+## R45 · 3 Aralık 2026
+
+- Tam reçete malzemesi 151’e sarf edilir, iş emri kapanışında stok ve fiş mutabakatıyla çözülür.
+- Tarih kesimli lot yaşlandırması ve satışsız gün uyarısı.
+- Kategori, alt kategori ve ürün grubu hiyerarşisi.
+- Ziyaret bağlantılı CRM görevleri ve puantaj bağlantılı bağımsız fazla mesai onayı.
+- Alış belgelerinde sıralama indeksi ve Türkçe arama iyileştirmesi. SQLite 035.
+
+## R44 · 3 Aralık 2026
+
+- Açık iş emrine bağlı 720/730 fiili gideri 151’de dönem sonu bakiyesi olarak izleme ve tamamlamada mamul/fireye aktarım.
+- Ürün kartında emniyet ve azami stok eşikleri. İkmal planında fazla stok görünümü ve kullanıcı onayıyla kaynak belgeli teklif talebi.
+- CRM müşteri ziyaret planı, gerçekleşme/iptal geçmişi ve temsilci, yönetici, şirket kapsamı. SQLite 033.
+
+## R43 · 3 Aralık 2026
+
+- Alış siparişi, alış faturası ve alış iadesi CSV aktarımlarından sabit kayıt tavanı kaldırıldı. Filtre, sıralama, seçili sütun ve şirket kapsamı korunuyor. SQLite 033.
+
+## R42 · 3 Aralık 2026
+
+- Alış siparişi, faturası ve iadesinde şirket kapsamlı SQLite filtreleme, arama, sayfalama ve sıralama.
+- Toplam kayıt ve sayfa sayısı, görünür sütunlarla 5.000 kayda kadar tüm eşleşmeleri içeren CSV.
+- Mevcut satın alma işlemleri ve kayıtlı görünümler korundu. SQLite 033.
+
+## R41 · 3 Aralık 2026
+
+- İsteğe bağlı şirket TL stok alım bütçesi blokajı ve gerekçeli politika geçmişi.
+- Eski açık TL siparişlerine gerekçeli masraf merkezi ataması, mal kabul/329 mutabakatı ve bütçe kontrolü.
+- Doğrudan alış siparişi formunun masraf merkezi alanı sunucu doğrulamasına bağlandı. SQLite 033.
+
+## R40 · 3 Aralık 2026
+
+- Teklif talebindeki stok alım masraf merkezi, bağımsız teklif kararından üretilen taslak siparişe aktarılır. Rezervasyon mevcut sipariş onayı sırasında açılır.
+- Kısmi mal kabulü sonrası teslim alınmayan bakiye iptal edilirse teslim performansı bunu ayrı sayar. Rapor açık ve iptal edilen miktarları ayrı gösterir. Sipariş zamanında teslim oranının pay ve paydasının dışında tutulur.
+- SQLite 032. Yeni geçiş dosyası yok. Git üstünde kalıcı çalışma, R39 kaynak etiketi, ana plan ve sürüm geçmişi eklendi.
+
+## R39 · 3 Aralık 2026
+
+- Kalıcı çalışma için içe alınan doğrulanmış kaynak. SQLite 032.
+- TL stok siparişinde masraf merkezi bazlı 153 bütçe rezervasyonu, kısmi fatura, kalan iptali ve iade. Ayrıntılar `DURUM_DEVIR_R39.md`.
+
+## R85-R86 toplu finans teknik kabulü
+
+Nakit bütçesi, bağımsız onay, revizyon, dönem kilidi ve yıllık entegrasyon teknik kabulden geçti. Chrome, iç transfer ayrımı ve tam banka/mizan mutabakatı açık. F PARTIAL. Ayrıntılar DURUM_DEVIR_R86.md; kanıt audit/evidence/r85-r86-20261205_153536/acceptance.log.gz.

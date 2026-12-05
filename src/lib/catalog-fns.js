@@ -1,0 +1,158 @@
+import { purchaseGridFields } from "./purchase-grid.js";
+import { readPurchaseGrid } from "./purchase-grid.server.js";
+import { createServerFn } from "@tanstack/react-start";
+import { z } from "zod";
+import { adminWrite, permissionRead, requireUser } from "./auth-middleware.js";
+
+import { permits, recordPermissions } from "./permissions.js";
+
+const code = z.string().trim().min(1).max(40);
+const name = z.string().trim().min(2).max(200);
+const balance = z.number().min(0).max(1e9);
+const smallText = z.string().trim().max(300).optional();
+const recordId = z.uuid();
+const optionalRef=z.union([z.uuid(),z.literal("")]).optional();
+const active=z.boolean().default(true);
+const publicEntities = ["Party", "Product", "SalesOrder"];
+const financialEntities = [
+  "Account", "CashAccount", "CashMovement", "Cheque", "Collection", "DeliveryNote",
+  "EDocument", "ETransformSettings", "Expense", "FixedAsset", "AssetSchedule", "JournalEntry",
+  "PurchaseInvoice", "PurchaseReturn", "ForeignMovement", "ForeignValuationBatch", "PurchaseOrder", "Quote", "SalesInvoice", "SalesReturn",
+  "CostCenter", "StockMovement", "Warehouse", "BankStatementLine", "WarehouseLocation", "Project", "CatalogDefinition",
+];
+const masterEntities = {
+  Party: z.object({
+    code, legal_name: name, party_type: z.enum(["customer", "supplier", "both"]),
+    tax_number: smallText, tax_office: smallText, billing_address: smallText, phone: smallText,
+    email: z.union([z.literal(""),z.email().max(254)]).optional(),
+    representative_id:optionalRef, region_id:optionalRef, party_group_id:optionalRef,
+    credit_limit: balance.default(0), payment_term_days: z.number().int().min(0).max(365).default(30),
+    is_active: z.boolean().default(true),
+  }),
+  Product: z.object({
+    code, name, unit: z.enum(["adet", "kg", "lt", "koli", "paket"]).default("adet"),
+    category_id:optionalRef, subcategory_id:optionalRef, product_group_id:optionalRef, brand_id:optionalRef, responsible_id:optionalRef,
+    barcode:z.string().trim().max(64).optional(), manufacturer_code:smallText, description:smallText,
+    purchase_price: balance.default(0), selling_price: balance.default(0),
+    vat_rate: z.number().min(0).max(100).default(20),
+    serial_required: z.boolean().optional(),
+    min_stock: balance.default(0), safety_stock: z.union([balance,z.literal("")]).optional(),
+    max_stock: z.union([balance,z.literal("")]).optional(), shelf_life_days: z.number().int().min(0).max(10000).default(0),
+    is_active: z.boolean().default(true),
+  }),
+  CatalogDefinition:z.object({code,name,kind:z.enum(["category","subcategory","product_group","brand","responsible","representative","region","party_group"]),parent_id:z.union([z.uuid(),z.literal("")]).default(""),is_active:active}),
+  Warehouse: z.object({ code, name, kind: z.enum(["main","returns"]), is_active: z.boolean().default(true) }),
+};
+
+const fields = {
+  Party: ["id","code","legal_name","party_type","is_active","payment_term_days"],
+  Product: ["id","code","name","unit","selling_price","sale_price","vat_rate","is_active","serial_required"],
+};
+function publicRecord(entity, row) {
+  return Object.fromEntries(fields[entity].filter(k => k in row).map(k => [k, row[k]]));
+}
+
+function safeOrder(row) {
+  return { id: row.id, doc_no: row.doc_no, party_name: row.party_name, status: row.status,
+    total_gross: row.total_gross, order_date: row.order_date };
+}
+
+export const listRecords = createServerFn({ method: "GET" })
+  .middleware([requireUser])
+  .validator(z.object({
+    entity: z.enum([...publicEntities, ...financialEntities]),
+    sort: z.enum(["-created_date", "created_date", "code"]).default("-created_date"),
+    limit: z.number().int().min(1).max(500).default(50),
+    offset: z.number().int().min(0).default(0),
+  }))
+  .handler(async ({ data: { entity, sort, limit, offset }, context }) => {
+    const store = context.store.entities[entity];
+    const user = context.user;
+    if (!permits(user, ...[recordPermissions[entity]].flat())) throw new Error("Bu kayıtlar için erişim yetkiniz yok.");
+    if (entity === "SalesOrder" && !permits(user, "orders:read")) {
+      return (await store.filter({ created_by_user_id: user.id }, { sort, limit, offset })).map(safeOrder);
+    }
+    if (entity === "DeliveryNote" && user.role === "warehouse") {
+      return (await store.filter({}, { sort, limit, offset })).map(row => ({
+        id: row.id, doc_no: row.doc_no, party_name: row.party_name, status: row.status,
+        delivery_date: row.delivery_date, invoice_no: row.invoice_no,
+      }));
+    }
+    if (entity in fields && !permits(user, "system:admin", "ledger:read", "cash:read", "purchase:read")) {
+      return (await store.filter({ is_active: true }, { sort, limit, offset })).map(row => publicRecord(entity, row));
+    }
+    const result = await store.filter({}, { sort, limit, offset });
+    if (entity === "SalesInvoice" && !permits(user,"edoc:read","ledger:read","cash:write")) {
+      return result.map(({billing_party: _private,...invoice})=>invoice);
+    }
+    return (await import("./master-data.server.js")).enrichMasterRows(context.store,entity,result);
+  });
+
+export const collectionInvoicePage=createServerFn({method:"GET"}).middleware([permissionRead("invoices:read")])
+  .validator(z.object({party_id:z.uuid(),offset:z.number().int().nonnegative()}))
+  .handler(({data,context:{db,user}})=>{
+    const rows=db.prepare(`
+      SELECT id,json_extract(data,'$.doc_no') AS doc_no,json_extract(data,'$.total_gross') AS total_gross,
+        json_extract(data,'$.paid_amount') AS paid_amount,json_extract(data,'$.returned_amount') AS returned_amount,
+        json_extract(data,'$.refunded_amount') AS refunded_amount
+      FROM records WHERE company_id=? AND entity='SalesInvoice'
+        AND json_extract(data,'$.party_id')=? AND json_extract(data,'$.status')='posted'
+        AND coalesce(json_extract(data,'$.currency'),'')=''
+        AND total_gross>coalesce(paid_amount,0)+coalesce(returned_amount,0)-coalesce(refunded_amount,0)
+      ORDER BY created_date DESC,id LIMIT 51 OFFSET ?
+    `).all(user.company_id,data.party_id,data.offset);
+    return {rows:rows.slice(0,50),more:rows.length>50};
+  });
+
+export const listPurchaseGrid = createServerFn({ method: "GET" })
+  .middleware([permissionRead("purchase:read")])
+  .validator(z.object({
+    entity: z.enum(Object.keys(purchaseGridFields)),
+    search: z.string().max(200).default(""),
+    filterKey: z.string().max(40).default(""),
+    filterValue: z.string().max(200).default(""),
+    sortKey: z.string().max(40).default(""),
+    descending: z.boolean().default(false),
+    limit: z.number().int().min(1).max(500).default(50),
+    offset: z.number().int().nonnegative().max(Number.MAX_SAFE_INTEGER).default(0),
+    exportAll: z.boolean().default(false),
+  }))
+  .handler(({ data, context }) => readPurchaseGrid(context.db, context.user.company_id, data));
+
+export const listCategoryDefinitions = createServerFn({ method: "GET" })
+  .middleware([permissionRead("system:admin")])
+  .handler(async ({ context }) => (await import("./master-data.server.js")).categoryDefinitions(context.store));
+
+export const saveMasterRecord = createServerFn({ method: "POST" })
+  .middleware([adminWrite])
+  .validator(z.discriminatedUnion("entity", Object.entries(masterEntities).map(([entity, data]) =>
+    z.object({ entity: z.literal(entity), data, id: recordId.optional() }),
+  )))
+  .handler(async ({ data, context }) => {
+    const {saveDefinition,saveCatalogMaster}=await import("./master-data.server.js");
+    return data.entity==="CatalogDefinition"?saveDefinition(context.store,data.data,data.id):saveCatalogMaster(context.store,data.entity,data.data,data.id);
+  });
+
+export const getInventoryHealth=createServerFn({method:'GET'}).middleware([requireUser])
+  .validator(z.object({days:z.number().int().min(0).max(365)}))
+  .handler(async({data,context})=>{
+    if(!permits(context.user,'warehouse:read')) throw new Error('Stok raporu yetkisi gerekli.');
+    return (await import('./inventory-health.server.js')).inventoryHealth(context.store,data);
+  });
+
+const tradePickerInput=z.object({exactCode:z.boolean().default(false),entity:z.enum(["Party","Product"]),search:z.string().max(150),offset:z.number().int().nonnegative()});
+export const salesPicker=createServerFn({method:"GET"}).middleware([permissionRead(["orders:create","quotes:write"])])
+  .validator(tradePickerInput).handler(async({context:{db,user},data})=>
+    (await import("./trade-picker.server.js")).tradePickerPage(db,user.company_id,false,data));
+export const purchasePicker=createServerFn({method:"GET"}).middleware([permissionRead("purchase:create")])
+  .validator(tradePickerInput).handler(async({context:{db,user},data})=>
+    (await import("./trade-picker.server.js")).tradePickerPage(db,user.company_id,true,data));
+
+export const ledgerAccountPicker=createServerFn({method:"GET"}).middleware([permissionRead("ledger:read")])
+  .validator(tradePickerInput.extend({entity:z.literal("Account")}))
+  .handler(async({context:{db,user},data})=>(await import("./trade-picker.server.js")).tradePickerPage(db,user.company_id,false,data));
+
+export const listDefinitionOptions=createServerFn({method:"GET"}).middleware([permissionRead("system:admin")])
+  .validator(z.object({kind:z.enum(["category","subcategory","product_group","brand","responsible","representative","region","party_group"]),
+    parent:z.uuid().optional(),selected:z.uuid().optional(),offset:z.number().int().nonnegative(),search:z.string().max(150)}))
+  .handler(async({data,context:{db,user}})=>(await import("./master-data.server.js")).definitionOptions(db,user.company_id,data));

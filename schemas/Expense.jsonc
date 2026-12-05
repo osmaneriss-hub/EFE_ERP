@@ -1,0 +1,112 @@
+{
+  "name": "Expense",
+  "type": "object",
+  "description": "Harcama talebi veya gider kaydı. Kesinleşen gider kasa-banka ve yevmiye kaydı oluşturur.",
+  "properties": {
+    "doc_no": {
+      "type": "string"
+    },
+    "expense_date": {
+      "type": "string",
+      "format": "date"
+    },
+    "category": {
+      "type": "string",
+      "enum": [
+        "rent",
+        "salary",
+        "utility",
+        "transport",
+        "office",
+        "marketing",
+        "tax",
+        "other"
+      ],
+      "enumColors": [
+        "blue",
+        "purple",
+        "yellow",
+        "green",
+        "gray",
+        "pink",
+        "red",
+        "gray"
+      ],
+      "default": "other"
+    },
+    "description": {
+      "type": "string"
+    },
+    "amount": {
+      "type": "number"
+    },
+    "account_id": {
+      "type": "string"
+    },
+    "account_name": {
+      "type": "string"
+    },
+    "counter_code": {
+      "type": "string",
+      "default": "770"
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "posted",
+        "cancelled",
+        "pending_approval",
+        "approved",
+        "rejected"
+      ],
+      "enumColors": [
+        "green",
+        "gray",
+        "yellow",
+        "blue",
+        "red"
+      ],
+      "default": "posted"
+    },
+    "note": {
+      "type": "string"
+    },
+    "center_id": {
+      "type": "string"
+    },
+    "center_code": {
+      "type": "string"
+    }
+  },
+  "required": [
+    "doc_no",
+    "expense_date",
+    "category",
+    "description",
+    "amount",
+    "account_id",
+    "status"
+  ],
+  "rls": {
+    "read": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "create": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "update": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "delete": {
+      "user_condition": {
+        "role": "admin"
+      }
+    }
+  }
+}

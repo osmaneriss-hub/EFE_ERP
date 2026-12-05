@@ -1,0 +1,10 @@
+import {createServerFn} from '@tanstack/react-start';
+import {z} from 'zod';
+import {permissionRead,permissionWrite} from './auth-middleware.js';
+import {countBoard,startCount,saveCount,countAction} from './stock-count.server.js';
+const id=z.uuid(),revision=z.number().int().min(1);
+const write=permissionWrite('inventory:count:write');
+export const getStockCounts=createServerFn({method:'GET'}).middleware([permissionRead('inventory:count:read')]).handler(({context:{store,user}})=>countBoard(store,user));
+export const openStockCount=createServerFn({method:'POST'}).middleware([write]).validator(z.object({warehouse_id:id,note:z.string().trim().max(300).default('')})).handler(({data,context:{store,user}})=>startCount(store,user,data));
+export const recordStockCount=createServerFn({method:'POST'}).middleware([write]).validator(z.object({id,revision,lines:z.array(z.object({line_no:z.number().int().min(1),counted:z.number().min(0).max(10000000).nullable()})).min(1).max(1000)})).handler(({data,context:{store,user}})=>saveCount(store,user,data));
+export const changeStockCount=createServerFn({method:'POST'}).middleware([write]).validator(z.object({id,revision,action:z.enum(['submit','approve','cancel']),reason:z.string().trim().max(300).default('')})).handler(({data,context:{store,user}})=>countAction(store,user,data));

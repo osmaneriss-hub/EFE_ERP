@@ -1,0 +1,51 @@
+{
+  "title": "WorkOrder",
+  "type": "object",
+  "properties": {
+    "quality_required":{"type":"boolean"},
+    "quality_submission":{"type":"object"},
+    "quality_review":{"type":"object"},
+    "accepted_qty":{"type":"number"},
+    "rejected_qty":{"type":"number"},
+    "finished_cost":{"type":"number"},
+    "scrap_cost":{"type":"number"},
+    "bom_id": {
+      "type": "string"
+    },
+    "warehouse_id": {
+      "type": "string"
+    },
+    "product_id": {
+      "type": "string"
+    },
+    "qty": {
+      "type": "number"
+    },
+    "operator_id": {
+      "type": "string"
+    },
+    "due_date": {
+      "type": "string",
+      "format": "date"
+    },
+    "status": {
+      "enum": [
+        "released",
+        "in_progress",
+        "paused", "awaiting_quality",
+        "completed"
+      ]
+    },
+    "total_material_cost": {
+      "type": "number"
+    }
+  },
+  "required": [
+    "bom_id",
+    "warehouse_id",
+    "product_id",
+    "qty",
+    "operator_id",
+    "status"
+  ]
+}

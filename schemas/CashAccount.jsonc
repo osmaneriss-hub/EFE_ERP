@@ -1,0 +1,70 @@
+{
+  "name": "CashAccount",
+  "type": "object",
+  "description": "Kasa ve banka hesaplar\u0131",
+  "properties": {
+    "code": {
+      "type": "string"
+    },
+    "name": {
+      "type": "string"
+    },
+    "kind": {
+      "type": "string",
+      "enum": [
+        "cash",
+        "bank",
+        "pos"
+      ],
+      "enumColors": [
+        "green",
+        "blue",
+        "purple"
+      ],
+      "default": "cash"
+    },
+    "iban": {
+      "type": "string"
+    },
+    "gl_code": {
+      "type": "string",
+      "description": "E\u015fle\u015fen muhasebe hesab\u0131 (100, 102...)"
+    },
+    "opening_balance": {
+      "type": "number",
+      "default": 0
+    },
+    "is_active": {
+      "type": "boolean",
+      "default": true
+    }
+  },
+  "required": [
+    "code",
+    "name",
+    "kind",
+    "gl_code"
+  ],
+  "rls": {
+    "read": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "create": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "update": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "delete": {
+      "user_condition": {
+        "role": "admin"
+      }
+    }
+  }
+}

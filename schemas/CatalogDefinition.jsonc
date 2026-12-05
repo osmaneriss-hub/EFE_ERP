@@ -1,0 +1,1 @@
+{"title":"CatalogDefinition","type":"object","properties":{"code":{"type":"string"},"name":{"type":"string"},"kind":{"enum":["category","subcategory","brand","responsible","representative","region","party_group"]},"parent_id":{"type":"string"},"is_active":{"type":"boolean"}},"required":["code","name","kind","is_active"]}

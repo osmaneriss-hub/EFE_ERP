@@ -1,0 +1,14 @@
+{
+  "name": "AssetSchedule",
+  "type": "object",
+  "properties": {
+    "schedule_code":{"type":"string"},
+    "description":{"type":"string"},
+    "category":{"type":"string"},
+    "valid_from":{"type":"string","format":"date"},
+    "valid_to":{"type":"string","format":"date"},
+    "useful_life_years":{"type":"integer"},
+    "normal_rate":{"type":"number"},
+    "source_reference":{"type":"string"}
+  }
+}

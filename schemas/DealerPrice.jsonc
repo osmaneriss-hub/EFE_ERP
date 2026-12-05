@@ -1,0 +1,15 @@
+{
+  "title": "DealerPrice",
+  "type": "object",
+  "properties": {
+    "party_id": {
+      "type": "string"
+    },
+    "product_id": {
+      "type": "string"
+    },
+    "unit_price": {
+      "type": "number"
+    }
+  }
+}

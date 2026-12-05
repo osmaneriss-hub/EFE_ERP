@@ -1,0 +1,24 @@
+{
+  "name": "ForeignValuationBatch",
+  "type": "object",
+  "description": "Şirket, tarih ve para birimi bazında kesinleşmiş toplu döviz değerleme kaydı",
+  "properties": {
+    "valuation_date": {"type":"string","format":"date"},
+    "reversal_date": {"type":"string","format":"date"},
+    "currency": {"type":"string","enum":["USD","EUR","GBP"]},
+    "reference": {"type":"string"},
+    "exchange_rate": {"type":"number"},
+    "journal_no": {"type":"string"},
+    "reversal_journal_no": {"type":"string"},
+    "positions": {"type":"array","items":{"type":"object","properties":{
+      "id":{"type":"string"},
+      "kind":{"type":"string","enum":["bank","sale","purchase"]},
+      "label":{"type":"string"},
+      "code":{"type":"string"},
+      "foreign_amount":{"type":"number"},
+      "book_amount":{"type":"number"},
+      "valued_amount":{"type":"number"},
+      "difference":{"type":"number"}
+    }}}
+  }
+}

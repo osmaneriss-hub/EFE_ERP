@@ -1,0 +1,23 @@
+{
+  "title": "Account",
+  "type": "object",
+  "properties": {
+    "code": {
+      "type": "string"
+    },
+    "name": {
+      "type": "string"
+    },
+    "type": {
+      "type": "string"
+    },
+    "is_active": {
+      "type": "boolean"
+    }
+  },
+  "required": [
+    "code",
+    "name",
+    "type"
+  ]
+}

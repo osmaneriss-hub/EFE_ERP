@@ -1,0 +1,103 @@
+{
+  "name": "Cheque",
+  "type": "object",
+  "description": "Al\u0131nan ve verilen \u00e7ek/senet portf\u00f6y\u00fc",
+  "properties": {
+    "doc_no": {
+      "type": "string"
+    },
+    "direction": {
+      "type": "string",
+      "enum": [
+        "received",
+        "given"
+      ],
+      "enumColors": [
+        "green",
+        "blue"
+      ],
+      "default": "received"
+    },
+    "kind": {
+      "type": "string",
+      "enum": [
+        "cheque",
+        "note"
+      ],
+      "enumColors": [
+        "blue",
+        "purple"
+      ],
+      "default": "cheque"
+    },
+    "party_id": {
+      "type": "string"
+    },
+    "party_name": {
+      "type": "string"
+    },
+    "bank_name": {
+      "type": "string"
+    },
+    "amount": {
+      "type": "number"
+    },
+    "due_date": {
+      "type": "string",
+      "format": "date"
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "portfolio",
+        "collected",
+        "endorsed",
+        "paid",
+        "bounced",
+        "cancelled"
+      ],
+      "enumColors": [
+        "yellow",
+        "green",
+        "blue",
+        "green",
+        "red",
+        "gray"
+      ],
+      "default": "portfolio"
+    },
+    "note": {
+      "type": "string"
+    }
+  },
+  "required": [
+    "doc_no",
+    "direction",
+    "kind",
+    "amount",
+    "due_date",
+    "status"
+  ],
+  "rls": {
+    "read": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "create": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "update": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "delete": {
+      "user_condition": {
+        "role": "admin"
+      }
+    }
+  }
+}

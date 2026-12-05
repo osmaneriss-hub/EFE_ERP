@@ -1,0 +1,15 @@
+{
+  "title": "Attendance",
+  "type": "object",
+  "properties": {
+    "personnel_id": {
+      "type": "string"
+    },
+    "date": {
+      "type": "string"
+    },
+    "minutes": {
+      "type": "integer"
+    }
+  }
+}

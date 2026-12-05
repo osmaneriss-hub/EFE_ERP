@@ -1,0 +1,36 @@
+# EFE ERP çalışma kuralları
+
+- Mevcut JavaScript/JSX, TanStack Start dosya rotaları ve React Query düzenini koru. Route ağacı otomatik üretilir.
+- `src/routes/__root.jsx` HTML kabuğunu oluşturur. Giriş gerektiren ekranlar `src/routes/_authed/` altında kalır. Tarayıcıya özel işler efekt veya olay işleyicisinde çalışır.
+- Sunucu fonksiyonunda Zod girdi doğrulaması, sunucu yetki denetimi ve şirket kapsamı zorunludur. Menüde bir bağlantının görünmesi yetki vermez. Hassas alanları gerekli olmayan yanıtlardan çıkar.
+- Finans, stok ve denetim izini aynı SQLite yazma işlemi içinde tut. Kesinleşmiş belgeleri fiziksel olarak silme. Kuruş, miktar ve birim maliyeti aynı sabit nokta yardımcılarıyla işle.
+- Çalıştırılmamış testi PASS yazma. Mevzuat değişikliğinde kapsamı, kaynak bağlantısını, yürürlük tarihini ve test durumunu güncelle.
+- Kullanıcı veya şirket kaydı, erişim anahtarı, parola, oturum çerezi ya da test veritabanı dağıtım paketine girmez. Üretim ortamında, haricî servislerde veya resmî portallarda test işlemi yapma.
+- Eski platforma özel talimatların ve özgün kaynakların kopyası `audit/BayiERP-sohbet-kaynak-yedegi.zip` içindedir. EFE ERP’nin aktif çalışma talimatları bu dosyadadır.
+- Kurumsal ERP standardı: Tüm ekranlarda işlevsel yoğunluk, kompakt veri tabloları, bağlı ana veriler, işlem araçları, detay sekmeleri, filtre/rapor, gerçek iş akışı, sunucu yetki/şirket kontrolü ve regresyon testleri esas alınır. Basit prototip veya işlevsiz görsel kontrol ekleme. Önceki çalışan kaynak ve işletme verisi korunur.
+- Kalıcı kaynak bu Git dizininde tutulur. Yeni çalışma güncel commit, `ERP_MASTER_PLAN.md`, `ERP_MISSING_FEATURES.md` ve son devir üzerinden başlar. R23 uygulaması ve 3001 portu geliştirme veya kabul için kullanılmaz. Ara ERP kurulumu yapılmaz.
+- Her turda `DEVIR.md`, durum, açık işler, testler, ana plan ve değişiklik geçmişini güncelle. Başarılı, kısmi veya engellenmiş tur için sürüme özel MD oluştur. Gerçek kabul kanıtlarını `audit/evidence` altında sakla. ZIP yalnız önemli teslim noktası veya nihai yedek için hazırlanır. İşletme verisiyle geçiş ayrı yedek, kabul ve geri dönüş provası gerektirir.
+- Satın alma bütçesi politikası şirket kapsamındaki TL stok siparişlerine uygulanır. Eski sipariş ataması ve politika değişiklikleri yetkili işlem, gerekçe ve denetim iziyle yürütülür. Muhasebe referanslı işlemlerde mutabakat hata verirse kayıtlar değişmeden geri dönülür.
+- Sunucu tablosunda arama ve sıralama alanlarını ekran bazında izinli listeyle sınırla. Şirket ve rol ayrımını sayım, sayfalama ve dışa aktarımın tamamında koru. Dışa aktarım kapsamı ekranda görünür olmalı. Alış belgesi CSV’si tüm eşleşmeleri içerir, sabit kayıt tavanı uygulanmaz.
+- 151 üretim gideri devrinde açık kaynak dönemi, mevcut iş emri, kaynak yevmiye ve rezervasyon mutabakatı gerekir. 151’den tamamlama aktarımı yeni bir 720/730 gideri oluşturmaz. İkmal önerisi kullanıcı onayıyla ve sunucuda yeniden hesaplanarak teklif talebine dönüşür.
+- 151’e tam reçete sarfı stok hareketi ve fişi aynı yazma işleminde oluşturur. Sarf edilen emir tekrar malzeme ihtiyacına girmez. Yaşlandırmada tarihi belirsiz hareketleri görünür kıl. Fazla mesai ayrı puantaj ölçüsüdür ve otomatik ücret kaydı oluşturmaz.
+- Yerel yapay zekâ denemesi sabit sentetik veriyle, yönetici yetkisiyle ve yalnız loopback hizmetinde çalışır. Güncelleme provası aday ve geri dönüş kopyalarını ayrı yeni klasörde doğrular. Canlı kaynak dosyasının yerine yazmaz.
+- Partili üretimde toplam maliyetten birikimli miktar üzerinden kuruş dilimi ayır. İlk partiden sonra havuza yeni gider alma. Karantina ve bloke lotlar stok planında ayrı tutulur ve izinli serbest bırakma tamamlanana kadar çıkışa kapalıdır.
+- Kalite onaylı üretim partisinde gönderen ve onaylayan ayrı olmalı. Kararı gönderim kimliğine bağla. Onay öncesinde stok ve muhasebe hareketi oluşturma.
+- Bloke lot transferini kaynak konum, miktar ve denetimli transfer belgesiyle sınırla. Transfer blokajı kaldırmaz. Sözleşme miktar taahhütlerini siparişle aynı yazma işlemi içinde denetle ve mevcut satın alma bütçe politikasını uygula.
+- Lot net miktarında iade kaynağı ispatlanamıyorsa miktarı belirsiz göster. Fiili stok çıkışını sevk ve faturada iki defa sayma.
+- Bordro iç incelemesi görev ayrılığı, güncel puantaj ve kayıt anındaki masraf merkeziyle doğrulanır. Resmî hesap veya muhasebe tahakkuku ayrı iş akışıdır.
+- Karantina tasfiyesinde talep, bağımsız karar, lot/seri stok hareketi ve yevmiye bağlantısı korunur. Fiziksel imha muhasebe düzeltmesiyle kullanılabilir stoka dönüşmez.
+- Lot raporu ürün bazında birim miktarları gösterir. Brüt, doğrulanmış net ve belirsiz sevk ayrı kalır.
+- Modül işlev sayımlarında kapsamı ve her değişikliğin gerekçesini kaydet. Uçtan uca Chrome, yetki ve mutabakat kanıtı eksik işlevleri modül kapanışı olarak işaretleme.
+- Denetim izi sayfaları oturum şirketi ve azalan kayıt kimliği üzerinden ilerler. Ortak kayıt API'sinde sayfa boyutu sınırı korunur ve toplam gezinme için ayrı kayıt tavanı konmaz.
+- Ortak işlem formunda kayıt referansları sayfalanır. Sayfa değişikliği seçili referansı değiştirmez.
+- Fişli tasfiyenin gider düzeltmesi kaynak fiş ve hareketi doğrular. İlk gideri ayrı dengeli fişle yeniden sınıflandırır ve stok hareketi üretmez. Talep ve onay sahiplerinden bağımsız muhasebe yetkisi gerekir.
+- Katalog sayfaları yetkili şirket ve bayi hesabıyla sorgulanır. Kasa toplamı açılış bakiyelerini liste sayfasından bağımsız olarak bütün hesaplardan hesaplar.
+- Kısmi malzeme sarfında birikimli reçete miktarı ve 151 fişi ayrı sarf kaydıyla izlenir. Parti maliyeti tarihte kullanılabilir sarfın sırasına göre çözülür. Ters kayıtta kaynak fiş ve hareket korunur.
+- Fişli kalite lotu miktar kararıyla ayrılır. Alt lotlarda kaynak belge ve stok maliyeti izlenir. Ret lotu tedarikçiye iade edilirse kaynak alış faturasına bağlanır.
+- POS kasa oturumu kasa ve kullanıcı başına tek açık kayıttır. Satış, stok, fatura ve tahsilatlar aynı işlemde kaydedilir. Kapanış kasa hareketi ve yevmiye mutabakatı gerektirir. POS iadesi asıl ödeme yöntemiyle ve kasa sahibinden bağımsız yetkiyle işlenir.
+- POS iade kalemleri asıl ödeme yöntemi ve kalan tahsilatla sınırlıdır. Kapalı kasa kaydı korunur ve sonraki iade açık kasada izlenir. POS kanal toplamları fatura ve iade tarihlerine göre ayrılır.
+- Bağımsız onaylı satın alma talebi yalnız bir kez RFQ oluşturur. RFQ ve sipariş kaynak talebini saklar. Eski doğrudan RFQ akışı korunur.
+- Tekliften sözleşmeye geçen siparişte kaynak teklifin satırları korunur. Onaylanan fiyat revizyonu yeni siparişlere uygulanır. Eski siparişin fiyat sürümünü değiştirme.
+- Yeniden işlemeyi güncel kalite bildirimine ve atanmış operatöre bağla. Kurtarılan miktarı ret miktarıyla sınırla. Bağımsız son karardan önce ek stok veya fiş oluşturma.

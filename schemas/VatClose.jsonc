@@ -1,0 +1,21 @@
+{
+  "name": "VatClose",
+  "type": "object",
+  "description": "Aylık KDV yevmiye mahsup özeti",
+  "properties": {
+    "status":{"type":"string","enum":["active","reopened"]},
+    "reopen_reference":{"type":"string"},
+    "reopen_reason":{"type":"string"},
+    "reversal_journal_no":{"type":"string"},
+    "month":{"type":"string"},
+    "from":{"type":"string","format":"date"},
+    "to":{"type":"string","format":"date"},
+    "reference":{"type":"string"},
+    "opening":{"type":"number"},
+    "calculated":{"type":"number"},
+    "deductible":{"type":"number"},
+    "payable":{"type":"number"},
+    "carry":{"type":"number"},
+    "journal_no":{"type":"string"}
+  }
+}

@@ -1,0 +1,15 @@
+import {createServerFn} from '@tanstack/react-start';
+import {z} from 'zod';
+import {adminWrite,permissionRead} from './auth-middleware.js';
+import {productTrade,productMovementPage,saveProductTrade,previewProductPrice} from './product-trade.server.js';
+const id=z.uuid(),ref=z.union([id,z.literal('')]).default(''),currency=z.enum(['TRY','USD','EUR','GBP']);
+const base={product_id:id,id:id.optional()};
+const active=z.boolean().default(true);
+const unit=z.object({unit:z.string().trim().min(1).max(30),factor:z.number(),is_active:active});
+const barcode=z.object({barcode:z.string().trim().min(1).max(64),unit_id:ref,is_active:active});
+const price=z.object({name:z.string().trim().min(1).max(100),party_id:ref,unit_id:ref,currency,valid_from:z.iso.date(),valid_to:z.iso.date(),min_qty:z.number(),unit_price:z.number(),discount_rate:z.number(),is_active:active});
+export const getProductTrade=createServerFn({method:'GET'}).middleware([permissionRead('system:admin')]).validator(z.object({product_id:id,offset:z.number().int().nonnegative().default(0)})).handler(({data,context})=>productTrade(context.store,data.product_id,()=>productMovementPage(context.db,context.user.company_id,data.product_id,data.offset)));
+export const putProductTrade=createServerFn({method:'POST'}).middleware([adminWrite]).validator(z.discriminatedUnion('kind',[
+  z.object({...base,kind:z.literal('unit'),data:unit}),z.object({...base,kind:z.literal('barcode'),data:barcode}),z.object({...base,kind:z.literal('price'),data:price})
+])).handler(({data,context})=>saveProductTrade(context.store,data.kind,data.product_id,data.data,data.id));
+export const quoteProductPrice=createServerFn({method:'GET'}).middleware([permissionRead('system:admin')]).validator(z.object({product_id:id,unit_id:ref,party_id:ref,currency,date:z.iso.date(),qty:z.number()})).handler(({data,context})=>previewProductPrice(context.store,data.product_id,data));

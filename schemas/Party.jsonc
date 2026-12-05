@@ -1,0 +1,115 @@
+{
+  "name": "Party",
+  "type": "object",
+  "properties": {
+    "code": {
+      "type": "string",
+      "description": "Cari kodu"
+    },
+    "party_type": {
+      "type": "string",
+      "enum": [
+        "customer",
+        "supplier",
+        "both"
+      ],
+      "default": "customer"
+    },
+    "legal_name": {
+      "type": "string",
+      "description": "Unvan"
+    },
+    "tax_office": {
+      "type": "string"
+    },
+    "tax_number": {
+      "type": "string"
+    },
+    "phone": {
+      "type": "string"
+    },
+    "email": {
+      "type": "string"
+    },
+    "billing_address": {
+      "type": "string"
+    },
+    "payment_term_days": {
+      "type": "number",
+      "default": 30
+    },
+    "credit_limit": {
+      "type": "number",
+      "default": 0
+    },
+    "default_discount_rate": {
+      "type": "number",
+      "default": 0
+    },
+    "is_active": {
+      "type": "boolean",
+      "default": true
+    },
+    "representative_id": {
+      "type": "string"
+    },
+    "region_id": {
+      "type": "string"
+    },
+    "party_group_id": {
+      "type": "string"
+    }
+  },
+  "required": [
+    "code",
+    "legal_name",
+    "party_type"
+  ],
+  "rls": {
+    "read": {
+      "$or": [
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        },
+        {
+          "user_condition": {
+            "role": "user"
+          }
+        }
+      ]
+    },
+    "create": {
+      "$or": [
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        },
+        {
+          "user_condition": {
+            "role": "user"
+          }
+        }
+      ]
+    },
+    "update": {
+      "$or": [
+        {
+          "created_by_id": "{{user.id}}"
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      ]
+    },
+    "delete": {
+      "user_condition": {
+        "role": "admin"
+      }
+    }
+  }
+}

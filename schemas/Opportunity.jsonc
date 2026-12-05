@@ -1,0 +1,24 @@
+{
+  "title": "Opportunity",
+  "type": "object",
+  "properties": {
+    "party_id": {
+      "type": "string"
+    },
+    "owner_id": {
+      "type": "string"
+    },
+    "estimated_amount": {
+      "type": "number"
+    },
+    "status": {
+      "type": "string"
+    },
+    "quote_id": {
+      "type": "string"
+    },
+    "order_id": {
+      "type": "string"
+    }
+  }
+}

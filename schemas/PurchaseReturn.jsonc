@@ -1,0 +1,53 @@
+{
+  "name": "PurchaseReturn",
+  "description": "Açık tedarikçi borcundan düşülen alış iadesi",
+  "type": "object",
+  "properties": {
+    "doc_no": {
+      "type": "string"
+    },
+    "invoice_id": {
+      "type": "string"
+    },
+    "invoice_no": {
+      "type": "string"
+    },
+    "party_id": {
+      "type": "string"
+    },
+    "party_name": {
+      "type": "string"
+    },
+    "reference": {
+      "type": "string"
+    },
+    "status": {
+      "type": "string"
+    },
+    "line_index": {
+      "type": "number"
+    },
+    "qty": {
+      "type": "number"
+    },
+    "total_net": {
+      "type": "number"
+    },
+    "total_vat": {
+      "type": "number"
+    },
+    "stock_cost": {"type":"number"},
+    "cost_variance": {"type":"number"},
+    "refund_due_amount": {"type":"number"},
+    "refunded_amount": {"type":"number"},
+    "refund_account_id": {"type":"string"},
+    "refund_reference": {"type":"string"},
+    "total_gross": {
+      "type": "number"
+    },
+    "return_date": {
+      "type": "string",
+      "format": "date"
+    }
+  }
+}

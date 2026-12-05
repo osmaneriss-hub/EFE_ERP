@@ -1,0 +1,155 @@
+{
+  "name": "Quote",
+  "type": "object",
+  "description": "Sat\u0131\u015f teklifi. Sipari\u015fe d\u00f6n\u00fc\u015ft\u00fcr\u00fclebilir.",
+  "properties": {
+    "doc_no": {
+      "type": "string"
+    },
+    "quote_date": {
+      "type": "string",
+      "format": "date"
+    },
+    "valid_until": {
+      "type": "string",
+      "format": "date"
+    },
+    "party_id": {
+      "type": "string"
+    },
+    "party_name": {
+      "type": "string"
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "draft",
+        "sent",
+        "accepted",
+        "rejected",
+        "converted",
+        "cancelled"
+      ],
+      "enumColors": [
+        "gray",
+        "blue",
+        "green",
+        "red",
+        "purple",
+        "gray"
+      ],
+      "default": "draft"
+    },
+    "lines": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "product_id": {
+            "type": "string"
+          },
+          "product_name": {
+            "type": "string"
+          },
+          "qty": {
+            "type": "number"
+          },
+          "unit_price": {
+            "type": "number"
+          },
+          "discount_rate": {
+            "type": "number"
+          },
+          "vat_rate": {
+            "type": "number"
+          },
+          "line_net": {
+            "type": "number"
+          },
+          "line_vat": {
+            "type": "number"
+          },
+          "line_gross": {
+            "type": "number"
+          }
+        }
+      }
+    },
+    "total_net": {
+      "type": "number"
+    },
+    "total_vat": {
+      "type": "number"
+    },
+    "total_gross": {
+      "type": "number"
+    },
+    "order_id": {
+      "type": "string"
+    },
+    "order_no": {
+      "type": "string"
+    },
+    "note": {
+      "type": "string"
+    },
+    "representative_snapshot": {
+      "type": [
+        "object",
+        "null"
+      ],
+      "description": "Belge d\u00fczenleme an\u0131ndaki temsilci; null eski ve do\u011frulanmam\u0131\u015f kay\u0131t.",
+      "properties": {
+        "representative_id": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "representative_name": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "captured_on": {
+          "type": "string",
+          "format": "date"
+        }
+      },
+      "required": [
+        "representative_id",
+        "representative_name",
+        "captured_on"
+      ]
+    }
+  },
+  "required": [
+    "doc_no",
+    "quote_date",
+    "party_id",
+    "status"
+  ],
+  "rls": {
+    "read": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "create": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "update": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "delete": {
+      "user_condition": {
+        "role": "admin"
+      }
+    }
+  }
+}

@@ -1,0 +1,118 @@
+{
+  "name": "DeliveryNote",
+  "type": "object",
+  "description": "Sevk irsaliyesi. Stok \u00e7\u0131k\u0131\u015f\u0131 burada yap\u0131l\u0131r.",
+  "properties": {
+    "doc_no": {
+      "type": "string"
+    },
+    "delivery_date": {
+      "type": "string",
+      "format": "date"
+    },
+    "order_id": {
+      "type": "string"
+    },
+    "order_no": {
+      "type": "string"
+    },
+    "party_id": {
+      "type": "string"
+    },
+    "party_name": {
+      "type": "string"
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "delivered",
+        "invoiced",
+        "cancelled"
+      ],
+      "enumColors": [
+        "blue",
+        "green",
+        "gray"
+      ],
+      "default": "delivered"
+    },
+    "lines": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "product_id": {
+            "type": "string"
+          },
+          "product_name": {
+            "type": "string"
+          },
+          "qty": {
+            "type": "number"
+          },
+          "unit_price": {
+            "type": "number"
+          },
+          "unit_cost": {
+            "type": "number"
+          },
+          "lots": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "lot_no": {
+                  "type": "string"
+                },
+                "expiry_date": {
+                  "type": "string"
+                },
+                "qty": {
+                  "type": "number"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "total_qty": {
+      "type": "number"
+    },
+    "invoice_no": {
+      "type": "string"
+    },
+    "note": {
+      "type": "string"
+    }
+  },
+  "required": [
+    "doc_no",
+    "delivery_date",
+    "order_id",
+    "party_id",
+    "status"
+  ],
+  "rls": {
+    "read": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "create": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "update": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "delete": {
+      "user_condition": {
+        "role": "admin"
+      }
+    }
+  }
+}

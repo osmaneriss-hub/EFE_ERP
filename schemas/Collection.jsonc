@@ -1,0 +1,100 @@
+{
+  "name": "Collection",
+  "type": "object",
+  "properties": {
+    "doc_no": {
+      "type": "string"
+    },
+    "collection_date": {
+      "type": "string",
+      "format": "date"
+    },
+    "party_id": {
+      "type": "string"
+    },
+    "party_name": {
+      "type": "string"
+    },
+    "method": {
+      "type": "string",
+      "enum": [
+        "cash",
+        "bank_transfer",
+        "card",
+        "cheque",
+        "note"
+      ],
+      "default": "cash"
+    },
+    "amount": {
+      "type": "number"
+    },
+    "allocations": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "invoice_id": {
+            "type": "string"
+          },
+          "invoice_no": {
+            "type": "string"
+          },
+          "amount": {
+            "type": "number"
+          }
+        }
+      }
+    },
+    "unallocated": {
+      "type": "number",
+      "default": 0
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "posted",
+        "cancelled"
+      ],
+      "default": "posted"
+    }
+  },
+  "required": [
+    "doc_no",
+    "collection_date",
+    "party_id",
+    "amount",
+    "method"
+  ],
+  "rls": {
+    "read": {
+      "$or": [
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        },
+        {
+          "user_condition": {
+            "role": "user"
+          }
+        }
+      ]
+    },
+    "create": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "update": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "delete": {
+      "user_condition": {
+        "role": "admin"
+      }
+    }
+  }
+}

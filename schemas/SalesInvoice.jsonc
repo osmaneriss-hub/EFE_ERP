@@ -1,0 +1,214 @@
+{
+  "name": "SalesInvoice",
+  "type": "object",
+  "properties": {
+    "project_id": {
+      "type": "string"
+    },
+    "project_progress_id": {
+      "type": "string"
+    },
+    "acceptance_date": {
+      "type": "string",
+      "format": "date"
+    },
+    "acceptance_reference": {
+      "type": "string"
+    },
+    "cancel_date": {
+      "type": "string",
+      "format": "date"
+    },
+    "currency": {
+      "type": "string",
+      "enum": [
+        "TRY",
+        "USD",
+        "EUR",
+        "GBP"
+      ]
+    },
+    "exchange_rate": {
+      "type": "number"
+    },
+    "exchange_rate_date": {
+      "type": "string",
+      "format": "date"
+    },
+    "exchange_rate_reference": {
+      "type": "string"
+    },
+    "foreign_gross": {
+      "type": "number"
+    },
+    "foreign_paid": {
+      "type": "number"
+    },
+    "doc_no": {
+      "type": "string"
+    },
+    "invoice_type": {
+      "type": "string",
+      "enum": [
+        "e_invoice",
+        "e_archive"
+      ],
+      "default": "e_archive"
+    },
+    "invoice_date": {
+      "type": "string",
+      "format": "date"
+    },
+    "due_date": {
+      "type": "string",
+      "format": "date"
+    },
+    "party_id": {
+      "type": "string"
+    },
+    "party_name": {
+      "type": "string"
+    },
+    "order_id": {
+      "type": "string"
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "posted",
+        "cancelled"
+      ],
+      "enumColors": [
+        "green",
+        "gray"
+      ],
+      "default": "posted"
+    },
+    "lines": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "product_id": {
+            "type": "string"
+          },
+          "product_name": {
+            "type": "string"
+          },
+          "qty": {
+            "type": "number"
+          },
+          "unit_price": {
+            "type": "number"
+          },
+          "discount_rate": {
+            "type": "number"
+          },
+          "vat_rate": {
+            "type": "number"
+          },
+          "line_net": {
+            "type": "number"
+          },
+          "line_vat": {
+            "type": "number"
+          },
+          "line_gross": {
+            "type": "number"
+          },
+          "unit_cost": {
+            "type": "number"
+          }
+        }
+      }
+    },
+    "total_net": {
+      "type": "number"
+    },
+    "total_vat": {
+      "type": "number"
+    },
+    "total_gross": {
+      "type": "number"
+    },
+    "paid_amount": {
+      "type": "number",
+      "default": 0
+    },
+    "returned_amount": {
+      "type": "number",
+      "default": 0
+    },
+    "cancel_reason": {
+      "type": "string"
+    },
+    "representative_snapshot": {
+      "type": [
+        "object",
+        "null"
+      ],
+      "description": "Belge d\u00fczenleme an\u0131ndaki temsilci; null eski ve do\u011frulanmam\u0131\u015f kay\u0131t.",
+      "properties": {
+        "representative_id": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "representative_name": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "captured_on": {
+          "type": "string",
+          "format": "date"
+        }
+      },
+      "required": [
+        "representative_id",
+        "representative_name",
+        "captured_on"
+      ]
+    }
+  },
+  "required": [
+    "doc_no",
+    "invoice_date",
+    "due_date",
+    "party_id",
+    "status"
+  ],
+  "rls": {
+    "read": {
+      "$or": [
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        },
+        {
+          "user_condition": {
+            "role": "user"
+          }
+        }
+      ]
+    },
+    "create": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "update": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "delete": {
+      "user_condition": {
+        "role": "admin"
+      }
+    }
+  }
+}

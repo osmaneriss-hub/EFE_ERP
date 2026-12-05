@@ -1,0 +1,1 @@
+CREATE UNIQUE INDEX IF NOT EXISTS stock_count_open_warehouse ON records(company_id,json_extract(data,'$.warehouse_id')) WHERE entity='StockCount' AND json_extract(data,'$.status') IN ('draft','submitted');

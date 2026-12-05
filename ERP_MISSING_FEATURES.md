@@ -1,0 +1,304 @@
+# EFE ERP açık iş listesi
+
+## R83
+
+57 ana işlev, 32 tamamlanan, 10 kısmi, 15 açık. A, B, D, H ve I PASS. C, E, F, G ve J PARTIAL. Gelir bütçesinin aylık ve yıllık kabulü doğrulandı. Nakit bütçesi bağlantısı açık. Üretim sona bırakıldı.
+
+## R82
+
+57 ana işlev, 31 tamamlanan, 11 kısmi, 15 açık. A, B, D, H ve I PASS. C, E, F, G ve J PARTIAL. Gelir bütçesinde şirket düzeyinde aylık hedef teslim edildi. Yıllık gelir toplamı ve nakit bütçesi bağlantısı açık. Üretim sona bırakıldı.
+
+## R81
+
+57 ana işlev, 31 tamamlanan, 10 kısmi, 16 açık. A, B, D, H ve I PASS. C, E, F, G ve J PARTIAL. F zincirinde gelir ve nakit bütçesi bağlantısı açık. Üretim sona bırakıldı.
+
+## R80
+
+57 ana işlev, 31 tamamlanan, 10 kısmi, 16 açık. A, B, D, H ve I PASS. C, E, F, G ve J PARTIAL. F zincirinde gelir ve nakit bütçesi bağlantısı ile kısmi gerçekleşme kabulü açık. Üretim sona bırakıldı.
+
+## R79
+
+57 ana işlev, 31 tamamlanan, 10 kısmi, 16 açık. A, B, D, H ve I PASS. C, E, F, G ve J PARTIAL. F zincirinde manuel kasa ve yevmiye bütçe kontrolü ile gelir ve nakit bütçesi bağlantısı açık. Üretim sona bırakıldı.
+
+## R78
+
+57 ana işlev, 31 tamamlanan, 10 kısmi, 16 açık. A, B, D, H ve I PASS. C, E, F, G ve J PARTIAL. Seri takip lotu bir izleme grubudur. Grup bazında fiziki stok blokajı ve üretimde karışan kaynaklar için ihtiyatlı miktar kabulü açık. Üretim sona bırakıldı.
+
+## R77
+
+57 ana işlev, 31 tamamlanan, 10 kısmi, 16 açık. A, B, D, H ve I PASS. C, E, F, G ve J PARTIAL. Lot düzenleme serisiz ana depo stokları için doğrulandı. Seri takipli lotların yeniden gruplandırılması ve üretim kökeninin ihtiyatlı miktar kabulü açık. Üretim sona bırakıldı.
+
+## R76
+
+57 ana işlev, 31 tamamlanan, 9 kısmi, 17 açık. A, B, D, H ve I PASS. C, E, F, G ve J PARTIAL. E zincirinde genel lot bölme/birleştirme ve karışık lotların ihtiyatlı miktar kapsamı açık. Üretim sona bırakıldı.
+
+## R75
+
+57 ana işlev, 31 tamamlanan, 9 kısmi, 17 açık. A, B, D, H ve I PASS. C, E, F, G ve J PARTIAL. E zincirinde genel lot bölme/birleştirme ile yeniden sevkin bütünleşik kabulü açık. Üretim sona bırakıldı.
+
+## R74
+
+57 ana işlev, 31 tamamlanan, 9 kısmi, 17 açık. A, B, D, H ve I PASS. C, E, F, G ve J PARTIAL. Üretim sona bırakıldı.
+
+## R73
+
+57 ana işlev, 31 tamamlanan, 9 kısmi, 17 açık. A, B, D, H ve I PASS. C, E, F, G ve J PARTIAL. Üretim sona bırakıldı.
+
+## R72
+
+57 ana işlev, 31 tamamlanan, 9 kısmi, 17 açık. A, B, D, H ve I PASS. C, E, F, G ve J PARTIAL. Üretim sona bırakıldı.
+
+## R71
+
+57 ana işlev, 31 tamamlanan, 9 kısmi, 17 açık. A, B, D, H ve I PASS. C, E, F, G ve J PARTIAL. Üretim sona bırakıldı.
+
+## R70
+
+57 ana işlev, 31 tamamlanan, 9 kısmi, 17 açık. A, B, D, H ve I PASS. C, E, F, G ve J PARTIAL. Üretim sona bırakıldı.
+
+## R69
+
+57 ana işlev, 31 tamamlanan, 9 kısmi, 17 açık. A, B, D, H ve I PASS. C, E, F, G ve J PARTIAL. Üretim sona bırakıldı.
+
+## R68 · 5 Aralık 2026
+
+57 ana işlev, 31 tamamlanan, 9 kısmi, 17 açık. A, B, D, H ve I PASS. C, E, F, G ve J PARTIAL. Üretim ve bağlı işçilik sona bırakıldı.
+
+## R67 · 5 Aralık 2026
+
+57 ana işlev, 31 tamamlanan, 9 kısmi, 17 açık. A, B, D, H ve I PASS. C, E, F, G ve J PARTIAL. Kullanıcının talimatıyla üretim ve üretime bağlı işçilik en sona alındı. Üretim hesap politikası taslağı ayrı Git saklama kaydında korunuyor.
+
+## R66 · 5 Aralık 2026
+
+Üretimde yeniden işleme açık durumdan kısmiye alındı. İş emri kapanmadan önceki kabul doğrulandı. Önceden stoka girmiş ret lotunun yeni üretim emrinde işlenmesi ve ek işçilik maliyetinin ayrı izlenmesi açık. C zinciri PARTIAL. Envanter 57 işlev, 31 tamamlanan, 9 kısmi, 17 açık. A, B, D ve H PASS.
+
+## R65 · 5 Aralık 2026
+
+R64 sınıflandırmasındaki 11 açık satırdan kapasite satırı kapandı. Diğer 10 satır açık. C, E, F, G, I ve J zincirleri PARTIAL. 57 işlevde 31 tamamlanan, 8 kısmi ve 18 açık.
+
+## R64 · 5 Aralık 2026
+
+R53 taramasındaki 158 adayın satır bazında sınıflandırması audit/evidence/r64-record-limit-review.tsv dosyasında. 11 aday erişim incelemesine veya düzeltmeye açık. Denetim ayrıca ilk taramanın dışındaki gerçek sınırlara da uygulanmalıdır.
+
+## R63 · 4 Aralık 2026
+
+Teklif ve sipariş seçicileri doğrulandı. İade, kapasite, toplama ve diğer kayıt tavanları açık.
+
+## R62 · 4 Aralık 2026
+
+Çalışma alanı geçmişi doğrulandı. Teklif, satış ve satın alma formlarındaki 500 kayıtlık seçiciler açık.
+
+## R61 · 4 Aralık 2026
+
+E-belge taslak listesi kabulü tamamlandı. Çalışma alanı sürüm geçmişi ve kalan kayıt tavanları açık.
+
+## R60 sonrası açık kapsam
+
+B satın alma zinciri doğrulandı. C, E, F, G, I, J ve sistem geneli kayıt sınırı denetimi açık. Tedarikçi puanlaması, kademeli talep onayı ve dövizli sözleşmeler ek modül kapsamındadır.
+
+## R59 sonrası açık kapsam
+
+Satın alma talebi onayı, teklif ve sipariş bağlantısı tamamlandı. Seçilen tekliften çok kalemli sözleşme, fiyat revizyonu, kısmi kabul ve iadenin aynı zincirde kabulü açık.
+
+## R58 sonrası açık kapsam
+
+POS karma ödeme iadesi, sonraki kasada iade, kalan satış iptali ve POS kanal kârlılığı güncel akışta tamamlandı. Gerçek harici ödeme terminali kullanımı kapsam dışıdır. B, C, E, F, G, I, J ve sistem geneli kayıt sınırı denetimi açıktır.
+
+## R57 sonrası açık kapsam
+
+POS oturumu ve parçalı ödeme ana işlevleri tamamlandı. Tam satış iptali, aynı iadenin birden fazla asıl ödeme yöntemine dağıtılması, kapanmış oturum satışına başka oturumda iade ve POS kanal kârlılık raporu açık.
+
+## R56 sonrası açık kapsam
+
+Kalite beklemeli kabul ilk teslimatta tam ve serisiz sipariş satırına bağlıdır. Seri takipli ve çok kabul partili kalite kararları, üretimde yeniden işleme ve genel lot birleştirme açık. POS kasa ve ödeme zinciri sıradaki bağımsız iş paketidir.
+
+## R55 sonrası açık kapsam
+
+Kısmi 151 sarfı ve kullanılmamış son parti/sarf için sınırlı ters kayıt teslim edildi. Tamamlanmış emir yeniden açma, eski veya seri takipli parti ters kaydı, fireli parti ters kaydı, yeniden işleme ve 150/152 yapılandırması açık. D, H ve diğer iş zincirlerinin açık kabulü sürüyor.
+
+## R54 sonrası açık kapsam
+
+Kayıt tavanı denetimi sürüyor. E-belge taslak görüntüleme, kasa hareket özeti, ürün hareketleri, bayi sipariş geçmişi ve CRM fırsatları açık. D zincirinin 70/20/10 miktar ayrımı, C zincirinin kısmi sarf/ters kayıt ve H kasa/ödeme akışı henüz teslim edilmedi.
+
+## R53 sonrası açık kapsam
+
+Tasfiye gider hesabı düzeltmesi çalışıyor. Kalite kararının 70/20/10 bölünmesi, kısmi serbest bırakma, tedarikçiye iade ve yeniden işleme açık. Farklı değer düzeltmeleri ve yanlış fiziki hareketler ayrı işlem tasarımı gerektiriyor. [Kayıt sınırı denetimi](ERP_RECORD_LIMIT_AUDIT.md).
+
+## R52 sonrası açık kapsam
+
+Ortak işlem formlarında genel kayıt referanslarının 500 tavanı kapandı. Ayrı katalog tanımı, POS, bayi, seri geçmişi ve manuel tahsilat seçicileri ile sistem genelindeki raporlar açık. Genel kayıt seçicisi sayfaları sunucudan gelir. Tüm eşleşmeleri belleğe alıp sıralayan mevcut depo sorgusunun büyük veri maliyeti ayrıca açık.
+
+## R51 sonrası açık kapsam
+
+- Denetim izi ve genel kayıt ofseti tamamlandı. R50 sonrası açılan grafik kapsamı, rapor ve genel Excel/CSV taraması sürüyor.
+- Üretimde kısmi sarf ve maliyet çözümü henüz ortak işlem modeline bağlı değil. 150/152 için şirket hesap politikası, üretim ters kayıtları için sonraki hareket ve dönem kontrolleri gerekiyor.
+- WMS miktar bazlı karar ve fiziki imha sonrası mali düzeltme ayrı açık akışlar. Çok kaynaklı lotlarda kesin paylaştırma için parti giriş-çıkış bağları gerekiyor.
+- Tam rol ve işlem envanteri kabulü, satın alma, finans, İK, B2B/POS, CRM ve AI zincirlerinin açık kapsamı modül matrisinde duruyor.
+
+## R50 sonrası açık öncelikler
+
+- Kısmi 151 malzeme sarfı, 150/152 hesap politikası, parti ters kaydı ve yeniden işleme.
+- Kısmi kalite kararı, kesinleşmiş tasfiye düzeltmesi, tedarikçiye iade ve parti bazında çok kaynaklı lot dağılımı.
+- Sözleşme revizyonu, bordro tahakkuku ve üretim bağlantısı, finans/CRM/B2B/POS ve AI açık kapsamı için güncel modül matrisi.
+- Tam rol ve kurum kabulü, bütün kayıt tavanlarının denetlenmesi, tarayıcı belleği ve eşzamanlı karma yük.
+
+## R49 öncelikleri
+
+- Kalite ret tasfiyesi, kısmi kabul/ret, muhasebe ters kaydı ve lot bölme/birleştirme.
+- Çok kaynaklı ve eski iade lotu ispatı, müşteri net miktarı, yeniden sevk ve toplu karantina.
+- Kısmi 151 sarfı ve ters kayıt, 150/152 ile mevcut şirket eşleme politikası, yeniden açma ve yeniden işleme.
+- Sözleşme revizyonu, çok ürün/kategori ve döviz, İK tahakkuk ve üretim işçilik bağı, CRM, finans, B2B/POS ve BI açıkları.
+- Tam rol, işlem ve ekran kabulü, eşzamanlı dışa aktarım, tarayıcı belleği, bütün sayfa/rapor kapsam sınırları ve işletme mutabakatı.
+
+## R48 öncelikleri
+
+- Lot geri çağırmada seri dışı kesin net miktar, lot bölme ve birleştirme, kalite ret tasfiyesi ve kısmi kalite kararı.
+- Üretimde kısmi malzeme sarfı, yeniden işleme, 151 ters kaydı, 150/152 ve yansıtma hesapları.
+- Satın almada çok ürünlü ve dövizli sözleşmeler, revizyon, kademeli onay ve tedarikçi performansı.
+- Finans, İK, CRM, ürün ana verisi, B2B/POS, BI ve diğer modüller için güncel kapsam `ERP_COMPLETION_MATRIX.md` içinde. Ekran ve dışa aktarım sınırlarının toplu denetimi ile tüm rol ve işlemlerin kabulü açık.
+
+Otomatik banka bağlantısı kapsam dışında. CSV ekstre aktarımı ve yerel mutabakat kullanımda.
+
+## Uygulama sırası
+
+| Sıra | İş paketi | Bitirme koşulu |
+| --- | --- | --- |
+| 1 | Çek ve iade bütünlüğü | Geri dönen çekin yeniden cirosu, tedarikçi alacağı, tam ve parçalı geri ödeme ve alış iadesinde lot ile defter tutarının ayrı terslenmesi yerel testten geçti. Yeni ekranlarda tarayıcı kabulü açık. |
+| 2 | Eski satış iadelerinin düzeltmesi | Belge referanslı ters kayıt ve doğru faturaya yeni iade yerelde çalışıyor. Kaynak fiş, fatura toplamı veya asıl lot uyuşmuyorsa inceleme gerekiyor. Tarayıcı kabulü açık. |
+| 3 | Çoklu döviz | USD/EUR/GBP belge, defter TL tutarı, eşdeğer TL tutarında tahsilat ve ödeme ile ekstre eşleştirmesi yerelde doğrulandı. Tek ve pozitif KDV oranlı kur farkının mevcut belgeyle kaydı ile açık faturanın güncel tarihli değerlemesi eklendi. Çok oranlı/istisnalı fark, kur farkı belgesi düzenleme, kaynak kayıtları eksik geçmiş dönemler, dövizli iade, çok günlü mal kabul ve UBL açık. |
+| 4 | Türkiye muhasebe ve e-Dönüşüm | KDV mahsup/devri ve yıllık normal/azalan amortisman yerel kabulden geçti. Beyan, tevkifat/istisna, binek diğer gider sınırları, özel kıst kapsamı ve VUK cetvel eşleştirmesi, e-Defter, e-Belge şema ve resmî kabul açık. |
+| 5 | Yetki, onay ve operasyon | Şube/depo erişimi, gelişmiş onay, üretim planlama ve depo operasyonları. MFA kurtarma kodları ve iş emri kalite/fire akışı yerel kabulden geçti. |
+| 6 | Tamamlayıcı modüller | Bordro, özel usulde hakediş faturası, dış ticaret, B2B, POS, pazaryeri, BI ve AI işlemleri. |
+| 7 | Üretim kabulü | Tarayıcı ve rol kabulü, yük, yedek geri yükleme, işletim güvenliği ve gerekli dış servis doğrulamaları. |
+
+## Kapsam ayrıntıları
+
+| Kapsam | Durum ve kalan |
+| --- | --- |
+| Satış ve ekstre | Ayrı sevk faturası, referanslı eski iade satırı eşleştirmesi ve gerçekleşmiş geri ödeme kaydı var. Eski iade, mevcut fiş ve stok hareketleriyle mutabıksa referans ve gerekçeyle terslenebilir. Geri ödeme varsa gerçekleşmiş geri tahsilatın kaydı gerekir. Kaynak fişi eksik veya stok lotu kullanılmış kayıtlar için manuel muhasebe incelemesi gerekiyor. |
+| Alış ve nakit | Açık tedarikçi borcundan mahsup edilen alış iadesi ve çek cirosu ters kaydı var. Ödenmiş alış iadesinde gerçekleşmiş tedarikçi geri ödemesi ve ters kayıttan sonra yeniden ciro var. Bekleyen tedarikçi geri ödemesi sonradan bir veya birkaç işlemle kapatılabilir. İadede lot ve defter tutarları kaynak değerleriyle terslenir. Diğer stok değerleme senaryoları açık. CSV aktarımı ve TL/döviz işlemlerinin hesap, tarih, yön, tutar ve tekil banka referansıyla toplu eşleştirmesi var. |
+| Döviz | USD/EUR/GBP cinsinden banka hareketi, işlem kuru ve TL yevmiye kaydı var. Dövizli satış ve alış faturaları, TL defter değeriyle eşleşen cari kapama ve dövizli ekstre mutabakatı var. Tek oranlı belgeli gerçekleşen kur farkı ve güncel tarihli fatura değerlemesi var. Güncel tarihli toplu açık fatura ve banka bakiyesi değerlemesi var. Banka ve kapama geçmişi tam olan açık dönemler geriye dönük değerlenebilir. Geçmiş TL/döviz bakiye uyumsuzluklarının düzeltilmesi, çok oranlı işlem, dövizli iade ve resmî e-belge açık. |
+| KDV ve sabit kıymet | KDV mahsup, ödenecek tutar ve sonraki aya devir çalışıyor. Yıllık normal ve azalan amortisman var. KDV beyanı, tevkifat, istisna, resmî düzeltme beyannamesi ve dönem bazlı oran, tam VUK cetvelinin içe aktarımı ve otomatik teyidi, binek diğer gider sınırları, 2019 geçişi/karma vergi maliyetleri, özel kıst, taşıt satışının vergi kaydı ve e-Defter açık. |
+| Üretim | Tek seviyeli reçete ve iş emri çalışıyor. Alt reçetelerde çok seviyeli brüt ihtiyaç açılımı var. Tek depo stok düşümüyle net ihtiyaç önizlemesi, günlük vardiya ve kapasite çizelgesi var. Çok vardiyalı gün içi takvim, planlı bakım/duruş ve termin bazında eldeki stokla net ihtiyaç önizlemesi yerel kabulden geçti. MPS, gelecek satın alma/üretim girişleri, rezervasyonlar, tedarik süreleri, vardiyalar arası bölünmüş iş, gerçek arıza olayı takibi, ölçüm planı, numune/yeniden işleme, işçilik ve genel üretim maliyetleri açık. Temel kalite onayı ve normal/anormal fire ayrımı var. |
+| WMS | Depo/lot/FEFO ve transfer var. Raf/lokasyon ve raf transferi var. Toplama, doğrulama ve paketleme var. Kamera/QR ve offline ve güvenli eşitleme açık. |
+| CRM, İK, proje | CRM fırsat → teklif → sipariş bağlantısı ve yerel proje/hakediş onayı var. Personel kartı, izin, puantaj ve kesintisi elle girilen bordro taslağı var. Genel KDV usulünde onaylı hakediş, fatura ve cari tahsilatla bağlı. Tevkifat, istisna, dönem aşımı ve resmî belge kabulü açık. Yasal izin kazanımı, resmî bordro ve dış ticaret açık. Proje gideri finans kaydına ve proje özetine bağlı. |
+| B2B, POS ve pazaryeri | Bayiye özel fiyat, sepet ve sipariş mevcut. Tezgâh ekranı iç sipariş açar. Pazaryeri JSON aktarımı iç siparişe bağlıdır. Yazar kasa/ÖKC, ödeme, kampanya, POS iadesi ve canlı pazaryeri senkronizasyonu açık. |
+| BI ve yönetim | Hazır iç rapor ve yönetim paneli var. Ürün/cari/ay satış analizi ve CSV var. Serbest BI tasarımcısı, tahmin, konsolidasyon, departman, bölge, bütçe ve performans analizi, şirketler arası görünüm açık. |
+| Yetki ve onay | Aktif rol, şirket kapsamı ve sipariş hazırlayan/onaylayan ayrımı var. Şube/departman/depo ataması, vekâlet, eskalasyon, tutara göre çok seviyeli akış açık. TOTP kurtarma kodları yerelde doğrulandı. Mevcut hesaplarda şirket içi rol atama ve kilitleme var. |
+| Çalışma alanı | Merkezî rol/izin matrisi ve birkaç ayrı kullanım deneyimi var. Muhasebe Excel düzeyinde hücre grid’i, sekme/taslak koruma ve performans ölçümü açık. Kısayol seçimi, sıralama, önizleme, şablon yayınlama ve sürüm geri alma var. Sürükle bırak widget, tablo kolonları, form ve filtre tasarımı açık. |
+| e-Belge ve AI | Yerel XML taslağı var. Resmî senaryo, şema, imza, mali mühür, entegratör, resmî durum ve ödeme doğrulamaları açık. AI servisi yapılandırılmadı. |
+| Ölçek ve işletim | Büyük şirket verisiyle yük testi, veritabanı indeks/paginasyon optimizasyonu, şifreli yedek ve ayrı geri yükleme yerelde doğrulandı; üretim kurtarma tatbikatı, üretim TLS, güvenli anahtar saklama, KVKK işletme prosedürleri açık. |
+
+## Son teslim: binek vergi ayrımı
+
+2020–2026 edinimi, belgeli maliyet sınıfı ve 5 yıllık normal kıst için kesinleşmiş fişlerden ayrı muhasebe gideri/vergi indirimi/KKEG raporu yerel testten geçti. UI, HTTP, lint ve build kabulü açık; 2019 ve öncesi, 2027 ve sonrası, karma ÖTV/KDV durumu, enflasyon düzeltmesi, elden çıkarma, cari giderler, kiralama/işletme istisnası ve beyan kapsam dışında. Sonraki adım önce eksik teknik kabul, sonra açık muhasebe işleri.
+
+
+## Son teslim — üretim planlama ve yedek güvenliği
+
+- 022 göçüyle günlük 1–12 vardiya, çakışma denetimi, planlı duruş ve denetimli iptal. 021 vardiyaları vardiya 1 olarak korunur.
+- Termin bazlı net ihtiyaç: mevcut stok, lot SKT, depo, alt reçete, tarihsiz/gecikmiş emirler. Sipariş/rezervasyon üretmez; gelecek arz ve temin süreleri dahil değildir.
+- Düz ve AES-256-GCM şifreli yedek; doğrulanmış ayrı geri yükleme, kaynak şemasını değiştirmeme, mevcut hedefi koruma.
+- Node.js asgari sürümü kilitli Nitro ile uyumlu hale getirildi. `npm test` bağımlılıksız çalışır; HTTP kabulü ayrı çalıştırılır. `npm run acceptance -- --install` tüm teknik adımları yürütür ve eksik adımda başarısız çıkış verir.
+- 52 yerel test PASS; 1 HTTP SKIP. UI değişiklikleri henüz lint, build, HTTP veya tarayıcı kabulünden geçmedi. Üst tablodaki diğer açık işlerin tamamı devam eder. Otomatik banka bağlantısı, canlı e-belge, ücretli API kapsam dışıdır.
+
+## Son teslim — kurumsal ana veri ve yoğun kayıt ekranları
+Kategori hiyerarşisi (iki seviye), marka, ürün sorumlusu, satış temsilcisi, bölge ve cari grubu; ürün barkodu/üretici kodu; kart ilişkileri, şirket izolasyonu ve aktif/pasif kontrolü; ortak kayıt ekranlarında kompakt tablo, seçili kayıt özeti, sütun seçimi, sıralama, filtre, CSV ve yazdırma; satış raporunda güncel sınıflandırma kırılımları yerel testlerden geçti. Kayıt ekranı filtreleri yalnız yüklenen sayfayı kapsar. Tarihsel sınıflandırma, çoklu barkod/birim dönüşümü, fiyat listesi/iskonto hiyerarşisi, temsilci komisyonu, kapsamlı ilişkili hareket sekmeleri, saklanan kullanıcı görünümü, çoklu filtre ve sunucu genelinde arama, toplu güncelleme ve özel ekranların tümünün derinleştirilmesi açık. Yeni şema 023. Tam lint/build/HTTP ve tarayıcı kabulü Mac üzerinde yapılmalı. Üstteki muhasebe, üretim, İK, entegrasyon ve işletim açık işleri devam eder.
+
+## R24 sonrası açık işler
+- Alternatif birim, barkod ve fiyat tanımı ve hesap önizlemesi yerel kabulden geçti; satın alma/satış/POS işlemlerinde barkod çözümleme, birim dönüşümü ve seçili fiyatın işlem anı kaydı; genel merkezi çok ürünlü fiyat listesi başlığı, kampanya/iskonto yetki hiyerarşisi ve temsilci primi açık.
+- Ürün stok geçmişinin son 100 hareketi gösterilir. Sunucu sayfalama, ilişkili alış/satış/iade hareketleri, arama ve ayrıntılı rapor açık. Diğer ekranların yoğun ve işlevsel kurumsal tasarımının yaygınlaştırılması, kayıtlı filtreler, toplu düzenleme ve tarihsel sınıflandırma açık.
+- Önceki muhasebe, bordro, üretim, WMS, dış ticaret, e-Dönüşüm ve AI açık işleri devam eder. R24 tam teknik ve etkileşimli tarayıcı kabulü henüz yapılmadı. Canlı e-belge/ücretli API/banka otomatik bağlantısı kapsam dışıdır.
+
+## R25 çalışma kontrol noktası
+Tarayıcı-yerel kayıtlı görünümler ortak RecordScreen içinde eklendi; sunucu senkronizasyonu, tüm kayıt kümesinde filtreleme, toplu işlemler, özel ekranlara yaygınlaştırma ve gerçek tarayıcı kabulü açık. R24'te açık kalan diğer işlerin tümü devam eder. Tek kapsamlı paket ve sabit portlu güvenli yükseltme/geri dönüş henüz nihai kabulden geçmedi.
+
+## R26 açık kapsam güncellemesi
+Temel birim fiyat listesi önerisi, sunucu teyidi ve teklif/sipariş/fatura fiyat anı bilgisi yerel testten geçti. Manuel fiyat yolu devam eder. Alternatif birim/barkodla gerçek satış, POS/B2B, satın alma, kampanya merkezi, dövizli liste fiyatı ve iade/kısmi sevk özgül kabulü, temsilci hedef/prim ve tarihsel temsilci ataması açık. Cari ekstrede mevcut satış riskinin ayrımı var; gelişmiş risk, teminat, tarihsel risk ve döviz/kısmi iptal mutabakatı açık. Sunucu filtreleme, toplu işlem, tüm özel ekranların kurumsal dönüşümü, diğer tüm modül açıkları ve nihai sabit portlu geçiş sürer. 61 yerel test PASS; tam teknik ve tarayıcı kabulü açık. Ara paket kurulum değildir.
+
+## R27 sonrası açık kapsam
+Temsilci belge anı ataması, net satışa göre aylık hedef ve sabit oranlı tahmini prim, iade/iptal olayları ve güncel alacak/risk merkezi yerel testlerden geçti. Prim onayı/tahakkuk/ödeme, hedef eşiği ve kademeler, tahsilat bazlı hakediş ve negatif dönem devri, dönem kilidi, geçmiş eski belge atamasının belgeli mutabakatı, proje ve döviz özgül kabulü açık. Alacak riskinde teminat, kur değerlemesi, tarihsel rapor, muhasebe mutabakatı ve dövizli/kısmi iptal özel senaryoları açık. Büyük veri sayfalama/yük ve etkileşimli tarayıcı/rol kabulü açık. R26 diğer açık işlerinin tümü sürer. Nihai tek paket ve sabit portlu geçiş henüz doğrulanmadı.
+
+## R28 sonrası açık kapsam
+Güncel tedarik/borç ve alış fiyat karşılaştırma merkezi yerel testlerden geçti. Bu salt okunur belge raporudur. Tedarikçi teklif, fiyat/iskonto listesi ve siparişe bağlanması, termin/teslim performansı, alternatif birim, geçmiş tarihli risk, 320/329 hesap mutabakatı, teminat, kur değerlemesi, iade sonrası gerçek maliyet, satın alma onay akışı, stok ihtiyaç bağlantısı, veri kalitesi ve büyük veri/rol/tarayıcı kabulü açık. R27 ve önceki modüllerde açık kalan kapsam sürer. Nihai toplu paket ve sabit portlu kontrollü geçiş henüz kabul edilmedi.
+
+## R29 sonrası açık kapsam
+Asgari stok ikmal merkezi, açık satış rezervasyonları ve henüz alınmamış onaylı alışlar, depo/raf/lot, SKT ve tutarsızlık uyarıları yerel kabulden geçti. Teslim terminleri, gelecekteki SKT kaybı, üretim talepleri/MPS, tedarik süresi, emniyet stoğu, depo bazlı tahsis, mal kabul kaynak mutabakatı, sayım oturumu/fark onayı, seri numarası, tedarikçi teklifleri ve otomatik ikmal işlemleri açık. R28 ve önceki açık işler korunur. 69 yerel PASS, yeni tam lint/build/HTTP/tarayıcı kabulü ve nihai sabit port geçişi açık.
+
+## R30 sonrası açık kapsam
+Mevcut pozitif lotlara tam depo sayımı/fark onayı ile TRY tam sepet tedarikçi teklif karşılaştırması ve taslak alış siparişine dönüşüm yerel kabulden geçti. Sayımın yeni bulunan lot, seri numarası, kör/kısmi sayım, tarayıcı ve barkod cihazı, rezervasyon yeniden tahsisi, kesinleşmiş fark ters kaydı ve 197/397 tasfiyesi açık; eski manuel düzeltme yolu korunur. Tedarikçi tekliflerde döviz/iskonto, alternatif birim, bölünmüş seçim, tedarikçi portalı, teslim performansı, otomatik ikmal talebi, iptal sonrası yeniden açma açık. R29 ve önceki modüllerin açık işleri sürer. 75 yerel PASS; tam lint/build/HTTP ve tarayıcı kabulü, nihai sabit portlu geçiş açık.
+
+## R31 sonrası açık kapsam
+Teslim performansı ve manuel sipariş termini yerel kabulden geçti; termin revizyonu, geçmiş tarihli görünüm, kalite/iade performansı ve birleşik tedarikçi puanı açık. Barkodla salt okunur lot sorgusu yerel kabulden geçti; seri numarası, barkodlu hareket/sayım/toplama ve fiziksel cihaz kabulü açık. R30 ve önceki diğer açık işler sürer. 78 yerel PASS; tam lint/build/HTTP/tarayıcı kabulü ve nihai geçiş açık.
+
+## R32 sonrası açık kapsam
+Barkodlu aktif ana depo/raf transferi ve kayıtlı üretim malzeme maliyet mutabakatı yerel kabulden geçti. Seri numarası, barkodlu mal kabul/sevk/sayım/toplama, karantina, cihaz ve genel rezervasyon mutabakatı açık. Üretimde 150/151/152, WIP, işçilik/makine/genel gider, standart-gerçek maliyet farkı, bağımsız sahipsiz hareket taraması ve dağıtım kabulü açık. R31 ve önceki diğer açık işler sürer. 81 yerel PASS; tam lint/build/HTTP/tarayıcı ve sabit portlu nihai geçiş açık.
+
+## R33 sonrası açık kapsam
+Güncel TL nakit vade senaryosu ve üretim ek maliyet önizlemesi yerel kabulden geçti. Bunlar tam finans/üretim maliyet muhasebesi değildir. Döviz/karma hesap, banka/mizan mutabakatı, çek/senet, açık sipariş, vergi/bordro/kredi ve gelecekteki gider/bütçe planları, tarihsel nakit akışı; işçilik/makine/tarife ve maliyet merkezi dağıtımı, WIP, 150/151/152 ve 710/720/730 fiili maliyet, standart maliyet/varyans ve fire dağıtımı açık. R32 ve önceki modüllerin diğer açık işleri sürer. 84 yerel PASS; tam lint/build/HTTP/tarayıcı ve nihai sabit portlu geçiş açık.
+
+## R34 sonrası açık kapsam
+
+Aylık gider bütçesi, gerekçeli revizyon ve bağımsız onay, departman/masraf merkezi, yevmiye sınıflandırma ve bütçe sapması ile personel/bordro taslağı masraf merkezi alanları doğrulandı. Gelir/nakit/taahhüt bütçesi, işlemi durduran kontrol, dönem kilidi, merkez yaşam döngüsü, satır bölüştürme, otomatik atama ve geçmiş rapor; resmî bordro, tahakkuk ve üretim entegrasyonu açık. Ayrıntılar ve teknik kabul durumu `DURUM_DEVIR_R34.md` dosyasındadır.
+
+## R35 sonrası açık kapsam
+Bütçe yönetim dönemi kilidi/açma ve aylık onaylı bütçelerden yıllık gider özeti yerel kabulden geçti. Bu kilit muhasebe dönem kapaması ve harcama blokajı değildir; bağımsız yıllık bütçe, taahhüt/harcama kapısı, bölüm bazlı yıllık rapor, tarihsel rapor, resmî bordro ve diğer R34 açık işleri sürer. 91 yerel PASS; R35 lint/build/HTTP/tarayıcı ve nihai sabit portlu geçiş açık.
+
+## R36 açık kapsam
+
+- Seri girişler manuel stok, alışın kısmi mal kabulü ve üretim tamamlamada giriş bazında seçilir. Ürün kartında zorunlu seri politikası ve geçmiş seri eşleştirmesi açık. FEFO sevk ve sarfta seri lotunu bir bütün olarak kullanır. Belirli seri için elle sevk/sarf seçimi, kamera/çevrimdışı tarama ve sayım oturumuna defterde bulunmayan yeni seri satırı girme açık.
+- Satış iadesi seri numarasını asıl fatura/sevk hareketiyle bağlar. Aynı ürünün birden fazla fatura satırına yayıldığı seri iadeleri belgeli mutabakat gerektirir. Dövizli alış/satış iadeleri ve iade deposundan ana depoya dönüş mevcut kapsam sınırlarına tabidir.
+- Gider talebi, ayrı yönetim kararı ve finansın kesin kaydı vardır. Akış gider bazında seçilir. Bütçe rezervasyonu/blokajı, zorunlu şirket politikası, tutara bağlı çok kademeli onaylar, satın alma taahhütleri ve onaylanan talebin ayrı bir ödeme gününde işlenmesi açık.
+- Fiili işçilik, makine ve genel üretim giderinin iş emrine muhasebe kaydıyla yüklenmesi, yarı mamul ve fire dağıtımı, mamul değerleme ve varyans hesabı açık. Malzeme maliyeti raporu, seri mamul girişlerinin toplamını mutabıklaştırır.
+- Kurumsal tarayıcı uçtan uca rol matrisi, işletme verisiyle geçiş, sabit 3001 üzerinde nihai kabul/geri dönüş ve yük testi açık. Önceki açık listenin diğer başlıkları sürer.
+
+## R37 sonrası açık kapsam
+
+- Blokaj Giderler modülünde doğrudan kayıt ve harcama talebi üzerinden işler. Satın alma taahhüdü, manuel kasa/yevmiyeye blokaj, şirket çapında zorunlu onay, çok kademeli limit, kesinleşmiş giderin ters kaydı, ayrı ödeme günü ve departman yetki matrisi açık.
+- Fiili üretim yüklemesi, aynı aydaki kesinleşmiş 720/730 gider belgesinin tamamını tek iş emrine bağlar. Kısmi/çoklu merkez dağıtımı, tarife ve sürelerden maliyet üretme, bordro/tahakkuk kaynakları, 150/151/152 WIP, standart maliyet varyansı, dönemler arası gider, kesinleşmiş yüklemenin ters kaydı ve üretim öncesi muhasebe politikası kabulü açık.
+- Zorunlu seri politikası eski serisiz lotu otomatik dönüştürmez. Satır kökeni eksik eski çok satırlı seri satışları, dövizli iadeler, iade deposu kalite/yeniden satış, defter dışı seri sayımı ve cihaz kabulü açık.
+- Üretim verisiyle yükseltme ve mizan/stok mutabakatı, tüm tarayıcı rol matrisi, yük testi, sabit 3001 geçişi ve üretim geri dönüşü açık. R36'nın diğer açık kapsamı devam eder. Ayrıntılar `DURUM_DEVIR_R37.md` belgesindedir.
+
+## R38 sonrası açık kapsam
+
+R37 fiili maliyetinde tek gider belgesinin aynı ayda birden fazla iş emrine kısmi dağıtımı ve cari ay kaynak gider havuzu yerel testlerle doğrulandı. Dönemler arası gider, yarı mamul, kısmi üretim tamamlaması, süre/tarife/bordro kaynağı, gider havuzundan otomatik dağıtım ve kesinleşmiş yükleme ters kaydı açık. Satın alma ve manuel muhasebe bütçe blokajı uygulanmadı; R37 diğer açık kapsamı devam eder. Kaynak havuzu için gerçek tarayıcı/HTTP rol kabulü ve büyük veri yükü açık. Şema 031, 102 yerel PASS; R38 tam kabul açık. Bkz. `DURUM_DEVIR_R38.md`.
+
+## R39 açık kapsam
+
+153 satın alma bütçesi masraf merkezi seçilen TL stok siparişlerinde çalışır. Şirket çapında zorunlu satın alma politikası, teklif kaynaklı veya eski siparişleri bütçeye alma, dövizli taahhüt/fatura/iade, seri numaralı siparişte çoklu fatura, kabul edilmiş fakat faturalanmamış stok iadesi ve dönemler arasında bütçe aktarımı açıktır. İptal edilen bakiye sonrası kapanan siparişlerin teslim performansı kabulü açıktır. Manuel muhasebe blokajı, yarı mamul, dönemler arası maliyet, İK/bordro, diğer kurumsal ekranlar ve gerçek verili geçiş açık kalır. Bkz. `DURUM_DEVIR_R39.md`.
+
+## R40 açık kapsam
+
+R39 listesindeki teklif kaynaklı siparişin bütçeye bağlanması ve iptal bakiyesinin teslim performansı raporlanması tamamlandı. Şirket çapında satın alma bütçe politikası, eski siparişlerin bütçeye alınması, dönem/döviz/seri senaryoları ve manuel muhasebe blokajı açık. Yarı mamul, dönemler arası maliyet ve tüm modül/arayüz dönüşümleri sürüyor. Tam rol kabulü, üretim ölçeğinde yük, gerçek veriyle geçiş ve canlı geri dönüş açık. Öncelik sırası `ERP_MASTER_PLAN.md`.
+
+## R41 açık kapsam
+
+Şirket TL satın alma bütçe politikası ve mutabık açık siparişlerin bütçeye alınması tamamlandı. Kaynak hareketi veya 329 tahakkuku mutabık olmayan eski siparişler, kesinleşmiş faturanın geriye dönük bütçe sınıflandırması, faturasız stok iadesi, dövizli işlemler ve seri siparişte çoklu fatura açık. Ortak tablolarda sunucu filtre/sayfalama, yarı mamul, dönemler arası maliyet ve İK dahil diğer açık modüllere `ERP_MASTER_PLAN.md` sırasıyla devam edilir.
+
+## R42 açık kapsam
+
+Üç alış belgesinde sunucu arama/filtreleme, sıralama ve sayfalama tamamlandı. Diğer ortak tabloların sunucuya taşınması, gruplama, toplamlar, izinli toplu işlemler, yerel XLSX, klavye kontrolleri ve belge yazdırma geliştirmeleri açık. SQLite araması şirket ve belge türü kapsamındaki kayıtları tarar. Daha büyük ve karmaşık veriyle indeks ve arama ölçümü açık. Yarı mamul, dönemler arası maliyet ve diğer iş paketleri için `ERP_MASTER_PLAN.md` geçerli.
+
+## R43 açık kapsam
+
+Alış belgesi CSV tavanı kaldırıldı. Çok büyük dışa aktarımların bellek ve süre profiliyle diğer ekranların sunucu filtreleme ve aktarım altyapısına taşınması açık. Yarı mamul ve dönemler arası maliyet için ana plan geçerli.
+
+## R44 açık kapsam
+
+Ana veri, satış/CRM, satın alma ve WMS taleplerinin mevcut kaynakla karşılaştırması `DURUM_DEVIR_R44.md` içindedir. 151 ek gider devri tamamlandı. Malzeme yarı mamulü, 150/152 ürün muhasebesi, kısmi iş emri tamamlaması, 151 ters kayıt ve dönemsel tahakkuk karşılaştırması açık. Ana veride çok seviyeli kategori ve stok yaşlandırması sıradaki öncelikler arasında.
+
+## R45 açık kapsam
+
+Kısmi üretim ve mamul girişi, 150/152 ürün muhasebesi, yeniden işleme ve 151 ters kayıt açık. Lot kökenini transfer boyunca taşıma, devir hızı, karantina ve depo bazlı ikmal açık. Varyant, muadil, alternatif tedarikçi, ürün belgeleri, toplu kart işlemleri ve fiyat/maliyet geçmişi açık. CRM takvim, serbest ekip ataması ve fırsat hunisi analizi; İK organizasyon, izin hak edişi, ücret ve üretim maliyet entegrasyonu; finans, satın alma, B2B/POS ve yapay zekâ kapsamı ana planda sürer. Ayrıntılar `DURUM_DEVIR_R45.md`.
+
+## R46 açık kapsam
+
+`ERP_COMPLETION_MATRIX.md` modül bazında tamamlanan ve bekleyen işleri gösterir. Kalite karantina ve stok uygunluğu, kısmi üretim ve 150/152 politikası öncelikli. Lot izleme olası sevk kapsamını gösterir. Kesin etkilenen miktar ve iade/iptal netlemesi açık. Yapay zekâ ERP veri analizleri, kalıcı kota ve işlem geçmişi açık. Üretim sürümü değiştirme, servis sağlık ve otomatik canlı geri dönüş açık.
+
+## R47 açık kapsam
+
+Kalite onaylı ve fireli kısmi üretim, kısmi malzeme sarfı, 150/152 ve yansıtma hesapları, yeniden işleme ve 151 ters kayıt açık. Karantina transferi, kalite reddinde tasfiye, lot bölme/birleştirme ve seri dışı kesin iade netlemesi açık. Satın alma sözleşmesi, kademeli onaylar, diğer finans ve CRM/B2B/İK paketleri sürüyor. Yerel modelde diğer rapor konuları, kalıcı kota ve kullanım geçmişi açık. Ayrıntılı kapsam `ERP_COMPLETION_MATRIX.md`.
+
+## R85-R86 toplu finans teknik kabulü
+
+Nakit bütçesi, bağımsız onay, revizyon, dönem kilidi ve yıllık entegrasyon teknik kabulden geçti. Chrome, iç transfer ayrımı ve tam banka/mizan mutabakatı açık. F PARTIAL. Ayrıntılar DURUM_DEVIR_R86.md; kanıt audit/evidence/r85-r86-20261205_153536/acceptance.log.gz.

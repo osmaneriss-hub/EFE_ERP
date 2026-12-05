@@ -1,0 +1,131 @@
+# EFE ERP ana geliştirme planı
+
+## R83
+
+Yıllık gelir bütçesi doğrulandı. Nakit bütçesi bağlantısı açık.
+
+## R82
+
+Aylık gelir hedefi doğrulandı. Nakit bütçesi bağlantısı açık.
+
+## R81
+
+Kısmi harcama gerçekleşmesi doğrulandı. Gelir ve nakit bütçesi bağlantısı açık.
+
+## R80
+
+Manuel gider bütçe kontrolü doğrulandı. Gelir ve nakit bütçesi bağlantısı açık.
+
+## R79
+
+Gider ters kaydı doğrulandı. Manuel kasa ve yevmiye bütçe kontrolü açık.
+
+## R78
+
+Seri takip grupları doğrulandı. Kalan zincirler açık.
+
+## R77
+
+Serisiz lot bölme ve birleştirme doğrulandı. Kalan zincirler açık.
+
+## R76
+
+İade sonrası tekrar sevk doğrulandı. Genel lot bölme/birleştirme açık.
+
+## R75
+
+Çok lotlu satış iadesi doğrulandı. Genel lot bölme/birleştirme ve yeniden sevk zinciri açık.
+
+## R74
+
+Ana veri seçicisi doğrulandı. Üretim dışı zincirler ve kayıt denetiminin kalan yolları açık.
+
+## R73
+
+Pazaryeri cari ve geçmiş erişimi doğrulandı. Kayıt denetiminin kalan yolları ve üretim dışı zincirler açık.
+
+## R72
+
+Kasa hareket erişimi doğrulandı. Diğer kayıt sınırları ve üretim dışı zincirler açık.
+
+## R71
+
+Ürün hareket erişimi doğrulandı. Diğer kayıt sınırları ve üretim dışı zincirler açık.
+
+## R70
+
+CRM fırsat erişimi doğrulandı. Kalan kayıt sınırları ve üretim dışı zincirler açık.
+
+## R69
+
+Toplama erişimi doğrulandı. CRM ve diğer kayıt sınırları açık.
+
+## R68 · 5 Aralık 2026
+
+Satış iadesi seçicisi doğrulandı. Diğer kayıt sınırları ve üretim dışı zincirler açık.
+
+## Çalışma referansı
+
+Kalıcı Git projesi `/Users/osman/Documents/Codex/EFE_ERP`. R39 başlangıç etiketi `r39`. Güncel sürüm R83, şema 043. Modül ilerlemesi `ERP_COMPLETION_MATRIX.md`. Ayrıntılı açık kayıt `ERP_MISSING_FEATURES.md`, doğrulama geçmişi `ERP_TEST_RESULTS.md`.
+
+## R51 sonrası ilk bağımlılıklar
+
+Kısmi kalite ve kesinleşmiş tasfiye düzeltmesi için stok hareketi ile kalite kararını bağla. Çok kaynaklı lot miktarını parti ilişkileriyle doğrula. Ardından 151 kısmi sarf ve ters işlem mutabakatını, sözleşme revizyonunu ve çok ürünlü sözleşmeyi ele al. Yetki kabulünü yazma işlemlerine ve tarayıcı akışlarına genişlet.
+
+## Bağımlılık sırası
+
+| Sıra | İş paketi | Kapsam ve kabul |
+| --- | --- | --- |
+| 1 | Yetki, şirket ve işletim | Şirket kapsamı, görev ayrımı, kullanıcı/depo yetkileri, aktarım, yedek ve geri dönüş. Paylaşılan ekran altyapısının filtre/sayfalama ve rol sınırları, sentetik büyük veriyle doğrulanır. Canlı güncellemeden önce geri yükleme ve rol kabulü tamamlanır. |
+| 2 | Ana veri, ticaret ve tedarik | Ürün/birim/barkod, cari ve bölge, temsilci hedef ve primleri, fiyat listesi, kampanya ve iskonto hiyerarşisi. Tedarikçi teklifinden onaya ve bütçeye veri bağı; şirket politikası, eski siparişlere atama ve TL akışındaki kalan durumlar. |
+| 3 | WMS ve üretim | Seri, lot, raf ve barkod operasyonları ile malzeme rezervasyonu. Gerçek ihtiyaç, teyitli tedarik, kapasite, kalite, kısmi üretim ve yarı mamul. Her stok hareketi kaynak belge, lot ve maliyetle mutabık olmalı. |
+| 4 | Finans ve maliyet muhasebesi | Manuel kayıtta bütçe koruması, nakit ve çoklu döviz, dönemler arası dağıtım, WIP ve maliyet yansıtma. Hesap planı ve dönem politikası doğrulandıktan sonra stok–yevmiye–mizan kabulü. Türkiye muhasebesi ve e-Dönüşümün yerel test ve taslak kapsamı sürer. |
+| 5 | İK, CRM ve satış kanalları | Organizasyon ve personel, puantaj/izin, doğrulanmış bordro tahakkuku. CRM ziyaret ve satış faaliyetleri, bayi/B2B/POS ve pazaryeri kayıtlarının fiyat, stok ve muhasebeyle bağlantısı. |
+| 6 | Yönetim, BI ve yapay zekâ | Merkezi boyutlar doğrulandıktan sonra yönetim raporları, KPI ve BI; şirket ve rol yalıtımlı sağlayıcı yapılandırması, yerel/sentetik kabul. |
+| 7 | Kurumsal arayüz standardı | Ortak tablolar ve özel iş ekranları aşamalı ele alınır. Sunucu filtre/sayfalama, sütun, sıralama, gruplama, toplam, kayıtlı görünüm, detay ve ilişkili belge erişimi, izinli toplu işlemler, Excel/CSV/yazdırma ve klavye etkileşimi. Her eklenen işlem gerçek sunucu akışına bağlı olmalı. |
+
+## Sonraki çalışma öncelikleri
+
+1. Kısmi üretimi kalite onayı, normal/anormal fire ve kısmi malzeme sarfıyla genişletme. 150/152 için giriş, çıkış ve satış maliyeti hesabını birlikte doğrulama.
+2. Karantinaya özel yetkili transfer, kalite ret tasfiyesi, lot bölme/birleştirme ve stok istisnaları.
+3. Ürün muadilleri ve tedarikçi bağlantıları. Satın alma talebi onayı, tedarikçi kalite puanı ve döviz taahhüdü.
+4. CRM takvim ve ekip ataması, İK pozisyon/organizasyon ve gerekçeli izin bakiyesi. Bordro kesinleştirme ayrı kabul gerektirir.
+5. Satış ve stok tablolarına sunucu filtre ve sayfalama, büyük CSV aktarımında uçtan uca bellek ölçümü. Finans, BI ve B2B/POS genişletmeleri mevcut iş kurallarına bağlanır.
+
+Gerçek e-belge gönderimi, otomatik banka bağlantısı ve ücretli API çağrısı geliştirme kabulüne girmez.
+
+## R60 sonrası
+
+B teknik kabulü tamamlandı. Kayıt tavanı denetimi ve C, E, F, G, I, J zincirleri açık.
+
+## R61 sonrası
+
+Çalışma alanı sürüm geçmişinin kayıt tavanını kaldır ve rol/şirket ayrımını doğrula.
+
+## R62 sonrası
+
+Teklif ve sipariş ürün/cari seçicileri ile üretim yeniden işleme zinciri açık.
+
+## R63 sonrası
+
+Ticari belge seçicilerinin altı tavanı giderildi. Diğer sınırlar ve üretim yeniden işleme açık.
+
+## R64
+
+Kapasite iş emirlerinin 200 kayıt tavanı açık.
+
+## R65
+
+Kapasite seçicisi doğrulandı. Üretim yeniden işleme, açık belge ve kayıt erişim yolları sürüyor.
+
+## R66 sonrası
+
+Sürümlü üretim hesap politikası ve sentetik şirket 150/152 kabulü açık.
+
+## R67
+
+57 ana işlev, 31 tamamlanan, 9 kısmi, 17 açık. A, B, D, H ve I PASS. C, E, F, G ve J PARTIAL. Kullanıcının talimatıyla üretim ve üretime bağlı işçilik en sona alındı. Üretim hesap politikası taslağı ayrı Git saklama kaydında korunuyor.
+
+## R85-R86 toplu finans teknik kabulü
+
+Nakit bütçesi, bağımsız onay, revizyon, dönem kilidi ve yıllık entegrasyon teknik kabulden geçti. Chrome, iç transfer ayrımı ve tam banka/mizan mutabakatı açık. F PARTIAL. Ayrıntılar DURUM_DEVIR_R86.md; kanıt audit/evidence/r85-r86-20261205_153536/acceptance.log.gz.

@@ -1,0 +1,26 @@
+{
+  "title": "ProjectProgress",
+  "type": "object",
+  "properties": {
+    "invoice_id":{"type":"string"},
+    "invoice_no":{"type":"string"},
+    "project_id": {
+      "type": "string"
+    },
+    "reference": {
+      "type": "string"
+    },
+    "amount": {
+      "type": "number"
+    },
+    "status": {
+      "type": "string"
+    },
+    "author_id": {
+      "type": "string"
+    },
+    "approved_by": {
+      "type": "string"
+    }
+  }
+}

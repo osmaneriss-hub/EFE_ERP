@@ -1,0 +1,22 @@
+# EFE ERP R85-R86 toplu finans teknik kabulü
+
+- Başlangıç: 41f6678 / R84
+- SQLite: 043, yeni migration yok.
+- Aylık nakit giriş ve çıkış hedefleri.
+- Bağımsız onay ve gerekçeli revizyon.
+- Bütçe dönem kilidi.
+- Yıllık nakit, gelir ve gider karşılaştırması.
+- Kayıtlı TL nakit gerçekleşmeleri ve sapmaları.
+- Nakit planlama entegrasyonu.
+- CSV aktarımı.
+- Gelir sekmesindeki variant hatası düzeltildi.
+- Yerel regresyon: 183 PASS.
+- Lint, build ve HTTP: PASS.
+- Kanıt: audit/evidence/r85-r86-20261205_153536/acceptance.log.gz
+- Chrome kabulü henüz yapılmadı.
+- İç transfer ayrımı, banka ve mizan mutabakatı açık.
+- Brüt TL nakit hareketleri mevcut aktif hesap kapsamına göre hesaplanır.
+- F zinciri PARTIAL.
+- Envanter: 57 toplam, 32 tamamlanan, 10 kısmi, 15 açık.
+- Üretim sona bırakıldı.
+- Canlı geçiş yapılmadı.

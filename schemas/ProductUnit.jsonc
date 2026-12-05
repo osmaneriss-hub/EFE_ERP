@@ -1,0 +1,24 @@
+{
+  "title": "ProductUnit",
+  "type": "object",
+  "properties": {
+    "product_id": {
+      "type": "string"
+    },
+    "unit": {
+      "type": "string"
+    },
+    "factor": {
+      "type": "number"
+    },
+    "is_active": {
+      "type": "boolean"
+    }
+  },
+  "required": [
+    "product_id",
+    "unit",
+    "factor",
+    "is_active"
+  ]
+}

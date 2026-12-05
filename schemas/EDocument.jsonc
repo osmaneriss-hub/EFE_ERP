@@ -1,0 +1,140 @@
+{
+  "name": "EDocument",
+  "type": "object",
+  "description": "G\u0130B e-belge kayd\u0131 (e-Fatura, e-Ar\u015fiv, e-\u0130rsaliye). UBL-TR XML, ETTN ve g\u00f6nderim durumu burada tutulur.",
+  "properties": {
+    "uuid": {
+      "type": "string",
+      "description": "ETTN (belge UUID)"
+    },
+    "doc_type": {
+      "type": "string",
+      "enum": [
+        "e_fatura",
+        "e_arsiv",
+        "e_irsaliye"
+      ],
+      "enumColors": [
+        "blue",
+        "purple",
+        "green"
+      ],
+      "default": "e_arsiv"
+    },
+    "scenario": {
+      "type": "string",
+      "enum": [
+        "TEMELFATURA",
+        "TICARIFATURA",
+        "EARSIVFATURA",
+        "TEMELIRSALIYE"
+      ],
+      "enumColors": [
+        "gray",
+        "blue",
+        "purple",
+        "green"
+      ],
+      "default": "EARSIVFATURA"
+    },
+    "invoice_id": {
+      "type": "string"
+    },
+    "invoice_no": {
+      "type": "string"
+    },
+    "delivery_note_id": {
+      "type": "string"
+    },
+    "delivery_note_no": {
+      "type": "string"
+    },
+    "party_id": {
+      "type": "string"
+    },
+    "party_name": {
+      "type": "string"
+    },
+    "tax_number": {
+      "type": "string"
+    },
+    "issue_date": {
+      "type": "string",
+      "format": "date"
+    },
+    "total_gross": {
+      "type": "number"
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "queued",
+        "sent",
+        "accepted",
+        "rejected",
+        "cancelled"
+      ],
+      "enumColors": [
+        "yellow",
+        "blue",
+        "green",
+        "red",
+        "gray"
+      ],
+      "default": "queued"
+    },
+    "gib_code": {
+      "type": "string"
+    },
+    "gib_message": {
+      "type": "string"
+    },
+    "attempts": {
+      "type": "number",
+      "default": 0
+    },
+    "last_try_at": {
+      "type": "string"
+    },
+    "sent_at": {
+      "type": "string"
+    },
+    "integrator": {
+      "type": "string"
+    },
+    "xml": {
+      "type": "string"
+    },
+    "note": {
+      "type": "string"
+    }
+  },
+  "required": [
+    "uuid",
+    "doc_type",
+    "issue_date",
+    "status"
+  ],
+  "rls": {
+    "read": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "create": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "update": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "delete": {
+      "user_condition": {
+        "role": "admin"
+      }
+    }
+  }
+}

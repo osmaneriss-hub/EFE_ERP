@@ -1,0 +1,52 @@
+{
+  "title": "ProductPrice",
+  "type": "object",
+  "properties": {
+    "product_id": {
+      "type": "string"
+    },
+    "name": {
+      "type": "string"
+    },
+    "party_id": {
+      "type": "string"
+    },
+    "unit_id": {
+      "type": "string"
+    },
+    "currency": {
+      "type": "string"
+    },
+    "valid_from": {
+      "type": "string"
+    },
+    "valid_to": {
+      "type": "string"
+    },
+    "min_qty": {
+      "type": "number"
+    },
+    "unit_price": {
+      "type": "number"
+    },
+    "discount_rate": {
+      "type": "number"
+    },
+    "is_active": {
+      "type": "boolean"
+    }
+  },
+  "required": [
+    "product_id",
+    "name",
+    "party_id",
+    "unit_id",
+    "currency",
+    "valid_from",
+    "valid_to",
+    "min_qty",
+    "unit_price",
+    "discount_rate",
+    "is_active"
+  ]
+}

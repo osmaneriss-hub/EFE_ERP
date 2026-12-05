@@ -1,0 +1,21 @@
+{
+  "title": "Absence",
+  "type": "object",
+  "properties": {
+    "personnel_id": {
+      "type": "string"
+    },
+    "from": {
+      "type": "string"
+    },
+    "to": {
+      "type": "string"
+    },
+    "status": {
+      "type": "string"
+    },
+    "kind": {
+      "type": "string"
+    }
+  }
+}

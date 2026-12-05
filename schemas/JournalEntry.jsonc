@@ -1,0 +1,121 @@
+{
+  "name": "JournalEntry",
+  "type": "object",
+  "description": "Yevmiye fi\u015fi. Bor\u00e7 ve alacak toplamlar\u0131 e\u015fit olmal\u0131d\u0131r.",
+  "properties": {
+    "doc_no": {
+      "type": "string"
+    },
+    "entry_date": {
+      "type": "string",
+      "format": "date"
+    },
+    "description": {
+      "type": "string"
+    },
+    "source": {
+      "type": "string",
+      "enum": [
+        "sales_invoice",
+        "sales_return",
+        "collection",
+        "purchase_invoice",
+        "purchase_payment",
+        "cheque",
+        "cash",
+        "expense",
+        "manual",
+        "opening",
+        "asset",
+        "depreciation"
+      ],
+      "enumColors": [
+        "green",
+        "red",
+        "green",
+        "blue",
+        "red",
+        "purple",
+        "green",
+        "yellow",
+        "gray",
+        "gray",
+        "blue",
+        "purple"
+      ],
+      "default": "manual"
+    },
+    "source_id": {
+      "type": "string"
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "posted",
+        "cancelled"
+      ],
+      "enumColors": [
+        "green",
+        "gray"
+      ],
+      "default": "posted"
+    },
+    "lines": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "account_code": {
+            "type": "string"
+          },
+          "account_name": {
+            "type": "string"
+          },
+          "debit": {
+            "type": "number"
+          },
+          "credit": {
+            "type": "number"
+          },
+          "note": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "total_debit": {
+      "type": "number"
+    },
+    "total_credit": {
+      "type": "number"
+    }
+  },
+  "required": [
+    "doc_no",
+    "entry_date",
+    "description",
+    "status"
+  ],
+  "rls": {
+    "read": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "create": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "update": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "delete": {
+      "user_condition": {
+        "role": "admin"
+      }
+    }
+  }
+}

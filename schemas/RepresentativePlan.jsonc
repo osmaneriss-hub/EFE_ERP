@@ -1,0 +1,32 @@
+{
+  "title": "RepresentativePlan",
+  "type": "object",
+  "properties": {
+    "representative_id": {
+      "type": "string"
+    },
+    "month": {
+      "type": "string"
+    },
+    "target_net": {
+      "type": "number"
+    },
+    "commission_rate": {
+      "type": "number"
+    },
+    "reference": {
+      "type": "string"
+    },
+    "revision": {
+      "type": "integer"
+    }
+  },
+  "required": [
+    "representative_id",
+    "month",
+    "target_net",
+    "commission_rate",
+    "reference",
+    "revision"
+  ]
+}

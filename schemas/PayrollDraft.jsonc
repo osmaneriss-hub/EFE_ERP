@@ -1,0 +1,24 @@
+{
+  "title": "PayrollDraft",
+  "type": "object",
+  "properties": {
+    "personnel_id": {
+      "type": "string"
+    },
+    "month": {
+      "type": "string"
+    },
+    "gross": {
+      "type": "number"
+    },
+    "deductions": {
+      "type": "number"
+    },
+    "net": {
+      "type": "number"
+    },
+    "minutes": {
+      "type": "integer"
+    }
+  }
+}

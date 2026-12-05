@@ -1,0 +1,15 @@
+{
+  "title": "PickBatch",
+  "type": "object",
+  "properties": {
+    "order_id": {
+      "type": "string"
+    },
+    "status": {
+      "type": "string"
+    },
+    "lines": {
+      "type": "array"
+    }
+  }
+}

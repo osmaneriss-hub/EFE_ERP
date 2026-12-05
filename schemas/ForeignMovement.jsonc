@@ -1,0 +1,56 @@
+{
+  "name": "ForeignMovement",
+  "description": "İşlem kuru ve TL karşılığıyla kaydedilen döviz banka hareketi",
+  "type": "object",
+  "properties": {
+    "doc_no": {
+      "type": "string"
+    },
+    "account_id": {
+      "type": "string"
+    },
+    "account_name": {
+      "type": "string"
+    },
+    "currency": {
+      "type": "string",
+      "enum": [
+        "USD",
+        "EUR",
+        "GBP"
+      ]
+    },
+    "direction": {
+      "type": "string",
+      "enum": [
+        "in",
+        "out"
+      ]
+    },
+    "reference": {
+      "type": "string"
+    },
+    "counter_code": {
+      "type": "string"
+    },
+    "description": {
+      "type": "string"
+    },
+    "cash_movement_id": {
+      "type": "string"
+    },
+    "foreign_amount": {
+      "type": "number"
+    },
+    "exchange_rate": {
+      "type": "number"
+    },
+    "amount": {
+      "type": "number"
+    },
+    "movement_date": {
+      "type": "string",
+      "format": "date"
+    }
+  }
+}

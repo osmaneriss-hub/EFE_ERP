@@ -1,0 +1,24 @@
+{
+  "title": "ProductBarcode",
+  "type": "object",
+  "properties": {
+    "product_id": {
+      "type": "string"
+    },
+    "barcode": {
+      "type": "string"
+    },
+    "unit_id": {
+      "type": "string"
+    },
+    "is_active": {
+      "type": "boolean"
+    }
+  },
+  "required": [
+    "product_id",
+    "barcode",
+    "unit_id",
+    "is_active"
+  ]
+}

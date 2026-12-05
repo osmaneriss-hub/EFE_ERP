@@ -1,0 +1,135 @@
+{
+  "name": "FixedAsset",
+  "type": "object",
+  "description": "Sabit k\u0131ymet kart\u0131. Ayl\u0131k amortisman ve elden \u00e7\u0131karma i\u015flemleri muhasebeye i\u015flenir.",
+  "properties": {
+    "depreciation_method":{"type":"string","enum":["monthly_internal","annual_linear","annual_declining","passenger_prorata"]},
+    "statutory_reference":{"type":"string"},
+    "passenger_acquisition_type":{"type":"string","enum":["new","used"]},
+    "passenger_tax_treatment":{"type":"string","enum":["excluded","capitalized"]},
+    "passenger_tax_reference":{"type":"string","maxLength":160},
+    "code": {
+      "type": "string",
+      "description": "K\u0131ymet kodu"
+    },
+    "name": {
+      "type": "string"
+    },
+    "category": {
+      "type": "string",
+      "enum": [
+        "machinery",
+        "vehicle",
+        "furniture",
+        "building",
+        "it_equipment",
+        "other"
+      ],
+      "enumColors": [
+        "blue",
+        "purple",
+        "yellow",
+        "green",
+        "pink",
+        "gray"
+      ],
+      "default": "other"
+    },
+    "acquisition_date": {
+      "type": "string",
+      "format": "date"
+    },
+    "acquisition_cost": {
+      "type": "number",
+      "description": "Aktifleştirilen edinme maliyeti (binek kıstta indirilecek KDV içermez)"
+    },
+    "vat_rate": {
+      "type": "number",
+      "default": 20
+    },
+    "salvage_value": {
+      "type": "number",
+      "default": 0,
+      "description": "Hurda / kalan de\u011fer"
+    },
+    "useful_life_years": {
+      "type": "number"
+    },
+    "monthly_depreciation": {
+      "type": "number",
+      "default": 0
+    },
+    "accumulated_depreciation": {
+      "type": "number",
+      "default": 0
+    },
+    "last_depreciation_date": {
+      "type": "string",
+      "format": "date"
+    },
+    "party_id": {
+      "type": "string"
+    },
+    "party_name": {
+      "type": "string"
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "active",
+        "fully_depreciated",
+        "disposed"
+      ],
+      "enumColors": [
+        "green",
+        "blue",
+        "gray"
+      ],
+      "default": "active"
+    },
+    "disposal_date": {
+      "type": "string",
+      "format": "date"
+    },
+    "disposal_amount": {
+      "type": "number"
+    },
+    "gain_loss": {
+      "type": "number"
+    },
+    "note": {
+      "type": "string"
+    }
+  },
+  "required": [
+    "code",
+    "name",
+    "category",
+    "acquisition_date",
+    "acquisition_cost",
+    "useful_life_years",
+    "status"
+  ],
+  "rls": {
+    "read": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "create": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "update": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "delete": {
+      "user_condition": {
+        "role": "admin"
+      }
+    }
+  }
+}

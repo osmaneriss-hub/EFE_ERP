@@ -1,0 +1,87 @@
+{
+  "name": "CashMovement",
+  "type": "object",
+  "description": "Kasa/banka hareketi",
+  "properties": {
+    "doc_no": {
+      "type": "string"
+    },
+    "movement_date": {
+      "type": "string",
+      "format": "date"
+    },
+    "account_id": {
+      "type": "string"
+    },
+    "account_name": {
+      "type": "string"
+    },
+    "direction": {
+      "type": "string",
+      "enum": [
+        "in",
+        "out"
+      ],
+      "enumColors": [
+        "green",
+        "red"
+      ],
+      "default": "in"
+    },
+    "amount": {
+      "type": "number"
+    },
+    "description": {
+      "type": "string"
+    },
+    "party_name": {
+      "type": "string"
+    },
+    "counter_code": {
+      "type": "string",
+      "description": "Kar\u015f\u0131 hesap kodu"
+    },
+    "source": {
+      "type": "string",
+      "enum": [
+        "collection",
+        "purchase_payment",
+        "cheque",
+        "manual"
+      ],
+      "default": "manual"
+    },
+    "ref_no": {
+      "type": "string"
+    }
+  },
+  "required": [
+    "doc_no",
+    "movement_date",
+    "account_id",
+    "direction",
+    "amount"
+  ],
+  "rls": {
+    "read": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "create": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "update": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "delete": {
+      "user_condition": {
+        "role": "admin"
+      }
+    }
+  }
+}

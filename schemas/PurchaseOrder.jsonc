@@ -1,0 +1,119 @@
+{
+  "name": "PurchaseOrder",
+  "type": "object",
+  "description": "Tedarik\u00e7i sipari\u015fi",
+  "properties": {
+    "currency": {"type":"string","enum":["TRY","USD","EUR","GBP"]},
+    "exchange_rate": {"type":"number"},
+    "exchange_rate_date": {"type":"string","format":"date"},
+    "exchange_rate_reference": {"type":"string"},
+    "foreign_gross": {"type":"number"},
+    "doc_no": {
+      "type": "string"
+    },
+    "promised_date": {"type":"string","format":"date"},
+    "order_date": {
+      "type": "string",
+      "format": "date"
+    },
+    "party_id": {
+      "type": "string"
+    },
+    "party_name": {
+      "type": "string"
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "draft",
+        "approved",
+        "received",
+        "invoiced",
+        "cancelled"
+      ],
+      "enumColors": [
+        "gray",
+        "blue",
+        "purple",
+        "green",
+        "red"
+      ],
+      "default": "draft"
+    },
+    "lines": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "product_id": {
+            "type": "string"
+          },
+          "product_name": {
+            "type": "string"
+          },
+          "qty": {
+            "type": "number"
+          },
+          "unit_cost": {
+            "type": "number"
+          },
+          "vat_rate": {
+            "type": "number"
+          },
+          "line_net": {
+            "type": "number"
+          },
+          "line_vat": {
+            "type": "number"
+          },
+          "line_gross": {
+            "type": "number"
+          }
+        }
+      }
+    },
+    "total_net": {
+      "type": "number"
+    },
+    "total_vat": {
+      "type": "number"
+    },
+    "total_gross": {
+      "type": "number"
+    },
+    "invoice_no": {
+      "type": "string"
+    },
+    "note": {
+      "type": "string"
+    }
+  },
+  "required": [
+    "doc_no",
+    "order_date",
+    "party_id",
+    "status"
+  ],
+  "rls": {
+    "read": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "create": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "update": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "delete": {
+      "user_condition": {
+        "role": "admin"
+      }
+    }
+  }
+}

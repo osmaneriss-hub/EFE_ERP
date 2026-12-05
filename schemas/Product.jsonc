@@ -1,0 +1,59 @@
+{
+  "title": "Product",
+  "type": "object",
+  "properties": {
+    "code": {
+      "type": "string"
+    },
+    "name": {
+      "type": "string"
+    },
+    "unit": {
+      "type": "string"
+    },
+    "selling_price": {
+      "type": "number"
+    },
+    "purchase_price": {
+      "type": "number"
+    },
+    "vat_rate": {
+      "type": "number"
+    },
+    "min_stock": {
+      "type": "number"
+    },
+    "shelf_life_days": {
+      "type": "integer"
+    },
+    "is_active": {
+      "type": "boolean"
+    },
+    "category_id": {
+      "type": "string"
+    },
+    "subcategory_id": {
+      "type": "string"
+    },
+    "brand_id": {
+      "type": "string"
+    },
+    "responsible_id": {
+      "type": "string"
+    },
+    "barcode": {
+      "type": "string"
+    },
+    "manufacturer_code": {
+      "type": "string"
+    },
+    "description": {
+      "type": "string"
+    }
+  },
+  "required": [
+    "code",
+    "name",
+    "vat_rate"
+  ]
+}

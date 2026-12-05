@@ -1,0 +1,187 @@
+{
+  "name": "SalesOrder",
+  "type": "object",
+  "properties": {
+    "currency": {
+      "type": "string",
+      "enum": [
+        "TRY",
+        "USD",
+        "EUR",
+        "GBP"
+      ]
+    },
+    "exchange_rate": {
+      "type": "number"
+    },
+    "exchange_rate_date": {
+      "type": "string",
+      "format": "date"
+    },
+    "exchange_rate_reference": {
+      "type": "string"
+    },
+    "foreign_gross": {
+      "type": "number"
+    },
+    "doc_no": {
+      "type": "string"
+    },
+    "order_date": {
+      "type": "string",
+      "format": "date"
+    },
+    "party_id": {
+      "type": "string"
+    },
+    "party_name": {
+      "type": "string"
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "pending_approval",
+        "approved",
+        "delivered",
+        "invoiced",
+        "cancelled",
+        "rejected"
+      ],
+      "enumColors": [
+        "yellow",
+        "blue",
+        "purple",
+        "green",
+        "gray",
+        "red"
+      ],
+      "default": "approved"
+    },
+    "approval_reason": {
+      "type": "string"
+    },
+    "lines": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "product_id": {
+            "type": "string"
+          },
+          "product_name": {
+            "type": "string"
+          },
+          "qty": {
+            "type": "number"
+          },
+          "unit_price": {
+            "type": "number"
+          },
+          "discount_rate": {
+            "type": "number"
+          },
+          "vat_rate": {
+            "type": "number"
+          },
+          "line_net": {
+            "type": "number"
+          },
+          "line_vat": {
+            "type": "number"
+          },
+          "line_gross": {
+            "type": "number"
+          },
+          "unit_cost": {
+            "type": "number"
+          }
+        }
+      }
+    },
+    "total_net": {
+      "type": "number"
+    },
+    "total_vat": {
+      "type": "number"
+    },
+    "total_gross": {
+      "type": "number"
+    },
+    "delivery_no": {
+      "type": "string"
+    },
+    "invoice_no": {
+      "type": "string"
+    },
+    "note": {
+      "type": "string"
+    },
+    "representative_snapshot": {
+      "type": [
+        "object",
+        "null"
+      ],
+      "description": "Belge d\u00fczenleme an\u0131ndaki temsilci; null eski ve do\u011frulanmam\u0131\u015f kay\u0131t.",
+      "properties": {
+        "representative_id": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "representative_name": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "captured_on": {
+          "type": "string",
+          "format": "date"
+        }
+      },
+      "required": [
+        "representative_id",
+        "representative_name",
+        "captured_on"
+      ]
+    }
+  },
+  "required": [
+    "doc_no",
+    "order_date",
+    "party_id",
+    "status"
+  ],
+  "rls": {
+    "read": {
+      "$or": [
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        },
+        {
+          "user_condition": {
+            "role": "user"
+          }
+        }
+      ]
+    },
+    "create": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "update": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "delete": {
+      "user_condition": {
+        "role": "admin"
+      }
+    }
+  }
+}

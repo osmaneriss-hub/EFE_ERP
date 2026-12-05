@@ -1,0 +1,102 @@
+import { fmt, scaled } from "./money.server.js";
+import { stockLotsRaw } from "./stock.server.js";
+
+export const masterLinks={Product:{category_id:'category',subcategory_id:'subcategory',product_group_id:'product_group',brand_id:'brand',responsible_id:'responsible'},Party:{representative_id:'representative',region_id:'region',party_group_id:'party_group'}};
+const categoryParents = { subcategory: "category", product_group: "subcategory" };
+export async function categoryDefinitions(store) {
+  return store.entities.CatalogDefinition.filter({ kind: { $in: ["category", "subcategory", "product_group"] } }, { sort: "code" });
+}
+
+export async function saveDefinition(store,data,id){
+  const c=store.entities.CatalogDefinition;
+  const old=id?await c.get(id):null;
+  if(old&&old.kind!==data.kind) throw new Error('Tanım türü değiştirilemez.');
+  const parentKind = Object.hasOwn(categoryParents, data.kind) ? categoryParents[data.kind] : null;
+  if (parentKind) {
+    if (!data.parent_id || data.parent_id === id) throw new Error("Geçerli üst kategori zorunludur.");
+    const parent = await c.get(data.parent_id);
+    if (parent.kind !== parentKind || (!parent.is_active && data.is_active)) throw new Error("Geçerli üst kategori gerekli.");
+    if (old && old.parent_id !== data.parent_id) {
+      const field = data.kind === "subcategory" ? "subcategory_id" : "product_group_id";
+      const [children, products] = await Promise.all([c.filter({ parent_id:id }),store.entities.Product.filter({ [field]:id })]);
+      if (children.length || products.length) throw new Error("Kullanılan tanımın üst kategorisi değiştirilemez.");
+    }
+  } else if (data.parent_id) {
+    throw new Error("Üst kategori yalnız alt kategoriye veya ürün grubuna atanabilir.");
+  }
+  if(old&&old.is_active&&!data.is_active){
+    for(const [entity,links] of Object.entries(masterLinks)) for(const [field,kind] of Object.entries(links)) if(kind===old.kind&&(await store.entities[entity].filter({[field]:id})).some(r=>r.is_active!==false)) throw new Error('Etkin kartlarda kullanılan tanım pasifleştirilemez.');
+    if((await c.filter({parent_id:id,is_active:true})).length) throw new Error('Etkin alt kategoriler bulunuyor.');
+  }
+  return id?c.update(id,data):c.create(data);
+}
+export function stockThresholds(product) {
+  const amount = value => {
+    if (value == null || value === "") return 0n;
+    if (typeof value !== "number" || !Number.isFinite(value) || value < 0 || fmt(scaled(value, 3), 3) !== value) {
+      throw new Error("Stok eşikleri negatif olamaz ve en fazla üç ondalık basamak içerebilir.");
+    }
+    return scaled(value, 3);
+  };
+  const minimum = amount(product.min_stock);
+  const safety = amount(product.safety_stock);
+  const maximum = product.max_stock == null || product.max_stock === "" ? null : amount(product.max_stock);
+  const floor = minimum > safety ? minimum : safety;
+  if (maximum !== null && maximum < floor) throw new Error("Azami stok, asgari veya emniyet stoğundan düşük olamaz.");
+  return { minimum, safety, maximum, floor };
+}
+
+export async function saveCatalogMaster(store,entity,data,id){
+  const collection=store.entities[entity];
+  const old=id?await collection.get(id):{};
+  const merged={...old,...data};
+  if (entity === "Product") stockThresholds(merged);
+  for(const [field,kind] of Object.entries(masterLinks[entity]??{})){
+    if(!merged[field]) continue;
+    const def=await store.entities.CatalogDefinition.get(merged[field]);
+    if(def.kind!==kind||(!def.is_active&&merged.is_active!==false)) throw new Error('Tanım türü veya etkinliği geçersiz: '+field);
+    if(kind==='subcategory'&&def.parent_id!==merged.category_id) throw new Error('Alt kategori seçilen üst kategoriye ait değil.');
+    if(kind==='product_group'&&def.parent_id!==merged.subcategory_id) throw new Error('Ürün grubu seçilen alt kategoriye ait değil.');
+  }
+  if (entity === "Product" && merged.serial_required) {
+    if (merged.unit !== "adet") throw new Error("Zorunlu seri takibi için ürün birimi Adet olmalıdır.");
+    if (id && !old.serial_required && (await stockLotsRaw(store, { product_id: id })).some(lot => !lot.serial_no || lot.qtyM !== 1000n)) {
+      throw new Error("Serisiz veya tutarsız lot bakiyesi varken zorunlu seri takibi açılamaz.");
+    }
+  }
+  if(entity==='Product'&&id&&data.unit!==undefined&&old.unit!==data.unit){
+    if((await store.entities.ProductUnit.filter({product_id:id})).length||(await store.entities.ProductBarcode.filter({product_id:id})).length||(await store.entities.ProductPrice.filter({product_id:id})).length) throw new Error('Ticari tanımı bulunan ürünün temel birimi değiştirilemez.');
+  }
+  if(entity==='Product'&&merged.barcode){
+    if((await store.entities.ProductBarcode.filter({barcode:merged.barcode})).length) throw new Error('Barkod alternatif barkod olarak kullanılıyor.');
+    const duplicate=(await collection.filter({barcode:merged.barcode})).some(r=>r.id!==id);
+    if(duplicate) throw new Error('Barkod başka üründe kullanılıyor.');
+  }
+  const record=entity==='Product'?{...data,...(data.selling_price!==undefined?{sale_price:data.selling_price}:{})}:data;
+  if (record.safety_stock === "") record.safety_stock = 0;
+  if (record.max_stock === "") record.max_stock = null;
+  return id?collection.update(id,record):collection.create(record);
+}
+export async function enrichMasterRows(store,entity,rows){
+  const links=masterLinks[entity];if(!links)return rows;
+  const defs=new Map((await store.entities.CatalogDefinition.filter()).map(r=>[r.id,r]));
+  return rows.map(row=>({...row,...Object.fromEntries(Object.keys(links).map(field=>[field.replace(/_id$/,'_name'),defs.get(row[field])?.name??'']))}));
+}
+
+export function definitionOptions(db,company,{kind,parent,offset,search,selected}) {
+  const scope=["company_id=?","entity='CatalogDefinition'","json_extract(data,'$.kind')=?"];
+  const args=[company,kind];
+  if(parent){scope.push("json_extract(data,'$.parent_id')=?");args.push(parent);}
+  const where=scope.join(" AND ");
+  const field="json_extract(data,'$.code')";
+  const name="json_extract(data,'$.name')";
+  const projection=`id,${field} AS code,${name} AS name,json_extract(data,'$.is_active') AS active`;
+  const current=selected?db.prepare(`SELECT ${projection} FROM records WHERE ${where} AND id=?`).get(...args,selected):null;
+  const text=search.trim().toLocaleLowerCase("tr");
+  db.function("efe_definition_fold",{deterministic:true},value=>String(value??"").toLocaleLowerCase("tr"));
+  const rows=db.prepare(`SELECT ${projection} FROM records WHERE ${where}
+    AND coalesce(json_extract(data,'$.is_active'),1)=1
+    AND (?='' OR instr(efe_definition_fold(${field}),?)>0 OR instr(efe_definition_fold(${name}),?)>0)
+    ORDER BY ${field} COLLATE NOCASE,id LIMIT 51 OFFSET ?`).all(...args,text,text,text,offset);
+  return {rows:rows.slice(0,50),more:rows.length>50,current};
+}

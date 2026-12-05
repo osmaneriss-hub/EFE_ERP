@@ -1,0 +1,39 @@
+{
+  "title": "BillOfMaterials",
+  "type": "object",
+  "properties": {
+    "product_id": {
+      "type": "string"
+    },
+    "revision": {
+      "type": "string"
+    },
+    "output_qty": {
+      "type": "number"
+    },
+    "lines": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "product_id": {
+            "type": "string"
+          },
+          "qty": {
+            "type": "number"
+          }
+        },
+        "required": [
+          "product_id",
+          "qty"
+        ]
+      }
+    }
+  },
+  "required": [
+    "product_id",
+    "revision",
+    "output_qty",
+    "lines"
+  ]
+}

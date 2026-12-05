@@ -1,0 +1,34 @@
+{
+  "title": "ETransformSettings",
+  "type": "object",
+  "properties": {
+    "company_name": {
+      "type": "string"
+    },
+    "tax_number": {
+      "type": "string",
+      "pattern": "^[0-9]{10,11}$"
+    },
+    "tax_office": {
+      "type": "string"
+    },
+    "city": {
+      "type": "string"
+    },
+    "invoice_days": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 7
+    },
+    "integrator": {
+      "const": "manual"
+    },
+    "environment": {
+      "const": "test"
+    }
+  },
+  "required": [
+    "company_name",
+    "tax_number"
+  ]
+}
