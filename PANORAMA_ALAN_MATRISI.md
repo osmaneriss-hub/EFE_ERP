@@ -100,3 +100,10 @@ Birim çevrimi/barkod/fiyat ayrı ProductUnit/ProductBarcode/ProductPrice kayıt
 ## İlk toplu görev — statik inceleme ve URN-002 aday değişikliği
 
 URN-002 kaynak eşlemesi: kategori→Product.category_id, alt kategori→subcategory_id, ana ürün grubu→product_group_id, marka→brand_id, ürün sorumlusu→responsible_id, durum→is_active, ana birim→unit, seri takibi→serial_required, raf ömrü→shelf_life_days, min/emniyet/azami stok→min_stock/safety_stock/max_stock; saveMasterRecord ile tanımlı. ProductUnit/ProductBarcode/ProductPrice ayrı ticari kayıtları mevcut. Ürün temsilcisi→Product.representative_id aday kodu: isteğe bağlı UUID veya boş değer, CatalogDefinition representative bağlantısı, temsilci adı listeye zenginleştirme ile gelir. CRM-002 Party.representative_id, region_id, party_group_id, credit_limit, payment_term_days, tax_number, tax_office, billing_address, phone, email mevcut. Tam alan bazlı karşılaştırma açık.
+
+
+## Panorama ilk toplu görev — aşama 2 (6 Aralık 2026)
+
+Kod commit: `0b9dad30cd5020bfa04d0164b08f965f62094450`.
+
+Product.short_name ve Party.short_name: opsiyonel 80 karakter, Zod ve JSON model, mevcut saveMasterRecord; boş değer temizler. Belge tarihi, termin, sevk sıra/miktar, kaynak belge no ve tahsilat yöntemi mevcut kayıt alanlarından. Belge kalemleri/allocations API cevabından; yanıt yoksa bilinmiyor. Tüm hedef alanlar doğrulanmadı.

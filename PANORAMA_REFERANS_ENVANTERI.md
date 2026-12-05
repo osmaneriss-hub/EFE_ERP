@@ -63,3 +63,10 @@ Görüntü bağlantıları tespit edildi; görüntüler henüz karşılaştırı
 ## İlk toplu görev — statik inceleme ve URN-002 aday değişikliği
 
 URN-002/CRM-002, SAT-003–008 ve FIN-008–009: tasarım dalı c1c0af3, 10 YERLESIM.json okunup ayrıştırıldı. URN-002 Urun.html, CRM-002 Musteri.html, SAT-003/004 Siparis2.html, SAT-005/006 Irsaliye2.html, SAT-007/008 Fatura1.html; FIN-008/009 doğrudan referans DOĞRULANAMADI. Görsel dosyaların varlığı ağaçta görüldü; PNG/SVG içerikleri ve resmi sayfalar yeniden tam incelenmedi. 351 açık eşleşme kapanmadı.
+
+
+## Panorama ilk toplu görev — aşama 2 (6 Aralık 2026)
+
+Kod commit: `0b9dad30cd5020bfa04d0164b08f965f62094450`.
+
+Referans: şartname §7–9, §14 ve tasarım c1c0af3; URN-002, CRM-002, SAT-003/004, SAT-005/006, SAT-007/008, FIN-008/009. Yeni resmi referans eşleşmesi doğrulanmadı; açık eşleşmeler açık.

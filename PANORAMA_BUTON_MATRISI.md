@@ -21,3 +21,10 @@ Hiçbir göstermelik buton eklenmedi.
 ## İlk toplu görev — statik inceleme ve URN-002 aday değişikliği
 
 URN-002 yeni/düzenle→saveMasterRecord; ProductTrade yeni tanım/düzenle→putProductTrade, fiyat simülasyonu→quoteProductPrice. SAT-003 onay/ret/iptal→orderAction, kısmi/kalan sevk→deliverOrder; SAT-005 irsaliyeyi faturala→invoiceDispatch; SAT-007 iptal→cancelInvoice; FIN-009 tahsilat→createCollection. Ekran eylem/rol ve durum kombinasyonlarının tamamı incelenmedi; UI kabulü NOT_RUN.
+
+
+## Panorama ilk toplu görev — aşama 2 (6 Aralık 2026)
+
+Kod commit: `0b9dad30cd5020bfa04d0164b08f965f62094450`.
+
+Mevcut Detay eylemi salt okunur belge kalemlerini gösterir. Tahsilat Kaydet mevcut API ile tarih ve manuel dağıtım gönderir. Yeni sahte buton veya yeni işlem yetkisi yok. Tüm buton/rol senaryoları NOT_RUN.

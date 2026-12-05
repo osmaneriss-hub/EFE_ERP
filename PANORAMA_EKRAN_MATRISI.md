@@ -150,3 +150,10 @@ Her satır için şartname §22'nin 20 kontrolü ayrı kabul gerektirir. Chrome 
 ## İlk toplu görev — statik inceleme ve URN-002 aday değişikliği
 
 URN-002: KISMİ; ProductTrade mevcut birim/barkod/fiyat/hareket sekmeleri, kart grupları ve ortak RecordScreen korunuyor; ürün temsilcisi aday kodu eklendi. CRM-002: KISMİ; Party ana verisi ve ekstre rotası mevcut, 24 hedef sekme tam bağlanmadı. SAT-003/004: KISMİ; OrderForm, onay ve kısmi sevk eylemleri mevcut. SAT-005/006: KISMİ; DeliveryNote listesi ve irsaliye faturalama eylemi mevcut. SAT-007/008: KISMİ; SalesInvoice listesi, döviz tahsilatı/değerleme, iptal/e-belge mevcut. FIN-008/009: KISMİ; Collection liste, ManualCollection ve FIFO/manuel dağıtım kodu mevcut. Alt ekran ve uçtan uca kabuller DOĞRULANAMADI.
+
+
+## Panorama ilk toplu görev — aşama 2 (6 Aralık 2026)
+
+Kod commit: `0b9dad30cd5020bfa04d0164b08f965f62094450`.
+
+URN-002/CRM-002 kısa ad; SAT-003/005/007 ve FIN-008 liste kolonları; SAT-004/006/008 ve FIN-009 seçili kayıt satır görünümü. KISMİ aday, gerçek kabul yok. Alt ekranlar, bağımsız belge kartı ve ilişkili kayıt navigasyonu açık.

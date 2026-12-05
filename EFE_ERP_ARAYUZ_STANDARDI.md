@@ -54,3 +54,10 @@ AppShell w-56 / w-14, h-11, RecordScreen h-8 tablo satırı, mevcut kullanıcı 
 ## İlk toplu görev — statik inceleme ve URN-002 aday değişikliği
 
 Mevcut ortak RecordScreen/EntityFormDialog ve ProductTrade korunuyor. URN-002 sınıflandırma paneline mevcut definition rehberi ile ürün temsilcisi ekleniyor; listeye temsilci adı kolonu ekleniyor. Tasarım hedefi 3 çözünürlük, 18 ürün ve 24 cari sekme; gerçek görsel kabul NOT_RUN. Sahte düğme veya prototip çalışma kanıtı yok.
+
+
+## Panorama ilk toplu görev — aşama 2 (6 Aralık 2026)
+
+Kod commit: `0b9dad30cd5020bfa04d0164b08f965f62094450`.
+
+Ortak RecordScreen içinde mevcut veriyle kompakt belge satır tablosu; eksik/maskelemiş satırlar için açık mesaj. Mevcut tema ve seçili kayıt davranışı korundu. Tahsilat tarih ve manuel toplam paneli. 1366/1440/1920 Chrome görsel kontrolü NOT_RUN.

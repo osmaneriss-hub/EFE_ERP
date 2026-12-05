@@ -362,3 +362,10 @@ Tarih: 2026-12-06. Kaynak commit: ac19acde20bad120d8cde304e2d712ffd579edc6. Tekn
 ## İlk toplu görev — statik inceleme ve URN-002 aday değişikliği
 
 Altı rota kaynakta var: /urunler, /cariler, /siparisler, /irsaliye, /faturalar, /tahsilatlar. Hepsi RecordScreen kullanıyor; /urunler ProductTrade detay bileşeni, /cariler/$partyId PartyStatement mevcut. Menü ve tüm roller için tarayıcı kabulü NOT_RUN.
+
+
+## Panorama ilk toplu görev — aşama 2 (6 Aralık 2026)
+
+Kod commit: `0b9dad30cd5020bfa04d0164b08f965f62094450`.
+
+Mevcut /urunler, /cariler, /siparisler, /irsaliye, /faturalar, /tahsilatlar yolları korundu. Yeni menü veya bağımsız rota yok.

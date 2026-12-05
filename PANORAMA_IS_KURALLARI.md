@@ -18,3 +18,10 @@ Tarih: 2026-12-06. Kaynak commit: ac19acde20bad120d8cde304e2d712ffd579edc6. Tekn
 ## İlk toplu görev — statik inceleme ve URN-002 aday değişikliği
 
 URN-002 temsilci referansı mevcut CatalogDefinition representative türünde, şirket kapsamlı get ile doğrulanır; etkin üründe pasif tanım kullanılamaz; etkin kartta kullanılan temsilcinin pasifleştirilmesi engellenir; boş değer eski kartlarla uyumludur. Aday regresyon testi yazıldı, NOT_RUN. Stok eşikleri, seri birimi, barkod tekilliği ve kategori hiyerarşisi korunuyor. SAT-004/006/008 ve FIN-009 zincirinde mevcut createOrderImpl/deliverOrderImpl/invoiceDelivery/createCollectionImpl korunuyor. FIFO ve manuel tahsilat, tek fatura seçimi ve bakiye kontrolü kaynakta mevcut. Mali uçtan uca kabul NOT_RUN.
+
+
+## Panorama ilk toplu görev — aşama 2 (6 Aralık 2026)
+
+Kod commit: `0b9dad30cd5020bfa04d0164b08f965f62094450`.
+
+Rezervasyon, kısmi sevk, faturalama, cari ve muhasebe yazma mantığı değiştirilmedi. Manuel tahsilat arayüzü sayfalar boyunca toplamı gösterir ve dağıtım aşımını istemcide engeller; sunucu doğrulaması bağlayıcıdır. Satır görünümü tahmini değer/ek maliyet alanı üretmez. Kısa ad şirket kapsamlı mevcut master yazma yolunu kullanır.

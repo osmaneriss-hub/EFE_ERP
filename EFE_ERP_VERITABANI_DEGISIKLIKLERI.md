@@ -125,3 +125,10 @@ Mevcut 71 companyStore mantıksal kayıt türü, 49 şema tanımı, 43 migration
 ## İlk toplu görev — statik inceleme ve URN-002 aday değişikliği
 
 Aday değişiklik: Product JSON kaydına isteğe bağlı representative_id; schemas/Product.jsonc, catalog-fns Product Zod ve masterLinks uyumlu. records.data JSON saklama yapısı ve şirket kapsamlı denetim kullanılıyor. SQLite migration eklenmedi, mevcut şema 043 hedefi değişmedi; eski kayıtlar alan yokluğunda korunur. Migration/çalıştırma kabulü NOT_RUN.
+
+
+## Panorama ilk toplu görev — aşama 2 (6 Aralık 2026)
+
+Kod commit: `0b9dad30cd5020bfa04d0164b08f965f62094450`.
+
+SQLite records JSON veri alanı kullanılır. Product/Party şema tanımı ve Zod'a opsiyonel short_name eklendi; yeni SQL migration yok. Eski kayıtlar değiştirilmedi. Fiziksel şema 043, mevcut şirket kapsamı ve denetim izi korunur.

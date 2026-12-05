@@ -33,3 +33,10 @@ Bu sayı 18 modüldeki kaynak deklarasyonlarını içerir, bağımsız REST rota
 ## İlk toplu görev — statik inceleme ve URN-002 aday değişikliği
 
 Yeni aday: tests/commercial.test.js içine ürün temsilcisi kayıt, zenginleştirme, yanlış tür, şirket dışı referans, pasifleştirme engeli, temizleme testi eklendi. Testler çalıştırılmadı (NOT_RUN): yeni regresyon, lint, build, HTTP, Chrome, rol, şirket izolasyonu, gerçek kayıt, kısmi işlem, mükerrer işlem ve mali mutabakat. R93 geçmiş kabulü yeni adayın kabulü değildir. Yerel çalışma ortamı sağlanmadığından yeni PASS yok.
+
+
+## Panorama ilk toplu görev — aşama 2 (6 Aralık 2026)
+
+Kod commit: `0b9dad30cd5020bfa04d0164b08f965f62094450`.
+
+Yeni short_name sentetik kalıcılık/temizleme/şirket izolasyonu regresyon testi yazıldı. Yerel test, lint, build, HTTP, Chrome, mali mutabakat ve yeni ekran kabulü NOT_RUN; test çalıştırma ortamı kullanılmadı. R93 geçmiş 188/188 sonucu bu aday için geçerli değildir.

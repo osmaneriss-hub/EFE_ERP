@@ -19,3 +19,10 @@ Tarih: 2026-12-06. Kaynak commit: ac19acde20bad120d8cde304e2d712ffd579edc6. Tekn
 ## İlk toplu görev — statik inceleme ve URN-002 aday değişikliği
 
 Kesin doğrulanan ilk açık: URN-002 ürün temsilcisi Product master formu/Zod/masterLinks/şema içinde yoktu; aday düzeltme eklendi. Kategori, alt kategori, marka, sorumlu, seri ve stok eşiği alanları ile birim/barkod/fiyat/hareket sekmelerinin varlığı statik kaynakta görüldü; tasarımda EKSİK işaretlenmiş olması yokluk kanıtı değil. RecordScreen 94–130: satın alma grid dışında sayfalı kayıtlar üzerinde istemci filtresi ve görünür satır CSV aktarımı var; ilk altı ailede tam filtreli dışa aktarım ve sunucu sorgusu açık. Diğer alan, buton, sekme ve API eşleşmeleri DOĞRULANAMADI. Tam kapanış yok.
+
+
+## Panorama ilk toplu görev — aşama 2 (6 Aralık 2026)
+
+Kod commit: `0b9dad30cd5020bfa04d0164b08f965f62094450`.
+
+Kısa ad mevcut admin kayıt sözleşmesinde yoktu; aday eklendi. Belge satırları genel detay özetinde görünmüyordu; ortak salt okunur bileşen eklendi. Tahsilat tarihi şemada/API'de vardı ancak özel formda gönderilmiyordu; aday düzeltildi. Tam liste sunucu filtre/CSV, ilişkili belge geçişleri, detay yetkileri, tüm alanlar ve Panorama eşleşmeleri açık.
