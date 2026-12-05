@@ -132,3 +132,10 @@ Aday değişiklik: Product JSON kaydına isteğe bağlı representative_id; sche
 Kod commit: `0b9dad30cd5020bfa04d0164b08f965f62094450`.
 
 SQLite records JSON veri alanı kullanılır. Product/Party şema tanımı ve Zod'a opsiyonel short_name eklendi; yeni SQL migration yok. Eski kayıtlar değiştirilmedi. Fiziksel şema 043, mevcut şirket kapsamı ve denetim izi korunur.
+
+
+## Panorama ilk toplu görev — aşama 3 (6 Aralık 2026)
+
+Kod commit: `f136dd51486797813930f3fcea57921f3c6213af`.
+
+Yeni SQL migration yok. Mevcut SQLite 043 kayıt JSON'u ve read snapshot kullanılır. Üretim verisi değiştirilmedi.

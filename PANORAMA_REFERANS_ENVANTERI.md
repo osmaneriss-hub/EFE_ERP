@@ -70,3 +70,10 @@ URN-002/CRM-002, SAT-003–008 ve FIN-008–009: tasarım dalı c1c0af3, 10 YERL
 Kod commit: `0b9dad30cd5020bfa04d0164b08f965f62094450`.
 
 Referans: şartname §7–9, §14 ve tasarım c1c0af3; URN-002, CRM-002, SAT-003/004, SAT-005/006, SAT-007/008, FIN-008/009. Yeni resmi referans eşleşmesi doğrulanmadı; açık eşleşmeler açık.
+
+
+## Panorama ilk toplu görev — aşama 3 (6 Aralık 2026)
+
+Kod commit: `f136dd51486797813930f3fcea57921f3c6213af`.
+
+Mevcut tasarım c1c0af3 dalından SAT-003, SAT-005, SAT-007, FIN-008 YERLESIM.json alan, kolon, eylem ve kural kayıtları yeniden incelendi. Yeni resmi kaynak/görsel doğrulaması yapılmadı. SAT-003 kolon dizisi başka işlemlere ait görünen alanlar da içeriyor; gerçek referansla doğrulanmadan zorunlu veri modeli eksikliği sayılmaz.

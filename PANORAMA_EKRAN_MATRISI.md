@@ -157,3 +157,17 @@ URN-002: KISMİ; ProductTrade mevcut birim/barkod/fiyat/hareket sekmeleri, kart 
 Kod commit: `0b9dad30cd5020bfa04d0164b08f965f62094450`.
 
 URN-002/CRM-002 kısa ad; SAT-003/005/007 ve FIN-008 liste kolonları; SAT-004/006/008 ve FIN-009 seçili kayıt satır görünümü. KISMİ aday, gerçek kabul yok. Alt ekranlar, bağımsız belge kartı ve ilişkili kayıt navigasyonu açık.
+
+
+## Panorama ilk toplu görev — aşama 3 (6 Aralık 2026)
+
+Kod commit: `f136dd51486797813930f3fcea57921f3c6213af`.
+
+| Ekran | Tasarım hedefi | Aday işlenen iş | Açık fark / doğrulama | Kabul |
+|---|---|---|---|---|
+| SAT-003 Sipariş | Cari, temsilci, tarih, kaynak belge, durum; 18 tasarım kolon kaydı | Şirket ve rol kapsamlı tüm sayfalarda arama, tek sütun filtre/sıralama, CSV | Temsilci ve birleşik tarih/kaynak filtreleri, tasarım kolonlarının anlamı ve gerçek görsel yoğunluk | AÇIK / NOT_RUN |
+| SAT-005 İrsaliye | Cari, temsilci, tarih, kaynak belge, durum; tarih/fatura | Sunucu arama/filtre/sıralama, CSV; depo rolü maskesi | Temsilci, birleşik filtreler, görsel karşılaştırma ve gerçek belge geçişleri | AÇIK / NOT_RUN |
+| SAT-007 Fatura | Cari, temsilci, tarih, kaynak belge, durum; tahsil/iade | Sunucu arama/filtre/sıralama, CSV; fatura özel alan maskesi korunur | Temsilci, birleşik filtre, kaynak belge navigasyonu ve ekran yoğunluğu | AÇIK / NOT_RUN |
+| FIN-008 Tahsilat | Cari, hesap, para birimi, tarih, durum; dağıtılmamış | Sunucu arama/filtre/sıralama, CSV; yöntem etiketli arama | Hesap ve para birimi alanlarının gerçek kaynak/iş kuralı eşlemesi, çoklu filtre ve görsel karşılaştırma | AÇIK / NOT_RUN |
+
+Kullanıcı ek kabul emri: Her tamamlanan ekran ayrı ayrı kullanıcıya sunulur; gerçek Panorama referansı ve çalışan EFE ERP ekran görüntüsü yan yana, yerleşim ve doluluk, alan/kolon/sekme/buton/iş kuralı/rol/API/veri bağlantısı farkları, gerçek sentetik kabul testleri ile. Eksik veya doğrulanamayan işlev kapanmadan, hedef ekran eşdeğerliği ve çalışan ekran görüntüsü kanıtlanmadan PASS/TAM yok. Özgün EFE ERP varlıkları ve daha gelişmiş işlevler korunur. Prototip veya tasarım dosyası çalışan ekran kanıtı değildir.

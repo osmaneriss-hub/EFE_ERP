@@ -107,3 +107,10 @@ URN-002 kaynak eşlemesi: kategori→Product.category_id, alt kategori→subcate
 Kod commit: `0b9dad30cd5020bfa04d0164b08f965f62094450`.
 
 Product.short_name ve Party.short_name: opsiyonel 80 karakter, Zod ve JSON model, mevcut saveMasterRecord; boş değer temizler. Belge tarihi, termin, sevk sıra/miktar, kaynak belge no ve tahsilat yöntemi mevcut kayıt alanlarından. Belge kalemleri/allocations API cevabından; yanıt yoksa bilinmiyor. Tüm hedef alanlar doğrulanmadı.
+
+
+## Panorama ilk toplu görev — aşama 3 (6 Aralık 2026)
+
+Kod commit: `f136dd51486797813930f3fcea57921f3c6213af`.
+
+Satış listelerinde sadece izinli sütunlar aranabilir, filtrelenebilir ve sıralanabilir. Rolü kısıtlı siparişlerde sahiplik filtresi, depo irsaliyesinde dar sütun maskesi kullanılır. FIN-008 yöntem etiketleri sorguya eklendi. Çoklu filtre, temsilci, hesap ve para birimi eşleşmeleri açık.

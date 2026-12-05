@@ -26,3 +26,17 @@ Kesin doğrulanan ilk açık: URN-002 ürün temsilcisi Product master formu/Zod
 Kod commit: `0b9dad30cd5020bfa04d0164b08f965f62094450`.
 
 Kısa ad mevcut admin kayıt sözleşmesinde yoktu; aday eklendi. Belge satırları genel detay özetinde görünmüyordu; ortak salt okunur bileşen eklendi. Tahsilat tarihi şemada/API'de vardı ancak özel formda gönderilmiyordu; aday düzeltildi. Tam liste sunucu filtre/CSV, ilişkili belge geçişleri, detay yetkileri, tüm alanlar ve Panorama eşleşmeleri açık.
+
+
+## Panorama ilk toplu görev — aşama 3 (6 Aralık 2026)
+
+Kod commit: `f136dd51486797813930f3fcea57921f3c6213af`.
+
+| Ekran | Tasarım hedefi | Aday işlenen iş | Açık fark / doğrulama | Kabul |
+|---|---|---|---|---|
+| SAT-003 Sipariş | Cari, temsilci, tarih, kaynak belge, durum; 18 tasarım kolon kaydı | Şirket ve rol kapsamlı tüm sayfalarda arama, tek sütun filtre/sıralama, CSV | Temsilci ve birleşik tarih/kaynak filtreleri, tasarım kolonlarının anlamı ve gerçek görsel yoğunluk | AÇIK / NOT_RUN |
+| SAT-005 İrsaliye | Cari, temsilci, tarih, kaynak belge, durum; tarih/fatura | Sunucu arama/filtre/sıralama, CSV; depo rolü maskesi | Temsilci, birleşik filtreler, görsel karşılaştırma ve gerçek belge geçişleri | AÇIK / NOT_RUN |
+| SAT-007 Fatura | Cari, temsilci, tarih, kaynak belge, durum; tahsil/iade | Sunucu arama/filtre/sıralama, CSV; fatura özel alan maskesi korunur | Temsilci, birleşik filtre, kaynak belge navigasyonu ve ekran yoğunluğu | AÇIK / NOT_RUN |
+| FIN-008 Tahsilat | Cari, hesap, para birimi, tarih, durum; dağıtılmamış | Sunucu arama/filtre/sıralama, CSV; yöntem etiketli arama | Hesap ve para birimi alanlarının gerçek kaynak/iş kuralı eşlemesi, çoklu filtre ve görsel karşılaştırma | AÇIK / NOT_RUN |
+
+Görsel kanıt: gerçek Panorama ekranı ve çalışan EFE ERP ekranı bu aşamada alınmadı; tüm dört ekran açık. Bağlantılı belge açma, ürün/müşteri sekmeleri ve diğer hedefler açık.

@@ -14,3 +14,12 @@ Tek şartname talimatı ac19acd. Uygulama kodu R93 doğrulanmış temel, GitHub 
 Kod commit: `0b9dad30cd5020bfa04d0164b08f965f62094450`.
 
 Temel 0ec8f6993df6c0377cf37b739ae3f989af39607c; aday kod 0b9dad30cd5020bfa04d0164b08f965f62094450; çalışma dalı development/panorama-ilk-toplu; tasarım c1c0af3fd59a7df7cd21afb9a06656381db9ed8e. URN/CRM kısa ad, mevcut satış belge kolonları, ortak satır detayları, FIN tarih/dağıtım özeti, oturum kapsamlı liste ve tahsilat sorgu anahtarları adaylandı. 8 kod/model/test dosyası ve 11 MD; bağlantı çağrı sınırı nedeniyle iki commit. Kalan: tam alan/PNG/SVG karşılaştırması, sunucu filtre/aktarım, bağlantılı belge açma, tüm kart sekmeleri, yetki/iş kuralları ve gerçek test. Yeni kod kabul edilmedi; canlı veri ve main değiştirilmedi; ara kurulum yok.
+
+
+## Panorama ilk toplu görev — aşama 3 (6 Aralık 2026)
+
+Kod commit: `f136dd51486797813930f3fcea57921f3c6213af`.
+
+Temel cf762a5aee883ac9fab3f1be79be9a4650d41f46; kod f136dd51486797813930f3fcea57921f3c6213af; dal development/panorama-ilk-toplu. 7 kod/test dosyası değişti. Dört satış/finans listesinde sunucu sorgusu ve tüm eşleşen kayıt CSV aktarımı adaylandı. İki önceki kesinti sırasında dal değişmemişti; son kod commit başarıyla işlendi. 11 zorunlu MD güncellendi. Main/canlı veri korunur, ara kurulum yok. Kullanıcı ek kabul emri: Her tamamlanan ekran ayrı ayrı kullanıcıya sunulur; gerçek Panorama referansı ve çalışan EFE ERP ekran görüntüsü yan yana, yerleşim ve doluluk, alan/kolon/sekme/buton/iş kuralı/rol/API/veri bağlantısı farkları, gerçek sentetik kabul testleri ile. Eksik veya doğrulanamayan işlev kapanmadan, hedef ekran eşdeğerliği ve çalışan ekran görüntüsü kanıtlanmadan PASS/TAM yok. Özgün EFE ERP varlıkları ve daha gelişmiş işlevler korunur. Prototip veya tasarım dosyası çalışan ekran kanıtı değildir.
+
+Sonraki: gerçek referans PNG/SVG ve çalışan görseller, alan/buton farkları, belge ilişkileri, ürün ve müşteri sekmeleri; çalışma zamanı kabulü açık. Son kabul R93.

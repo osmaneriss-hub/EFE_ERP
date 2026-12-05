@@ -61,3 +61,12 @@ Mevcut ortak RecordScreen/EntityFormDialog ve ProductTrade korunuyor. URN-002 s�
 Kod commit: `0b9dad30cd5020bfa04d0164b08f965f62094450`.
 
 Ortak RecordScreen içinde mevcut veriyle kompakt belge satır tablosu; eksik/maskelemiş satırlar için açık mesaj. Mevcut tema ve seçili kayıt davranışı korundu. Tahsilat tarih ve manuel toplam paneli. 1366/1440/1920 Chrome görsel kontrolü NOT_RUN.
+
+
+## Panorama ilk toplu görev — aşama 3 (6 Aralık 2026)
+
+Kod commit: `f136dd51486797813930f3fcea57921f3c6213af`.
+
+Kullanıcı ek kabul emri: Her tamamlanan ekran ayrı ayrı kullanıcıya sunulur; gerçek Panorama referansı ve çalışan EFE ERP ekran görüntüsü yan yana, yerleşim ve doluluk, alan/kolon/sekme/buton/iş kuralı/rol/API/veri bağlantısı farkları, gerçek sentetik kabul testleri ile. Eksik veya doğrulanamayan işlev kapanmadan, hedef ekran eşdeğerliği ve çalışan ekran görüntüsü kanıtlanmadan PASS/TAM yok. Özgün EFE ERP varlıkları ve daha gelişmiş işlevler korunur. Prototip veya tasarım dosyası çalışan ekran kanıtı değildir.
+
+Bu aşamada mevcut RecordScreen sunucu arama, filtre, sayfalama ve tam CSV'ye bağlandı; görsel düzen karşılaştırması ve ekran görüntüleri NOT_RUN.

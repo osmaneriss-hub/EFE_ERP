@@ -369,3 +369,10 @@ Altı rota kaynakta var: /urunler, /cariler, /siparisler, /irsaliye, /faturalar,
 Kod commit: `0b9dad30cd5020bfa04d0164b08f965f62094450`.
 
 Mevcut /urunler, /cariler, /siparisler, /irsaliye, /faturalar, /tahsilatlar yolları korundu. Yeni menü veya bağımsız rota yok.
+
+
+## Panorama ilk toplu görev — aşama 3 (6 Aralık 2026)
+
+Kod commit: `f136dd51486797813930f3fcea57921f3c6213af`.
+
+Mevcut dört rota korunur; yeni menü eklenmedi. Ortak liste mekanizması yeni listSalesGrid API'sine bağlandı.

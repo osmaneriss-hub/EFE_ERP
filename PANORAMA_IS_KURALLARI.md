@@ -25,3 +25,10 @@ URN-002 temsilci referansı mevcut CatalogDefinition representative türünde, �
 Kod commit: `0b9dad30cd5020bfa04d0164b08f965f62094450`.
 
 Rezervasyon, kısmi sevk, faturalama, cari ve muhasebe yazma mantığı değiştirilmedi. Manuel tahsilat arayüzü sayfalar boyunca toplamı gösterir ve dağıtım aşımını istemcide engeller; sunucu doğrulaması bağlayıcıdır. Satır görünümü tahmini değer/ek maliyet alanı üretmez. Kısa ad şirket kapsamlı mevcut master yazma yolunu kullanır.
+
+
+## Panorama ilk toplu görev — aşama 3 (6 Aralık 2026)
+
+Kod commit: `f136dd51486797813930f3fcea57921f3c6213af`.
+
+Satış finansal yazma motorlarına müdahale edilmedi. CSV aynı şirket/rol/sütun kapsamı ve okuma snapshot'ı ile işler; alış aktarımı korunur. Sentetik güvenlik ve mali mutabakat kabulü henüz çalıştırılmadı.

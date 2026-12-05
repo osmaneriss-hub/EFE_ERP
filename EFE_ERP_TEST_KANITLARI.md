@@ -40,3 +40,10 @@ Yeni aday: tests/commercial.test.js içine ürün temsilcisi kayıt, zenginleşt
 Kod commit: `0b9dad30cd5020bfa04d0164b08f965f62094450`.
 
 Yeni short_name sentetik kalıcılık/temizleme/şirket izolasyonu regresyon testi yazıldı. Yerel test, lint, build, HTTP, Chrome, mali mutabakat ve yeni ekran kabulü NOT_RUN; test çalıştırma ortamı kullanılmadı. R93 geçmiş 188/188 sonucu bu aday için geçerli değildir.
+
+
+## Panorama ilk toplu görev — aşama 3 (6 Aralık 2026)
+
+Kod commit: `f136dd51486797813930f3fcea57921f3c6213af`.
+
+Yeni sentetik regresyon: 55 sahip siparişi, ayrı şirket, yetkisiz rol, depo maskesi, sıralama/sayfalama, CSV kapsamı. Test yazıldı, yürütülmedi. Yerel/lint/build/HTTP/Chrome/mali mutabakat NOT_RUN. R93 188/188 geçmiş kanıttır, bu adayın sonucu değildir. Yerel mevcut Node v22.16.0, kabul betiğinin istediği 22.22+ altında; tam repo ve kilitli bağımlılıklar yürütme ortamında mevcut değil.
