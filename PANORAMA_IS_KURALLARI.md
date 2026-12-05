@@ -1,0 +1,16 @@
+# İş kuralları matrisi
+
+Tarih: 2026-12-06. Kaynak commit: ac19acde20bad120d8cde304e2d712ffd579edc6. Teknik kabul edilmiş uygulama kodu: R93 30e03c4. Tek şartname: PANORAMA_ANA_GELISTIRME_SARTNAMESI.md.
+
+| Kural | Mevcut kanıt | Durum |
+|---|---|---|
+| P01 sınıflandırma üst/alt bağları, barkod tekilliği | master-data.server.js | KISMİ |
+| P01 çoklu birim ve fiyat geçerliliği | product-trade.server.js: faktör, tarih, çakışma, fiyat anlık kaydı | KISMİ |
+| P02 müşteri varsayılan ödeme ve teslimat, risk çarpanı | catalog-fns.js yazma sözleşmesinde tam parametre yok | KISMİ |
+| P03/P04 vade, temsilci, belge ilişkisi | R93 ticari akış kanıtı var; tüm referans kuralları açık | KISMİ |
+| P05 ziyaret ve rut onayı | crm-visits.server.js ziyaret/görev, şirket ve sahip yetkisi; rut onayı ayrı | KISMİ |
+| P06 kampanya öncelik, limit, çakışma, iade | mevcut fiyat kuralı kampanya motorunun tamamı değildir | DOĞRULANAMADI |
+| §19 şirket izolasyonu | companyStore + scoped middleware; diğer kapsamlar açık | KISMİ |
+| §20 kasa ve muhasebe | R93 iki Mac kabulü; TL virman, ters kayıt ve ekstre zinciri | KISMİ |
+
+Şartnameye göre fiili ödeme kanıtı olmadan tahsilat oluşturulmaz; referansta açık/kapalı seçimine bağlı otomatik tahsilat anlatılsa da daha güvenli EFE kuralı korunur. Mevzuat ve harici servis kuralları ayrıca doğrulanacaktır. Tam sayfa ve görsel incelemesi açık.

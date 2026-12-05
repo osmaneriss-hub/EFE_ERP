@@ -1,0 +1,360 @@
+# Panorama hedef menü matrisi
+
+Tarih: 2026-12-06. Kaynak commit: ac19acde20bad120d8cde304e2d712ffd579edc6. Teknik kabul edilmiş uygulama kodu: R93 30e03c4. Tek şartname: PANORAMA_ANA_GELISTIRME_SARTNAMESI.md.
+
+Şartname bölüm 6'daki **275 hedef menü satırı / 16 ana grup** eksiksiz ayrıştırıldı. 119 aday eşleme, 156 henüz eşleme yapılmamış. Aday yol mevcut işlevin tamamlandığını göstermez. Resmi yardım ağacı bu listeye ek kapsam getirebilir. Mevcut 60 AppShell bağlantısı aşağıdaki ayrı ekran matrisinde yer alır.
+
+## 6.1 Organizasyon yönetimi
+
+| ID | Şartname menüsü | EFE aday yolu | Kabul durumu | Not |
+|---|---|---|---|---|
+| 6.1.1 | Şirketler | /yonetim | DOĞRULANAMADI | Aday eşleme; işlev kapsamı ayrıca incelenecek |
+| 6.1.2 | Şubeler | — | DOĞRULANAMADI | Karşılık taraması açık |
+| 6.1.3 | Distribütörler | — | DOĞRULANAMADI | Karşılık taraması açık |
+| 6.1.4 | Bayiler | /bayi-ayarlari | DOĞRULANAMADI | Aday eşleme; işlev kapsamı ayrıca incelenecek |
+| 6.1.5 | Bölge müdürlükleri | — | DOĞRULANAMADI | Karşılık taraması açık |
+| 6.1.6 | Satış bölgeleri | /tanimlar | DOĞRULANAMADI | Aday eşleme; işlev kapsamı ayrıca incelenecek |
+| 6.1.7 | Satış kanalları | — | DOĞRULANAMADI | Karşılık taraması açık |
+| 6.1.8 | Organizasyon hiyerarşisi | — | DOĞRULANAMADI | Karşılık taraması açık |
+| 6.1.9 | Departmanlar | /butce-kontrol | DOĞRULANAMADI | Aday eşleme; işlev kapsamı ayrıca incelenecek |
+| 6.1.10 | Masraf merkezleri | /butce-kontrol | DOĞRULANAMADI | Aday eşleme; işlev kapsamı ayrıca incelenecek |
+| 6.1.11 | Kâr merkezleri | — | DOĞRULANAMADI | Karşılık taraması açık |
+| 6.1.12 | İş yerleri | — | DOĞRULANAMADI | Karşılık taraması açık |
+| 6.1.13 | Depolar | /depolar | DOĞRULANAMADI | Aday eşleme; işlev kapsamı ayrıca incelenecek |
+| 6.1.14 | Mağazalar | — | DOĞRULANAMADI | Karşılık taraması açık |
+| 6.1.15 | Organizasyon parametreleri | — | DOĞRULANAMADI | Karşılık taraması açık |
+
+## 6.2 Ürünler
+
+| ID | Şartname menüsü | EFE aday yolu | Kabul durumu | Not |
+|---|---|---|---|---|
+| 6.2.1 | Ürün kartları | /urunler | DOĞRULANAMADI | Aday eşleme; işlev kapsamı ayrıca incelenecek |
+| 6.2.2 | Ürün kategorileri | /tanimlar | DOĞRULANAMADI | Aday eşleme; işlev kapsamı ayrıca incelenecek |
+| 6.2.3 | Alt kategoriler | /tanimlar | DOĞRULANAMADI | Aday eşleme; işlev kapsamı ayrıca incelenecek |
+| 6.2.4 | Markalar | /tanimlar | DOĞRULANAMADI | Aday eşleme; işlev kapsamı ayrıca incelenecek |
+| 6.2.5 | Üreticiler | — | DOĞRULANAMADI | Karşılık taraması açık |
+| 6.2.6 | Ürün grupları | /tanimlar | DOĞRULANAMADI | Aday eşleme; işlev kapsamı ayrıca incelenecek |
+| 6.2.7 | Ek ürün grupları | — | DOĞRULANAMADI | Karşılık taraması açık |
+| 6.2.8 | Dinamik gruplar | — | DOĞRULANAMADI | Karşılık taraması açık |
+| 6.2.9 | Seviyeli ürün grupları | — | DOĞRULANAMADI | Karşılık taraması açık |
+| 6.2.10 | Birimler | /urunler | DOĞRULANAMADI | Aday eşleme; işlev kapsamı ayrıca incelenecek |
+| 6.2.11 | Barkodlar | /urunler | DOĞRULANAMADI | Aday eşleme; işlev kapsamı ayrıca incelenecek |
+| 6.2.12 | Ambalajlar | — | DOĞRULANAMADI | Karşılık taraması açık |
+| 6.2.13 | Depozito tanımları | — | DOĞRULANAMADI | Karşılık taraması açık |
+| 6.2.14 | Karma koli tanımları | — | DOĞRULANAMADI | Karşılık taraması açık |
+| 6.2.15 | Paket ürünler | — | DOĞRULANAMADI | Karşılık taraması açık |
+| 6.2.16 | Hizmet ürünleri | — | DOĞRULANAMADI | Karşılık taraması açık |
+| 6.2.17 | Demirbaş ürünleri | — | DOĞRULANAMADI | Karşılık taraması açık |
+| 6.2.18 | Rakip ürünler | — | DOĞRULANAMADI | Karşılık taraması açık |
+| 6.2.19 | Ürün özellikleri | — | DOĞRULANAMADI | Karşılık taraması açık |
+| 6.2.20 | Ürün eşdeğerleri | — | DOĞRULANAMADI | Karşılık taraması açık |
+| 6.2.21 | Ürün fiyatları | /urunler | DOĞRULANAMADI | Aday eşleme; işlev kapsamı ayrıca incelenecek |
+| 6.2.22 | Ürün hareketleri | /urunler | DOĞRULANAMADI | Aday eşleme; işlev kapsamı ayrıca incelenecek |
+| 6.2.23 | Toplu ürün güncelleme | — | DOĞRULANAMADI | Karşılık taraması açık |
+| 6.2.24 | Ürün raporları | — | DOĞRULANAMADI | Karşılık taraması açık |
+
+## 6.3 Müşteriler ve cariler
+
+| ID | Şartname menüsü | EFE aday yolu | Kabul durumu | Not |
+|---|---|---|---|---|
+| 6.3.1 | Müşteri kartları | /cariler | DOĞRULANAMADI | Aday eşleme; işlev kapsamı ayrıca incelenecek |
+| 6.3.2 | Tedarikçi kartları | /cariler | DOĞRULANAMADI | Aday eşleme; işlev kapsamı ayrıca incelenecek |
+| 6.3.3 | Potansiyel müşteriler | — | DOĞRULANAMADI | Karşılık taraması açık |
+| 6.3.4 | Müşteri grupları | /tanimlar | DOĞRULANAMADI | Aday eşleme; işlev kapsamı ayrıca incelenecek |
+| 6.3.5 | Dinamik müşteri grupları | — | DOĞRULANAMADI | Karşılık taraması açık |
+| 6.3.6 | Müşteri segmentleri | — | DOĞRULANAMADI | Karşılık taraması açık |
+| 6.3.7 | Zincir müşteri tanımları | — | DOĞRULANAMADI | Karşılık taraması açık |
+| 6.3.8 | Müşteri mağazaları | — | DOĞRULANAMADI | Karşılık taraması açık |
+| 6.3.9 | Teslimat adresleri | — | DOĞRULANAMADI | Karşılık taraması açık |
+| 6.3.10 | Müşteri sözleşmeleri | — | DOĞRULANAMADI | Karşılık taraması açık |
+| 6.3.11 | Ödeme planları | — | DOĞRULANAMADI | Karşılık taraması açık |
+| 6.3.12 | Kredi limitleri | /alacak-risk | DOĞRULANAMADI | Aday eşleme; işlev kapsamı ayrıca incelenecek |
+| 6.3.13 | Risk tanımları | — | DOĞRULANAMADI | Karşılık taraması açık |
+| 6.3.14 | Cari hareketler | /cariler/$partyId | DOĞRULANAMADI | Aday eşleme; işlev kapsamı ayrıca incelenecek |
+| 6.3.15 | Cari ekstreler | /cariler/$partyId | DOĞRULANAMADI | Aday eşleme; işlev kapsamı ayrıca incelenecek |
+| 6.3.16 | Mutabakat | /mutabakat | DOĞRULANAMADI | Aday eşleme; işlev kapsamı ayrıca incelenecek |
+| 6.3.17 | Yaşlandırma | /alacak-risk | DOĞRULANAMADI | Aday eşleme; işlev kapsamı ayrıca incelenecek |
+| 6.3.18 | Müşteri raporları | — | DOĞRULANAMADI | Karşılık taraması açık |
+
+## 6.4 Satış organizasyonu
+
+| ID | Şartname menüsü | EFE aday yolu | Kabul durumu | Not |
+|---|---|---|---|---|
+| 6.4.1 | Satış müdürleri | — | DOĞRULANAMADI | Karşılık taraması açık |
+| 6.4.2 | Bölge müdürleri | — | DOĞRULANAMADI | Karşılık taraması açık |
+| 6.4.3 | Süpervizörler | — | DOĞRULANAMADI | Karşılık taraması açık |
+| 6.4.4 | Satış temsilcileri | /tanimlar | DOĞRULANAMADI | Aday eşleme; işlev kapsamı ayrıca incelenecek |
+| 6.4.5 | Plasiyerler | — | DOĞRULANAMADI | Karşılık taraması açık |
+| 6.4.6 | Dağıtıcılar | — | DOĞRULANAMADI | Karşılık taraması açık |
+| 6.4.7 | Temsilci portföyleri | — | DOĞRULANAMADI | Karşılık taraması açık |
+| 6.4.8 | Temsilci depoları | — | DOĞRULANAMADI | Karşılık taraması açık |
+| 6.4.9 | Rut tanımları | — | DOĞRULANAMADI | Karşılık taraması açık |
+| 6.4.10 | Rut planları | — | DOĞRULANAMADI | Karşılık taraması açık |
+| 6.4.11 | Ziyaret takvimleri | /crm | DOĞRULANAMADI | Aday eşleme; işlev kapsamı ayrıca incelenecek |
+| 6.4.12 | Ziyaret gerçekleşmeleri | /crm | DOĞRULANAMADI | Aday eşleme; işlev kapsamı ayrıca incelenecek |
+| 6.4.13 | Satış hedefleri | /temsilci-performans | DOĞRULANAMADI | Aday eşleme; işlev kapsamı ayrıca incelenecek |
+| 6.4.14 | Prim tanımları | /temsilci-performans | DOĞRULANAMADI | Aday eşleme; işlev kapsamı ayrıca incelenecek |
+| 6.4.15 | Prim hesaplamaları | /temsilci-performans | DOĞRULANAMADI | Aday eşleme; işlev kapsamı ayrıca incelenecek |
+| 6.4.16 | Performans raporları | /temsilci-performans | DOĞRULANAMADI | Aday eşleme; işlev kapsamı ayrıca incelenecek |
+
+## 6.5 Satış işlemleri
+
+| ID | Şartname menüsü | EFE aday yolu | Kabul durumu | Not |
+|---|---|---|---|---|
+| 6.5.1 | Satış teklifleri | /teklifler | DOĞRULANAMADI | Aday eşleme; işlev kapsamı ayrıca incelenecek |
+| 6.5.2 | Satış siparişleri | /siparisler | DOĞRULANAMADI | Aday eşleme; işlev kapsamı ayrıca incelenecek |
+| 6.5.3 | Satış irsaliyeleri | /irsaliye | DOĞRULANAMADI | Aday eşleme; işlev kapsamı ayrıca incelenecek |
+| 6.5.4 | Satış faturaları | /faturalar | DOĞRULANAMADI | Aday eşleme; işlev kapsamı ayrıca incelenecek |
+| 6.5.5 | Satış iadeleri | /iadeler | DOĞRULANAMADI | Aday eşleme; işlev kapsamı ayrıca incelenecek |
+| 6.5.6 | Sağlam iadeler | — | DOĞRULANAMADI | Karşılık taraması açık |
+| 6.5.7 | Hasarlı ürün iadeleri | — | DOĞRULANAMADI | Karşılık taraması açık |
+| 6.5.8 | İade talepleri | — | DOĞRULANAMADI | Karşılık taraması açık |
+| 6.5.9 | Proforma faturalar | — | DOĞRULANAMADI | Karşılık taraması açık |
+| 6.5.10 | Sipariş karşılama | — | DOĞRULANAMADI | Karşılık taraması açık |
+| 6.5.11 | Bekleyen siparişler | — | DOĞRULANAMADI | Karşılık taraması açık |
+| 6.5.12 | Toplu faturalama | — | DOĞRULANAMADI | Karşılık taraması açık |
+| 6.5.13 | Belge birleştirme | — | DOĞRULANAMADI | Karşılık taraması açık |
+| 6.5.14 | Belge bölme | — | DOĞRULANAMADI | Karşılık taraması açık |
+| 6.5.15 | Belge kapatma | — | DOĞRULANAMADI | Karşılık taraması açık |
+| 6.5.16 | Fiyat farkı faturaları | — | DOĞRULANAMADI | Karşılık taraması açık |
+| 6.5.17 | Vade farkı işlemleri | — | DOĞRULANAMADI | Karşılık taraması açık |
+| 6.5.18 | Satış analizleri | /satis-analizi | DOĞRULANAMADI | Aday eşleme; işlev kapsamı ayrıca incelenecek |
+
+## 6.6 Satın alma işlemleri
+
+| ID | Şartname menüsü | EFE aday yolu | Kabul durumu | Not |
+|---|---|---|---|---|
+| 6.6.1 | Satın alma talepleri | /tedarikci-teklifleri | DOĞRULANAMADI | Aday eşleme; işlev kapsamı ayrıca incelenecek |
+| 6.6.2 | Teklif toplama | /tedarikci-teklifleri | DOĞRULANAMADI | Aday eşleme; işlev kapsamı ayrıca incelenecek |
+| 6.6.3 | Tedarikçi teklifleri | /tedarikci-teklifleri | DOĞRULANAMADI | Aday eşleme; işlev kapsamı ayrıca incelenecek |
+| 6.6.4 | Teklif karşılaştırma | — | DOĞRULANAMADI | Karşılık taraması açık |
+| 6.6.5 | Satın alma siparişleri | /satin-alma | DOĞRULANAMADI | Aday eşleme; işlev kapsamı ayrıca incelenecek |
+| 6.6.6 | Mal kabul | /satin-alma | DOĞRULANAMADI | Aday eşleme; işlev kapsamı ayrıca incelenecek |
+| 6.6.7 | Alış irsaliyeleri | — | DOĞRULANAMADI | Karşılık taraması açık |
+| 6.6.8 | Alış faturaları | /satin-alma/faturalar | DOĞRULANAMADI | Aday eşleme; işlev kapsamı ayrıca incelenecek |
+| 6.6.9 | Alış iadeleri | /satin-alma/iadeler | DOĞRULANAMADI | Aday eşleme; işlev kapsamı ayrıca incelenecek |
+| 6.6.10 | Fiyat farkları | — | DOĞRULANAMADI | Karşılık taraması açık |
+| 6.6.11 | Tedarikçi sözleşmeleri | /tedarikci-teklifleri | DOĞRULANAMADI | Aday eşleme; işlev kapsamı ayrıca incelenecek |
+| 6.6.12 | Bekleyen alış siparişleri | — | DOĞRULANAMADI | Karşılık taraması açık |
+| 6.6.13 | Tedarikçi performansı | /teslim-performansi | DOĞRULANAMADI | Aday eşleme; işlev kapsamı ayrıca incelenecek |
+
+## 6.7 Satış ve pazarlama kriterleri
+
+| ID | Şartname menüsü | EFE aday yolu | Kabul durumu | Not |
+|---|---|---|---|---|
+| 6.7.1 | Satış fiyat listeleri | /urunler | DOĞRULANAMADI | Aday eşleme; işlev kapsamı ayrıca incelenecek |
+| 6.7.2 | Alış fiyat listeleri | — | DOĞRULANAMADI | Karşılık taraması açık |
+| 6.7.3 | Fiyat kriterleri | /urunler | DOĞRULANAMADI | Aday eşleme; işlev kapsamı ayrıca incelenecek |
+| 6.7.4 | Fiyat yetkileri | — | DOĞRULANAMADI | Karşılık taraması açık |
+| 6.7.5 | Müşteriye özel fiyatlar | /urunler | DOĞRULANAMADI | Aday eşleme; işlev kapsamı ayrıca incelenecek |
+| 6.7.6 | İskonto tanımları | — | DOĞRULANAMADI | Karşılık taraması açık |
+| 6.7.7 | Promosyon tanımları | — | DOĞRULANAMADI | Karşılık taraması açık |
+| 6.7.8 | Kampanyalar | — | DOĞRULANAMADI | Karşılık taraması açık |
+| 6.7.9 | Kampanya uygulama kriterleri | — | DOĞRULANAMADI | Karşılık taraması açık |
+| 6.7.10 | Kampanya öncelikleri | — | DOĞRULANAMADI | Karşılık taraması açık |
+| 6.7.11 | Kampanya çakışma kuralları | — | DOĞRULANAMADI | Karşılık taraması açık |
+| 6.7.12 | Hediye ürünler | — | DOĞRULANAMADI | Karşılık taraması açık |
+| 6.7.13 | Satış kotaları | — | DOĞRULANAMADI | Karşılık taraması açık |
+| 6.7.14 | Satış kısıtlamaları | — | DOĞRULANAMADI | Karşılık taraması açık |
+| 6.7.15 | Ürün listeleme kriterleri | — | DOĞRULANAMADI | Karşılık taraması açık |
+| 6.7.16 | Müşteri ürün portföyü | — | DOĞRULANAMADI | Karşılık taraması açık |
+| 6.7.17 | Distribütör destekleri | — | DOĞRULANAMADI | Karşılık taraması açık |
+| 6.7.18 | Ticari harcama bildirimleri | — | DOĞRULANAMADI | Karşılık taraması açık |
+| 6.7.19 | Sadakat programları | — | DOĞRULANAMADI | Karşılık taraması açık |
+
+## 6.8 Stok ve depo
+
+| ID | Şartname menüsü | EFE aday yolu | Kabul durumu | Not |
+|---|---|---|---|---|
+| 6.8.1 | Stok durumları | /stok | DOĞRULANAMADI | Aday eşleme; işlev kapsamı ayrıca incelenecek |
+| 6.8.2 | Depo kartları | /depolar | DOĞRULANAMADI | Aday eşleme; işlev kapsamı ayrıca incelenecek |
+| 6.8.3 | Raf ve lokasyonlar | /raf-lokasyon | DOĞRULANAMADI | Aday eşleme; işlev kapsamı ayrıca incelenecek |
+| 6.8.4 | Stok girişleri | /stok | DOĞRULANAMADI | Aday eşleme; işlev kapsamı ayrıca incelenecek |
+| 6.8.5 | Stok çıkışları | /stok | DOĞRULANAMADI | Aday eşleme; işlev kapsamı ayrıca incelenecek |
+| 6.8.6 | Depo transferleri | /depo-transfer | DOĞRULANAMADI | Aday eşleme; işlev kapsamı ayrıca incelenecek |
+| 6.8.7 | Raf transferleri | /depo-transfer | DOĞRULANAMADI | Aday eşleme; işlev kapsamı ayrıca incelenecek |
+| 6.8.8 | Stok rezervasyonları | — | DOĞRULANAMADI | Karşılık taraması açık |
+| 6.8.9 | Sayım planları | — | DOĞRULANAMADI | Karşılık taraması açık |
+| 6.8.10 | Sayım fişleri | /stok-sayim | DOĞRULANAMADI | Aday eşleme; işlev kapsamı ayrıca incelenecek |
+| 6.8.11 | Sayım farkları | /stok-sayim | DOĞRULANAMADI | Aday eşleme; işlev kapsamı ayrıca incelenecek |
+| 6.8.12 | Seri numaraları | /stok | DOĞRULANAMADI | Aday eşleme; işlev kapsamı ayrıca incelenecek |
+| 6.8.13 | Lot ve parti numaraları | /stok | DOĞRULANAMADI | Aday eşleme; işlev kapsamı ayrıca incelenecek |
+| 6.8.14 | SKT ve raf ömrü | /stok | DOĞRULANAMADI | Aday eşleme; işlev kapsamı ayrıca incelenecek |
+| 6.8.15 | Karantina stokları | /stok-planlama | DOĞRULANAMADI | Aday eşleme; işlev kapsamı ayrıca incelenecek |
+| 6.8.16 | Hasarlı stoklar | — | DOĞRULANAMADI | Karşılık taraması açık |
+| 6.8.17 | İade depoları | — | DOĞRULANAMADI | Karşılık taraması açık |
+| 6.8.18 | Minimum ve maksimum stok | /stok-planlama | DOĞRULANAMADI | Aday eşleme; işlev kapsamı ayrıca incelenecek |
+| 6.8.19 | Stok değerleme | — | DOĞRULANAMADI | Karşılık taraması açık |
+| 6.8.20 | Stok maliyetleri | — | DOĞRULANAMADI | Karşılık taraması açık |
+| 6.8.21 | Stok hareketleri | /stok | DOĞRULANAMADI | Aday eşleme; işlev kapsamı ayrıca incelenecek |
+| 6.8.22 | Stok yaşlandırma | /stok-planlama | DOĞRULANAMADI | Aday eşleme; işlev kapsamı ayrıca incelenecek |
+
+## 6.9 Lojistik ve dağıtım
+
+| ID | Şartname menüsü | EFE aday yolu | Kabul durumu | Not |
+|---|---|---|---|---|
+| 6.9.1 | Araç kartları | — | DOĞRULANAMADI | Karşılık taraması açık |
+| 6.9.2 | Şoförler | — | DOĞRULANAMADI | Karşılık taraması açık |
+| 6.9.3 | Dağıtıcılar | — | DOĞRULANAMADI | Karşılık taraması açık |
+| 6.9.4 | Araç stokları | — | DOĞRULANAMADI | Karşılık taraması açık |
+| 6.9.5 | Sevkiyat planlama | — | DOĞRULANAMADI | Karşılık taraması açık |
+| 6.9.6 | Siparişten yükleme | — | DOĞRULANAMADI | Karşılık taraması açık |
+| 6.9.7 | Araç yükleme | — | DOĞRULANAMADI | Karşılık taraması açık |
+| 6.9.8 | Yükleme listeleri | — | DOĞRULANAMADI | Karşılık taraması açık |
+| 6.9.9 | Dağıtım rotaları | — | DOĞRULANAMADI | Karşılık taraması açık |
+| 6.9.10 | Teslimat işlemleri | — | DOĞRULANAMADI | Karşılık taraması açık |
+| 6.9.11 | Teslim edilemeyen siparişler | — | DOĞRULANAMADI | Karşılık taraması açık |
+| 6.9.12 | Eksik teslimatlar | — | DOĞRULANAMADI | Karşılık taraması açık |
+| 6.9.13 | Araçtan ürün iadesi | — | DOĞRULANAMADI | Karşılık taraması açık |
+| 6.9.14 | Araç dönüş işlemleri | — | DOĞRULANAMADI | Karşılık taraması açık |
+| 6.9.15 | Araç sayımı | — | DOĞRULANAMADI | Karşılık taraması açık |
+| 6.9.16 | Araç hesap kapatma | — | DOĞRULANAMADI | Karşılık taraması açık |
+| 6.9.17 | Depozito dönüşleri | — | DOĞRULANAMADI | Karşılık taraması açık |
+| 6.9.18 | Dağıtım performansı | /teslim-performansi | DOĞRULANAMADI | Aday eşleme; işlev kapsamı ayrıca incelenecek |
+
+## 6.10 Finans
+
+| ID | Şartname menüsü | EFE aday yolu | Kabul durumu | Not |
+|---|---|---|---|---|
+| 6.10.1 | Kasa kartları | /kasa | DOĞRULANAMADI | Aday eşleme; işlev kapsamı ayrıca incelenecek |
+| 6.10.2 | Kasa hareketleri | /kasa | DOĞRULANAMADI | Aday eşleme; işlev kapsamı ayrıca incelenecek |
+| 6.10.3 | Banka kartları | — | DOĞRULANAMADI | Karşılık taraması açık |
+| 6.10.4 | Banka hesapları | /kasa | DOĞRULANAMADI | Aday eşleme; işlev kapsamı ayrıca incelenecek |
+| 6.10.5 | Banka hareketleri | /kasa | DOĞRULANAMADI | Aday eşleme; işlev kapsamı ayrıca incelenecek |
+| 6.10.6 | Tahsilat fişleri | /tahsilatlar | DOĞRULANAMADI | Aday eşleme; işlev kapsamı ayrıca incelenecek |
+| 6.10.7 | Ödeme fişleri | — | DOĞRULANAMADI | Karşılık taraması açık |
+| 6.10.8 | Havale ve EFT | — | DOĞRULANAMADI | Karşılık taraması açık |
+| 6.10.9 | POS işlemleri | /pos | DOĞRULANAMADI | Aday eşleme; işlev kapsamı ayrıca incelenecek |
+| 6.10.10 | Kredi kartları | — | DOĞRULANAMADI | Karşılık taraması açık |
+| 6.10.11 | Ticari kartlar | — | DOĞRULANAMADI | Karşılık taraması açık |
+| 6.10.12 | DBS işlemleri | — | DOĞRULANAMADI | Karşılık taraması açık |
+| 6.10.13 | Alınan çekler | /cek-senet | DOĞRULANAMADI | Aday eşleme; işlev kapsamı ayrıca incelenecek |
+| 6.10.14 | Verilen çekler | /cek-senet | DOĞRULANAMADI | Aday eşleme; işlev kapsamı ayrıca incelenecek |
+| 6.10.15 | Alınan senetler | /cek-senet | DOĞRULANAMADI | Aday eşleme; işlev kapsamı ayrıca incelenecek |
+| 6.10.16 | Verilen senetler | /cek-senet | DOĞRULANAMADI | Aday eşleme; işlev kapsamı ayrıca incelenecek |
+| 6.10.17 | Cari virman | — | DOĞRULANAMADI | Karşılık taraması açık |
+| 6.10.18 | Kasa virman | /kasa | DOĞRULANAMADI | Aday eşleme; işlev kapsamı ayrıca incelenecek |
+| 6.10.19 | Banka virman | /kasa | DOĞRULANAMADI | Aday eşleme; işlev kapsamı ayrıca incelenecek |
+| 6.10.20 | Kur farkları | /doviz | DOĞRULANAMADI | Aday eşleme; işlev kapsamı ayrıca incelenecek |
+| 6.10.21 | Ödeme planları | — | DOĞRULANAMADI | Karşılık taraması açık |
+| 6.10.22 | Fatura kapatma | — | DOĞRULANAMADI | Karşılık taraması açık |
+| 6.10.23 | Finansal risk | /alacak-risk | DOĞRULANAMADI | Aday eşleme; işlev kapsamı ayrıca incelenecek |
+| 6.10.24 | Nakit akışı | /nakit-planlama | DOĞRULANAMADI | Aday eşleme; işlev kapsamı ayrıca incelenecek |
+| 6.10.25 | Banka mutabakatı | /mutabakat | DOĞRULANAMADI | Aday eşleme; işlev kapsamı ayrıca incelenecek |
+
+## 6.11 Muhasebe
+
+| ID | Şartname menüsü | EFE aday yolu | Kabul durumu | Not |
+|---|---|---|---|---|
+| 6.11.1 | Hesap planı | /muhasebe/hesap-plani | DOĞRULANAMADI | Aday eşleme; işlev kapsamı ayrıca incelenecek |
+| 6.11.2 | Muhasebe fişleri | /muhasebe/yevmiye | DOĞRULANAMADI | Aday eşleme; işlev kapsamı ayrıca incelenecek |
+| 6.11.3 | Mahsup fişleri | — | DOĞRULANAMADI | Karşılık taraması açık |
+| 6.11.4 | Tahsil fişleri | — | DOĞRULANAMADI | Karşılık taraması açık |
+| 6.11.5 | Tediye fişleri | — | DOĞRULANAMADI | Karşılık taraması açık |
+| 6.11.6 | Açılış fişleri | — | DOĞRULANAMADI | Karşılık taraması açık |
+| 6.11.7 | Kapanış fişleri | — | DOĞRULANAMADI | Karşılık taraması açık |
+| 6.11.8 | Otomatik muhasebe bağlantıları | — | DOĞRULANAMADI | Karşılık taraması açık |
+| 6.11.9 | Mizan | /muhasebe | DOĞRULANAMADI | Aday eşleme; işlev kapsamı ayrıca incelenecek |
+| 6.11.10 | Muavin defter | /muhasebe/muavin | DOĞRULANAMADI | Aday eşleme; işlev kapsamı ayrıca incelenecek |
+| 6.11.11 | Yevmiye defteri | /muhasebe/yevmiye | DOĞRULANAMADI | Aday eşleme; işlev kapsamı ayrıca incelenecek |
+| 6.11.12 | Büyük defter | — | DOĞRULANAMADI | Karşılık taraması açık |
+| 6.11.13 | Bilanço | — | DOĞRULANAMADI | Karşılık taraması açık |
+| 6.11.14 | Gelir tablosu | — | DOĞRULANAMADI | Karşılık taraması açık |
+| 6.11.15 | Masraf merkezi raporları | — | DOĞRULANAMADI | Karşılık taraması açık |
+| 6.11.16 | Dönem işlemleri | /yonetim | DOĞRULANAMADI | Aday eşleme; işlev kapsamı ayrıca incelenecek |
+| 6.11.17 | Ay sonu işlemleri | — | DOĞRULANAMADI | Karşılık taraması açık |
+| 6.11.18 | Yıl sonu işlemleri | — | DOĞRULANAMADI | Karşılık taraması açık |
+| 6.11.19 | Amortisman | /amortisman-cetveli | DOĞRULANAMADI | Aday eşleme; işlev kapsamı ayrıca incelenecek |
+| 6.11.20 | Vergi raporları | /raporlar | DOĞRULANAMADI | Aday eşleme; işlev kapsamı ayrıca incelenecek |
+| 6.11.21 | E-defter altyapısı | — | DOĞRULANAMADI | Karşılık taraması açık |
+
+## 6.12 Üretim ve maliyet
+
+| ID | Şartname menüsü | EFE aday yolu | Kabul durumu | Not |
+|---|---|---|---|---|
+| 6.12.1 | Ürün reçeteleri | /uretim | DOĞRULANAMADI | Aday eşleme; işlev kapsamı ayrıca incelenecek |
+| 6.12.2 | Reçete revizyonları | — | DOĞRULANAMADI | Karşılık taraması açık |
+| 6.12.3 | Operasyonlar | — | DOĞRULANAMADI | Karşılık taraması açık |
+| 6.12.4 | İş merkezleri | /kapasite | DOĞRULANAMADI | Aday eşleme; işlev kapsamı ayrıca incelenecek |
+| 6.12.5 | İş emirleri | /uretim | DOĞRULANAMADI | Aday eşleme; işlev kapsamı ayrıca incelenecek |
+| 6.12.6 | Üretim planlama | /uretim | DOĞRULANAMADI | Aday eşleme; işlev kapsamı ayrıca incelenecek |
+| 6.12.7 | Malzeme ihtiyaç planlama | /uretim | DOĞRULANAMADI | Aday eşleme; işlev kapsamı ayrıca incelenecek |
+| 6.12.8 | Hammadde sarfı | /uretim | DOĞRULANAMADI | Aday eşleme; işlev kapsamı ayrıca incelenecek |
+| 6.12.9 | Mamul girişleri | /uretim | DOĞRULANAMADI | Aday eşleme; işlev kapsamı ayrıca incelenecek |
+| 6.12.10 | Yarı mamuller | — | DOĞRULANAMADI | Karşılık taraması açık |
+| 6.12.11 | Fire ve hurda | — | DOĞRULANAMADI | Karşılık taraması açık |
+| 6.12.12 | Kalite kontrol | /uretim | DOĞRULANAMADI | Aday eşleme; işlev kapsamı ayrıca incelenecek |
+| 6.12.13 | Üretim gerçekleşmeleri | — | DOĞRULANAMADI | Karşılık taraması açık |
+| 6.12.14 | Fiili maliyet | /uretim-maliyet | DOĞRULANAMADI | Aday eşleme; işlev kapsamı ayrıca incelenecek |
+| 6.12.15 | Standart maliyet | — | DOĞRULANAMADI | Karşılık taraması açık |
+| 6.12.16 | Maliyet farkları | — | DOĞRULANAMADI | Karşılık taraması açık |
+| 6.12.17 | Genel üretim giderleri | — | DOĞRULANAMADI | Karşılık taraması açık |
+
+## 6.13 Bütçe ve harcama
+
+| ID | Şartname menüsü | EFE aday yolu | Kabul durumu | Not |
+|---|---|---|---|---|
+| 6.13.1 | Yıllık bütçeler | /butce-kontrol | DOĞRULANAMADI | Aday eşleme; işlev kapsamı ayrıca incelenecek |
+| 6.13.2 | Aylık bütçeler | /butce-kontrol | DOĞRULANAMADI | Aday eşleme; işlev kapsamı ayrıca incelenecek |
+| 6.13.3 | Departman bütçeleri | /butce-kontrol | DOĞRULANAMADI | Aday eşleme; işlev kapsamı ayrıca incelenecek |
+| 6.13.4 | Masraf merkezi bütçeleri | /butce-kontrol | DOĞRULANAMADI | Aday eşleme; işlev kapsamı ayrıca incelenecek |
+| 6.13.5 | Harcama talepleri | /giderler | DOĞRULANAMADI | Aday eşleme; işlev kapsamı ayrıca incelenecek |
+| 6.13.6 | Bütçe rezervasyonları | /butce-kontrol | DOĞRULANAMADI | Aday eşleme; işlev kapsamı ayrıca incelenecek |
+| 6.13.7 | Bütçe revizyonları | /butce-kontrol | DOĞRULANAMADI | Aday eşleme; işlev kapsamı ayrıca incelenecek |
+| 6.13.8 | Harcama onayları | /giderler | DOĞRULANAMADI | Aday eşleme; işlev kapsamı ayrıca incelenecek |
+| 6.13.9 | Gerçekleşen giderler | /butce-kontrol | DOĞRULANAMADI | Aday eşleme; işlev kapsamı ayrıca incelenecek |
+| 6.13.10 | Bütçe sapmaları | /butce-kontrol | DOĞRULANAMADI | Aday eşleme; işlev kapsamı ayrıca incelenecek |
+| 6.13.11 | Satış kampanya bütçeleri | — | DOĞRULANAMADI | Karşılık taraması açık |
+| 6.13.12 | Distribütör harcamaları | — | DOĞRULANAMADI | Karşılık taraması açık |
+
+## 6.14 E-dönüşüm
+
+| ID | Şartname menüsü | EFE aday yolu | Kabul durumu | Not |
+|---|---|---|---|---|
+| 6.14.1 | E-fatura | /e-donusum | DOĞRULANAMADI | Aday eşleme; işlev kapsamı ayrıca incelenecek |
+| 6.14.2 | E-arşiv | /e-donusum | DOĞRULANAMADI | Aday eşleme; işlev kapsamı ayrıca incelenecek |
+| 6.14.3 | E-irsaliye | /e-donusum | DOĞRULANAMADI | Aday eşleme; işlev kapsamı ayrıca incelenecek |
+| 6.14.4 | Gelen belgeler | — | DOĞRULANAMADI | Karşılık taraması açık |
+| 6.14.5 | Giden belgeler | — | DOĞRULANAMADI | Karşılık taraması açık |
+| 6.14.6 | Belge durum sorgulama | — | DOĞRULANAMADI | Karşılık taraması açık |
+| 6.14.7 | Kabul ve ret işlemleri | — | DOĞRULANAMADI | Karşılık taraması açık |
+| 6.14.8 | XML görüntüleme | /e-donusum | DOĞRULANAMADI | Aday eşleme; işlev kapsamı ayrıca incelenecek |
+| 6.14.9 | Belge eşleştirme | — | DOĞRULANAMADI | Karşılık taraması açık |
+| 6.14.10 | Entegratör ayarları | /e-donusum/ayarlar | DOĞRULANAMADI | Aday eşleme; işlev kapsamı ayrıca incelenecek |
+| 6.14.11 | Gönderim hata kayıtları | — | DOĞRULANAMADI | Karşılık taraması açık |
+| 6.14.12 | Tekrar gönderim yönetimi | — | DOĞRULANAMADI | Karşılık taraması açık |
+
+## 6.15 İş akışı
+
+| ID | Şartname menüsü | EFE aday yolu | Kabul durumu | Not |
+|---|---|---|---|---|
+| 6.15.1 | Onay tanımları | — | DOĞRULANAMADI | Karşılık taraması açık |
+| 6.15.2 | Onay seviyeleri | — | DOĞRULANAMADI | Karşılık taraması açık |
+| 6.15.3 | Onay bekleyenler | — | DOĞRULANAMADI | Karşılık taraması açık |
+| 6.15.4 | Onaylananlar | — | DOĞRULANAMADI | Karşılık taraması açık |
+| 6.15.5 | Reddedilenler | — | DOĞRULANAMADI | Karşılık taraması açık |
+| 6.15.6 | Vekâlet | — | DOĞRULANAMADI | Karşılık taraması açık |
+| 6.15.7 | Yetki devri | — | DOĞRULANAMADI | Karşılık taraması açık |
+| 6.15.8 | Revizyon talepleri | — | DOĞRULANAMADI | Karşılık taraması açık |
+| 6.15.9 | İşlem tarihçesi | — | DOĞRULANAMADI | Karşılık taraması açık |
+| 6.15.10 | Bildirimler | — | DOĞRULANAMADI | Karşılık taraması açık |
+
+## 6.16 Raporlama ve sistem
+
+| ID | Şartname menüsü | EFE aday yolu | Kabul durumu | Not |
+|---|---|---|---|---|
+| 6.16.1 | Merkezi rapor kütüphanesi | — | DOĞRULANAMADI | Karşılık taraması açık |
+| 6.16.2 | Kullanıcıya özel raporlar | — | DOĞRULANAMADI | Karşılık taraması açık |
+| 6.16.3 | Kaydedilen rapor filtreleri | — | DOĞRULANAMADI | Karşılık taraması açık |
+| 6.16.4 | Yönetim panelleri | / | DOĞRULANAMADI | Aday eşleme; işlev kapsamı ayrıca incelenecek |
+| 6.16.5 | Kullanıcılar | /kullanicilar | DOĞRULANAMADI | Aday eşleme; işlev kapsamı ayrıca incelenecek |
+| 6.16.6 | Roller | /kullanicilar | DOĞRULANAMADI | Aday eşleme; işlev kapsamı ayrıca incelenecek |
+| 6.16.7 | Yetkiler | /kullanicilar | DOĞRULANAMADI | Aday eşleme; işlev kapsamı ayrıca incelenecek |
+| 6.16.8 | Sistem parametreleri | — | DOĞRULANAMADI | Karşılık taraması açık |
+| 6.16.9 | Belge numaralandırma | — | DOĞRULANAMADI | Karşılık taraması açık |
+| 6.16.10 | Dinamik alan tanımları | — | DOĞRULANAMADI | Karşılık taraması açık |
+| 6.16.11 | Entegrasyon ayarları | — | DOĞRULANAMADI | Karşılık taraması açık |
+| 6.16.12 | Veri aktarım şablonları | — | DOĞRULANAMADI | Karşılık taraması açık |
+| 6.16.13 | Denetim kayıtları | /denetim | DOĞRULANAMADI | Aday eşleme; işlev kapsamı ayrıca incelenecek |
+| 6.16.14 | Sistem hata kayıtları | — | DOĞRULANAMADI | Karşılık taraması açık |
+| 6.16.15 | Yedekleme ve geri yükleme | /yonetim | DOĞRULANAMADI | Aday eşleme; işlev kapsamı ayrıca incelenecek |

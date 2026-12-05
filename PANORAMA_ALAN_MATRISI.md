@@ -1,0 +1,98 @@
+# Alan matrisi — ilk kart karşılaştırması
+
+Tarih: 2026-12-06. Kaynak commit: ac19acde20bad120d8cde304e2d712ffd579edc6. Teknik kabul edilmiş uygulama kodu: R93 30e03c4. Tek şartname: PANORAMA_ANA_GELISTIRME_SARTNAMESI.md.
+
+Kapsam: R93 aktif catalog-fns.js masterEntities Zod yazma sözleşmesi, record-screens.js form ve master-data.server.js doğrulaması. Şema JSON dosyaları tek başına gerçek veri modeli değildir. KISMİ = alan var, tam referans/kabul açık. EKSİK = incelenen ortak kartın yazma sözleşmesinde yok; diğer modüllerde bulunmadığı iddia edilmez.
+
+| Referans | EFE alanı | Açıklama | Durum |
+|---|---|---|---|
+| P01 | code | Ürün kodu | KISMİ |
+| P01 | name | Ad | KISMİ |
+| P01 | description | Açıklama | KISMİ |
+| P01 | is_active | Etkinlik | KISMİ |
+| P01 | unit | Temel birim | KISMİ |
+| P01 | category_id | Kategori | KISMİ |
+| P01 | subcategory_id | Alt kategori | KISMİ |
+| P01 | product_group_id | Ürün grubu | KISMİ |
+| P01 | brand_id | Marka | KISMİ |
+| P01 | responsible_id | Sorumlu | KISMİ |
+| P01 | barcode | Barkod | KISMİ |
+| P01 | manufacturer_code | Üretici kodu (metin) | KISMİ |
+| P01 | purchase_price | Alış fiyatı | KISMİ |
+| P01 | selling_price | Satış fiyatı | KISMİ |
+| P01 | vat_rate | Ortak KDV | KISMİ |
+| P01 | serial_required | Seri zorunluluğu | KISMİ |
+| P01 | min_stock | Asgari stok | KISMİ |
+| P01 | safety_stock | Emniyet stoğu | KISMİ |
+| P01 | max_stock | Azami stok | KISMİ |
+| P01 | shelf_life_days | Raf ömrü | KISMİ |
+| P01 | — | Takip kodu | EKSİK |
+| P01 | — | Kısa ad | EKSİK |
+| P01 | — | Distribütör kapsamı | EKSİK |
+| P01 | — | Uygulama yeri | EKSİK |
+| P01 | — | Onay durumu | EKSİK |
+| P01 | — | Ek grup | EKSİK |
+| P01 | — | Dinamik grup | EKSİK |
+| P01 | — | Seviyeli gruplar | EKSİK |
+| P01 | — | Merkez kodu | EKSİK |
+| P01 | — | Özel kod | EKSİK |
+| P01 | — | Bağımsız alış KDV | EKSİK |
+| P01 | — | Ürün tipi | EKSİK |
+| P01 | — | GTİP | EKSİK |
+| P01 | — | Azami iskonto oran/tutar | EKSİK |
+| P01 | — | Ağırlık | EKSİK |
+| P01 | — | En | EKSİK |
+| P01 | — | Boy | EKSİK |
+| P01 | — | Yükseklik | EKSİK |
+| P01 | — | Hacim | EKSİK |
+| P01 | — | Litre | EKSİK |
+| P01 | — | ÖTV/ÖİV tipi | EKSİK |
+| P01 | — | Net/brüt vergi yöntemi | EKSİK |
+| P01 | — | Seri biçimi | EKSİK |
+| P01 | — | Rakip ürün işareti | EKSİK |
+| P01 | — | Kampanya muafiyeti | EKSİK |
+| P01 | — | Varsayılan depo/raf | EKSİK |
+| P02 | code | Kod | KISMİ |
+| P02 | legal_name | Unvan | KISMİ |
+| P02 | party_type | Cari türü | KISMİ |
+| P02 | tax_number | Vergi/T.C. | KISMİ |
+| P02 | tax_office | Vergi dairesi | KISMİ |
+| P02 | billing_address | Fatura adresi | KISMİ |
+| P02 | phone | Telefon | KISMİ |
+| P02 | email | E-posta | KISMİ |
+| P02 | representative_id | Temsilci | KISMİ |
+| P02 | region_id | Bölge | KISMİ |
+| P02 | party_group_id | Grup | KISMİ |
+| P02 | credit_limit | Kredi limiti | KISMİ |
+| P02 | payment_term_days | Vade | KISMİ |
+| P02 | is_active | Etkinlik | KISMİ |
+| P02 | — | Kısa ad | EKSİK |
+| P02 | — | Distribütör kapsamı | EKSİK |
+| P02 | — | İkinci kişi | EKSİK |
+| P02 | — | Özel kod | EKSİK |
+| P02 | — | Müşteri barkodu | EKSİK |
+| P02 | — | Merkez kod | EKSİK |
+| P02 | — | Ödeme tipi | EKSİK |
+| P02 | — | İzinli ödeme tipleri | EKSİK |
+| P02 | — | Teslimat şekli | EKSİK |
+| P02 | — | Ek grup | EKSİK |
+| P02 | — | Dinamik grup | EKSİK |
+| P02 | — | Yönetim hiyerarşileri | EKSİK |
+| P02 | — | Posta kodu | EKSİK |
+| P02 | — | Ülke | EKSİK |
+| P02 | — | İkinci telefon | EKSİK |
+| P02 | — | Mobil telefon | EKSİK |
+| P02 | — | Faks | EKSİK |
+| P02 | — | Vergi tipi | EKSİK |
+| P02 | — | Ayrı VKN/TCKN | EKSİK |
+| P02 | — | Çek vadesi | EKSİK |
+| P02 | — | İkinci kredi limiti | EKSİK |
+| P02 | — | Çek/senet risk katsayıları | EKSİK |
+| P02 | — | Standart iskonto yazma alanı | EKSİK |
+| P02 | — | Web adresi | EKSİK |
+| P02 | — | Dağıtım sırası | EKSİK |
+| P02 | — | Fiyat yetkisi | EKSİK |
+| P02 | — | Sevk adresleri | EKSİK |
+| P02 | — | E-fatura müşteri ayarı | EKSİK |
+
+Birim çevrimi/barkod/fiyat ayrı ProductUnit/ProductBarcode/ProductPrice kayıtlarıyla desteklenir; beşten fazla birim, ek alanlar ve belge bağlantısı için kabul açık. P03–P51 tam alan, sekme, varsayılan ve kolon envanteri DOĞRULANAMADI.

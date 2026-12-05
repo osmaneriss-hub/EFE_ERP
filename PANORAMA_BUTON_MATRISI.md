@@ -1,0 +1,19 @@
+# Buton ve liste işlemleri matrisi
+
+Tarih: 2026-12-06. Kaynak commit: ac19acde20bad120d8cde304e2d712ffd579edc6. Teknik kabul edilmiş uygulama kodu: R93 30e03c4. Tek şartname: PANORAMA_ANA_GELISTIRME_SARTNAMESI.md.
+
+Kaynak: RecordScreen.jsx ve AppShell.jsx, şartname §3–5. P05 rut onayı, P06 kampanya ve P03/P04 belge işlemleri ayrıntılı inceleme bekliyor.
+
+| İşlem | Mevcut kaynak | Durum |
+|---|---|---|
+| Yeni / kayıt eylemleri | RecordScreen create/actions ve izin süzgeci | KISMİ |
+| Kayıt detay / kapat | seçili satır detayı | KISMİ |
+| Kolon sıralama, gizleme | sort, hidden | KISMİ |
+| Filtre / kayıtlı görünüm | filterKey, filterValue, gridViewKey, localStorage | KISMİ |
+| Sayfalama | useRecords, offset/limit | KISMİ |
+| Tüm filtrelenmiş kayıtları aktar | alış için /api/purchase-export; genel listede visible/sayfa | EKSİK (genel) |
+| Çoklu seçim, kolon genişliği/sırası/sabitleme, gruplama | genel RecordScreen için kaynak karşılığı doğrulanmadı | DOĞRULANAMADI |
+| Sekme, kaydedilmemiş veri koruması, global arama | AppShell tek children/Outlet; global arama veya çoklu çalışma sekmesi yok | EKSİK (ortak kabuk) |
+| Kaydet ve Yeni, Kaydet ve Kapat, kopyala, yazdır, PDF, dosya, geçmiş, onay ve diğer §4–5 eylemleri | ekran bazında inceleme | DOĞRULANAMADI |
+
+Hiçbir göstermelik buton eklenmedi.

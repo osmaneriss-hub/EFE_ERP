@@ -1,0 +1,52 @@
+# EFE ERP arayüz standardı
+
+Tarih: 2026-12-06. Kaynak commit: ac19acde20bad120d8cde304e2d712ffd579edc6. Teknik kabul edilmiş uygulama kodu: R93 30e03c4. Tek şartname: PANORAMA_ANA_GELISTIRME_SARTNAMESI.md.
+
+Ana şartname §3–5 ve §22 bağlayıcıdır. Aşağıdaki hedefler doğrudan §3'ten alınmıştır.
+
+Bütün uygulamada tek bir kurumsal tasarım sistemi kullanılacak.
+
+**Ana çalışma alanı:**
+
+- Sol tarafta açılabilir, kapanabilir hiyerarşik modül menüsü.
+- Üst tarafta şirket, şube, distribütör, mali dönem ve kullanıcı seçimi.
+- Global arama.
+- Favori ekranlar.
+- Son kullanılan ekranlar.
+- Açık ekranların sekmeler halinde yönetilmesi.
+- Birden fazla işlem ekranının aynı anda açık tutulması.
+- Kaydedilmemiş değişikliklerin korunması.
+- Sekme kapatılırken kaydedilmemiş veri uyarısı.
+- Bildirim merkezi.
+- Onay bekleyen işlemler.
+- Kullanıcıya özel hızlı işlem menüsü.
+- Alt durum çubuğu.
+
+**Kompakt masaüstü tasarım ölçüleri:**
+
+Aşağıdaki ölçüler EFE ERP için tasarım hedefleridir:
+
+| Bileşen | Hedef |
+|---|---|
+| Sol menü genişliği | 210–240 px |
+| Daraltılmış menü | 48–56 px |
+| Üst sistem çubuğu | 40–48 px |
+| İşlem araç çubuğu | 36–44 px |
+| Form alanı yüksekliği | 28–32 px |
+| Tablo satır yüksekliği | 26–32 px |
+| Tablo başlığı | 30–34 px |
+| Normal yazı | 12–13 px |
+| Ekran başlığı | 15–18 px |
+| Panel iç boşluğu | 8–12 px |
+| Alanlar arası boşluk | 6–10 px |
+| Form sütunları | 2–4 sütun |
+
+1366×768, 1440×900 ve 1920×1080 çözünürlüklerinde ekranları doğrula.
+
+Ekran alanı boş bırakılmayacak. Gereksiz büyük kartlar, dev başlıklar, dekoratif grafikler, büyük ikonlar ve geniş boşluklar kullanılmayacak.
+
+Yoğunluk okunabilirliği bozmayacak. Kullanıcının yazı büyütme ve rahat görünüm seçeneği de bulunacak.
+
+## Mevcut kaynak kontrolü
+
+AppShell w-56 / w-14, h-11, RecordScreen h-8 tablo satırı, mevcut kullanıcı yoğunluk ayarı. CSS sınıfı hedefi ekran görüntüsü kabulü değildir. Ortak ekran başlığı, filtre, tablo, rehber, araç çubuğu, sekme, çoklu işlem ve belge altyapısı gerçek işlevle geliştirilmelidir. 1366×768 / 1440×900 / 1920×1080: NOT_RUN. Görsel varlık kopyalanmayacak.

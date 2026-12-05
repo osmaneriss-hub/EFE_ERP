@@ -1,0 +1,17 @@
+# Eksik analizi ve geliştirme kapıları
+
+Tarih: 2026-12-06. Kaynak commit: ac19acde20bad120d8cde304e2d712ffd579edc6. Teknik kabul edilmiş uygulama kodu: R93 30e03c4. Tek şartname: PANORAMA_ANA_GELISTIRME_SARTNAMESI.md.
+
+## İlk doğrulanmış boşluklar
+
+1. Genel liste araması/CSV: listRecords offset ve limit alır; RecordScreen bazı genel listelerde sadece yüklenen items üzerinde filterGrid ve visible CSV kullanır. Şartname §4'e aykırı kapsam. Öncelik: sunucu tarafı izinli filtre/sıralama, tam filtrelenmiş aktarım, şirket ve alan kapsamı, büyük veri testi.
+2. AppShell: 224/56 px ve 44 px üst çubuk hedefe uygun statik sınıflar mevcut. Tek Outlet; global arama, çalışma sekmeleri ve kaydedilmemiş form koruması ortak kabukta yok.
+3. Ürün ve cari ortak kart sözleşmeleri: PANORAMA_ALAN_MATRISI.md eksik alanları gösterir. Önce gerçek ilişkisel ana veri ve yetki modeli; sonra kart ve belge varsayılanları.
+4. Fiziksel veritabanında records JSON modeli ve şirket anahtarı var. Şube/distribütör/depo/bölge/temsilci kapsamı sistem geneli olarak henüz doğrulanmadı. Yeni kapsam alanları tek başına güvenlik sağlamaz.
+
+## Zorunlu sıradaki inceleme
+
+- Resmi yardım ağacını tam keşfet; erişilemeyen sayfaları kaydet; ekran görüntülerini incele. 51 keşif, 6 ilk metin incelemesi tam sayım değildir.
+- Tüm hedef menü satırlarını gerçek ekran + API + veri + yetki + test ile eşleştir; 20 kabul kontrolünü ayrı sakla.
+- Ortak ekran, ana veri ve organizasyon kapsamı tasarımını sonuçlandırmadan uygulama kodu değişikliği yapılmaz. Önce analiz kapısı, sonra toplu gerçek geliştirme/migration/kabul.
+- R93 işlevleri geriye götürülmez; tamamlanma yüzdesi hesaplanmadı. EFE'de daha gelişmiş olan işlevler ancak karşılaştırmalı kanıtla işaretlenir.

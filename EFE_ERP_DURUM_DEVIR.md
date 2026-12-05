@@ -1,13 +1,5 @@
-# EFE ERP — Panorama ana şartname kaydı
+# Panorama dönüşümü ilk envanter teslimi
 
-- Tarih: 2026-12-06
-- Kaynak: kullanıcı tarafından verilen 25 bölümlük ana şartname, tüm bölümleri `PANORAMA_ANA_GELISTIRME_SARTNAMESI.md` içinde.
-- Son teknik kabul edilen kod: R93 `30e03c4764c8a14b9121553314c44c59a42bd8fb`.
-- Kullanıcının iki Mac kabul çıktısı: 188/188 yerel, 0 fail, 0 skip; lint, build, HTTP 1/1 PASS. Chrome NOT_RUN. Kanıt dosyaları Mac üzerinde R93_KABUL_20261206_002848 ve R93_KABUL_20261206_003355 dizinlerindeki acceptance.log / R93_DEVIR.md; ham log bu committe yok.
-- R86 ana dal `6bfaf4d`; canlı geçiş yapılmadı. Yeni kaynak kodu ve veritabanı değişikliği yok.
-- Şartname kaydedildi. Panorama resmi yardım ağacı incelemesi, tam menü/ekran/alan/buton/iş kuralı envanteri ve eksik matrisi henüz tamamlanmadı. Sonraki çalışma şartname bölüm 2 ve 23 kapsamındaki analizle başlamalı.
-- Yeni 11 belge zorunluluğu saklıdır; doğrulanmamış sayılar veya göstermelik teslim belgeleri oluşturulmadı.
+Tarih: 2026-12-06. Kaynak commit: ac19acde20bad120d8cde304e2d712ffd579edc6. Teknik kabul edilmiş uygulama kodu: R93 30e03c4. Tek şartname: PANORAMA_ANA_GELISTIRME_SARTNAMESI.md.
 
-## Son kullanıcı talimatı
-
-Tek bağlayıcı şartname PANORAMA_ANA_GELISTIRME_SARTNAMESI.md. Eski planlar yalnız tarihsel kayıt. Bu karar AGENTS.md başına işlendi. Ana şartnamenin içeriği, çalışan kaynak, testler ve veritabanı değiştirilmedi. Analiz ve uygulama kabulü henüz yapılmadı.
+Tek şartname talimatı ac19acd. Uygulama kodu R93 doğrulanmış temel, GitHub main R86 korunur. İlk referans taraması ve gerçek kaynak analizi: 51 referans URL, 6 ilk metin incelemesi, 45 keşif; 16 şartname menü grubu, 275 hedef menü, 119 aday eşleme; 60 AppShell bağlantısı, 71 mantıksal veri modeli, 44 şema dosyası, 43 migration, 251 sunucu fonksiyonu. 11 zorunlu MD dosyası bu committe hazırlanır. Kaynak envanter aracı eklendi; gerçek çalıştırma NOT_RUN. Uygulama ve veritabanı kodu değişmedi; canlı geçiş/kurulum yok. Resmi menü ağacı erişimi kısmi; tüm referans görselleri ve tam alan/buton/iş kuralları açık. Yeni analiz aşamasının tamamı bitmeden uygulama koduna başlanmadı. Sonraki adım: tam yardım ağacı keşfi, tüm ekran/rol/API ve veri matrisi, ortak liste ve organizasyon altyapısının bütünleşik geliştirme tasarımı. Kurulum gerekmiyor.

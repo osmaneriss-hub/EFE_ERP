@@ -1,0 +1,148 @@
+# Ekran matrisi
+
+Tarih: 2026-12-06. Kaynak commit: ac19acde20bad120d8cde304e2d712ffd579edc6. Teknik kabul edilmiş uygulama kodu: R93 30e03c4. Tek şartname: PANORAMA_ANA_GELISTIRME_SARTNAMESI.md.
+
+## Mevcut menü bağlantıları
+
+| No | Menü | Rota | Durum |
+|---|---|---|---|
+| 1 | Çalışma alanı | / | DOĞRULANAMADI |
+| 2 | Finansal raporlar | /raporlar | DOĞRULANAMADI |
+| 3 | Satış analizi | /satis-analizi | DOĞRULANAMADI |
+| 4 | Temsilci hedef ve prim | /temsilci-performans | DOĞRULANAMADI |
+| 5 | Alacak ve risk merkezi | /alacak-risk | DOĞRULANAMADI |
+| 6 | Banka mutabakatı | /mutabakat | DOĞRULANAMADI |
+| 7 | Denetim kaydı | /denetim | DOĞRULANAMADI |
+| 8 | Üretim | /uretim | DOĞRULANAMADI |
+| 9 | Üretim maliyet merkezi | /uretim-maliyet | DOĞRULANAMADI |
+| 10 | İş merkezi kapasitesi | /kapasite | DOĞRULANAMADI |
+| 11 | Satış fırsatları | /crm | DOĞRULANAMADI |
+| 12 | Projeler ve hakediş | /projeler | DOĞRULANAMADI |
+| 13 | Bayi portalı | /bayi | DOĞRULANAMADI |
+| 14 | Bayi ayarları | /bayi-ayarlari | DOĞRULANAMADI |
+| 15 | Tezgâh siparişi | /pos | DOĞRULANAMADI |
+| 16 | Çalışma alanı tasarımı | /calisma-alani | DOĞRULANAMADI |
+| 17 | İnsan kaynakları | /ik | DOĞRULANAMADI |
+| 18 | Pazaryeri aktarımı | /pazaryeri | DOĞRULANAMADI |
+| 19 | Yönetim | /yonetim | DOĞRULANAMADI |
+| 20 | Kullanıcı ve rol yönetimi | /kullanicilar | DOĞRULANAMADI |
+| 21 | Profil ve MFA | /profil | DOĞRULANAMADI |
+| 22 | Cariler | /cariler | DOĞRULANAMADI |
+| 23 | Ürünler | /urunler | DOĞRULANAMADI |
+| 24 | Ana veri tanımları | /tanimlar | DOĞRULANAMADI |
+| 25 | Stok | /stok | DOĞRULANAMADI |
+| 26 | Stok ve ikmal planlama | /stok-planlama | DOĞRULANAMADI |
+| 27 | Depo barkod sorgusu | /depo-barkod | DOĞRULANAMADI |
+| 28 | Stok sayım ve fark onayı | /stok-sayim | DOĞRULANAMADI |
+| 29 | Depolar | /depolar | DOĞRULANAMADI |
+| 30 | Depo rafları | /raf-lokasyon | DOĞRULANAMADI |
+| 31 | Toplama ve paketleme | /toplama | DOĞRULANAMADI |
+| 32 | Lot transferleri | /depo-transfer | DOĞRULANAMADI |
+| 33 | Teklifler | /teklifler | DOĞRULANAMADI |
+| 34 | Siparişler | /siparisler | DOĞRULANAMADI |
+| 35 | İrsaliyeler | /irsaliye | DOĞRULANAMADI |
+| 36 | Faturalar | /faturalar | DOĞRULANAMADI |
+| 37 | Satış iadeleri | /iadeler | DOĞRULANAMADI |
+| 38 | Tahsilatlar | /tahsilatlar | DOĞRULANAMADI |
+| 39 | Alış siparişleri | /satin-alma | DOĞRULANAMADI |
+| 40 | Tedarik ve borç merkezi | /tedarik-merkezi | DOĞRULANAMADI |
+| 41 | Teslim performansı | /teslim-performansi | DOĞRULANAMADI |
+| 42 | Tedarikçi teklifleri | /tedarikci-teklifleri | DOĞRULANAMADI |
+| 43 | Alış faturaları | /satin-alma/faturalar | DOĞRULANAMADI |
+| 44 | Alış iadeleri | /satin-alma/iadeler | DOĞRULANAMADI |
+| 45 | Bütçe ve mali kontrol | /butce-kontrol | DOĞRULANAMADI |
+| 46 | Nakit akış planlama | /nakit-planlama | DOĞRULANAMADI |
+| 47 | Kasa & Banka | /kasa | DOĞRULANAMADI |
+| 48 | Döviz hareketleri | /doviz | DOĞRULANAMADI |
+| 49 | Giderler | /giderler | DOĞRULANAMADI |
+| 50 | Çek & Senet | /cek-senet | DOĞRULANAMADI |
+| 51 | Sabit kıymetler | /sabit-kiymet | DOĞRULANAMADI |
+| 52 | Amortisman cetveli | /amortisman-cetveli | DOĞRULANAMADI |
+| 53 | Mizan | /muhasebe | DOĞRULANAMADI |
+| 54 | Yevmiye | /muhasebe/yevmiye | DOĞRULANAMADI |
+| 55 | Hesap planı | /muhasebe/hesap-plani | DOĞRULANAMADI |
+| 56 | Muavin | /muhasebe/muavin | DOĞRULANAMADI |
+| 57 | Döviz değerleme | /muhasebe/doviz-degerleme | DOĞRULANAMADI |
+| 58 | KDV kapanışı | /muhasebe/kdv-kapanisi | DOĞRULANAMADI |
+| 59 | e-Belgeler | /e-donusum | DOĞRULANAMADI |
+| 60 | e-Dönüşüm ayarları | /e-donusum/ayarlar | DOĞRULANAMADI |
+
+## İlk kaynak incelemesi
+
+| Referans | EFE | Durum | Kaynak ve eksik |
+|---|---|---|---|
+| P01 | /urunler | KISMİ | record-screens.js, catalog-fns.js, master-data.server.js, ProductTrade; sınıflandırma/birim/barkod var; bağımsız alış KDV, grup çeşitleri, fiziksel alanlar ve ürün tipi eksik yazma sözleşmesi |
+| P02 | /cariler | KISMİ | Aynı ortak kart; ödeme yöntemi/çoklu adres ve müşteri parametreleri eksik yazma sözleşmesi |
+| P03/P04 | /faturalar /siparisler | KISMİ | Mevcut ticari akış var, tam başlık/satır alan ve eylem karşılaştırması açık |
+| P05 | /crm | KISMİ | crm-visits.server.js ziyaret/görev, rut onayı ve sıra modelinin karşılığı doğrulanmadı |
+| P06 | /urunler | KISMİ | product-trade.server.js fiyat önizleme ve fiyat kuralı, tam kampanya motoru doğrulanmadı |
+
+Her satır için şartname §22'nin 20 kontrolü ayrı kabul gerektirir. Chrome ve üç çözünürlük NOT_RUN.
+
+## Rota dosyaları
+
+- src/routes/__root.jsx
+- src/routes/_authed.jsx
+- src/routes/_authed/alacak-risk.jsx
+- src/routes/_authed/amortisman-cetveli.jsx
+- src/routes/_authed/bayi-ayarlari.jsx
+- src/routes/_authed/bayi.jsx
+- src/routes/_authed/butce-kontrol.jsx
+- src/routes/_authed/calisma-alani.jsx
+- src/routes/_authed/cariler.jsx
+- src/routes/_authed/cariler_.$partyId.jsx
+- src/routes/_authed/cek-senet.jsx
+- src/routes/_authed/crm.jsx
+- src/routes/_authed/denetim.jsx
+- src/routes/_authed/depo-barkod.jsx
+- src/routes/_authed/depo-transfer.jsx
+- src/routes/_authed/depolar.jsx
+- src/routes/_authed/doviz.jsx
+- src/routes/_authed/e-donusum.ayarlar.jsx
+- src/routes/_authed/e-donusum.index.jsx
+- src/routes/_authed/faturalar.jsx
+- src/routes/_authed/giderler.jsx
+- src/routes/_authed/iadeler.jsx
+- src/routes/_authed/ik.jsx
+- src/routes/_authed/index.jsx
+- src/routes/_authed/irsaliye.jsx
+- src/routes/_authed/kapasite.jsx
+- src/routes/_authed/kasa.jsx
+- src/routes/_authed/kullanicilar.jsx
+- src/routes/_authed/muhasebe.doviz-degerleme.jsx
+- src/routes/_authed/muhasebe.hesap-plani.jsx
+- src/routes/_authed/muhasebe.index.jsx
+- src/routes/_authed/muhasebe.kdv-kapanisi.jsx
+- src/routes/_authed/muhasebe.muavin.jsx
+- src/routes/_authed/muhasebe.yevmiye.jsx
+- src/routes/_authed/mutabakat.jsx
+- src/routes/_authed/nakit-planlama.jsx
+- src/routes/_authed/pazaryeri.jsx
+- src/routes/_authed/pos.jsx
+- src/routes/_authed/profil.jsx
+- src/routes/_authed/projeler.jsx
+- src/routes/_authed/raf-lokasyon.jsx
+- src/routes/_authed/raporlar.jsx
+- src/routes/_authed/sabit-kiymet.jsx
+- src/routes/_authed/satin-alma.faturalar.jsx
+- src/routes/_authed/satin-alma.iadeler.jsx
+- src/routes/_authed/satin-alma.index.jsx
+- src/routes/_authed/satis-analizi.jsx
+- src/routes/_authed/siparisler.jsx
+- src/routes/_authed/stok-planlama.jsx
+- src/routes/_authed/stok-sayim.jsx
+- src/routes/_authed/stok.jsx
+- src/routes/_authed/tahsilatlar.jsx
+- src/routes/_authed/tanimlar.jsx
+- src/routes/_authed/tedarik-merkezi.jsx
+- src/routes/_authed/tedarikci-teklifleri.jsx
+- src/routes/_authed/teklifler.jsx
+- src/routes/_authed/temsilci-performans.jsx
+- src/routes/_authed/teslim-performansi.jsx
+- src/routes/_authed/toplama.jsx
+- src/routes/_authed/uretim-maliyet.jsx
+- src/routes/_authed/uretim.jsx
+- src/routes/_authed/urunler.jsx
+- src/routes/_authed/yonetim.jsx
+- src/routes/api.purchase-export.js
+- src/routes/login.jsx
