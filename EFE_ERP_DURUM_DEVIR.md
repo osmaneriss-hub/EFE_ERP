@@ -7,3 +7,7 @@
 - R86 ana dal `6bfaf4d`; canlı geçiş yapılmadı. Yeni kaynak kodu ve veritabanı değişikliği yok.
 - Şartname kaydedildi. Panorama resmi yardım ağacı incelemesi, tam menü/ekran/alan/buton/iş kuralı envanteri ve eksik matrisi henüz tamamlanmadı. Sonraki çalışma şartname bölüm 2 ve 23 kapsamındaki analizle başlamalı.
 - Yeni 11 belge zorunluluğu saklıdır; doğrulanmamış sayılar veya göstermelik teslim belgeleri oluşturulmadı.
+
+## Son kullanıcı talimatı
+
+Tek bağlayıcı şartname PANORAMA_ANA_GELISTIRME_SARTNAMESI.md. Eski planlar yalnız tarihsel kayıt. Bu karar AGENTS.md başına işlendi. Ana şartnamenin içeriği, çalışan kaynak, testler ve veritabanı değiştirilmedi. Analiz ve uygulama kabulü henüz yapılmadı.

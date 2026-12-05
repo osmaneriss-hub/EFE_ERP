@@ -1,3 +1,7 @@
+## TEK BAĞLAYICI GELİŞTİRME ŞARTNAMESİ — 6 Aralık 2026
+
+Kullanıcının son ve açık talimatı: EFE ERP için tek işlevsel kapsam, mimari hedef, ekran standardı ve kabul şartnamesi [PANORAMA_ANA_GELISTIRME_SARTNAMESI.md](PANORAMA_ANA_GELISTIRME_SARTNAMESI.md) dosyasının 25 bölümünün tamamıdır. Önceki proje planları, öncelik sıraları ve kapsam talimatları yeni geliştirmeyi yönlendirmez; geçmiş kanıt ve mevcut işlevleri anlamak için saklanır. Bu dosyadaki eski proje talimatları da bağımsız bir şartname değildir. Her geliştirmeden önce ana şartnamenin tamamı okunur. Panorama resmi yardımındaki tüm erişilebilir uygulanabilir işlevler, veri alanları, işlem mantığı ve ekran doluluğu hedeflenir; özgün kod ve özgün görsel varlıklar kullanılır. EFE ERP'nin daha gelişmiş işlevleri ana şartname uyarınca korunur. Eksik veya doğrulanamayan işlevler açıkça işaretlenir. Kabul kanıtı olmadan TAM durumu verilmez. Yeni kapsam ve öncelik yalnız kullanıcı ve ana şartname ile belirlenir.
+
 # EFE ERP çalışma kuralları
 
 - Mevcut JavaScript/JSX, TanStack Start dosya rotaları ve React Query düzenini koru. Route ağacı otomatik üretilir.
@@ -38,4 +42,4 @@
 
 ## Kalıcı ana geliştirme şartnamesi — 6 Aralık 2026
 
-Her EFE ERP geliştirme ve kabul işleminden önce [PANORAMA_ANA_GELISTIRME_SARTNAMESI.md](PANORAMA_ANA_GELISTIRME_SARTNAMESI.md) dosyasının tamamını oku ve uygula. Kullanıcının 25 bölümlük talimatı ana kapsam ve kabul standardıdır. Önce mevcut işlevleri ve resmi referansları karşılaştır; mevcut daha gelişmiş işlevleri koru. Şartnamede istenen 11 Markdown belgesini gerçek envanter, ilerleme ve test kanıtlarıyla tut. Yeni çalışmaların kabulü için test sonucu uydurma. Eski kurallar çelişmediği sürece geçerlidir. R93 doğrulanmış kod tabanıdır; ana dal ve canlı veri açık kullanıcı onayı olmadan değiştirilmez. Ara kurulum yok; toplu geliştirme ve izole kabul. Bu doküman kaydı yeni işlev teslimi değildir.
+Her EFE ERP geliştirme ve kabul işleminden önce [PANORAMA_ANA_GELISTIRME_SARTNAMESI.md](PANORAMA_ANA_GELISTIRME_SARTNAMESI.md) dosyasının tamamını oku ve uygula. Kullanıcının 25 bölümlük talimatı ana kapsam ve kabul standardıdır. Önce mevcut işlevleri ve resmi referansları karşılaştır; mevcut daha gelişmiş işlevleri koru. Şartnamede istenen 11 Markdown belgesini gerçek envanter, ilerleme ve test kanıtlarıyla tut. Yeni çalışmaların kabulü için test sonucu uydurma. Önceki kurallar ayrı bir geliştirme şartnamesi olarak uygulanmaz; yalnız ana şartnameye göre hareket edilir. R93 doğrulanmış kod tabanıdır; ana dal ve canlı veri açık kullanıcı onayı olmadan değiştirilmez. Ara kurulum yok; toplu geliştirme ve izole kabul. Bu doküman kaydı yeni işlev teslimi değildir.
