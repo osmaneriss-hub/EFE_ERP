@@ -4186,10 +4186,16 @@ test("R89 kasa mizan fark raporu hareketleri ve ekstre bağlantısını salt oku
     lines:[{account_code:bank.gl_code,debit:10,credit:0},{account_code:"120",debit:0,credit:10}]}));
   result=await report();
   assert.equal(balance(result).difference,-10);
-  await write(sr=>sr.entities.BankStatementLine.update(second.id,{movement_id:movement.id}));
+  // The existing SQLite index must reject the duplicate even if application checks are bypassed.
+  await assert.rejects(write(sr=>sr.entities.BankStatementLine.update(second.id,{movement_id:movement.id})),/UNIQUE.*bank_matched_once/);
   result=await report();
-  assert.equal(bankRow(result).invalid,2);
-  assert.equal(bankRow(result).matched,0);
+  assert.deepEqual([bankRow(result).matched,bankRow(result).pending,bankRow(result).invalid],[1,1,0]);
+  assert.equal((await read(sr=>sr.entities.BankStatementLine.get(second.id))).movement_id??null,null);
+  // An incorrect amount can still be detected by the read-only diagnostic.
+  await write(sr=>sr.entities.BankStatementLine.update(first.id,{amount:100.16}));
+  result=await report();
+  assert.deepEqual([bankRow(result).matched,bankRow(result).pending,bankRow(result).invalid],[0,1,1]);
+  assert.equal(balance(result).difference,-10);
   const other=await user("b","admin","r89-other@b.test");
   const isolated=await read(sr=>cashLedgerReconciliation(sr,date),other);
   assert.equal(isolated.rows.find(r=>r.code===bank.gl_code)?.cashBalance??0,0);

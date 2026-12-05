@@ -120,7 +120,8 @@ test("Satın alma, kısmi banka ödemesi, mutabakat, gider ve çek", async t => 
   const line = await write(sr=>addStatementLine(sr,{account_id:bank.id,date:today,direction:"out",amount:12,external_key:"ROW-1"}));
   await write(sr=>reconcileStatementLine(sr,{id:line.id,movement_id:movement.id}));
   await assert.rejects(write(sr=>reconcileStatementLine(sr,{id:line.id,movement_id:movement.id})),/zaten/);
-  await assert.rejects(write(sr=>addStatementLine(sr,{account_id:bank.id,date:today,direction:"out",amount:12,external_key:"ROW-1"})),/UNIQUE/);
+  await assert.rejects(write(sr=>addStatementLine(sr,{account_id:bank.id,date:today,direction:"out",amount:12,external_key:"ROW-1"})),/Ekstre referansı daha önce kaydedilmiş/);
+  assert.equal((await read(sr=>sr.entities.BankStatementLine.filter({account_id:bank.id,external_key:"ROW-1"}))).length,1);
   await write(sr=>createExpenseImpl(sr,{cash_account_id:bank.id,amount:10,category:"rent",description:"Test gider"}));
   const cheque = await write(sr=>createChequeImpl(sr,{party_id:customer.id,direction:"received",kind:"cheque",amount:15,due_date:today}));
   await write(sr=>chequeActionImpl(sr,{id:cheque.id,action:"bounce"}));
