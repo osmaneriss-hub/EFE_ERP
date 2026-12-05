@@ -4195,3 +4195,42 @@ test("R89 kasa mizan fark raporu hareketleri ve ekstre bağlantısını salt oku
   assert.equal(isolated.rows.find(r=>r.code===bank.gl_code)?.cashBalance??0,0);
   assert.ok(isolated.bankRows.every(r=>r.rows===0));
 });
+
+
+test("R90 gerçek virman geri dönüşü asıl kaydı korur, tek ters fiş ve net dış nakit",async t=>{
+  const {write,read,admin,bank,user}=await setup(t);
+  const {postCashTransfer,reverseCashTransfer}=await import("../src/lib/cash-transfer.server.js");
+  const {cashBudgetReport,setBudgetPeriod}=await import("../src/lib/budget.server.js");
+  const {recordManualCash,cashOverviewImpl}=await import("../src/lib/cash.server.js");
+  const {istanbulToday,addDays}=await import("../src/lib/stock.server.js");
+  const date=istanbulToday(),month=date.slice(0,7);
+  const [cash]=await read(sr=>sr.entities.CashAccount.filter({kind:"cash"}));
+  await write(sr=>recordManualCash(sr,{account_id:bank.id,direction:"in",amount:200.25,
+    movement_date:date,counter_code:"120",description:"R90 tahsilat"}));
+  const original=await write(sr=>postCashTransfer(sr,{from_id:bank.id,to_id:cash.id,movement_date:date,
+    amount:75.15,reference:"R90-ASIL",description:"Sentetik virman"}));
+  const before=await read(sr=>sr.entities.CashMovement.filter({source_id:original.source_id}));
+  const input={original_reference:"R90-ASIL",movement_date:date,reference:"R90-TERS",description:"Gerçekleşen geri dönüş"};
+  await assert.rejects(write(sr=>reverseCashTransfer(sr,{...input,movement_date:addDays(date,-1)})),/önce/);
+  const other=await user("b","admin","r90-other@b.test");
+  await assert.rejects(write(sr=>reverseCashTransfer(sr,input),other),/bulunamadı/);
+  await write(sr=>setBudgetPeriod(sr,admin,{month,locked:true,base_version:0,reason:"R90 dönem kilidi"}));
+  await assert.rejects(write(sr=>reverseCashTransfer(sr,input)),/kilitli/);
+  await write(sr=>setBudgetPeriod(sr,admin,{month,locked:false,base_version:1,reason:"R90 dönem açılışı"}));
+  const results=await Promise.allSettled([write(sr=>reverseCashTransfer(sr,input)),
+    write(sr=>reverseCashTransfer(sr,{...input,reference:"R90-TEKRAR"}))]);
+  assert.equal(results.filter(r=>r.status==="fulfilled").length,1);
+  const saved=results.find(r=>r.status==="fulfilled").value;
+  const moves=await read(sr=>sr.entities.CashMovement.filter({source_id:saved.source_id}));
+  assert.equal(moves.length,2);
+  assert.ok(moves.every(r=>r.reversal_of===original.source_id));
+  assert.deepEqual(await read(sr=>sr.entities.CashMovement.filter({source_id:original.source_id})),before);
+  const overview=await read(sr=>cashOverviewImpl(sr));
+  assert.equal(overview.accounts.find(a=>a.id===bank.id).balance,200.25);
+  assert.equal(overview.accounts.find(a=>a.id===cash.id).balance,0);
+  const report=await read(sr=>cashBudgetReport(sr,month));
+  assert.deepEqual([report.net.cash_actual_in,report.net.cash_actual_out,report.net.cash_transfer_volume],[200.25,0,150.30]);
+  await assert.rejects(write(sr=>reverseCashTransfer(sr,{...input,original_reference:saved.source_id,reference:"R90-INVALID"})),/bulunamadı/);
+  await write(sr=>sr.entities.CashMovement.update(moves[0].id,{reversal_of:"missing"}));
+  assert.equal((await read(sr=>cashBudgetReport(sr,month))).net.cash_actual_in,null);
+});

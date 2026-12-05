@@ -250,6 +250,12 @@ export const transferCashAccounts=createServerFn({method:"POST"})
     description:z.string().trim().min(3).max(240)}))
   .handler(async({data,context})=>(await import("./cash-transfer.server.js")).postCashTransfer(sr(context),data));
 
+export const reverseCashAccountsTransfer=createServerFn({method:"POST"})
+  .middleware([permissionWrite("cash:write")])
+  .validator(z.object({original_reference:z.string().trim().min(2).max(80),movement_date:date,
+    reference:z.string().trim().min(2).max(80),description:z.string().trim().min(5).max(240)}))
+  .handler(async({data,context})=>(await import("./cash-transfer.server.js")).reverseCashTransfer(sr(context),data));
+
 export const createCheque = createServerFn({ method: "POST" })
   .middleware([permissionWrite("cash:write")])
   .validator(z.object({

@@ -1,7 +1,7 @@
 import {useState,useRef} from "react";
 import {createFileRoute} from "@tanstack/react-router";
 import {useMutation,useQuery,useQueryClient} from "@tanstack/react-query";
-import {getCash,listCashMovements,transferCashAccounts} from "@/lib/server-fns";
+import {getCash,listCashMovements,transferCashAccounts,reverseCashAccountsTransfer} from "@/lib/server-fns";
 import {RecordScreen} from "@/components/erp/RecordScreen";
 import {recordScreens} from "@/components/erp/record-screens";
 import {useAuth} from "@/lib/AuthContext";
@@ -15,6 +15,7 @@ function Screen(){
   const {user}=useAuth();
   return <section className="grid min-w-0 gap-2">
     {permits(user,"cash:write")&&<CashTransfer key={user.id} user={user}/>}
+    {permits(user,"cash:write")&&<CashTransferReversal key={user.id+"-reverse"}/>}
     <RecordScreen {...recordScreens.kasa} pageReader={listCashMovements}/>
   </section>;
 }
@@ -77,5 +78,32 @@ function CashTransfer({user}){
     {source&&<p className="text-xs mt-1">Kayıtlı kaynak bakiye: {source.balance.toLocaleString("tr-TR",{minimumFractionDigits:2})} TL. Sunucuda yeniden kontrol edilir.</p>}
     {mutation.isError&&<p role="alert" className="text-destructive mt-1">{mutation.error.message}</p>}
     {mutation.data&&<p role="status" className="mt-1">Virman kaydedildi: {mutation.data.outgoing_no} / {mutation.data.incoming_no} · Fiş {mutation.data.journal_no}</p>}
+  </details>;
+}
+
+function CashTransferReversal(){
+  const cache=useQueryClient();
+  const form=useRef(null);
+  const mutation=useMutation({mutationFn:data=>reverseCashAccountsTransfer({data}),
+    onSuccess:()=>{form.current?.reset();cache.invalidateQueries({predicate:q=>q.queryKey[0]!=="auth"});}});
+  function submit(event){
+    event.preventDefault();
+    if(mutation.isPending)return;
+    const data=Object.fromEntries(new FormData(event.currentTarget));
+    if(!window.confirm("Gerçekleşmiş geri transferi yeni hareket ve ters fiş ile kaydedilsin mi?"))return;
+    mutation.mutate(data);
+  }
+  return <details className="rounded border p-2 text-sm">
+    <summary className="font-medium cursor-pointer">Virman geri dönüş kaydı</summary>
+    <p className="text-xs text-muted-foreground">Yalnız gerçekten geri dönen tutar için. Asıl virman korunur; aynı tutarda ters yönlü iki hareket ve yeni fiş oluşturulur. Bankaya talimat gönderilmez.</p>
+    <form ref={form} onSubmit={submit} className="flex flex-wrap gap-2 items-end mt-2">
+      <label className="grid gap-1 text-xs">Asıl virman referansı<Input name="original_reference" required minLength={2} maxLength={80} className="h-8 w-40"/></label>
+      <label className="grid gap-1 text-xs">Geri dönüş referansı<Input name="reference" required minLength={2} maxLength={80} className="h-8 w-40"/></label>
+      <label className="grid gap-1 text-xs">Gerçekleşme tarihi<Input name="movement_date" type="date" defaultValue={day()} max={day()} required className="h-8"/></label>
+      <label className="grid gap-1 text-xs">Gerekçe<Input name="description" required minLength={5} maxLength={240} className="h-8 w-56"/></label>
+      <Button size="sm" disabled={mutation.isPending}>{mutation.isPending?"Kaydediliyor…":"Ters kayıt oluştur"}</Button>
+    </form>
+    {mutation.error&&<p role="alert" className="text-destructive">{mutation.error.message}</p>}
+    {mutation.data&&<p role="status">Ters fiş: {mutation.data.journal_no} · {mutation.data.outgoing_no} / {mutation.data.incoming_no}</p>}
   </details>;
 }

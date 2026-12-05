@@ -3,10 +3,14 @@ import {fmt,scaled} from "./money.server.js";
 import {istanbulToday,nextNo} from "./stock.server.js";
 import {postJournal} from "./accounting.server.js";
 import {requireOpenPeriod} from "./budget.server.js";
-import {transferSource,validCashDate,positiveCashCents,tlCashAccount} from "./cash-transfer-check.js";
+import {transferSource,validCashDate,positiveCashCents,tlCashAccount,validateCashTransfer} from "./cash-transfer-check.js";
 
 // Caller uses the existing company-scoped atomic write transaction.
-export async function postCashTransfer(store,input){
+export function postCashTransfer(store,input){
+  return createTransfer(store,input,null);
+}
+
+async function createTransfer(store,input,reversalOf){
   const {from_id,to_id,movement_date}=input;
   const amount=positiveCashCents(input.amount);
   const reference=typeof input.reference==="string"?input.reference.trim():"";
@@ -43,7 +47,8 @@ export async function postCashTransfer(store,input){
     return store.entities.CashMovement.create({
       doc_no,movement_date,account_id:account.id,account_name:account.name,
       direction,amount:value,description,counter_code:counter.gl_code,
-      source:transferSource,source_id,ref_no:reference,external_reference:reference
+      source:transferSource,source_id,ref_no:reference,external_reference:reference,
+      ...(reversalOf?{reversal_of:reversalOf}:{})
     });
   };
   const outgoing=await create(from,to,"out");
@@ -55,4 +60,35 @@ export async function postCashTransfer(store,input){
     ]});
   if(!journal)throw new Error("Virman yevmiye fişi oluşturulamadı.");
   return {source_id,outgoing_no:outgoing.doc_no,incoming_no:incoming.doc_no,journal_no:journal.doc_no};
+}
+
+// Record a documented actual return of funds, not a deletion or a bank instruction.
+export async function reverseCashTransfer(store,input){
+  const originalReference=typeof input.original_reference==="string"?input.original_reference.trim():"";
+  if(originalReference.length<2||originalReference.length>80)
+    throw new Error("Asıl virman referansı geçersiz.");
+  const rows=await store.entities.CashMovement.filter({source:transferSource,external_reference:originalReference});
+  if(rows.length!==2||!rows[0].source_id)throw new Error("Asıl virman bulunamadı veya tutarsız.");
+  const sourceId=rows[0].source_id;
+  const [complete,docs,accounts,foreign,already]=await Promise.all([
+    store.entities.CashMovement.filter({source:transferSource,source_id:sourceId}),
+    store.entities.JournalEntry.filter({source:transferSource,source_id:sourceId}),
+    store.entities.CashAccount.filter(),
+    store.entities.ForeignMovement.filter(),
+    store.entities.CashMovement.filter({source:transferSource,reversal_of:sourceId})
+  ]);
+  const accountMap=new Map(accounts.map(a=>[a.id,a]));
+  const foreignIds=new Set(foreign.map(r=>r.account_id));
+  const included=new Set(accounts.filter(a=>tlCashAccount(a,foreignIds)).map(a=>a.id));
+  const original=validateCashTransfer(complete,docs,accountMap,included,istanbulToday());
+  if(original.out.reversal_of||already.length)throw new Error("Virman zaten terslenmiş veya ters kayıt niteliğinde.");
+  if(!validCashDate(input.movement_date)||input.movement_date<original.out.movement_date)
+    throw new Error("Ters kayıt tarihi asıl virman tarihinden önce olamaz.");
+  if(typeof input.description!=="string"||input.description.trim().length<5)
+    throw new Error("Ters kayıt gerekçesi gerekli.");
+  return createTransfer(store,{
+    from_id:original.incoming.account_id,to_id:original.out.account_id,
+    movement_date:input.movement_date,amount:fmt(original.amount),
+    reference:input.reference,description:input.description
+  },sourceId);
 }
