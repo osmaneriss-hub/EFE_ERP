@@ -35,3 +35,10 @@ Mevcut Detay eylemi salt okunur belge kalemlerini gösterir. Tahsilat Kaydet mev
 Kod commit: `f136dd51486797813930f3fcea57921f3c6213af`.
 
 Mevcut Yenile, Temizle, Sütunlar ve CSV eylemleri korunarak tüm sonuçlara aktarım adaylandı; yeni buton uydurulmadı. Yardım, kapat ve diğer tasarım eylemleri kaynak/rol bazında karşılaştırılıp tamamlanacak. Gerçek buton kabulü NOT_RUN.
+
+
+## Panorama ilk toplu görev — aşama 4 (6 Aralık 2026)
+
+Kod commit: `11af76cf15c5b82ae06ea3dd53149a60c1200ce0`.
+
+Gerçek sekmeler, İzle, Kapat ve sayfalama işlevleri adaylandı. Yeni belge oluşturma/silme veya finansal aksiyon yok; tam buton matrisi kabulü açık.

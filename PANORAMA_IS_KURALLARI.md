@@ -32,3 +32,10 @@ Rezervasyon, kısmi sevk, faturalama, cari ve muhasebe yazma mantığı değişt
 Kod commit: `f136dd51486797813930f3fcea57921f3c6213af`.
 
 Satış finansal yazma motorlarına müdahale edilmedi. CSV aynı şirket/rol/sütun kapsamı ve okuma snapshot'ı ile işler; alış aktarımı korunur. Sentetik güvenlik ve mali mutabakat kabulü henüz çalıştırılmadı.
+
+
+## Panorama ilk toplu görev — aşama 4 (6 Aralık 2026)
+
+Kod commit: `11af76cf15c5b82ae06ea3dd53149a60c1200ce0`.
+
+İlişki yalnız kayıt kimliği üzerinden; belge numarası eşleştirmesi yapılmaz. Sipariş/irsaliye/fatura/tahsilat/muhasebe motorları değiştirilmedi. Tarihçe okuması, mali işlem doğrulaması yerine geçmez.

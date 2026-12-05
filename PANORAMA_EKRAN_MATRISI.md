@@ -171,3 +171,19 @@ Kod commit: `f136dd51486797813930f3fcea57921f3c6213af`.
 | FIN-008 Tahsilat | Cari, hesap, para birimi, tarih, durum; dağıtılmamış | Sunucu arama/filtre/sıralama, CSV; yöntem etiketli arama | Hesap ve para birimi alanlarının gerçek kaynak/iş kuralı eşlemesi, çoklu filtre ve görsel karşılaştırma | AÇIK / NOT_RUN |
 
 Kullanıcı ek kabul emri: Her tamamlanan ekran ayrı ayrı kullanıcıya sunulur; gerçek Panorama referansı ve çalışan EFE ERP ekran görüntüsü yan yana, yerleşim ve doluluk, alan/kolon/sekme/buton/iş kuralı/rol/API/veri bağlantısı farkları, gerçek sentetik kabul testleri ile. Eksik veya doğrulanamayan işlev kapanmadan, hedef ekran eşdeğerliği ve çalışan ekran görüntüsü kanıtlanmadan PASS/TAM yok. Özgün EFE ERP varlıkları ve daha gelişmiş işlevler korunur. Prototip veya tasarım dosyası çalışan ekran kanıtı değildir.
+
+
+## Panorama ilk toplu görev — aşama 4 (6 Aralık 2026)
+
+Kod commit: `11af76cf15c5b82ae06ea3dd53149a60c1200ce0`.
+
+| Ekran | Tasarım gereksinimi | Kaynak aday değişikliği | Açık fark |
+|---|---|---|---|
+| URN-002 / URN-009/010/011 | 18 sekme; alış/satış geçmişi, seri/lot | Ürün ID ile belge kalemleri ve stok hareketleri ilişkili listesi | Tam sekme düzeni, ürün bazlı miktar/tutar toplamları, seri/lot geçmişinin eksiksizliği, 18 sekmenin tamamı |
+| CRM-002 / CRM-010–014 | 24 sekme; sipariş, irsaliye, fatura, iade, tahsilat | Cari ID ile ilgili satış belgeleri ve alış kayıtları, yetkiye göre | Risk, limit, ekstre, yaşlandırma, açık faturalar ve kalan sekmeler; görsel |
+| SAT-004 | 5 sekme; ilişkili belgeler | Sipariş ID ile tüm irsaliye ve faturalar; sayfalı İzle | Lojistik, onay, mali toplamlar, düzenleme, tam kart görünümü |
+| SAT-006 | 5 sekme; ilişkili belgeler | İrsaliye ID ile bağlı sipariş ve faturalar | Diğer sekmeler ve gerçek ekran kabulü |
+| SAT-008 | 5 sekme; ilişkili belgeler | Fatura ID ile sipariş, irsaliye, tahsilat, iade, muhasebe | Dövizli tahsilat ilişkileri, diğer sekmeler ve tam kart |
+| FIN-009 | Cari ve muhasebe ilişkisi | Tahsilat allocation.invoice_id; kasa ve muhasebe source/source_id | Tam işlem kartı, ödeme hesabı seçimi ve görsel kabul |
+
+Tüm ekranlar AÇIK; çalışan görsel ve Panorama karşılaştırması yapılmadı.

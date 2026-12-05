@@ -114,3 +114,10 @@ Product.short_name ve Party.short_name: opsiyonel 80 karakter, Zod ve JSON model
 Kod commit: `f136dd51486797813930f3fcea57921f3c6213af`.
 
 Satış listelerinde sadece izinli sütunlar aranabilir, filtrelenebilir ve sıralanabilir. Rolü kısıtlı siparişlerde sahiplik filtresi, depo irsaliyesinde dar sütun maskesi kullanılır. FIN-008 yöntem etiketleri sorguya eklendi. Çoklu filtre, temsilci, hesap ve para birimi eşleşmeleri açık.
+
+
+## Panorama ilk toplu görev — aşama 4 (6 Aralık 2026)
+
+Kod commit: `11af76cf15c5b82ae06ea3dd53149a60c1200ce0`.
+
+Bağlantı alanları: party_id, lines[].product_id, order_id, delivery_note_id, delivery_note_ids[], allocations[].invoice_id, source/source_id. Sorgu şirket kapsamı, hedef izinleri, sipariş sahipliği, depo maskesi; maliyet ve billing_party ilgili panelde taşınmaz. Yeni kalıcı alan yok.

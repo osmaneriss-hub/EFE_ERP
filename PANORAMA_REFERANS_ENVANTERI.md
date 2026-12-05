@@ -77,3 +77,10 @@ Referans: şartname §7–9, §14 ve tasarım c1c0af3; URN-002, CRM-002, SAT-003
 Kod commit: `f136dd51486797813930f3fcea57921f3c6213af`.
 
 Mevcut tasarım c1c0af3 dalından SAT-003, SAT-005, SAT-007, FIN-008 YERLESIM.json alan, kolon, eylem ve kural kayıtları yeniden incelendi. Yeni resmi kaynak/görsel doğrulaması yapılmadı. SAT-003 kolon dizisi başka işlemlere ait görünen alanlar da içeriyor; gerçek referansla doğrulanmadan zorunlu veri modeli eksikliği sayılmaz.
+
+
+## Panorama ilk toplu görev — aşama 4 (6 Aralık 2026)
+
+Kod commit: `11af76cf15c5b82ae06ea3dd53149a60c1200ce0`.
+
+URN-002, CRM-002, SAT-004/006/008 ve FIN-009 tasarım JSON sekme, ilişki ve iş kuralları yeniden incelendi (c1c0af3). Yeni resmi görsel kaynak doğrulaması yok.

@@ -70,3 +70,10 @@ Kod commit: `f136dd51486797813930f3fcea57921f3c6213af`.
 Kullanıcı ek kabul emri: Her tamamlanan ekran ayrı ayrı kullanıcıya sunulur; gerçek Panorama referansı ve çalışan EFE ERP ekran görüntüsü yan yana, yerleşim ve doluluk, alan/kolon/sekme/buton/iş kuralı/rol/API/veri bağlantısı farkları, gerçek sentetik kabul testleri ile. Eksik veya doğrulanamayan işlev kapanmadan, hedef ekran eşdeğerliği ve çalışan ekran görüntüsü kanıtlanmadan PASS/TAM yok. Özgün EFE ERP varlıkları ve daha gelişmiş işlevler korunur. Prototip veya tasarım dosyası çalışan ekran kanıtı değildir.
 
 Bu aşamada mevcut RecordScreen sunucu arama, filtre, sayfalama ve tam CSV'ye bağlandı; görsel düzen karşılaştırması ve ekran görüntüleri NOT_RUN.
+
+
+## Panorama ilk toplu görev — aşama 4 (6 Aralık 2026)
+
+Kod commit: `11af76cf15c5b82ae06ea3dd53149a60c1200ce0`.
+
+Mevcut ortak kayıt ekranında seçili kayıt bağlamlı kompakt ilişkili sekmeler, gerçek sayfalama ve salt okunur belge detayları. Tam masaüstü kart düzeni ve üç çözünürlükte Chrome karşılaştırması açık.

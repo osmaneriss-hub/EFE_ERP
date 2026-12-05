@@ -47,3 +47,38 @@ Yeni short_name sentetik kalıcılık/temizleme/şirket izolasyonu regresyon tes
 Kod commit: `f136dd51486797813930f3fcea57921f3c6213af`.
 
 Yeni sentetik regresyon: 55 sahip siparişi, ayrı şirket, yetkisiz rol, depo maskesi, sıralama/sayfalama, CSV kapsamı. Test yazıldı, yürütülmedi. Yerel/lint/build/HTTP/Chrome/mali mutabakat NOT_RUN. R93 188/188 geçmiş kanıttır, bu adayın sonucu değildir. Yerel mevcut Node v22.16.0, kabul betiğinin istediği 22.22+ altında; tam repo ve kilitli bağımlılıklar yürütme ortamında mevcut değil.
+
+
+## Panorama ilk toplu görev — aşama 4 (6 Aralık 2026)
+
+Kod commit: `11af76cf15c5b82ae06ea3dd53149a60c1200ce0`.
+
+Yerel hedefli çalışma: Node v22.16.0, node:sqlite, :memory: sentetik records tablosu; uygulama DB'si ve migration zinciri açılmadı. Kaynaklar Git blob SHA birebir eşleşti:
+- related-records.server.js 289bf2237d1191fa67891792a800609278c84276
+- related-records.js e2dbb227dd3f534d02e8bdba4512355da8f2ce86
+- sales-grid.js a926a849caf58f18abc386541958443a6aa3d4dc
+- permissions.js 0df403696afd75ad2a93a48c80e2e521d6c6ac93
+
+Komut: node --disable-warning=ExperimentalWarning --test check.mjs (izole kopyada; depo tekrar çalıştırma betiği scripts/panorama-related-smoke.mjs aynı senaryoları kaynak import yolu ile içerir).
+
+TAP sonucu: 
+```
+ok 1 - partial shipment and page boundaries
+ok 2 - invoice links both directions
+ok 3 - collection and exact accounting source
+ok 4 - product line membership
+ok 5 - owner mask and permission
+ok 6 - company isolation
+ok 7 - warehouse mask and invoice sensitive fields
+ok 8 - invalid page and unrelated entity rejected
+1..8
+# tests 8
+# suites 0
+# pass 8
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 93.446851
+```
+Bu sonuç yalnız ilişkili kayıt okuma/SQL/sayfalama ve rol filtrelerine aittir. Gerçek kısmi sevk ve mali kayıt oluşturma işlemi çalıştırılmadı; sentetik kayıt ilişkileri kullanıldı. Depoya eklenen commercial.test.js entegrasyon testi NOT_RUN. Tam npm regresyon/lint/build/HTTP/Chrome/gerçek mali mutabakat NOT_RUN.

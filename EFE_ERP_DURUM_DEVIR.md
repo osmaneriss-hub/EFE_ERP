@@ -23,3 +23,10 @@ Kod commit: `f136dd51486797813930f3fcea57921f3c6213af`.
 Temel cf762a5aee883ac9fab3f1be79be9a4650d41f46; kod f136dd51486797813930f3fcea57921f3c6213af; dal development/panorama-ilk-toplu. 7 kod/test dosyası değişti. Dört satış/finans listesinde sunucu sorgusu ve tüm eşleşen kayıt CSV aktarımı adaylandı. İki önceki kesinti sırasında dal değişmemişti; son kod commit başarıyla işlendi. 11 zorunlu MD güncellendi. Main/canlı veri korunur, ara kurulum yok. Kullanıcı ek kabul emri: Her tamamlanan ekran ayrı ayrı kullanıcıya sunulur; gerçek Panorama referansı ve çalışan EFE ERP ekran görüntüsü yan yana, yerleşim ve doluluk, alan/kolon/sekme/buton/iş kuralı/rol/API/veri bağlantısı farkları, gerçek sentetik kabul testleri ile. Eksik veya doğrulanamayan işlev kapanmadan, hedef ekran eşdeğerliği ve çalışan ekran görüntüsü kanıtlanmadan PASS/TAM yok. Özgün EFE ERP varlıkları ve daha gelişmiş işlevler korunur. Prototip veya tasarım dosyası çalışan ekran kanıtı değildir.
 
 Sonraki: gerçek referans PNG/SVG ve çalışan görseller, alan/buton farkları, belge ilişkileri, ürün ve müşteri sekmeleri; çalışma zamanı kabulü açık. Son kabul R93.
+
+
+## Panorama ilk toplu görev — aşama 4 (6 Aralık 2026)
+
+Kod commit: `11af76cf15c5b82ae06ea3dd53149a60c1200ce0`.
+
+Temel 2db8f6d6606aa03dacb6e5788012ecb79dfa89e3; kod 11af76cf15c5b82ae06ea3dd53149a60c1200ce0. Altı kod/test dosyası, 11 zorunlu MD ve hedefli tekrar çalıştırma betiği. URN/CRM belge sekmeleri ve SAT/FIN belge ilişkileri adaylandı. Hedefli SQLite okuma testi 8/8 PASS (kaynak SHA doğrulanmış), tam kabul NOT_RUN; kullanıcı emri uyarınca hiçbir ekran TAM/PASS değil. Main ve canlı DB korunur; ara kurulum yok. Son kabul R93. Kalan: bütün ekran alanları, gerçek Panorama/EFE görseli, ürün/müşteri tüm sekmeleri, çoklu filtre, finansal işlem zinciri gerçek kabulü. 

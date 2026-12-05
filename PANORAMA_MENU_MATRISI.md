@@ -376,3 +376,10 @@ Mevcut /urunler, /cariler, /siparisler, /irsaliye, /faturalar, /tahsilatlar yoll
 Kod commit: `f136dd51486797813930f3fcea57921f3c6213af`.
 
 Mevcut dört rota korunur; yeni menü eklenmedi. Ortak liste mekanizması yeni listSalesGrid API'sine bağlandı.
+
+
+## Panorama ilk toplu görev — aşama 4 (6 Aralık 2026)
+
+Kod commit: `11af76cf15c5b82ae06ea3dd53149a60c1200ce0`.
+
+Mevcut altı rota ve ortak RecordScreen korunur. İlişkiler aynı kartta salt okunur İzle panelinde açılır; yeni bağımsız rotalar yok.

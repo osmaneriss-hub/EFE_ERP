@@ -139,3 +139,10 @@ SQLite records JSON veri alanı kullanılır. Product/Party şema tanımı ve Zo
 Kod commit: `f136dd51486797813930f3fcea57921f3c6213af`.
 
 Yeni SQL migration yok. Mevcut SQLite 043 kayıt JSON'u ve read snapshot kullanılır. Üretim verisi değiştirilmedi.
+
+
+## Panorama ilk toplu görev — aşama 4 (6 Aralık 2026)
+
+Kod commit: `11af76cf15c5b82ae06ea3dd53149a60c1200ce0`.
+
+SQLite 043 korunur; yeni migration yok. records JSON alanları üzerinden parametreli, salt okunur sorgular.
