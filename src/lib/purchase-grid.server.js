@@ -1,5 +1,7 @@
 import { purchaseGridFields } from "./purchase-grid.js";
-import { STATUS_LABEL } from "./format.js";
+import { STATUS_LABEL, METHOD_LABEL } from "./format.js";
+import { salesGridScope } from "./sales-grid.js";
+import { permits } from "./permissions.js";
 
 function normalize(value) {
   if (typeof value !== "string") return String(value ?? "");
@@ -23,7 +25,8 @@ function recordQuery(db,company,criteria,fields,restriction,bindings=[]) {
   db.function("efe_grid_text", { deterministic: true }, normalize);
   db.function("efe_grid_status", { deterministic: true }, value => Object.hasOwn(STATUS_LABEL, value) ? STATUS_LABEL[value] : String(value ?? ""));
   const json = key => `json_extract(data, '$.${key}')`;
-  const texts = key => key === "status" ? [json(key), `efe_grid_status(${json(key)})`] : [json(key)];
+  db.function("efe_grid_method", { deterministic:true }, value=>Object.hasOwn(METHOD_LABEL,value)?METHOD_LABEL[value]:String(value??""));
+  const texts = key => key === "status" ? [json(key), `efe_grid_status(${json(key)})`] : key==="method" ? [json(key),`efe_grid_method(${json(key)})`] : [json(key)];
   const includes = column => `instr(efe_grid_text(${column}), ?) > 0`;
   const where = ["company_id = ?", "entity = ?", restriction];
   const params = [company, entity,...bindings];
@@ -53,7 +56,10 @@ function recordQuery(db,company,criteria,fields,restriction,bindings=[]) {
 }
 
 export function purchaseExportBatches(db, company, criteria) {
-  const { select, params, fields } = purchaseQuery(db, company, criteria);
+  return exportBatches(db,purchaseQuery(db,company,criteria));
+}
+
+function exportBatches(db,{select,params,fields}) {
   const statement=db.prepare(`${select} LIMIT ? OFFSET ?`);
   let offset=0;
   return count=>{
@@ -103,4 +109,21 @@ export function readMarketplaceGrid(db,company,criteria) {
   const fields={channel:"text",external_ref:"text",order_no:"text",status:"text"};
   const query=recordQuery(db,company,{...criteria,entity:"MarketplaceOrder"},fields,"1=1");
   return recordPage(db,query,criteria.offset,criteria.limit);
+}
+
+function salesQuery(db,user,criteria) {
+  const scope=salesGridScope(user,criteria.entity);
+  return {scope,query:recordQuery(db,user.company_id,criteria,scope.fields,scope.own?"json_extract(data,'$.created_by_user_id')=?":"1=1",scope.own?[user.id]:[])};
+}
+export function salesExportBatches(db,user,criteria) {
+  return exportBatches(db,salesQuery(db,user,criteria).query);
+}
+export function readSalesGrid(db,user,criteria) {
+  const {scope,query}=salesQuery(db,user,criteria);
+  const page=recordPage(db,query,criteria.offset,criteria.limit);
+  if(scope.masked)page.rows=page.rows.map(row=>Object.fromEntries(["id",...Object.keys(scope.fields)].filter(k=>Object.hasOwn(row,k)).map(k=>[k,row[k]])));
+  else if(criteria.entity==="SalesInvoice"&&!permits(user,"edoc:read","ledger:read","cash:write")){
+    page.rows=page.rows.map(({billing_party:_private,...row})=>row);
+  }
+  return page;
 }

@@ -8,8 +8,9 @@ import StatusBadge from "@/components/StatusBadge";
 import EntityFormDialog from "@/components/EntityFormDialog";
 import { formatTRY, METHOD_LABEL } from "@/lib/format";
 import DocumentDetails from "@/components/erp/DocumentDetails";
-import { listPurchaseGrid, listRecords } from "@/lib/catalog-fns";
+import { listPurchaseGrid, listSalesGrid, listRecords } from "@/lib/catalog-fns";
 import { purchaseGridFields } from "@/lib/purchase-grid";
+import { salesGridFields, salesGridScope } from "@/lib/sales-grid";
 import { permits } from "@/lib/permissions";
 import { useAuth } from "@/lib/AuthContext";
 import {filterGrid,gridCsv,gridViewKey,normalizeGridView,parseGridViews} from "@/lib/grid-tools";
@@ -34,7 +35,7 @@ function Cell({ column, row }) {
   return typeof value === "boolean" ? (value ? "Evet" : "Hayır") : String(value);
 }
 
-export function RecordScreen({ title, entity, columns, create, actions = [], custom: Custom, read, pageReader, readonly = false, writePermission, detailComponent: DetailComponent }) {
+export function RecordScreen({ title, entity, columns: allColumns, create, actions = [], custom: Custom, read, pageReader, readonly = false, writePermission, detailComponent: DetailComponent }) {
   const [page, setPage] = useState(0);
   const [search, setSearch] = useState("");
   const [sort,setSort]=useState({key:"",descending:false});
@@ -48,6 +49,12 @@ export function RecordScreen({ title, entity, columns, create, actions = [], cus
   const [busy, setBusy] = useState(false);
   const [exporting, setExporting] = useState(false);
   const { user } = useAuth();
+  const salesGrid=!read&&Object.hasOwn(salesGridFields,entity);
+  let columns=allColumns;
+  if(salesGrid){
+    try{const {fields}=salesGridScope(user,entity);columns=allColumns.filter(c=>Object.hasOwn(fields,c.key));}
+    catch{columns=[];}
+  }
   const viewKey=gridViewKey(user,`${entity??""}:${title}`);
   const [viewState,setViewState]=useState({key:null,items:[]});
   const [viewName,setViewName]=useState("");
@@ -82,7 +89,8 @@ export function RecordScreen({ title, entity, columns, create, actions = [], cus
   const canWrite = permits(user, writePermission ?? create?.permission ?? "system:admin");
   const updateActions = actions.filter(action => permits(user, action.permission ?? writePermission ?? "system:admin"));
   const purchaseGrid = !read && Object.hasOwn(purchaseGridFields, entity);
-  const serverGrid = Boolean(pageReader || purchaseGrid);
+  const serverGrid = Boolean(pageReader || purchaseGrid || salesGrid);
+  const fullExport=purchaseGrid||salesGrid;
   const [delayedText, setDelayedText] = useState({ search: "", filterValue: "" });
   useEffect(() => {
     if (!serverGrid) return;
@@ -93,7 +101,7 @@ export function RecordScreen({ title, entity, columns, create, actions = [], cus
   const criteria = { entity, ...delayedText, filterKey, sortKey: sort.key, descending: sort.descending };
   const grid = useQuery({
     queryKey: ["purchase-grid", user?.company_id, user?.id, user?.role, criteria, page, size],
-    queryFn: () => (pageReader??listPurchaseGrid)({ data: { ...criteria, offset: page * size, limit: size } }),
+    queryFn: () => (pageReader??(salesGrid?listSalesGrid:listPurchaseGrid))({ data: { ...criteria, offset: page * size, limit: size } }),
     enabled: serverGrid && Boolean(user) && !waitingForText,
   });
   const rows = useRecords(read || serverGrid ? null : entity, page * size, size);
@@ -111,7 +119,7 @@ export function RecordScreen({ title, entity, columns, create, actions = [], cus
   const reset=()=>{setPage(0);setSearch("");setFilterKey("");setFilterValue("");setSort({key:"",descending:false});setHidden([]);};
   useEffect(()=>{setSelected(null);},[page,title,search,filterKey,filterValue,sort.key,sort.descending]);
   function exportRows() {
-    if (purchaseGrid) {
+    if (fullExport) {
       const form=document.createElement("form");
       form.method="POST";
       form.action="/api/purchase-export";
@@ -167,7 +175,7 @@ export function RecordScreen({ title, entity, columns, create, actions = [], cus
       {!readonly && (create || Custom) && canWrite && <Button size="sm" onClick={() => setEditor({})}>{create?.label ?? "Yeni kayıt"}</Button>}
       {(entity==="Product"||entity==="Party")&&permits(user,"system:admin")&&<Button asChild variant="outline" size="sm"><Link to="/tanimlar">Ana veri tanımları</Link></Button>}
       <Button size="sm" variant="outline" onClick={reload}>Yenile</Button>
-      <Button size="sm" variant="outline" onClick={exportRows} disabled={exporting||!visible.length}>{purchaseGrid?"Sonuçları CSV aktar":serverGrid?"Sayfayı CSV aktar":"CSV / Excel"}</Button>
+      <Button size="sm" variant="outline" onClick={exportRows} disabled={exporting||loading||!visible.length}>{fullExport?"Sonuçları CSV aktar":serverGrid?"Sayfayı CSV aktar":"CSV / Excel"}</Button>
       <Button size="sm" variant="outline" onClick={()=>window.print()}>{serverGrid?"Sayfayı yazdır":"Yazdır"}</Button>
       </div>
     </header>
@@ -178,7 +186,7 @@ export function RecordScreen({ title, entity, columns, create, actions = [], cus
         onChange={e=>{setFilterValue(e.target.value);setPage(0);}} className="h-8 max-w-48"/> : <select aria-label="Filtre değeri" className="h-8 max-w-48 rounded border bg-card px-2" value={filterValue} disabled={!filterKey} onChange={e=>setFilterValue(e.target.value)}><option value="">Tümü</option>{filterOptions.map(x=><option key={x}>{x}</option>)}</select>}
       <details className="relative"><summary className="cursor-pointer rounded border bg-card px-2 py-1.5">Sütunlar ({visibleColumns.length})</summary><div className="absolute z-30 grid max-h-80 min-w-48 gap-1 overflow-auto rounded border bg-card p-2 shadow-lg">{columns.map(c=><label key={c.key} className="flex gap-2"><input type="checkbox" checked={!hidden.includes(c.key)} disabled={visibleColumns.length===1&&!hidden.includes(c.key)} onChange={e=>setHidden(h=>e.target.checked?h.filter(k=>k!==c.key):[...h,c.key])}/>{c.label}</label>)}</div></details>
       <Button size="sm" variant="ghost" onClick={reset}>Temizle</Button>
-      <span className="ml-auto text-muted-foreground">{purchaseGrid?"CSV tüm eşleşmeleri içerir":serverGrid?"CSV mevcut sayfayı içerir":read?"Tüm yüklenen sonuç":"Arama, filtre ve sıralama mevcut sayfada"}</span>
+      <span className="ml-auto text-muted-foreground">{fullExport?"CSV tüm eşleşmeleri içerir":serverGrid?"CSV mevcut sayfayı içerir":read?"Tüm yüklenen sonuç":"Arama, filtre ve sıralama mevcut sayfada"}</span>
     </div>
     {viewKey&&<div className="flex flex-wrap items-center gap-1 rounded border bg-card px-2 py-1 text-xs">
       <span className="font-medium">Kayıtlı görünümler</span>

@@ -4307,3 +4307,30 @@ test('Panorama ana kart kısa ad: kayıt, temizleme ve şirket kapsamı', async 
   await write(sr=>saveCatalogMaster(sr,'Party',{short_name:''},party.id));
   assert.equal((await read(sr=>sr.entities.Party.get(party.id))).short_name,'');
 });
+
+
+test("Panorama satış listesi: tüm sayfalar, rol maskesi, şirket ve CSV kapsamı",async t=>{
+  const {admin,party,user,write,read}=await setup(t);
+  const sales=await user("a","sales","grid-sales@a.test");
+  const other=await user("b","admin","grid-other@b.test");
+  const warehouse=await user("a","warehouse","grid-warehouse@a.test");
+  const {readSalesGrid,salesExportBatches}=await import("../src/lib/purchase-grid.server.js");
+  const {salesCsvStream}=await import("../src/lib/purchase-csv.server.js");
+  const make=(sr,doc_no,owner,amount)=>sr.entities.SalesOrder.create({doc_no,party_id:party.id,party_name:"İşletme",status:"approved",order_date:"2026-12-02",total_gross:amount,created_by_user_id:owner,lines:[{unit_cost:99}]});
+  await write(async sr=>{for(let i=0;i<55;i++)await make(sr,"GRID-"+i,sales.id,i);await make(sr,"GRID-ADMIN",admin.id,100);await sr.entities.DeliveryNote.create({doc_no:"GRID-IRS",status:"delivered",order_no:"GIZLI",lines:[{unit_cost:99}]});});
+  await write(sr=>make(sr,"GRID-OTHER",other.id,999),other);
+  const criteria={entity:"SalesOrder",search:"GRID",filterKey:"",filterValue:"",sortKey:"total_gross",descending:true,limit:25,offset:0};
+  const query=(actor,extra={})=>read((_,db)=>readSalesGrid(db,actor,{...criteria,...extra}),actor);
+  const p=await query(sales);assert.equal(p.total,55);assert.equal(p.rows.length,25);assert.equal(p.rows[0].total_gross,54);assert(!("lines" in p.rows[0]));
+  assert.equal((await query(sales,{offset:50})).rows.length,5);
+  assert.equal((await query(admin)).total,56);assert.equal((await query(other)).total,1);
+  await assert.rejects(query(sales,{sortKey:"invoice_no"}),/sütun/);
+  await assert.rejects(query(warehouse),/yetkiniz/);
+  const dispatch=await query(warehouse,{entity:"DeliveryNote",sortKey:"doc_no"});assert.equal(dispatch.total,1);assert(!("lines" in dispatch.rows[0]));assert(!("order_no" in dispatch.rows[0]));
+  await read(async(_,db)=>{
+    const next=salesExportBatches(db,sales,criteria);const rows=[...next(25),...next(25),...next(25)];assert.equal(rows.length,55);assert(!rows.some(r=>r.doc_no==="GRID-ADMIN"||r.doc_no==="GRID-OTHER"));
+    assert.throws(()=>salesCsvStream(db,sales,criteria,[{key:"invoice_no",label:"Fatura"}],()=>{}),/sütun/);
+    let closed=0;let output="";for await(const chunk of salesCsvStream(db,sales,criteria,[{key:"doc_no",label:"Belge"}],()=>closed++))output+=Buffer.from(chunk).toString("utf8");
+    assert.equal(output.split("\r\n").length,56);assert.equal(closed,1);assert(!output.includes("GRID-ADMIN"));
+  },sales);
+});

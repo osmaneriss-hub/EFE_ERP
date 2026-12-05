@@ -1,5 +1,6 @@
 import { purchaseGridFields } from "./purchase-grid.js";
-import { readPurchaseGrid } from "./purchase-grid.server.js";
+import { readPurchaseGrid, readSalesGrid } from "./purchase-grid.server.js";
+import { salesGridFields } from "./sales-grid.js";
 import { createServerFn } from "@tanstack/react-start";
 import { z } from "zod";
 import { adminWrite, permissionRead, requireUser } from "./auth-middleware.js";
@@ -156,3 +157,14 @@ export const listDefinitionOptions=createServerFn({method:"GET"}).middleware([pe
   .validator(z.object({kind:z.enum(["category","subcategory","product_group","brand","responsible","representative","region","party_group"]),
     parent:z.uuid().optional(),selected:z.uuid().optional(),offset:z.number().int().nonnegative(),search:z.string().max(150)}))
   .handler(async({data,context:{db,user}})=>(await import("./master-data.server.js")).definitionOptions(db,user.company_id,data));
+
+export const listSalesGrid=createServerFn({method:"GET"})
+  .middleware([requireUser])
+  .validator(z.object({
+    entity:z.enum(Object.keys(salesGridFields)),search:z.string().max(200).default(""),
+    filterKey:z.string().max(40).default(""),filterValue:z.string().max(200).default(""),
+    sortKey:z.string().max(40).default(""),descending:z.boolean().default(false),
+    limit:z.number().int().min(1).max(500).default(50),
+    offset:z.number().int().nonnegative().max(Number.MAX_SAFE_INTEGER).default(0),
+  }))
+  .handler(({data,context})=>readSalesGrid(context.db,context.user,data));

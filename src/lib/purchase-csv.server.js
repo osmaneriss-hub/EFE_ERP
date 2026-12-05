@@ -1,6 +1,7 @@
+import { salesGridScope } from "./sales-grid.js";
 import { csvCell } from "./grid-tools.js";
 import { purchaseGridFields } from "./purchase-grid.js";
-import { purchaseExportBatches } from "./purchase-grid.server.js";
+import { purchaseExportBatches, salesExportBatches } from "./purchase-grid.server.js";
 
 const activeExports=new Set();
 
@@ -17,7 +18,16 @@ export function validatePurchaseColumns(entity, columns) {
 }
 
 export function purchaseCsvStream(db, company, criteria, columns, cleanup) {
-  const next = purchaseExportBatches(db,company,criteria);
+  return csvStream(purchaseExportBatches(db,company,criteria),columns,cleanup);
+}
+
+export function salesCsvStream(db,user,criteria,columns,cleanup) {
+  const fields=salesGridScope(user,criteria.entity).fields;
+  if(!columns.length||new Set(columns.map(c=>c.key)).size!==columns.length||columns.some(c=>!Object.hasOwn(fields,c.key)))throw new Error("CSV sütunları geçersiz.");
+  return csvStream(salesExportBatches(db,user,criteria),columns,cleanup);
+}
+
+function csvStream(next,columns,cleanup) {
   const encoder = new TextEncoder();
   let header = "\uFEFF" + columns.map(column=>csvCell(column.label)).join(";");
   let closed = false;
