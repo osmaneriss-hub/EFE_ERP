@@ -4230,7 +4230,7 @@ test("R90 gerçek virman geri dönüşü asıl kaydı korur, tek ters fiş ve ne
   assert.equal(overview.accounts.find(a=>a.id===cash.id).balance,0);
   const report=await read(sr=>cashBudgetReport(sr,month));
   assert.deepEqual([report.net.cash_actual_in,report.net.cash_actual_out,report.net.cash_transfer_volume],[200.25,0,150.30]);
-  await assert.rejects(write(sr=>reverseCashTransfer(sr,{...input,original_reference:saved.source_id,reference:"R90-INVALID"})),/bulunamadı/);
+  await assert.rejects(write(sr=>reverseCashTransfer(sr,{...input,original_reference:moves[0].external_reference,reference:"R90-INVALID"})),/terslenmiş|ters kayıt/);
   await write(sr=>sr.entities.CashMovement.update(moves[0].id,{reversal_of:"missing"}));
   assert.equal((await read(sr=>cashBudgetReport(sr,month))).net.cash_actual_in,null);
 });

@@ -43,7 +43,7 @@ const bridgeColumns=[
   ['cash_target_out','Onaylı nakit çıkış hedefi TL'],
   ['cash_actual_in','Aylık kayıtlı nakit giriş TL'],
   ['cash_actual_out','Aylık kayıtlı nakit çıkış TL'],
-  ['cash_transfer_volume','Doğrulanmış iç virman TL']
+  ['cash_transfer_volume','Brüt iç virman ve geri dönüş TL']
 ].map(([key,label])=>({key,label}));
 
 function CashBudgetBridge({plan,user}){

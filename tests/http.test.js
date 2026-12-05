@@ -680,4 +680,33 @@ test("Üretim derlemesi: HTTP oturum, yetki, tekrar, izolasyon ve kaynak denetim
   const denied=await rpc("dealerDocuments",{cookie:peerCookie,method:"GET",data:{id:dealerSale.id}});
   assert.match(await denied.text(),/Sipariş bulunamadı/);
   t.diagnostic("Bayiye özel fiyat, kredi aşımı, bağımsız onay, rezervasyonun ikinci siparişi engellemesi, sevk ve 96 TL cari fatura HTTP üzerinden doğrulandı.");
+
+  // Separate company so finance fixtures do not alter any earlier acceptance totals.
+  const r92Id=await addUser({email:"r92-finance@fixture.test",password,companyId:"r92",companyName:"Finans kabul",fullName:"Yetkili",role:"finance"},path);
+  const r92Cookie=await login("r92-finance@fixture.test");
+  const r92Accounts=await inSnapshot(db=>companyStore(db,{id:r92Id,company_id:"r92"}).entities.CashAccount.filter(),path);
+  const r92Bank=r92Accounts.find(a=>a.kind==="bank"),r92Cash=r92Accounts.find(a=>a.kind==="cash"),r92Day=istanbulToday();
+  await result("postCash",r92Cookie,{account_id:r92Bank.id,direction:"in",amount:100.25,
+    movement_date:r92Day,counter_code:"120",description:"R92 sentetik tahsilat"});
+  const r92Transfer=await result("transferCashAccounts",r92Cookie,{from_id:r92Bank.id,to_id:r92Cash.id,
+    movement_date:r92Day,amount:40.15,reference:"R92-VIRMAN",description:"R92 sentetik virman"});
+  assert.ok(r92Transfer.source_id);
+  const r92Reverse=await result("reverseCashAccountsTransfer",r92Cookie,{original_reference:"R92-VIRMAN",
+    movement_date:r92Day,reference:"R92-GERI",description:"R92 gerçekleşen geri dönüş"});
+  assert.notEqual(r92Reverse.source_id,r92Transfer.source_id);
+  const r92Moves=await inSnapshot(db=>companyStore(db,{id:r92Id,company_id:"r92"}).entities.CashMovement.filter({account_id:r92Bank.id}),path);
+  assert.equal(r92Moves.length,3);
+  for(const m of r92Moves){
+    const l=await result("addBankLine",r92Cookie,{account_id:r92Bank.id,date:r92Day,direction:m.direction,
+      amount:m.amount,external_key:"EXT-"+m.doc_no,currency:"TRY"});
+    await result("matchBankLine",r92Cookie,{id:l.id,movement_id:m.id});
+  }
+  const r92Report=await result("getBankPeriodReconciliation",r92Cookie,{account_id:r92Bank.id,from:r92Day,to:r92Day,
+    reference:"R92-EKSTRE",opening:0,closing:100.25,expected_count:3});
+  assert.equal(r92Report.numericallyEqual,true);
+  assert.equal(r92Report.matched,3);
+  const r92Budget=await result("getCashBudget",r92Cookie,r92Day.slice(0,7),"GET");
+  assert.deepEqual([r92Budget.net.cash_actual_in,r92Budget.net.cash_actual_out,r92Budget.net.cash_transfer_volume],[100.25,0,80.30]);
+  t.diagnostic("R92 ayrı şirket: tahsilat, virman, geri dönüş, üç banka eşleşmesi ve nakit bütçesi zinciri.");
+
 });

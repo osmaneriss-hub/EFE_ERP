@@ -316,7 +316,7 @@ function AnnualBudget({ year, user }) {
     {key:"cash_actual_in",label:"Kayıtlı nakit giriş",decimal:true},
     {key:"cash_actual_out",label:"Kayıtlı nakit çıkış",decimal:true},
     {key:"cash_actual_net",label:"Net nakit akışı",decimal:true},
-    {key:"cash_transfer_volume",label:"Doğrulanmış iç virman TL",decimal:true},
+    {key:"cash_transfer_volume",label:"Brüt iç virman ve geri dönüş TL",decimal:true},
     {key:"cash_variance_in",label:"Giriş sapması",decimal:true},
     {key:"cash_variance_out",label:"Çıkış sapması",decimal:true},
     {key:"cash_variance_net",label:"Net nakit sapması",decimal:true},
@@ -441,7 +441,7 @@ function CashBudget({month,user,refresh}){
 
   function download(){
     const url=URL.createObjectURL(new Blob([
-      "\uFEFF"+gridCsv(columns,[...report.rows,{name:"Doğrulanmış iç virman hacmi",target:null,actual:report.net.cash_transfer_volume,variance:null}])
+      "\uFEFF"+gridCsv(columns,[...report.rows,{name:"Brüt iç virman ve geri dönüş hacmi",target:null,actual:report.net.cash_transfer_volume,variance:null}])
     ],{type:"text/csv;charset=utf-8"}));
     const a=document.createElement("a");
     a.href=url;
@@ -492,7 +492,7 @@ function CashBudget({month,user,refresh}){
         </tfoot>
       </table>
     </div>
-    {report.actualsVisible&&<p className="text-xs">Doğrulanmış iç virman hacmi: {number(report.net.cash_transfer_volume)} TL</p>}
+    {report.actualsVisible&&<p className="text-xs">Brüt iç virman ve geri dönüş hacmi: {number(report.net.cash_transfer_volume)} TL</p>}
 
     {permits(user,"budget:write")&&!report.period.locked&&
       report.rows.map(row=><ActionForm key={`${row.code}:${row.latest}`}
