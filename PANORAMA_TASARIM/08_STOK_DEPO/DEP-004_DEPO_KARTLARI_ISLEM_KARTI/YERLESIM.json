@@ -1,0 +1,492 @@
+{
+  "id": "DEP-004",
+  "title": "Depo kartları işlem kartı",
+  "module": "Stok ve depo",
+  "moduleNo": 8,
+  "folder": "08_STOK_DEPO/DEP-004_DEPO_KARTLARI_ISLEM_KARTI",
+  "kind": "işlem",
+  "spec": "13",
+  "menuId": "6.8.2",
+  "references": [],
+  "purpose": "Depo kartları işlem kartı işlevi için işlem çalışma alanı.",
+  "panels": [
+    {
+      "name": "Depo",
+      "gridX": 1,
+      "gridY": 1,
+      "gridWidth": "1/3",
+      "paddingPx": 8,
+      "columns": 2,
+      "height": "içerik; alan başına 48 px satır",
+      "fields": [
+        {
+          "label": "Kod",
+          "designKey": "kod",
+          "row": 1,
+          "column": 1,
+          "width": "1/2",
+          "heightPx": 30,
+          "type": "string",
+          "component": "giriş",
+          "required": true,
+          "default": "DOĞRULANAMADI",
+          "editable": true,
+          "permissions": [
+            "görme",
+            "ekleme",
+            "değiştirme"
+          ],
+          "referenceData": null,
+          "picker": null,
+          "validation": "Şema tipi kontrolü",
+          "calculation": "DOĞRULANAMADI",
+          "schema": "Warehouse.code",
+          "api": "EKSİK",
+          "relatedFields": [],
+          "referenceNote": null
+        },
+        {
+          "label": "ad",
+          "designKey": "ad",
+          "row": 1,
+          "column": 2,
+          "width": "1/2",
+          "heightPx": 30,
+          "type": "string",
+          "component": "giriş",
+          "required": true,
+          "default": "DOĞRULANAMADI",
+          "editable": true,
+          "permissions": [
+            "görme",
+            "ekleme",
+            "değiştirme"
+          ],
+          "referenceData": null,
+          "picker": null,
+          "validation": "Şema tipi kontrolü",
+          "calculation": "DOĞRULANAMADI",
+          "schema": "Warehouse.name",
+          "api": "EKSİK",
+          "relatedFields": [],
+          "referenceNote": null
+        },
+        {
+          "label": "şirket",
+          "designKey": "sirket",
+          "row": 2,
+          "column": 1,
+          "width": "1/2",
+          "heightPx": 30,
+          "type": "text",
+          "component": "giriş",
+          "required": null,
+          "default": "DOĞRULANAMADI",
+          "editable": true,
+          "permissions": [
+            "görme",
+            "ekleme",
+            "değiştirme"
+          ],
+          "referenceData": null,
+          "picker": null,
+          "validation": "DOĞRULANAMADI",
+          "calculation": "DOĞRULANAMADI",
+          "schema": "EKSİK",
+          "api": "EKSİK",
+          "relatedFields": [],
+          "referenceNote": null
+        },
+        {
+          "label": "şube",
+          "designKey": "sube",
+          "row": 2,
+          "column": 2,
+          "width": "1/2",
+          "heightPx": 30,
+          "type": "reference",
+          "component": "rehber",
+          "required": null,
+          "default": "DOĞRULANAMADI",
+          "editable": true,
+          "permissions": [
+            "görme",
+            "ekleme",
+            "değiştirme"
+          ],
+          "referenceData": "şube",
+          "picker": "şube rehberi",
+          "validation": "Ana veri seçiminde kapsam kontrolü",
+          "calculation": "DOĞRULANAMADI",
+          "schema": "EKSİK",
+          "api": "EKSİK",
+          "relatedFields": [],
+          "referenceNote": null
+        },
+        {
+          "label": "depo tipi",
+          "designKey": "depo_tipi",
+          "row": 3,
+          "column": 1,
+          "width": "1/2",
+          "heightPx": 30,
+          "type": "reference",
+          "component": "rehber",
+          "required": null,
+          "default": "DOĞRULANAMADI",
+          "editable": true,
+          "permissions": [
+            "görme",
+            "ekleme",
+            "değiştirme"
+          ],
+          "referenceData": "depo tipi",
+          "picker": "depo tipi rehberi",
+          "validation": "Ana veri seçiminde kapsam kontrolü",
+          "calculation": "DOĞRULANAMADI",
+          "schema": "EKSİK",
+          "api": "EKSİK",
+          "relatedFields": [],
+          "referenceNote": null
+        },
+        {
+          "label": "sorumlu",
+          "designKey": "sorumlu",
+          "row": 3,
+          "column": 2,
+          "width": "1/2",
+          "heightPx": 30,
+          "type": "text",
+          "component": "giriş",
+          "required": null,
+          "default": "DOĞRULANAMADI",
+          "editable": true,
+          "permissions": [
+            "görme",
+            "ekleme",
+            "değiştirme"
+          ],
+          "referenceData": null,
+          "picker": null,
+          "validation": "DOĞRULANAMADI",
+          "calculation": "DOĞRULANAMADI",
+          "schema": "EKSİK",
+          "api": "EKSİK",
+          "relatedFields": [],
+          "referenceNote": null
+        },
+        {
+          "label": "adres",
+          "designKey": "adres",
+          "row": 4,
+          "column": 1,
+          "width": "1/2",
+          "heightPx": 30,
+          "type": "text",
+          "component": "giriş",
+          "required": null,
+          "default": "DOĞRULANAMADI",
+          "editable": true,
+          "permissions": [
+            "görme",
+            "ekleme",
+            "değiştirme"
+          ],
+          "referenceData": null,
+          "picker": null,
+          "validation": "DOĞRULANAMADI",
+          "calculation": "DOĞRULANAMADI",
+          "schema": "EKSİK",
+          "api": "EKSİK",
+          "relatedFields": [],
+          "referenceNote": null
+        },
+        {
+          "label": "kapasite",
+          "designKey": "kapasite",
+          "row": 4,
+          "column": 2,
+          "width": "1/2",
+          "heightPx": 30,
+          "type": "text",
+          "component": "giriş",
+          "required": null,
+          "default": "DOĞRULANAMADI",
+          "editable": true,
+          "permissions": [
+            "görme",
+            "ekleme",
+            "değiştirme"
+          ],
+          "referenceData": null,
+          "picker": null,
+          "validation": "DOĞRULANAMADI",
+          "calculation": "DOĞRULANAMADI",
+          "schema": "EKSİK",
+          "api": "EKSİK",
+          "relatedFields": [],
+          "referenceNote": null
+        },
+        {
+          "label": "raf kullanımı",
+          "designKey": "raf_kullanimi",
+          "row": 5,
+          "column": 1,
+          "width": "1/2",
+          "heightPx": 30,
+          "type": "text",
+          "component": "giriş",
+          "required": null,
+          "default": "DOĞRULANAMADI",
+          "editable": true,
+          "permissions": [
+            "görme",
+            "ekleme",
+            "değiştirme"
+          ],
+          "referenceData": null,
+          "picker": null,
+          "validation": "DOĞRULANAMADI",
+          "calculation": "DOĞRULANAMADI",
+          "schema": "EKSİK",
+          "api": "EKSİK",
+          "relatedFields": [],
+          "referenceNote": null
+        },
+        {
+          "label": "negatif stok politikası ve durum",
+          "designKey": "negatif_stok_politikasi_ve_durum",
+          "row": 5,
+          "column": 2,
+          "width": "1/2",
+          "heightPx": 30,
+          "type": "text",
+          "component": "giriş",
+          "required": null,
+          "default": "DOĞRULANAMADI",
+          "editable": true,
+          "permissions": [
+            "görme",
+            "ekleme",
+            "değiştirme"
+          ],
+          "referenceData": null,
+          "picker": null,
+          "validation": "DOĞRULANAMADI",
+          "calculation": "DOĞRULANAMADI",
+          "schema": "EKSİK",
+          "api": "EKSİK",
+          "relatedFields": [],
+          "referenceNote": null
+        }
+      ]
+    }
+  ],
+  "columns": [
+    {
+      "label": "Kod",
+      "designKey": "kod",
+      "widthPx": 96,
+      "role": "kimlik",
+      "fixed": true
+    },
+    {
+      "label": "Depo",
+      "designKey": "depo",
+      "widthPx": 96,
+      "role": "veri",
+      "fixed": false
+    },
+    {
+      "label": "Tür",
+      "designKey": "tur",
+      "widthPx": 96,
+      "role": "veri",
+      "fixed": false
+    },
+    {
+      "label": "Etkin",
+      "designKey": "etkin",
+      "widthPx": 96,
+      "role": "veri",
+      "fixed": false
+    }
+  ],
+  "actions": [
+    {
+      "label": "Kaydet",
+      "designKey": "kaydet",
+      "position": 1,
+      "permission": "yazma ve işlem yetkisi",
+      "statesEnabled": [
+        "Yeni kayıt",
+        "Düzenleme"
+      ],
+      "rule": "Kayıt, rol ve veri kapsamı koşulları sağlanır.",
+      "api": "EKSİK"
+    },
+    {
+      "label": "Kaydet ve Yeni",
+      "designKey": "kaydet_ve_yeni",
+      "position": 2,
+      "permission": "yazma ve işlem yetkisi",
+      "statesEnabled": [
+        "Yeni kayıt",
+        "Düzenleme"
+      ],
+      "rule": "Kayıt, rol ve veri kapsamı koşulları sağlanır.",
+      "api": "EKSİK"
+    },
+    {
+      "label": "Kaydet ve Kapat",
+      "designKey": "kaydet_ve_kapat",
+      "position": 3,
+      "permission": "yazma ve işlem yetkisi",
+      "statesEnabled": [
+        "Yeni kayıt",
+        "Düzenleme"
+      ],
+      "rule": "Kayıt, rol ve veri kapsamı koşulları sağlanır.",
+      "api": "EKSİK"
+    },
+    {
+      "label": "Kopyala",
+      "designKey": "kopyala",
+      "position": 4,
+      "permission": "Kopyala",
+      "statesEnabled": [
+        "Dolu liste"
+      ],
+      "rule": "Kayıt, rol ve veri kapsamı koşulları sağlanır.",
+      "api": "EKSİK"
+    },
+    {
+      "label": "İzle",
+      "designKey": "izle",
+      "position": 5,
+      "permission": "görme",
+      "statesEnabled": [
+        "Dolu liste",
+        "Salt okunur",
+        "Onaylandı"
+      ],
+      "rule": "Kayıt, rol ve veri kapsamı koşulları sağlanır.",
+      "api": "EKSİK"
+    },
+    {
+      "label": "Yazdır",
+      "designKey": "yazdir",
+      "position": 6,
+      "permission": "Yazdır",
+      "statesEnabled": [
+        "Dolu liste",
+        "Salt okunur",
+        "Onaylandı"
+      ],
+      "rule": "Kayıt, rol ve veri kapsamı koşulları sağlanır.",
+      "api": "EKSİK"
+    },
+    {
+      "label": "Dosya Ekle",
+      "designKey": "dosya_ekle",
+      "position": 7,
+      "permission": "görme",
+      "statesEnabled": [
+        "Dolu liste",
+        "Boş liste",
+        "Yeni kayıt",
+        "Düzenleme",
+        "Salt okunur",
+        "Onay bekliyor",
+        "Onaylandı",
+        "Reddedildi",
+        "İptal edildi",
+        "Büyük veri"
+      ],
+      "rule": "Kayıt, rol ve veri kapsamı koşulları sağlanır.",
+      "api": "EKSİK"
+    },
+    {
+      "label": "Geçmiş",
+      "designKey": "gecmis",
+      "position": 8,
+      "permission": "görme",
+      "statesEnabled": [
+        "Dolu liste",
+        "Boş liste",
+        "Yeni kayıt",
+        "Düzenleme",
+        "Salt okunur",
+        "Onay bekliyor",
+        "Onaylandı",
+        "Reddedildi",
+        "İptal edildi",
+        "Büyük veri"
+      ],
+      "rule": "Kayıt, rol ve veri kapsamı koşulları sağlanır.",
+      "api": "EKSİK"
+    },
+    {
+      "label": "Kapat",
+      "designKey": "kapat",
+      "position": 9,
+      "permission": "görme",
+      "statesEnabled": [
+        "Dolu liste",
+        "Boş liste",
+        "Yeni kayıt",
+        "Düzenleme",
+        "Salt okunur",
+        "Onay bekliyor",
+        "Onaylandı",
+        "Reddedildi",
+        "İptal edildi",
+        "Büyük veri"
+      ],
+      "rule": "Kayıt, rol ve veri kapsamı koşulları sağlanır.",
+      "api": "EKSİK"
+    }
+  ],
+  "tabs": [],
+  "states": [
+    "Boş liste",
+    "Dolu liste",
+    "Yeni kayıt",
+    "Düzenleme",
+    "Salt okunur",
+    "Onay bekliyor",
+    "Onaylandı",
+    "Reddedildi",
+    "İptal edildi",
+    "Kilitli dönem",
+    "Yetkisiz",
+    "Doğrulama hatası",
+    "Yükleniyor",
+    "Büyük veri"
+  ],
+  "relations": [
+    {
+      "kind": "ana ekran",
+      "id": "DEP-003"
+    }
+  ],
+  "rules": [
+    "Depo, raf, seri/lot ve SKT zorunlulukları ürün ve hareket parametrelerine göre uygulanır."
+  ],
+  "technical": {
+    "route": "/depolar",
+    "routeSource": "src/routes/_authed/depolar.jsx",
+    "entity": "Warehouse",
+    "serverCandidates": [
+      {
+        "file": "src/lib/catalog-fns.js",
+        "name": "listRecords",
+        "method": "GET"
+      }
+    ],
+    "sourceStatus": "Statik kaynak eşleşmesi, işlev kabulü yapılmadı",
+    "referenceStatus": "DOĞRULANAMADI",
+    "designStatus": "Tasarım adayı",
+    "acceptance": "NOT_RUN"
+  }
+}

@@ -1,0 +1,75 @@
+<!doctype html><html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>SYS-049 Bütçe gerçekleşmeleri</title><link rel="stylesheet" href="../../18_ORTAK_BILESENLER/prototip.css"></head><body class="">
+<header class="top" data-svg><strong>EFE ERP</strong><span>Şirket · EFE Örnek Ticaret</span><span>Şube · Merkez</span><span>Distribütör · Örnek Dağıtım</span><span>Dönem · 2026-12</span><input aria-label="Global arama" placeholder="İşlem veya ekran ara"><span>Bildirimler</span><span>Demo kullanıcı</span></header>
+<div class="shell"><nav aria-label="Modüller" data-svg><h2>Modüller</h2><span>Favoriler</span><span>Son kullanılanlar</span>
+<span class="">Organizasyon</span>
+<span class="">Ürünler</span>
+<span class="">Müşteriler ve cariler</span>
+<span class="">Satış organizasyonu</span>
+<span class="">Satış</span>
+<span class="">Satın alma</span>
+<span class="">Fiyat, iskonto ve kampanya</span>
+<span class="">Stok ve depo</span>
+<span class="">Lojistik ve dağıtım</span>
+<span class="">Finans</span>
+<span class="">Muhasebe</span>
+<span class="">Üretim ve maliyet</span>
+<span class="">Bütçe ve harcama</span>
+<span class="">E-dönüşüm</span>
+<span class="">İş akışı</span>
+<span class="active">Raporlama ve sistem</span>
+<span class="">Mobil saha satış</span>
+</nav><main class="main"><div class="workspace" data-svg><span>Bütçe gerçekleşmeleri</span></div><div class="scope"><a href="../../index.html">Tasarım kataloğu</a><span>Raporlama ve sistem</span><span>SYS-049</span><span>EFE ERP hedef prototipi</span><select aria-label="Tasarım durumu" class="status-select" id="scenario">
+<option >Boş liste</option>
+<option selected>Dolu liste</option>
+<option >Yeni kayıt</option>
+<option >Düzenleme</option>
+<option >Salt okunur</option>
+<option >Onay bekliyor</option>
+<option >Onaylandı</option>
+<option >Reddedildi</option>
+<option >İptal edildi</option>
+<option >Kilitli dönem</option>
+<option >Yetkisiz</option>
+<option >Doğrulama hatası</option>
+<option >Yükleniyor</option>
+<option >Büyük veri</option>
+</select></div><h1>Bütçe gerçekleşmeleri</h1><div class="toolbar" data-svg>
+<button type="button" data-states="[&quot;Dolu liste&quot;, &quot;Boş liste&quot;, &quot;Yeni kayıt&quot;, &quot;Düzenleme&quot;, &quot;Salt okunur&quot;, &quot;Onay bekliyor&quot;, &quot;Onaylandı&quot;, &quot;Reddedildi&quot;, &quot;İptal edildi&quot;, &quot;Büyük veri&quot;]" class="primary">Listele</button>
+<button type="button" data-states="[&quot;Dolu liste&quot;, &quot;Boş liste&quot;, &quot;Yeni kayıt&quot;, &quot;Düzenleme&quot;, &quot;Salt okunur&quot;, &quot;Onay bekliyor&quot;, &quot;Onaylandı&quot;, &quot;Reddedildi&quot;, &quot;İptal edildi&quot;, &quot;Büyük veri&quot;]" class="">Filtre temizle</button>
+<button type="button" data-states="[&quot;Dolu liste&quot;, &quot;Boş liste&quot;, &quot;Yeni kayıt&quot;, &quot;Düzenleme&quot;, &quot;Salt okunur&quot;, &quot;Onay bekliyor&quot;, &quot;Onaylandı&quot;, &quot;Reddedildi&quot;, &quot;İptal edildi&quot;, &quot;Büyük veri&quot;]" class="">Excel aktar</button>
+<button type="button" data-states="[&quot;Dolu liste&quot;, &quot;Boş liste&quot;, &quot;Yeni kayıt&quot;, &quot;Düzenleme&quot;, &quot;Salt okunur&quot;, &quot;Onay bekliyor&quot;, &quot;Onaylandı&quot;, &quot;Reddedildi&quot;, &quot;İptal edildi&quot;, &quot;Büyük veri&quot;]" class="">PDF</button>
+<button type="button" data-states="[&quot;Dolu liste&quot;, &quot;Boş liste&quot;, &quot;Yeni kayıt&quot;, &quot;Düzenleme&quot;, &quot;Salt okunur&quot;, &quot;Onay bekliyor&quot;, &quot;Onaylandı&quot;, &quot;Reddedildi&quot;, &quot;İptal edildi&quot;, &quot;Büyük veri&quot;]" class="">Yardım</button>
+<button type="button" data-states="[&quot;Dolu liste&quot;, &quot;Boş liste&quot;, &quot;Yeni kayıt&quot;, &quot;Düzenleme&quot;, &quot;Salt okunur&quot;, &quot;Onay bekliyor&quot;, &quot;Onaylandı&quot;, &quot;Reddedildi&quot;, &quot;İptal edildi&quot;, &quot;Büyük veri&quot;]" class="">Kapat</button>
+</div><div id="message" class="banner" role="status" hidden></div>
+<div class="panels">
+<section class="panel" data-svg><h2>Rapor filtreleri</h2><div class="fields">
+<label data-svg>Başlangıç tarihi<input aria-label="Başlangıç tarihi" type="date" value="2026-12-06"></label>
+<label data-svg>Bitiş tarihi<input aria-label="Bitiş tarihi" type="date" value="2026-12-06"></label>
+<label data-svg>Şirket<input aria-label="Şirket" value="EFE Örnek Ticaret" ></label>
+<label data-svg>Şube<select aria-label="Şube"><option>Merkez</option></select></label>
+<label data-svg>Distribütör<select aria-label="Distribütör"><option>Örnek Dağıtım</option></select></label>
+<label data-svg>Müşteri<select aria-label="Müşteri"><option>Örnek Market</option></select></label>
+<label data-svg>Temsilci<select aria-label="Temsilci"><option>Deniz Kaya</option></select></label>
+<label data-svg>Ürün<input aria-label="Ürün" value="Demo Ürün" ></label>
+<label data-svg>Bölge<select aria-label="Bölge"><option>Örnek bölge</option></select></label>
+</div></section>
+</div>
+<div class="subnav" data-svg>
+<a href="#table" class="active">Sonuçlar</a>
+</div>
+<div class="grid" id="table" role="region" tabindex="0" aria-label="Sentetik veri tablosu" data-svg><table><thead><tr>
+<th scope="col">Dönem</th>
+<th scope="col">Şirket</th>
+<th scope="col">Kaynak belge</th>
+<th scope="col">Ölçü</th>
+<th scope="col">Genel toplam</th>
+<th scope="col">Karşılaştırma dönemi</th>
+<th scope="col">Değişim %</th>
+</tr></thead><tbody>
+<tr><td>Örnek dönem 1</td><td>EFE Örnek Ticaret</td><td>DMO-101</td><td>Örnek ölçü 1</td><td>8.550,00</td><td>Örnek karşılaştırma dönemi 1</td><td>Örnek değişim % 1</td></tr>
+<tr><td>Örnek dönem 2</td><td>EFE Örnek Ticaret</td><td>DMO-102</td><td>Örnek ölçü 2</td><td>8.550,00</td><td>Örnek karşılaştırma dönemi 2</td><td>Örnek değişim % 2</td></tr>
+<tr><td>Örnek dönem 3</td><td>EFE Örnek Ticaret</td><td>DMO-103</td><td>Örnek ölçü 3</td><td>8.550,00</td><td>Örnek karşılaştırma dönemi 3</td><td>Örnek değişim % 3</td></tr>
+<tr><td>Örnek dönem 4</td><td>EFE Örnek Ticaret</td><td>DMO-104</td><td>Örnek ölçü 4</td><td>8.550,00</td><td>Örnek karşılaştırma dönemi 4</td><td>Örnek değişim % 4</td></tr>
+<tr><td>Örnek dönem 5</td><td>EFE Örnek Ticaret</td><td>DMO-105</td><td>Örnek ölçü 5</td><td>8.550,00</td><td>Örnek karşılaştırma dönemi 5</td><td>Örnek değişim % 5</td></tr>
+</tbody></table></div>
+</main></div><footer data-svg><span>EFE Örnek Ticaret</span><span>2026-12</span><span>Demo kullanıcı</span><span id="net">Tasarım ön izlemesi</span><span id="records">5 örnek kayıt</span></footer><script src="../../18_ORTAK_BILESENLER/prototip.js"></script></body></html>

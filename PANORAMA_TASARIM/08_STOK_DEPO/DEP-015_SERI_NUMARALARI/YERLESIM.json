@@ -1,0 +1,439 @@
+{
+  "id": "DEP-015",
+  "title": "Seri numaraları",
+  "module": "Stok ve depo",
+  "moduleNo": 8,
+  "folder": "08_STOK_DEPO/DEP-015_SERI_NUMARALARI",
+  "kind": "liste",
+  "spec": "6.8",
+  "menuId": "6.8.12",
+  "references": [],
+  "purpose": "Seri numaraları işlevi için liste çalışma alanı.",
+  "panels": [
+    {
+      "name": "Filtreler",
+      "gridX": 1,
+      "gridY": 1,
+      "gridWidth": "1/3",
+      "paddingPx": 8,
+      "columns": 2,
+      "height": "içerik; alan başına 48 px satır",
+      "fields": [
+        {
+          "label": "Ürün",
+          "designKey": "urun",
+          "row": 1,
+          "column": 1,
+          "width": "1/2",
+          "heightPx": 30,
+          "type": "text",
+          "component": "giriş",
+          "required": null,
+          "default": "DOĞRULANAMADI",
+          "editable": true,
+          "permissions": [
+            "görme",
+            "ekleme",
+            "değiştirme"
+          ],
+          "referenceData": null,
+          "picker": null,
+          "validation": "DOĞRULANAMADI",
+          "calculation": "DOĞRULANAMADI",
+          "schema": "EKSİK",
+          "api": "EKSİK",
+          "relatedFields": [],
+          "referenceNote": null
+        },
+        {
+          "label": "Depo",
+          "designKey": "depo",
+          "row": 1,
+          "column": 2,
+          "width": "1/2",
+          "heightPx": 30,
+          "type": "reference",
+          "component": "rehber",
+          "required": null,
+          "default": "DOĞRULANAMADI",
+          "editable": true,
+          "permissions": [
+            "görme",
+            "ekleme",
+            "değiştirme"
+          ],
+          "referenceData": "Depo",
+          "picker": "Depo rehberi",
+          "validation": "Ana veri seçiminde kapsam kontrolü",
+          "calculation": "DOĞRULANAMADI",
+          "schema": "EKSİK",
+          "api": "EKSİK",
+          "relatedFields": [],
+          "referenceNote": null
+        },
+        {
+          "label": "Raf",
+          "designKey": "raf",
+          "row": 2,
+          "column": 1,
+          "width": "1/2",
+          "heightPx": 30,
+          "type": "text",
+          "component": "giriş",
+          "required": null,
+          "default": "DOĞRULANAMADI",
+          "editable": true,
+          "permissions": [
+            "görme",
+            "ekleme",
+            "değiştirme"
+          ],
+          "referenceData": null,
+          "picker": null,
+          "validation": "DOĞRULANAMADI",
+          "calculation": "DOĞRULANAMADI",
+          "schema": "EKSİK",
+          "api": "EKSİK",
+          "relatedFields": [],
+          "referenceNote": null
+        },
+        {
+          "label": "Lot",
+          "designKey": "lot",
+          "row": 2,
+          "column": 2,
+          "width": "1/2",
+          "heightPx": 30,
+          "type": "text",
+          "component": "giriş",
+          "required": null,
+          "default": "DOĞRULANAMADI",
+          "editable": true,
+          "permissions": [
+            "görme",
+            "ekleme",
+            "değiştirme"
+          ],
+          "referenceData": null,
+          "picker": null,
+          "validation": "DOĞRULANAMADI",
+          "calculation": "DOĞRULANAMADI",
+          "schema": "EKSİK",
+          "api": "EKSİK",
+          "relatedFields": [],
+          "referenceNote": null
+        },
+        {
+          "label": "Durum",
+          "designKey": "durum",
+          "row": 3,
+          "column": 1,
+          "width": "1/2",
+          "heightPx": 30,
+          "type": "text",
+          "component": "giriş",
+          "required": null,
+          "default": "DOĞRULANAMADI",
+          "editable": true,
+          "permissions": [
+            "görme",
+            "ekleme",
+            "değiştirme"
+          ],
+          "referenceData": null,
+          "picker": null,
+          "validation": "DOĞRULANAMADI",
+          "calculation": "DOĞRULANAMADI",
+          "schema": "EKSİK",
+          "api": "EKSİK",
+          "relatedFields": [],
+          "referenceNote": null
+        }
+      ]
+    }
+  ],
+  "columns": [
+    {
+      "label": "Ürün",
+      "designKey": "urun",
+      "widthPx": 96,
+      "role": "kimlik",
+      "fixed": true
+    },
+    {
+      "label": "Depo",
+      "designKey": "depo",
+      "widthPx": 96,
+      "role": "veri",
+      "fixed": false
+    },
+    {
+      "label": "Raf",
+      "designKey": "raf",
+      "widthPx": 96,
+      "role": "veri",
+      "fixed": false
+    },
+    {
+      "label": "Lot",
+      "designKey": "lot",
+      "widthPx": 96,
+      "role": "veri",
+      "fixed": false
+    },
+    {
+      "label": "Seri",
+      "designKey": "seri",
+      "widthPx": 96,
+      "role": "veri",
+      "fixed": false
+    },
+    {
+      "label": "SKT",
+      "designKey": "skt",
+      "widthPx": 96,
+      "role": "veri",
+      "fixed": false
+    },
+    {
+      "label": "Miktar",
+      "designKey": "miktar",
+      "widthPx": 96,
+      "role": "veri",
+      "fixed": false
+    }
+  ],
+  "actions": [
+    {
+      "label": "Yeni",
+      "designKey": "yeni",
+      "position": 1,
+      "permission": "Yeni",
+      "statesEnabled": [
+        "Dolu liste",
+        "Boş liste",
+        "Yeni kayıt",
+        "Düzenleme",
+        "Salt okunur",
+        "Onay bekliyor",
+        "Onaylandı",
+        "Reddedildi",
+        "İptal edildi",
+        "Büyük veri"
+      ],
+      "rule": "Kayıt, rol ve veri kapsamı koşulları sağlanır.",
+      "api": "EKSİK"
+    },
+    {
+      "label": "Düzenle",
+      "designKey": "duzenle",
+      "position": 2,
+      "permission": "Düzenle",
+      "statesEnabled": [
+        "Dolu liste"
+      ],
+      "rule": "Kayıt, rol ve veri kapsamı koşulları sağlanır.",
+      "api": "EKSİK"
+    },
+    {
+      "label": "İzle",
+      "designKey": "izle",
+      "position": 3,
+      "permission": "görme",
+      "statesEnabled": [
+        "Dolu liste",
+        "Salt okunur",
+        "Onaylandı"
+      ],
+      "rule": "Kayıt, rol ve veri kapsamı koşulları sağlanır.",
+      "api": "EKSİK"
+    },
+    {
+      "label": "Yenile",
+      "designKey": "yenile",
+      "position": 4,
+      "permission": "görme",
+      "statesEnabled": [
+        "Dolu liste",
+        "Boş liste",
+        "Yeni kayıt",
+        "Düzenleme",
+        "Salt okunur",
+        "Onay bekliyor",
+        "Onaylandı",
+        "Reddedildi",
+        "İptal edildi",
+        "Büyük veri"
+      ],
+      "rule": "Kayıt, rol ve veri kapsamı koşulları sağlanır.",
+      "api": "EKSİK"
+    },
+    {
+      "label": "Filtrele",
+      "designKey": "filtrele",
+      "position": 5,
+      "permission": "görme",
+      "statesEnabled": [
+        "Dolu liste",
+        "Boş liste",
+        "Yeni kayıt",
+        "Düzenleme",
+        "Salt okunur",
+        "Onay bekliyor",
+        "Onaylandı",
+        "Reddedildi",
+        "İptal edildi",
+        "Büyük veri"
+      ],
+      "rule": "Kayıt, rol ve veri kapsamı koşulları sağlanır.",
+      "api": "EKSİK"
+    },
+    {
+      "label": "Filtre temizle",
+      "designKey": "filtre_temizle",
+      "position": 6,
+      "permission": "görme",
+      "statesEnabled": [
+        "Dolu liste",
+        "Boş liste",
+        "Yeni kayıt",
+        "Düzenleme",
+        "Salt okunur",
+        "Onay bekliyor",
+        "Onaylandı",
+        "Reddedildi",
+        "İptal edildi",
+        "Büyük veri"
+      ],
+      "rule": "Kayıt, rol ve veri kapsamı koşulları sağlanır.",
+      "api": "EKSİK"
+    },
+    {
+      "label": "Kolon ayarları",
+      "designKey": "kolon_ayarlari",
+      "position": 7,
+      "permission": "görme",
+      "statesEnabled": [
+        "Dolu liste",
+        "Boş liste",
+        "Yeni kayıt",
+        "Düzenleme",
+        "Salt okunur",
+        "Onay bekliyor",
+        "Onaylandı",
+        "Reddedildi",
+        "İptal edildi",
+        "Büyük veri"
+      ],
+      "rule": "Kayıt, rol ve veri kapsamı koşulları sağlanır.",
+      "api": "EKSİK"
+    },
+    {
+      "label": "Excel aktar",
+      "designKey": "excel_aktar",
+      "position": 8,
+      "permission": "Excel aktar",
+      "statesEnabled": [
+        "Dolu liste",
+        "Boş liste",
+        "Yeni kayıt",
+        "Düzenleme",
+        "Salt okunur",
+        "Onay bekliyor",
+        "Onaylandı",
+        "Reddedildi",
+        "İptal edildi",
+        "Büyük veri"
+      ],
+      "rule": "Kayıt, rol ve veri kapsamı koşulları sağlanır.",
+      "api": "EKSİK"
+    },
+    {
+      "label": "Yardım",
+      "designKey": "yardim",
+      "position": 9,
+      "permission": "görme",
+      "statesEnabled": [
+        "Dolu liste",
+        "Boş liste",
+        "Yeni kayıt",
+        "Düzenleme",
+        "Salt okunur",
+        "Onay bekliyor",
+        "Onaylandı",
+        "Reddedildi",
+        "İptal edildi",
+        "Büyük veri"
+      ],
+      "rule": "Kayıt, rol ve veri kapsamı koşulları sağlanır.",
+      "api": "EKSİK"
+    },
+    {
+      "label": "Kapat",
+      "designKey": "kapat",
+      "position": 10,
+      "permission": "görme",
+      "statesEnabled": [
+        "Dolu liste",
+        "Boş liste",
+        "Yeni kayıt",
+        "Düzenleme",
+        "Salt okunur",
+        "Onay bekliyor",
+        "Onaylandı",
+        "Reddedildi",
+        "İptal edildi",
+        "Büyük veri"
+      ],
+      "rule": "Kayıt, rol ve veri kapsamı koşulları sağlanır.",
+      "api": "EKSİK"
+    }
+  ],
+  "tabs": [],
+  "states": [
+    "Boş liste",
+    "Dolu liste",
+    "Yeni kayıt",
+    "Düzenleme",
+    "Salt okunur",
+    "Onay bekliyor",
+    "Onaylandı",
+    "Reddedildi",
+    "İptal edildi",
+    "Kilitli dönem",
+    "Yetkisiz",
+    "Doğrulama hatası",
+    "Yükleniyor",
+    "Büyük veri"
+  ],
+  "relations": [],
+  "rules": [
+    "Depo, raf, seri/lot ve SKT zorunlulukları ürün ve hareket parametrelerine göre uygulanır."
+  ],
+  "technical": {
+    "route": "/stok",
+    "routeSource": "src/routes/_authed/stok.jsx",
+    "entity": "EKSİK",
+    "serverCandidates": [
+      {
+        "file": "src/lib/catalog-fns.js",
+        "name": "listRecords",
+        "method": "GET"
+      },
+      {
+        "file": "src/lib/server-fns.js",
+        "name": "getStockLots",
+        "method": "GET"
+      },
+      {
+        "file": "src/lib/server-fns.js",
+        "name": "postStock",
+        "method": "POST"
+      }
+    ],
+    "sourceStatus": "Statik kaynak eşleşmesi, işlev kabulü yapılmadı",
+    "referenceStatus": "DOĞRULANAMADI",
+    "designStatus": "Tasarım adayı",
+    "acceptance": "NOT_RUN"
+  }
+}

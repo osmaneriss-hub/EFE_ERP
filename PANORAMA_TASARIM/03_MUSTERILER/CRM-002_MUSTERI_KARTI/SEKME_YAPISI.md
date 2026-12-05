@@ -1,0 +1,54 @@
+# CRM-002 · Müşteri kartı
+
+- Genel bilgiler
+- Mali bilgiler
+- Adresler
+- Yetkili kişiler
+- Satış kriterleri
+- Özel fiyatlar
+- Kampanyalar
+- Siparişler
+- İrsaliyeler
+- Faturalar
+- İadeler
+- Tahsilatlar
+- Cari ekstre
+- Açık faturalar
+- Risk ve limit
+- Borç yaşlandırma
+- Çek ve senetler
+- Temsilci geçmişi
+- Ziyaretler
+- Sözleşmeler
+- Demirbaş ve depozitolar
+- Ek alanlar
+- Dosyalar
+- İşlem geçmişi
+
+## İlişkili ekranlar
+
+- [CRM-001](../../03_MUSTERILER/CRM-001_MUSTERI_KARTLARI/REFERANS.md) · ana ekran
+- [Genel bilgiler](../../03_MUSTERILER/CRM-003_GENEL_BILGILER/REFERANS.md) · sekme
+- [Mali bilgiler](../../03_MUSTERILER/CRM-004_MALI_BILGILER/REFERANS.md) · sekme
+- [Adresler](../../03_MUSTERILER/CRM-005_ADRESLER/REFERANS.md) · sekme
+- [Yetkili kişiler](../../03_MUSTERILER/CRM-006_YETKILI_KISILER/REFERANS.md) · sekme
+- [Satış kriterleri](../../03_MUSTERILER/CRM-007_SATIS_KRITERLERI/REFERANS.md) · sekme
+- [Özel fiyatlar](../../03_MUSTERILER/CRM-008_OZEL_FIYATLAR/REFERANS.md) · sekme
+- [Kampanyalar](../../03_MUSTERILER/CRM-009_KAMPANYALAR/REFERANS.md) · sekme
+- [Siparişler](../../03_MUSTERILER/CRM-010_SIPARISLER/REFERANS.md) · sekme
+- [İrsaliyeler](../../03_MUSTERILER/CRM-011_IRSALIYELER/REFERANS.md) · sekme
+- [Faturalar](../../03_MUSTERILER/CRM-012_FATURALAR/REFERANS.md) · sekme
+- [İadeler](../../03_MUSTERILER/CRM-013_IADELER/REFERANS.md) · sekme
+- [Tahsilatlar](../../03_MUSTERILER/CRM-014_TAHSILATLAR/REFERANS.md) · sekme
+- [Cari ekstre](../../03_MUSTERILER/CRM-015_CARI_EKSTRE/REFERANS.md) · sekme
+- [Açık faturalar](../../03_MUSTERILER/CRM-016_ACIK_FATURALAR/REFERANS.md) · sekme
+- [Risk ve limit](../../03_MUSTERILER/CRM-017_RISK_VE_LIMIT/REFERANS.md) · sekme
+- [Borç yaşlandırma](../../03_MUSTERILER/CRM-018_BORC_YASLANDIRMA/REFERANS.md) · sekme
+- [Çek ve senetler](../../03_MUSTERILER/CRM-019_CEK_VE_SENETLER/REFERANS.md) · sekme
+- [Temsilci geçmişi](../../03_MUSTERILER/CRM-020_TEMSILCI_GECMISI/REFERANS.md) · sekme
+- [Ziyaretler](../../03_MUSTERILER/CRM-021_ZIYARETLER/REFERANS.md) · sekme
+- [Sözleşmeler](../../03_MUSTERILER/CRM-022_SOZLESMELER/REFERANS.md) · sekme
+- [Demirbaş ve depozitolar](../../03_MUSTERILER/CRM-023_DEMIRBAS_VE_DEPOZITOLAR/REFERANS.md) · sekme
+- [Ek alanlar](../../03_MUSTERILER/CRM-024_EK_ALANLAR/REFERANS.md) · sekme
+- [Dosyalar](../../03_MUSTERILER/CRM-025_DOSYALAR/REFERANS.md) · sekme
+- [İşlem geçmişi](../../03_MUSTERILER/CRM-026_ISLEM_GECMISI/REFERANS.md) · sekme

@@ -1,0 +1,754 @@
+{
+  "id": "URN-006",
+  "title": "Vergiler",
+  "module": "Ürünler",
+  "moduleNo": 2,
+  "folder": "02_URUNLER/URN-006_VERGILER",
+  "kind": "sekme",
+  "spec": "7",
+  "menuId": "6.2.1",
+  "references": [
+    {
+      "id": "PAN-0004",
+      "url": "https://yardim.univera.com.tr/Help/tr-TR/Urun.html",
+      "path": [
+        "EnRoute Panorama",
+        "Ürünler",
+        "Tanımlamalar",
+        "Ürün"
+      ],
+      "status": "Şartname bağlantısı",
+      "images": [
+        {
+          "url": "https://yardim.univera.com.tr/Help/tr-TR/lib/NewItem1571.png",
+          "width": 1920,
+          "height": 977,
+          "archived": true
+        },
+        {
+          "url": "https://yardim.univera.com.tr/Help/tr-TR/lib/NewItem1572.png",
+          "width": 1920,
+          "height": 977,
+          "archived": true
+        },
+        {
+          "url": "https://yardim.univera.com.tr/Help/tr-TR/lib/NewItem1573.png",
+          "width": 1657,
+          "height": 52,
+          "archived": true
+        }
+      ]
+    }
+  ],
+  "purpose": "Ürün tanımlamasının yapıldığı ekrandır. Öncelikle ekrana, sisteme girilmiş olan ürün listesi gelir.",
+  "panels": [
+    {
+      "name": "Kart bağlamı",
+      "gridX": 1,
+      "gridY": 1,
+      "gridWidth": "1/3",
+      "paddingPx": 8,
+      "columns": 2,
+      "height": "içerik; alan başına 48 px satır",
+      "fields": [
+        {
+          "label": "Ürün kodu",
+          "designKey": "urun_kodu",
+          "row": 1,
+          "column": 1,
+          "width": "1/2",
+          "heightPx": 30,
+          "type": "string",
+          "component": "rehber",
+          "required": true,
+          "default": "DOĞRULANAMADI",
+          "editable": true,
+          "permissions": [
+            "görme",
+            "ekleme",
+            "değiştirme"
+          ],
+          "referenceData": "Ürün kodu",
+          "picker": "Ürün kodu rehberi",
+          "validation": "Ana veri seçiminde kapsam kontrolü",
+          "calculation": "DOĞRULANAMADI",
+          "schema": "Product.code",
+          "api": "src/lib/catalog-fns.js#saveMasterRecord",
+          "relatedFields": [],
+          "referenceNote": "Ürün kodu bilgisidir. Programda bu kod üzerinden işlemler gerçekleştirilir."
+        },
+        {
+          "label": "Ürün adı",
+          "designKey": "urun_adi",
+          "row": 1,
+          "column": 2,
+          "width": "1/2",
+          "heightPx": 30,
+          "type": "string",
+          "component": "giriş",
+          "required": true,
+          "default": "DOĞRULANAMADI",
+          "editable": true,
+          "permissions": [
+            "görme",
+            "ekleme",
+            "değiştirme"
+          ],
+          "referenceData": null,
+          "picker": null,
+          "validation": "Şema tipi kontrolü",
+          "calculation": "DOĞRULANAMADI",
+          "schema": "Product.name",
+          "api": "src/lib/catalog-fns.js#saveMasterRecord",
+          "relatedFields": [],
+          "referenceNote": null
+        },
+        {
+          "label": "Durum",
+          "designKey": "durum",
+          "row": 2,
+          "column": 1,
+          "width": "1/2",
+          "heightPx": 30,
+          "type": "text",
+          "component": "giriş",
+          "required": null,
+          "default": "DOĞRULANAMADI",
+          "editable": true,
+          "permissions": [
+            "görme",
+            "ekleme",
+            "değiştirme"
+          ],
+          "referenceData": null,
+          "picker": null,
+          "validation": "DOĞRULANAMADI",
+          "calculation": "DOĞRULANAMADI",
+          "schema": "EKSİK",
+          "api": "EKSİK",
+          "relatedFields": [],
+          "referenceNote": "Ürün durum bilgisidir. Aktif, Pasif değerlerini alır."
+        }
+      ]
+    },
+    {
+      "name": "Vergiler",
+      "gridX": 2,
+      "gridY": 1,
+      "gridWidth": "1/3",
+      "paddingPx": 8,
+      "columns": 2,
+      "height": "içerik; alan başına 48 px satır",
+      "fields": [
+        {
+          "label": "Alış KDV oranı",
+          "designKey": "alis_kdv_orani",
+          "row": 1,
+          "column": 1,
+          "width": "1/2",
+          "heightPx": 30,
+          "type": "decimal",
+          "component": "giriş",
+          "required": null,
+          "default": "DOĞRULANAMADI",
+          "editable": true,
+          "permissions": [
+            "görme",
+            "ekleme",
+            "değiştirme"
+          ],
+          "referenceData": null,
+          "picker": null,
+          "validation": "DOĞRULANAMADI",
+          "calculation": "DOĞRULANAMADI",
+          "schema": "EKSİK",
+          "api": "EKSİK",
+          "relatedFields": [],
+          "referenceNote": "Alış belgelerinde kullanılacak KDV oran bilgisidir."
+        },
+        {
+          "label": "Satış KDV oranı",
+          "designKey": "satis_kdv_orani",
+          "row": 1,
+          "column": 2,
+          "width": "1/2",
+          "heightPx": 30,
+          "type": "decimal",
+          "component": "giriş",
+          "required": null,
+          "default": "DOĞRULANAMADI",
+          "editable": true,
+          "permissions": [
+            "görme",
+            "ekleme",
+            "değiştirme"
+          ],
+          "referenceData": null,
+          "picker": null,
+          "validation": "DOĞRULANAMADI",
+          "calculation": "DOĞRULANAMADI",
+          "schema": "EKSİK",
+          "api": "EKSİK",
+          "relatedFields": [],
+          "referenceNote": "Satış belgelerinde kullanılacak KDV oran bilgisidir."
+        },
+        {
+          "label": "GTİP",
+          "designKey": "gtip",
+          "row": 2,
+          "column": 1,
+          "width": "1/2",
+          "heightPx": 30,
+          "type": "text",
+          "component": "giriş",
+          "required": null,
+          "default": "DOĞRULANAMADI",
+          "editable": true,
+          "permissions": [
+            "görme",
+            "ekleme",
+            "değiştirme"
+          ],
+          "referenceData": null,
+          "picker": null,
+          "validation": "DOĞRULANAMADI",
+          "calculation": "DOĞRULANAMADI",
+          "schema": "EKSİK",
+          "api": "EKSİK",
+          "relatedFields": [],
+          "referenceNote": null
+        },
+        {
+          "label": "ÖTV",
+          "designKey": "otv",
+          "row": 2,
+          "column": 2,
+          "width": "1/2",
+          "heightPx": 30,
+          "type": "text",
+          "component": "giriş",
+          "required": null,
+          "default": "DOĞRULANAMADI",
+          "editable": true,
+          "permissions": [
+            "görme",
+            "ekleme",
+            "değiştirme"
+          ],
+          "referenceData": null,
+          "picker": null,
+          "validation": "DOĞRULANAMADI",
+          "calculation": "DOĞRULANAMADI",
+          "schema": "EKSİK",
+          "api": "EKSİK",
+          "relatedFields": [],
+          "referenceNote": null
+        },
+        {
+          "label": "ÖİV",
+          "designKey": "oiv",
+          "row": 3,
+          "column": 1,
+          "width": "1/2",
+          "heightPx": 30,
+          "type": "text",
+          "component": "giriş",
+          "required": null,
+          "default": "DOĞRULANAMADI",
+          "editable": true,
+          "permissions": [
+            "görme",
+            "ekleme",
+            "değiştirme"
+          ],
+          "referenceData": null,
+          "picker": null,
+          "validation": "DOĞRULANAMADI",
+          "calculation": "DOĞRULANAMADI",
+          "schema": "EKSİK",
+          "api": "EKSİK",
+          "relatedFields": [],
+          "referenceNote": null
+        },
+        {
+          "label": "Vergi hesaplama yöntemi",
+          "designKey": "vergi_hesaplama_yontemi",
+          "row": 3,
+          "column": 2,
+          "width": "1/2",
+          "heightPx": 30,
+          "type": "reference",
+          "component": "rehber",
+          "required": null,
+          "default": "DOĞRULANAMADI",
+          "editable": true,
+          "permissions": [
+            "görme",
+            "ekleme",
+            "değiştirme"
+          ],
+          "referenceData": "Vergi hesaplama yöntemi",
+          "picker": "Vergi hesaplama yöntemi rehberi",
+          "validation": "Ana veri seçiminde kapsam kontrolü",
+          "calculation": "DOĞRULANAMADI",
+          "schema": "EKSİK",
+          "api": "EKSİK",
+          "relatedFields": [],
+          "referenceNote": null
+        },
+        {
+          "label": "Maksimum iskonto tutarı",
+          "designKey": "maksimum_iskonto_tutari",
+          "row": 4,
+          "column": 1,
+          "width": "1/2",
+          "heightPx": 30,
+          "type": "decimal",
+          "component": "giriş",
+          "required": null,
+          "default": "DOĞRULANAMADI",
+          "editable": true,
+          "permissions": [
+            "görme",
+            "ekleme",
+            "değiştirme"
+          ],
+          "referenceData": null,
+          "picker": null,
+          "validation": "DOĞRULANAMADI",
+          "calculation": "DOĞRULANAMADI",
+          "schema": "EKSİK",
+          "api": "EKSİK",
+          "relatedFields": [],
+          "referenceNote": null
+        },
+        {
+          "label": "Maksimum iskonto oranı",
+          "designKey": "maksimum_iskonto_orani",
+          "row": 4,
+          "column": 2,
+          "width": "1/2",
+          "heightPx": 30,
+          "type": "decimal",
+          "component": "giriş",
+          "required": null,
+          "default": "DOĞRULANAMADI",
+          "editable": true,
+          "permissions": [
+            "görme",
+            "ekleme",
+            "değiştirme"
+          ],
+          "referenceData": null,
+          "picker": null,
+          "validation": "DOĞRULANAMADI",
+          "calculation": "DOĞRULANAMADI",
+          "schema": "EKSİK",
+          "api": "EKSİK",
+          "relatedFields": [],
+          "referenceNote": null
+        },
+        {
+          "label": "Alış durumu",
+          "designKey": "alis_durumu",
+          "row": 5,
+          "column": 1,
+          "width": "1/2",
+          "heightPx": 30,
+          "type": "text",
+          "component": "giriş",
+          "required": null,
+          "default": "DOĞRULANAMADI",
+          "editable": true,
+          "permissions": [
+            "görme",
+            "ekleme",
+            "değiştirme"
+          ],
+          "referenceData": null,
+          "picker": null,
+          "validation": "DOĞRULANAMADI",
+          "calculation": "DOĞRULANAMADI",
+          "schema": "EKSİK",
+          "api": "EKSİK",
+          "relatedFields": [],
+          "referenceNote": null
+        },
+        {
+          "label": "Satış durumu",
+          "designKey": "satis_durumu",
+          "row": 5,
+          "column": 2,
+          "width": "1/2",
+          "heightPx": 30,
+          "type": "text",
+          "component": "giriş",
+          "required": null,
+          "default": "DOĞRULANAMADI",
+          "editable": true,
+          "permissions": [
+            "görme",
+            "ekleme",
+            "değiştirme"
+          ],
+          "referenceData": null,
+          "picker": null,
+          "validation": "DOĞRULANAMADI",
+          "calculation": "DOĞRULANAMADI",
+          "schema": "EKSİK",
+          "api": "EKSİK",
+          "relatedFields": [],
+          "referenceNote": null
+        },
+        {
+          "label": "Standart alış birimi",
+          "designKey": "standart_alis_birimi",
+          "row": 6,
+          "column": 1,
+          "width": "1/2",
+          "heightPx": 30,
+          "type": "reference",
+          "component": "rehber",
+          "required": null,
+          "default": "DOĞRULANAMADI",
+          "editable": true,
+          "permissions": [
+            "görme",
+            "ekleme",
+            "değiştirme"
+          ],
+          "referenceData": "Standart alış birimi",
+          "picker": "Standart alış birimi rehberi",
+          "validation": "Ana veri seçiminde kapsam kontrolü",
+          "calculation": "DOĞRULANAMADI",
+          "schema": "EKSİK",
+          "api": "EKSİK",
+          "relatedFields": [],
+          "referenceNote": null
+        },
+        {
+          "label": "Standart satış birimi",
+          "designKey": "standart_satis_birimi",
+          "row": 6,
+          "column": 2,
+          "width": "1/2",
+          "heightPx": 30,
+          "type": "reference",
+          "component": "rehber",
+          "required": null,
+          "default": "DOĞRULANAMADI",
+          "editable": true,
+          "permissions": [
+            "görme",
+            "ekleme",
+            "değiştirme"
+          ],
+          "referenceData": "Standart satış birimi",
+          "picker": "Standart satış birimi rehberi",
+          "validation": "Ana veri seçiminde kapsam kontrolü",
+          "calculation": "DOĞRULANAMADI",
+          "schema": "EKSİK",
+          "api": "EKSİK",
+          "relatedFields": [],
+          "referenceNote": null
+        },
+        {
+          "label": "Kampanya uygunluğu",
+          "designKey": "kampanya_uygunlugu",
+          "row": 7,
+          "column": 1,
+          "width": "1/2",
+          "heightPx": 30,
+          "type": "text",
+          "component": "giriş",
+          "required": null,
+          "default": "DOĞRULANAMADI",
+          "editable": true,
+          "permissions": [
+            "görme",
+            "ekleme",
+            "değiştirme"
+          ],
+          "referenceData": null,
+          "picker": null,
+          "validation": "DOĞRULANAMADI",
+          "calculation": "DOĞRULANAMADI",
+          "schema": "EKSİK",
+          "api": "EKSİK",
+          "relatedFields": [],
+          "referenceNote": null
+        }
+      ]
+    }
+  ],
+  "columns": [
+    {
+      "label": "Alış KDV oranı",
+      "designKey": "alis_kdv_orani",
+      "widthPx": 138,
+      "role": "kimlik",
+      "fixed": true
+    },
+    {
+      "label": "Satış KDV oranı",
+      "designKey": "satis_kdv_orani",
+      "widthPx": 146,
+      "role": "veri",
+      "fixed": false
+    },
+    {
+      "label": "GTİP",
+      "designKey": "gtip",
+      "widthPx": 96,
+      "role": "veri",
+      "fixed": false
+    },
+    {
+      "label": "ÖTV",
+      "designKey": "otv",
+      "widthPx": 96,
+      "role": "veri",
+      "fixed": false
+    },
+    {
+      "label": "ÖİV",
+      "designKey": "oiv",
+      "widthPx": 96,
+      "role": "veri",
+      "fixed": false
+    },
+    {
+      "label": "Vergi hesaplama yöntemi",
+      "designKey": "vergi_hesaplama_yontemi",
+      "widthPx": 190,
+      "role": "veri",
+      "fixed": false
+    },
+    {
+      "label": "Maksimum iskonto tutarı",
+      "designKey": "maksimum_iskonto_tutari",
+      "widthPx": 190,
+      "role": "veri",
+      "fixed": false
+    },
+    {
+      "label": "Maksimum iskonto oranı",
+      "designKey": "maksimum_iskonto_orani",
+      "widthPx": 190,
+      "role": "veri",
+      "fixed": false
+    },
+    {
+      "label": "Alış durumu",
+      "designKey": "alis_durumu",
+      "widthPx": 114,
+      "role": "veri",
+      "fixed": false
+    },
+    {
+      "label": "Satış durumu",
+      "designKey": "satis_durumu",
+      "widthPx": 122,
+      "role": "veri",
+      "fixed": false
+    },
+    {
+      "label": "Standart alış birimi",
+      "designKey": "standart_alis_birimi",
+      "widthPx": 186,
+      "role": "veri",
+      "fixed": false
+    },
+    {
+      "label": "Standart satış birimi",
+      "designKey": "standart_satis_birimi",
+      "widthPx": 190,
+      "role": "veri",
+      "fixed": false
+    },
+    {
+      "label": "Kampanya uygunluğu",
+      "designKey": "kampanya_uygunlugu",
+      "widthPx": 170,
+      "role": "veri",
+      "fixed": false
+    }
+  ],
+  "actions": [
+    {
+      "label": "Kaydet",
+      "designKey": "kaydet",
+      "position": 1,
+      "permission": "yazma ve işlem yetkisi",
+      "statesEnabled": [
+        "Yeni kayıt",
+        "Düzenleme"
+      ],
+      "rule": "Kayıt, rol ve veri kapsamı koşulları sağlanır.",
+      "api": "EKSİK"
+    },
+    {
+      "label": "Kaydet ve Yeni",
+      "designKey": "kaydet_ve_yeni",
+      "position": 2,
+      "permission": "yazma ve işlem yetkisi",
+      "statesEnabled": [
+        "Yeni kayıt",
+        "Düzenleme"
+      ],
+      "rule": "Girilen verileri kaydeder ve yeni ürün girişi yapılır.",
+      "api": "EKSİK"
+    },
+    {
+      "label": "Kaydet ve Kapat",
+      "designKey": "kaydet_ve_kapat",
+      "position": 3,
+      "permission": "yazma ve işlem yetkisi",
+      "statesEnabled": [
+        "Yeni kayıt",
+        "Düzenleme"
+      ],
+      "rule": "Girilen verileri kaydeder ve ekranı kapatır.",
+      "api": "EKSİK"
+    },
+    {
+      "label": "Kopyala",
+      "designKey": "kopyala",
+      "position": 4,
+      "permission": "Kopyala",
+      "statesEnabled": [
+        "Dolu liste"
+      ],
+      "rule": "Kayıt, rol ve veri kapsamı koşulları sağlanır.",
+      "api": "EKSİK"
+    },
+    {
+      "label": "İzle",
+      "designKey": "izle",
+      "position": 5,
+      "permission": "görme",
+      "statesEnabled": [
+        "Dolu liste",
+        "Salt okunur",
+        "Onaylandı"
+      ],
+      "rule": "Kayıt, rol ve veri kapsamı koşulları sağlanır.",
+      "api": "EKSİK"
+    },
+    {
+      "label": "Yazdır",
+      "designKey": "yazdir",
+      "position": 6,
+      "permission": "Yazdır",
+      "statesEnabled": [
+        "Dolu liste",
+        "Salt okunur",
+        "Onaylandı"
+      ],
+      "rule": "Kayıt, rol ve veri kapsamı koşulları sağlanır.",
+      "api": "EKSİK"
+    },
+    {
+      "label": "Dosya Ekle",
+      "designKey": "dosya_ekle",
+      "position": 7,
+      "permission": "görme",
+      "statesEnabled": [
+        "Dolu liste",
+        "Boş liste",
+        "Yeni kayıt",
+        "Düzenleme",
+        "Salt okunur",
+        "Onay bekliyor",
+        "Onaylandı",
+        "Reddedildi",
+        "İptal edildi",
+        "Büyük veri"
+      ],
+      "rule": "Kayıt, rol ve veri kapsamı koşulları sağlanır.",
+      "api": "EKSİK"
+    },
+    {
+      "label": "Geçmiş",
+      "designKey": "gecmis",
+      "position": 8,
+      "permission": "görme",
+      "statesEnabled": [
+        "Dolu liste",
+        "Boş liste",
+        "Yeni kayıt",
+        "Düzenleme",
+        "Salt okunur",
+        "Onay bekliyor",
+        "Onaylandı",
+        "Reddedildi",
+        "İptal edildi",
+        "Büyük veri"
+      ],
+      "rule": "Kayıt, rol ve veri kapsamı koşulları sağlanır.",
+      "api": "EKSİK"
+    },
+    {
+      "label": "Kapat",
+      "designKey": "kapat",
+      "position": 9,
+      "permission": "görme",
+      "statesEnabled": [
+        "Dolu liste",
+        "Boş liste",
+        "Yeni kayıt",
+        "Düzenleme",
+        "Salt okunur",
+        "Onay bekliyor",
+        "Onaylandı",
+        "Reddedildi",
+        "İptal edildi",
+        "Büyük veri"
+      ],
+      "rule": "Ekranı kapatır.",
+      "api": "EKSİK"
+    }
+  ],
+  "tabs": [],
+  "states": [
+    "Boş liste",
+    "Dolu liste",
+    "Yeni kayıt",
+    "Düzenleme",
+    "Salt okunur",
+    "Onay bekliyor",
+    "Onaylandı",
+    "Reddedildi",
+    "İptal edildi",
+    "Kilitli dönem",
+    "Yetkisiz",
+    "Doğrulama hatası",
+    "Yükleniyor",
+    "Büyük veri"
+  ],
+  "relations": [
+    {
+      "kind": "ana ekran",
+      "id": "URN-002"
+    }
+  ],
+  "rules": [
+    "Ürün, seçilen birim ve barkod ilişkileri kart üzerindeki ana veriyle tutarlı olmalıdır."
+  ],
+  "technical": {
+    "route": "/urunler",
+    "routeSource": "src/routes/_authed/urunler.jsx",
+    "entity": "Product",
+    "serverCandidates": [
+      {
+        "file": "src/lib/catalog-fns.js",
+        "name": "listRecords",
+        "method": "GET"
+      }
+    ],
+    "sourceStatus": "Statik kaynak eşleşmesi, işlev kabulü yapılmadı",
+    "referenceStatus": "Şartname bağlantısı",
+    "designStatus": "Tasarım adayı",
+    "acceptance": "NOT_RUN"
+  }
+}

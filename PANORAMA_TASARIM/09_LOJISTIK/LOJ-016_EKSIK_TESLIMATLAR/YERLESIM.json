@@ -1,0 +1,423 @@
+{
+  "id": "LOJ-016",
+  "title": "Eksik teslimatlar",
+  "module": "Lojistik ve dağıtım",
+  "moduleNo": 9,
+  "folder": "09_LOJISTIK/LOJ-016_EKSIK_TESLIMATLAR",
+  "kind": "liste",
+  "spec": "6.9",
+  "menuId": "6.9.12",
+  "references": [],
+  "purpose": "Eksik teslimatlar işlevi için liste çalışma alanı.",
+  "panels": [
+    {
+      "name": "Filtreler",
+      "gridX": 1,
+      "gridY": 1,
+      "gridWidth": "1/3",
+      "paddingPx": 8,
+      "columns": 2,
+      "height": "içerik; alan başına 48 px satır",
+      "fields": [
+        {
+          "label": "Araç",
+          "designKey": "arac",
+          "row": 1,
+          "column": 1,
+          "width": "1/2",
+          "heightPx": 30,
+          "type": "text",
+          "component": "giriş",
+          "required": null,
+          "default": "DOĞRULANAMADI",
+          "editable": true,
+          "permissions": [
+            "görme",
+            "ekleme",
+            "değiştirme"
+          ],
+          "referenceData": null,
+          "picker": null,
+          "validation": "DOĞRULANAMADI",
+          "calculation": "DOĞRULANAMADI",
+          "schema": "EKSİK",
+          "api": "EKSİK",
+          "relatedFields": [],
+          "referenceNote": null
+        },
+        {
+          "label": "Şoför",
+          "designKey": "sofor",
+          "row": 1,
+          "column": 2,
+          "width": "1/2",
+          "heightPx": 30,
+          "type": "text",
+          "component": "giriş",
+          "required": null,
+          "default": "DOĞRULANAMADI",
+          "editable": true,
+          "permissions": [
+            "görme",
+            "ekleme",
+            "değiştirme"
+          ],
+          "referenceData": null,
+          "picker": null,
+          "validation": "DOĞRULANAMADI",
+          "calculation": "DOĞRULANAMADI",
+          "schema": "EKSİK",
+          "api": "EKSİK",
+          "relatedFields": [],
+          "referenceNote": null
+        },
+        {
+          "label": "Rut",
+          "designKey": "rut",
+          "row": 2,
+          "column": 1,
+          "width": "1/2",
+          "heightPx": 30,
+          "type": "text",
+          "component": "giriş",
+          "required": null,
+          "default": "DOĞRULANAMADI",
+          "editable": true,
+          "permissions": [
+            "görme",
+            "ekleme",
+            "değiştirme"
+          ],
+          "referenceData": null,
+          "picker": null,
+          "validation": "DOĞRULANAMADI",
+          "calculation": "DOĞRULANAMADI",
+          "schema": "EKSİK",
+          "api": "EKSİK",
+          "relatedFields": [],
+          "referenceNote": null
+        },
+        {
+          "label": "Sevk tarihi",
+          "designKey": "sevk_tarihi",
+          "row": 2,
+          "column": 2,
+          "width": "1/2",
+          "heightPx": 30,
+          "type": "date",
+          "component": "tarih",
+          "required": null,
+          "default": "DOĞRULANAMADI",
+          "editable": true,
+          "permissions": [
+            "görme",
+            "ekleme",
+            "değiştirme"
+          ],
+          "referenceData": null,
+          "picker": null,
+          "validation": "DOĞRULANAMADI",
+          "calculation": "DOĞRULANAMADI",
+          "schema": "EKSİK",
+          "api": "EKSİK",
+          "relatedFields": [],
+          "referenceNote": null
+        },
+        {
+          "label": "Durum",
+          "designKey": "durum",
+          "row": 3,
+          "column": 1,
+          "width": "1/2",
+          "heightPx": 30,
+          "type": "text",
+          "component": "giriş",
+          "required": null,
+          "default": "DOĞRULANAMADI",
+          "editable": true,
+          "permissions": [
+            "görme",
+            "ekleme",
+            "değiştirme"
+          ],
+          "referenceData": null,
+          "picker": null,
+          "validation": "DOĞRULANAMADI",
+          "calculation": "DOĞRULANAMADI",
+          "schema": "EKSİK",
+          "api": "EKSİK",
+          "relatedFields": [],
+          "referenceNote": null
+        }
+      ]
+    }
+  ],
+  "columns": [
+    {
+      "label": "Kod",
+      "designKey": "kod",
+      "widthPx": 96,
+      "role": "kimlik",
+      "fixed": true
+    },
+    {
+      "label": "Eksik teslimatlar",
+      "designKey": "eksik_teslimatlar",
+      "widthPx": 162,
+      "role": "veri",
+      "fixed": false
+    },
+    {
+      "label": "Araç",
+      "designKey": "arac",
+      "widthPx": 96,
+      "role": "veri",
+      "fixed": false
+    },
+    {
+      "label": "Şoför",
+      "designKey": "sofor",
+      "widthPx": 96,
+      "role": "veri",
+      "fixed": false
+    },
+    {
+      "label": "Rut",
+      "designKey": "rut",
+      "widthPx": 96,
+      "role": "veri",
+      "fixed": false
+    },
+    {
+      "label": "Sevk tarihi",
+      "designKey": "sevk_tarihi",
+      "widthPx": 114,
+      "role": "veri",
+      "fixed": false
+    },
+    {
+      "label": "Durum",
+      "designKey": "durum",
+      "widthPx": 96,
+      "role": "veri",
+      "fixed": false
+    }
+  ],
+  "actions": [
+    {
+      "label": "Yeni",
+      "designKey": "yeni",
+      "position": 1,
+      "permission": "Yeni",
+      "statesEnabled": [
+        "Dolu liste",
+        "Boş liste",
+        "Yeni kayıt",
+        "Düzenleme",
+        "Salt okunur",
+        "Onay bekliyor",
+        "Onaylandı",
+        "Reddedildi",
+        "İptal edildi",
+        "Büyük veri"
+      ],
+      "rule": "Kayıt, rol ve veri kapsamı koşulları sağlanır.",
+      "api": "EKSİK"
+    },
+    {
+      "label": "Düzenle",
+      "designKey": "duzenle",
+      "position": 2,
+      "permission": "Düzenle",
+      "statesEnabled": [
+        "Dolu liste"
+      ],
+      "rule": "Kayıt, rol ve veri kapsamı koşulları sağlanır.",
+      "api": "EKSİK"
+    },
+    {
+      "label": "İzle",
+      "designKey": "izle",
+      "position": 3,
+      "permission": "görme",
+      "statesEnabled": [
+        "Dolu liste",
+        "Salt okunur",
+        "Onaylandı"
+      ],
+      "rule": "Kayıt, rol ve veri kapsamı koşulları sağlanır.",
+      "api": "EKSİK"
+    },
+    {
+      "label": "Yenile",
+      "designKey": "yenile",
+      "position": 4,
+      "permission": "görme",
+      "statesEnabled": [
+        "Dolu liste",
+        "Boş liste",
+        "Yeni kayıt",
+        "Düzenleme",
+        "Salt okunur",
+        "Onay bekliyor",
+        "Onaylandı",
+        "Reddedildi",
+        "İptal edildi",
+        "Büyük veri"
+      ],
+      "rule": "Kayıt, rol ve veri kapsamı koşulları sağlanır.",
+      "api": "EKSİK"
+    },
+    {
+      "label": "Filtrele",
+      "designKey": "filtrele",
+      "position": 5,
+      "permission": "görme",
+      "statesEnabled": [
+        "Dolu liste",
+        "Boş liste",
+        "Yeni kayıt",
+        "Düzenleme",
+        "Salt okunur",
+        "Onay bekliyor",
+        "Onaylandı",
+        "Reddedildi",
+        "İptal edildi",
+        "Büyük veri"
+      ],
+      "rule": "Kayıt, rol ve veri kapsamı koşulları sağlanır.",
+      "api": "EKSİK"
+    },
+    {
+      "label": "Filtre temizle",
+      "designKey": "filtre_temizle",
+      "position": 6,
+      "permission": "görme",
+      "statesEnabled": [
+        "Dolu liste",
+        "Boş liste",
+        "Yeni kayıt",
+        "Düzenleme",
+        "Salt okunur",
+        "Onay bekliyor",
+        "Onaylandı",
+        "Reddedildi",
+        "İptal edildi",
+        "Büyük veri"
+      ],
+      "rule": "Kayıt, rol ve veri kapsamı koşulları sağlanır.",
+      "api": "EKSİK"
+    },
+    {
+      "label": "Kolon ayarları",
+      "designKey": "kolon_ayarlari",
+      "position": 7,
+      "permission": "görme",
+      "statesEnabled": [
+        "Dolu liste",
+        "Boş liste",
+        "Yeni kayıt",
+        "Düzenleme",
+        "Salt okunur",
+        "Onay bekliyor",
+        "Onaylandı",
+        "Reddedildi",
+        "İptal edildi",
+        "Büyük veri"
+      ],
+      "rule": "Kayıt, rol ve veri kapsamı koşulları sağlanır.",
+      "api": "EKSİK"
+    },
+    {
+      "label": "Excel aktar",
+      "designKey": "excel_aktar",
+      "position": 8,
+      "permission": "Excel aktar",
+      "statesEnabled": [
+        "Dolu liste",
+        "Boş liste",
+        "Yeni kayıt",
+        "Düzenleme",
+        "Salt okunur",
+        "Onay bekliyor",
+        "Onaylandı",
+        "Reddedildi",
+        "İptal edildi",
+        "Büyük veri"
+      ],
+      "rule": "Kayıt, rol ve veri kapsamı koşulları sağlanır.",
+      "api": "EKSİK"
+    },
+    {
+      "label": "Yardım",
+      "designKey": "yardim",
+      "position": 9,
+      "permission": "görme",
+      "statesEnabled": [
+        "Dolu liste",
+        "Boş liste",
+        "Yeni kayıt",
+        "Düzenleme",
+        "Salt okunur",
+        "Onay bekliyor",
+        "Onaylandı",
+        "Reddedildi",
+        "İptal edildi",
+        "Büyük veri"
+      ],
+      "rule": "Kayıt, rol ve veri kapsamı koşulları sağlanır.",
+      "api": "EKSİK"
+    },
+    {
+      "label": "Kapat",
+      "designKey": "kapat",
+      "position": 10,
+      "permission": "görme",
+      "statesEnabled": [
+        "Dolu liste",
+        "Boş liste",
+        "Yeni kayıt",
+        "Düzenleme",
+        "Salt okunur",
+        "Onay bekliyor",
+        "Onaylandı",
+        "Reddedildi",
+        "İptal edildi",
+        "Büyük veri"
+      ],
+      "rule": "Kayıt, rol ve veri kapsamı koşulları sağlanır.",
+      "api": "EKSİK"
+    }
+  ],
+  "tabs": [],
+  "states": [
+    "Boş liste",
+    "Dolu liste",
+    "Yeni kayıt",
+    "Düzenleme",
+    "Salt okunur",
+    "Onay bekliyor",
+    "Onaylandı",
+    "Reddedildi",
+    "İptal edildi",
+    "Kilitli dönem",
+    "Yetkisiz",
+    "Doğrulama hatası",
+    "Yükleniyor",
+    "Büyük veri"
+  ],
+  "relations": [],
+  "rules": [
+    "Araç ve merkez depo hareketleri stok ve teslimat kayıtlarıyla mutabık olmalıdır."
+  ],
+  "technical": {
+    "route": "EKSİK",
+    "routeSource": null,
+    "entity": "EKSİK",
+    "serverCandidates": [],
+    "sourceStatus": "EKSİK veya DOĞRULANAMADI",
+    "referenceStatus": "DOĞRULANAMADI",
+    "designStatus": "Tasarım adayı",
+    "acceptance": "NOT_RUN"
+  }
+}

@@ -1,0 +1,31 @@
+{
+  "screens": 446,
+  "menus": 275,
+  "groups": 16,
+  "help": 845,
+  "helpAccessible": 844,
+  "helpVisuals": 403,
+  "helpVisualMissing": 735,
+  "fields": 2972,
+  "columns": 3304,
+  "actions": 3776,
+  "tabs": 97,
+  "rules": 586,
+  "windows": 20,
+  "fieldApi": 94,
+  "fieldApiMissing": 2878,
+  "fieldSchemaMissing": 2824,
+  "refMappedHelpTopics": 25,
+  "screensWithReference": 95,
+  "routeMapped": 193,
+  "prototypeOnly": 446,
+  "source": {
+    "menu": 60,
+    "entities": 71,
+    "schemas": 49,
+    "migrations": 43,
+    "serverModules": 18,
+    "serverFunctions": 251,
+    "routeFiles": 65
+  }
+}

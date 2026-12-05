@@ -1,0 +1,537 @@
+{
+  "id": "URN-041",
+  "title": "Ürün fiyatları",
+  "module": "Ürünler",
+  "moduleNo": 2,
+  "folder": "02_URUNLER/URN-041_URUN_FIYATLARI",
+  "kind": "liste",
+  "spec": "6.2",
+  "menuId": "6.2.21",
+  "references": [
+    {
+      "id": "PAN-0193",
+      "url": "https://yardim.univera.com.tr/Help/tr-TR/Fiyat.html",
+      "path": [
+        "EnRoute Panorama",
+        "Satış ve Pazarlama Kriterleri",
+        "Fiyat İşlemleri",
+        "Fiyat Tanımlama"
+      ],
+      "status": "Kılavuz eşleştirmesi",
+      "images": [
+        {
+          "url": "https://yardim.univera.com.tr/Help/tr-TR/lib/NewItem2004.png",
+          "width": 0,
+          "height": 0,
+          "archived": false
+        },
+        {
+          "url": "https://yardim.univera.com.tr/Help/tr-TR/lib/NewItem2005.png",
+          "width": 0,
+          "height": 0,
+          "archived": false
+        }
+      ]
+    }
+  ],
+  "purpose": "Ürün fiyatlarının tanımlanabileceği ekrandır. Menüde ekrana tıklandığına ilk önce fiyat kayıtlarının bulunduğu liste gelir.",
+  "panels": [
+    {
+      "name": "Filtreler",
+      "gridX": 1,
+      "gridY": 1,
+      "gridWidth": "1/3",
+      "paddingPx": 8,
+      "columns": 2,
+      "height": "içerik; alan başına 48 px satır",
+      "fields": [
+        {
+          "label": "Ürün",
+          "designKey": "urun",
+          "row": 1,
+          "column": 1,
+          "width": "1/2",
+          "heightPx": 30,
+          "type": "string",
+          "component": "giriş",
+          "required": true,
+          "default": "DOĞRULANAMADI",
+          "editable": true,
+          "permissions": [
+            "görme",
+            "ekleme",
+            "değiştirme"
+          ],
+          "referenceData": null,
+          "picker": null,
+          "validation": "Şema tipi kontrolü",
+          "calculation": "DOĞRULANAMADI",
+          "schema": "Product.name",
+          "api": "EKSİK",
+          "relatedFields": [],
+          "referenceNote": "Fiyat Tanımının hangi ürün için yapılacağı seçilir. Rehbere dolan ürün listesinden bir ürün seçilir."
+        },
+        {
+          "label": "Ürün grubu",
+          "designKey": "urun_grubu",
+          "row": 1,
+          "column": 2,
+          "width": "1/2",
+          "heightPx": 30,
+          "type": "text",
+          "component": "giriş",
+          "required": null,
+          "default": "DOĞRULANAMADI",
+          "editable": true,
+          "permissions": [
+            "görme",
+            "ekleme",
+            "değiştirme"
+          ],
+          "referenceData": null,
+          "picker": null,
+          "validation": "DOĞRULANAMADI",
+          "calculation": "DOĞRULANAMADI",
+          "schema": "EKSİK",
+          "api": "EKSİK",
+          "relatedFields": [],
+          "referenceNote": null
+        },
+        {
+          "label": "Birim",
+          "designKey": "birim",
+          "row": 2,
+          "column": 1,
+          "width": "1/2",
+          "heightPx": 30,
+          "type": "string",
+          "component": "rehber",
+          "required": false,
+          "default": "DOĞRULANAMADI",
+          "editable": true,
+          "permissions": [
+            "görme",
+            "ekleme",
+            "değiştirme"
+          ],
+          "referenceData": "Birim",
+          "picker": "Birim rehberi",
+          "validation": "Ana veri seçiminde kapsam kontrolü",
+          "calculation": "DOĞRULANAMADI",
+          "schema": "Product.unit",
+          "api": "EKSİK",
+          "relatedFields": [],
+          "referenceNote": null
+        },
+        {
+          "label": "Geçerlilik",
+          "designKey": "gecerlilik",
+          "row": 2,
+          "column": 2,
+          "width": "1/2",
+          "heightPx": 30,
+          "type": "text",
+          "component": "giriş",
+          "required": null,
+          "default": "DOĞRULANAMADI",
+          "editable": true,
+          "permissions": [
+            "görme",
+            "ekleme",
+            "değiştirme"
+          ],
+          "referenceData": null,
+          "picker": null,
+          "validation": "DOĞRULANAMADI",
+          "calculation": "DOĞRULANAMADI",
+          "schema": "EKSİK",
+          "api": "EKSİK",
+          "relatedFields": [],
+          "referenceNote": null
+        },
+        {
+          "label": "Durum",
+          "designKey": "durum",
+          "row": 3,
+          "column": 1,
+          "width": "1/2",
+          "heightPx": 30,
+          "type": "text",
+          "component": "giriş",
+          "required": null,
+          "default": "DOĞRULANAMADI",
+          "editable": true,
+          "permissions": [
+            "görme",
+            "ekleme",
+            "değiştirme"
+          ],
+          "referenceData": null,
+          "picker": null,
+          "validation": "DOĞRULANAMADI",
+          "calculation": "DOĞRULANAMADI",
+          "schema": "EKSİK",
+          "api": "EKSİK",
+          "relatedFields": [],
+          "referenceNote": "Fiyat tanımının durum bilgisini gösterir. Aktif ve Pasif değerlerini alır."
+        }
+      ]
+    }
+  ],
+  "columns": [
+    {
+      "label": "Kod",
+      "designKey": "kod",
+      "widthPx": 96,
+      "role": "kimlik",
+      "fixed": true
+    },
+    {
+      "label": "Ürün",
+      "designKey": "urun",
+      "widthPx": 96,
+      "role": "veri",
+      "fixed": false
+    },
+    {
+      "label": "Kategori",
+      "designKey": "kategori",
+      "widthPx": 96,
+      "role": "veri",
+      "fixed": false
+    },
+    {
+      "label": "Alt kategori",
+      "designKey": "alt_kategori",
+      "widthPx": 122,
+      "role": "veri",
+      "fixed": false
+    },
+    {
+      "label": "Ürün grubu",
+      "designKey": "urun_grubu",
+      "widthPx": 106,
+      "role": "veri",
+      "fixed": false
+    },
+    {
+      "label": "Marka",
+      "designKey": "marka",
+      "widthPx": 96,
+      "role": "veri",
+      "fixed": false
+    },
+    {
+      "label": "Sorumlu",
+      "designKey": "sorumlu",
+      "widthPx": 96,
+      "role": "veri",
+      "fixed": false
+    },
+    {
+      "label": "Barkod",
+      "designKey": "barkod",
+      "widthPx": 96,
+      "role": "veri",
+      "fixed": false
+    },
+    {
+      "label": "Birim",
+      "designKey": "birim",
+      "widthPx": 96,
+      "role": "veri",
+      "fixed": false
+    },
+    {
+      "label": "Alış fiyatı",
+      "designKey": "alis_fiyati",
+      "widthPx": 114,
+      "role": "veri",
+      "fixed": false
+    },
+    {
+      "label": "Satış fiyatı",
+      "designKey": "satis_fiyati",
+      "widthPx": 122,
+      "role": "veri",
+      "fixed": false
+    },
+    {
+      "label": "KDV %",
+      "designKey": "kdv",
+      "widthPx": 96,
+      "role": "veri",
+      "fixed": false
+    },
+    {
+      "label": "Asgari stok",
+      "designKey": "asgari_stok",
+      "widthPx": 114,
+      "role": "veri",
+      "fixed": false
+    },
+    {
+      "label": "Emniyet stoğu",
+      "designKey": "emniyet_stogu",
+      "widthPx": 130,
+      "role": "veri",
+      "fixed": false
+    },
+    {
+      "label": "Azami stok",
+      "designKey": "azami_stok",
+      "widthPx": 106,
+      "role": "veri",
+      "fixed": false
+    },
+    {
+      "label": "Raf ömrü",
+      "designKey": "raf_omru",
+      "widthPx": 96,
+      "role": "veri",
+      "fixed": false
+    },
+    {
+      "label": "Seri zorunlu",
+      "designKey": "seri_zorunlu",
+      "widthPx": 122,
+      "role": "veri",
+      "fixed": false
+    },
+    {
+      "label": "Etkin",
+      "designKey": "etkin",
+      "widthPx": 96,
+      "role": "veri",
+      "fixed": false
+    }
+  ],
+  "actions": [
+    {
+      "label": "Yeni",
+      "designKey": "yeni",
+      "position": 1,
+      "permission": "Yeni",
+      "statesEnabled": [
+        "Dolu liste",
+        "Boş liste",
+        "Yeni kayıt",
+        "Düzenleme",
+        "Salt okunur",
+        "Onay bekliyor",
+        "Onaylandı",
+        "Reddedildi",
+        "İptal edildi",
+        "Büyük veri"
+      ],
+      "rule": "Kayıt, rol ve veri kapsamı koşulları sağlanır.",
+      "api": "EKSİK"
+    },
+    {
+      "label": "Düzenle",
+      "designKey": "duzenle",
+      "position": 2,
+      "permission": "Düzenle",
+      "statesEnabled": [
+        "Dolu liste"
+      ],
+      "rule": "Kayıt, rol ve veri kapsamı koşulları sağlanır.",
+      "api": "EKSİK"
+    },
+    {
+      "label": "İzle",
+      "designKey": "izle",
+      "position": 3,
+      "permission": "görme",
+      "statesEnabled": [
+        "Dolu liste",
+        "Salt okunur",
+        "Onaylandı"
+      ],
+      "rule": "Kayıt, rol ve veri kapsamı koşulları sağlanır.",
+      "api": "EKSİK"
+    },
+    {
+      "label": "Yenile",
+      "designKey": "yenile",
+      "position": 4,
+      "permission": "görme",
+      "statesEnabled": [
+        "Dolu liste",
+        "Boş liste",
+        "Yeni kayıt",
+        "Düzenleme",
+        "Salt okunur",
+        "Onay bekliyor",
+        "Onaylandı",
+        "Reddedildi",
+        "İptal edildi",
+        "Büyük veri"
+      ],
+      "rule": "Kayıt, rol ve veri kapsamı koşulları sağlanır.",
+      "api": "EKSİK"
+    },
+    {
+      "label": "Filtrele",
+      "designKey": "filtrele",
+      "position": 5,
+      "permission": "görme",
+      "statesEnabled": [
+        "Dolu liste",
+        "Boş liste",
+        "Yeni kayıt",
+        "Düzenleme",
+        "Salt okunur",
+        "Onay bekliyor",
+        "Onaylandı",
+        "Reddedildi",
+        "İptal edildi",
+        "Büyük veri"
+      ],
+      "rule": "Kayıt, rol ve veri kapsamı koşulları sağlanır.",
+      "api": "EKSİK"
+    },
+    {
+      "label": "Filtre temizle",
+      "designKey": "filtre_temizle",
+      "position": 6,
+      "permission": "görme",
+      "statesEnabled": [
+        "Dolu liste",
+        "Boş liste",
+        "Yeni kayıt",
+        "Düzenleme",
+        "Salt okunur",
+        "Onay bekliyor",
+        "Onaylandı",
+        "Reddedildi",
+        "İptal edildi",
+        "Büyük veri"
+      ],
+      "rule": "Kayıt, rol ve veri kapsamı koşulları sağlanır.",
+      "api": "EKSİK"
+    },
+    {
+      "label": "Kolon ayarları",
+      "designKey": "kolon_ayarlari",
+      "position": 7,
+      "permission": "görme",
+      "statesEnabled": [
+        "Dolu liste",
+        "Boş liste",
+        "Yeni kayıt",
+        "Düzenleme",
+        "Salt okunur",
+        "Onay bekliyor",
+        "Onaylandı",
+        "Reddedildi",
+        "İptal edildi",
+        "Büyük veri"
+      ],
+      "rule": "Kayıt, rol ve veri kapsamı koşulları sağlanır.",
+      "api": "EKSİK"
+    },
+    {
+      "label": "Excel aktar",
+      "designKey": "excel_aktar",
+      "position": 8,
+      "permission": "Excel aktar",
+      "statesEnabled": [
+        "Dolu liste",
+        "Boş liste",
+        "Yeni kayıt",
+        "Düzenleme",
+        "Salt okunur",
+        "Onay bekliyor",
+        "Onaylandı",
+        "Reddedildi",
+        "İptal edildi",
+        "Büyük veri"
+      ],
+      "rule": "Kayıt, rol ve veri kapsamı koşulları sağlanır.",
+      "api": "EKSİK"
+    },
+    {
+      "label": "Yardım",
+      "designKey": "yardim",
+      "position": 9,
+      "permission": "görme",
+      "statesEnabled": [
+        "Dolu liste",
+        "Boş liste",
+        "Yeni kayıt",
+        "Düzenleme",
+        "Salt okunur",
+        "Onay bekliyor",
+        "Onaylandı",
+        "Reddedildi",
+        "İptal edildi",
+        "Büyük veri"
+      ],
+      "rule": "Kayıt, rol ve veri kapsamı koşulları sağlanır.",
+      "api": "EKSİK"
+    },
+    {
+      "label": "Kapat",
+      "designKey": "kapat",
+      "position": 10,
+      "permission": "görme",
+      "statesEnabled": [
+        "Dolu liste",
+        "Boş liste",
+        "Yeni kayıt",
+        "Düzenleme",
+        "Salt okunur",
+        "Onay bekliyor",
+        "Onaylandı",
+        "Reddedildi",
+        "İptal edildi",
+        "Büyük veri"
+      ],
+      "rule": "Ekranı kapatma işlemi yapar.",
+      "api": "EKSİK"
+    }
+  ],
+  "tabs": [],
+  "states": [
+    "Boş liste",
+    "Dolu liste",
+    "Yeni kayıt",
+    "Düzenleme",
+    "Salt okunur",
+    "Onay bekliyor",
+    "Onaylandı",
+    "Reddedildi",
+    "İptal edildi",
+    "Kilitli dönem",
+    "Yetkisiz",
+    "Doğrulama hatası",
+    "Yükleniyor",
+    "Büyük veri"
+  ],
+  "relations": [
+    {
+      "kind": "kart",
+      "id": "URN-042"
+    }
+  ],
+  "rules": [
+    "Ürün, seçilen birim ve barkod ilişkileri kart üzerindeki ana veriyle tutarlı olmalıdır."
+  ],
+  "technical": {
+    "route": "/urunler",
+    "routeSource": "src/routes/_authed/urunler.jsx",
+    "entity": "Product",
+    "serverCandidates": [
+      {
+        "file": "src/lib/catalog-fns.js",
+        "name": "listRecords",
+        "method": "GET"
+      }
+    ],
+    "sourceStatus": "Statik kaynak eşleşmesi, işlev kabulü yapılmadı",
+    "referenceStatus": "Kılavuz eşleştirmesi",
+    "designStatus": "Tasarım adayı",
+    "acceptance": "NOT_RUN"
+  }
+}

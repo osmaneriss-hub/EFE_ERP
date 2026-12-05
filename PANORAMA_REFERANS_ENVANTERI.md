@@ -1,61 +1,7 @@
-# Panorama referans envanteri — ilk tarama
+# Panorama referans envanteri
 
-Tarih: 2026-12-06. Kaynak commit: ac19acde20bad120d8cde304e2d712ffd579edc6. Teknik kabul edilmiş uygulama kodu: R93 30e03c4. Tek şartname: PANORAMA_ANA_GELISTIRME_SARTNAMESI.md.
+Kaynak dalı `development/r87-finance-security` · sabit commit `74af63f32fd770225e3213bbb28c665e8417c290` · R93 `30e03c4`. Tasarım dalı `design/panorama-ekran-katalogu`. Tarih 6 Aralık 2026.
 
-Resmi kök: https://yardim.univera.com.tr/Help/tr-TR/. Kılavuz HelpNDoc ve 2017 telif ibaresi içerir; kullanılan ürünün güncel sürümü doğrulanmadı. Dinamik Contents bağlantısı aynı sayfayı döndürdü; Urunler.html ve denenen JS içerik ağacı adresleri erişilemedi. Tam site kapsamı iddia edilmez. OKUNDU = ilk erişilen metin bölümü incelendi, tüm alanlar ve görseller henüz tek tek kabul edilmedi; KEŞFEDİLDİ = arama sonucundan doğrulanan URL, tam inceleme açık. Her sayfa için alan, buton, sekme, kural, yetki, uygulama ve test ayrıntıları ilgili matrislere bağlanacaktır.
+[Görsel ve metinsel kılavuz envanteri](PANORAMA_TASARIM/PANORAMA_GORSEL_ENVANTERI.md) · [Makine okunabilir kayıtlar](PANORAMA_TASARIM/00_ANA_KATALOG/panorama-referanslari.json)
 
-| ID | Referans | Ekran | Menü | EFE aday karşılık | İnceleme | İlk bulgu |
-|---|---|---|---|---|---|---|
-| P01 | [Urun.html](https://yardim.univera.com.tr/Help/tr-TR/Urun.html) | Ürün kartı | Ürünler / Tanımlar | /urunler | OKUNDU | Gruplamalar, çoklu birim, ürün türü, vergi/fiziksel özellikler, ek parametreler |
-| P02 | [Musteri.html](https://yardim.univera.com.tr/Help/tr-TR/Musteri.html) | Müşteri kartı | Müşteriler / Tanımlar | /cariler | OKUNDU | Ödeme tercihi, grup, limit, iletişim, müşteri ayarları |
-| P03 | [Fatura1.html](https://yardim.univera.com.tr/Help/tr-TR/Fatura1.html) | Satış faturası | Satış ve alış / Satış | /faturalar | OKUNDU | Belge başlığı, temsilci, vade, ödeme ve satır hesapları |
-| P04 | [Siparis2.html](https://yardim.univera.com.tr/Help/tr-TR/Siparis2.html) | Satış siparişi | Satış ve alış / Satış | /siparisler | OKUNDU | Müşteri varsayılanları, vade, teslim ve belge satırları |
-| P05 | [RutPlani.html](https://yardim.univera.com.tr/Help/tr-TR/RutPlani.html) | Rut onayı | İş akışı / Onay | /crm | OKUNDU | Onay/red, tarihçe ve rut detayları; metinde alış siparişi ifadesi tutarsız |
-| P06 | [IskPro.html](https://yardim.univera.com.tr/Help/tr-TR/IskPro.html) | İskonto/promosyon | Satış/pazarlama / Kampanya | /urunler | OKUNDU | Tarih, belge türü, kriter, onay, bütçe ve ödül |
-| P07 | [Siparis1.html](https://yardim.univera.com.tr/Help/tr-TR/Siparis1.html) | Alış siparişi | Satış ve alış / Alış | /satin-alma | KEŞFEDİLDİ | DOĞRULANAMADI |
-| P08 | [listid1042.html](https://yardim.univera.com.tr/Help/tr-TR/listid1042.html) | Matbu numara | Satış ekibi / Tanımlar | — | KEŞFEDİLDİ | DOĞRULANAMADI |
-| P09 | [MusteriHesap.html](https://yardim.univera.com.tr/Help/tr-TR/MusteriHesap.html) | Müşteri banka hesabı | Finans / Tanımlar | — | KEŞFEDİLDİ | DOĞRULANAMADI |
-| P10 | [BayiTanim.html](https://yardim.univera.com.tr/Help/tr-TR/BayiTanim.html) | Bayi tanımı | Dağıtım kanalı / Tanımlar | /bayi-ayarlari | KEŞFEDİLDİ | DOĞRULANAMADI |
-| P11 | [VerilenHizmetFaturasi.html](https://yardim.univera.com.tr/Help/tr-TR/VerilenHizmetFaturasi.html) | Verilen hizmet faturası | Satış ve alış | /faturalar | KEŞFEDİLDİ | DOĞRULANAMADI |
-| P12 | [Fatura2.html](https://yardim.univera.com.tr/Help/tr-TR/Fatura2.html) | Alış faturası | Satış ve alış / Alış | /satin-alma/faturalar | KEŞFEDİLDİ | DOĞRULANAMADI |
-| P13 | [DepozitoIade.html](https://yardim.univera.com.tr/Help/tr-TR/DepozitoIade.html) | Depozito iadesi | Satış ve alış | — | KEŞFEDİLDİ | DOĞRULANAMADI |
-| P14 | [listid122.html](https://yardim.univera.com.tr/Help/tr-TR/listid122.html) | Müşteri grubu | Müşteriler / Tanımlar | /tanimlar | KEŞFEDİLDİ | DOĞRULANAMADI |
-| P15 | [Rutlariizleme.html](https://yardim.univera.com.tr/Help/tr-TR/Rutlariizleme.html) | Rut izleme | Satış ekibi / Harita | — | KEŞFEDİLDİ | DOĞRULANAMADI |
-| P16 | [EkSahaBaglantilar.html](https://yardim.univera.com.tr/Help/tr-TR/EkSahaBaglantilar.html) | Ürün bağlantısı | Ürünler / Parametreler | — | KEŞFEDİLDİ | DOĞRULANAMADI |
-| P17 | [listid1013.html](https://yardim.univera.com.tr/Help/tr-TR/listid1013.html) | Dağıtıcı | Satış ekibi | — | KEŞFEDİLDİ | DOĞRULANAMADI |
-| P18 | [BankaBilgiGuncelle.html](https://yardim.univera.com.tr/Help/tr-TR/BankaBilgiGuncelle.html) | Banka bilgisi güncelleme | Finans / Tanımlar | — | KEŞFEDİLDİ | DOĞRULANAMADI |
-| P19 | [RutTanim.html](https://yardim.univera.com.tr/Help/tr-TR/RutTanim.html) | Rut tanımı | Satış ekibi / Rut planlama | /crm | KEŞFEDİLDİ | DOĞRULANAMADI |
-| P20 | [UrunBirlestirme.html](https://yardim.univera.com.tr/Help/tr-TR/UrunBirlestirme.html) | Ürün birleştirme | Ürünler / Tanımlar | — | KEŞFEDİLDİ | DOĞRULANAMADI |
-| P21 | [SiparisIade.html](https://yardim.univera.com.tr/Help/tr-TR/SiparisIade.html) | Sipariş iadesi | Satış ve alış | /iadeler | KEŞFEDİLDİ | DOĞRULANAMADI |
-| P22 | [HizliSiparis.html](https://yardim.univera.com.tr/Help/tr-TR/HizliSiparis.html) | Hızlı sipariş | Satış ve alış | /siparisler | KEŞFEDİLDİ | DOĞRULANAMADI |
-| P23 | [OzelUrunKodlari.html](https://yardim.univera.com.tr/Help/tr-TR/OzelUrunKodlari.html) | Özel ürün kodu | Ürünler / Tanımlar | — | KEŞFEDİLDİ | DOĞRULANAMADI |
-| P24 | [SatisTemsilcisi.html](https://yardim.univera.com.tr/Help/tr-TR/SatisTemsilcisi.html) | Satış temsilcisi | Satış ekibi / Tanımlar | /tanimlar | KEŞFEDİLDİ | DOĞRULANAMADI |
-| P25 | [Semt.html](https://yardim.univera.com.tr/Help/tr-TR/Semt.html) | Semt | Sistem / Genel tanımlar | — | KEŞFEDİLDİ | DOĞRULANAMADI |
-| P26 | [Depo.html](https://yardim.univera.com.tr/Help/tr-TR/Depo.html) | Depo | Dağıtım/stok / Tanımlar | /depolar | KEŞFEDİLDİ | DOĞRULANAMADI |
-| P27 | [Fiyat.html](https://yardim.univera.com.tr/Help/tr-TR/Fiyat.html) | Fiyat tanımı | Satış/pazarlama / Fiyat | /urunler | KEŞFEDİLDİ | DOĞRULANAMADI |
-| P28 | [MusteriStokFiyatIndirim.html](https://yardim.univera.com.tr/Help/tr-TR/MusteriStokFiyatIndirim.html) | Müşteri stok indirimi | Satış/pazarlama / Fiyat | — | KEŞFEDİLDİ | DOĞRULANAMADI |
-| P29 | [listid1160.html](https://yardim.univera.com.tr/Help/tr-TR/listid1160.html) | Yükleme düzenleme | Dağıtım/stok / Dağıtım | — | KEŞFEDİLDİ | DOĞRULANAMADI |
-| P30 | [MsdStokSeviye.html](https://yardim.univera.com.tr/Help/tr-TR/MsdStokSeviye.html) | Otomatik stok seviye | Dağıtım/stok / Tanımlar | /stok-planlama | KEŞFEDİLDİ | DOĞRULANAMADI |
-| P31 | [OdemePlaniTanimlama.html](https://yardim.univera.com.tr/Help/tr-TR/OdemePlaniTanimlama.html) | Ödeme planı | Satış/pazarlama / Fiyat | — | KEŞFEDİLDİ | DOĞRULANAMADI |
-| P32 | [listid172.html](https://yardim.univera.com.tr/Help/tr-TR/listid172.html) | Depo hareket nedeni | Ürünler / Tanımlar | — | KEŞFEDİLDİ | DOĞRULANAMADI |
-| P33 | [NakitTahsilat.html](https://yardim.univera.com.tr/Help/tr-TR/NakitTahsilat.html) | Nakit tahsilat | Finans / Tahsilat | /tahsilatlar | KEŞFEDİLDİ | DOĞRULANAMADI |
-| P34 | [KrediKartiTahsilat.html](https://yardim.univera.com.tr/Help/tr-TR/KrediKartiTahsilat.html) | Kart tahsilatı | Finans / Tahsilat | /tahsilatlar | KEŞFEDİLDİ | DOĞRULANAMADI |
-| P35 | [DepoYukleme.html](https://yardim.univera.com.tr/Help/tr-TR/DepoYukleme.html) | Depo yükleme | Dağıtım/stok | — | KEŞFEDİLDİ | DOĞRULANAMADI |
-| P36 | [RutOptimizasyonTanim.html](https://yardim.univera.com.tr/Help/tr-TR/RutOptimizasyonTanim.html) | Rut optimizasyonu | Dağıtım/stok / Dağıtım | — | KEŞFEDİLDİ | DOĞRULANAMADI |
-| P37 | [DBSTahsilat.html](https://yardim.univera.com.tr/Help/tr-TR/DBSTahsilat.html) | DBS tahsilatı | Finans / Tahsilat | — | KEŞFEDİLDİ | DOĞRULANAMADI |
-| P38 | [HesapKapatma.html](https://yardim.univera.com.tr/Help/tr-TR/HesapKapatma.html) | Araç hesap kapatma | Satış ve alış / Satış | — | KEŞFEDİLDİ | DOĞRULANAMADI |
-| P39 | [SiparistenAracYukleme.html](https://yardim.univera.com.tr/Help/tr-TR/SiparistenAracYukleme.html) | Siparişten araç yükleme | Dağıtım/stok / Dağıtım | — | KEŞFEDİLDİ | DOĞRULANAMADI |
-| P40 | [HavaleEFTTahsilat.html](https://yardim.univera.com.tr/Help/tr-TR/HavaleEFTTahsilat.html) | Havale/EFT tahsilat | Finans / Tahsilat | /tahsilatlar | KEŞFEDİLDİ | DOĞRULANAMADI |
-| P41 | [Cek.html](https://yardim.univera.com.tr/Help/tr-TR/Cek.html) | Çek ödeme | Finans / Ödeme | /cek-senet | KEŞFEDİLDİ | DOĞRULANAMADI |
-| P42 | [SenetTahsilat.html](https://yardim.univera.com.tr/Help/tr-TR/SenetTahsilat.html) | Senet tahsilatı | Finans / Tahsilat | /cek-senet | KEŞFEDİLDİ | DOĞRULANAMADI |
-| P43 | [CariHesapVirmanFisi.html](https://yardim.univera.com.tr/Help/tr-TR/CariHesapVirmanFisi.html) | Cari virman tahsilat | Finans / Tahsilat | — | KEŞFEDİLDİ | DOĞRULANAMADI |
-| P44 | [MusteriDuzenleme.html](https://yardim.univera.com.tr/Help/tr-TR/MusteriDuzenleme.html) | Müşteri düzenleme onayı | İş akışı / Onay | — | KEŞFEDİLDİ | DOĞRULANAMADI |
-| P45 | [BakiyeDengelemeAlacak.html](https://yardim.univera.com.tr/Help/tr-TR/BakiyeDengelemeAlacak.html) | Alacak dengeleme | Finans / Tahsilat | — | KEŞFEDİLDİ | DOĞRULANAMADI |
-| P46 | [HavaleEFTOdeme.html](https://yardim.univera.com.tr/Help/tr-TR/HavaleEFTOdeme.html) | Havale/EFT ödeme | Finans / Ödeme | /kasa | KEŞFEDİLDİ | DOĞRULANAMADI |
-| P47 | [VirmanFisi.html](https://yardim.univera.com.tr/Help/tr-TR/VirmanFisi.html) | Cari virman ödeme | Finans / Ödeme | — | KEŞFEDİLDİ | DOĞRULANAMADI |
-| P48 | [TicariKart.html](https://yardim.univera.com.tr/Help/tr-TR/TicariKart.html) | Ticari kart | Finans / Tahsilat | — | KEŞFEDİLDİ | DOĞRULANAMADI |
-| P49 | [MusteriIptal.html](https://yardim.univera.com.tr/Help/tr-TR/MusteriIptal.html) | Müşteri iptal onayı | İş akışı / Onay | — | KEŞFEDİLDİ | DOĞRULANAMADI |
-| P50 | [TopluIrsaliyeBasim.html](https://yardim.univera.com.tr/Help/tr-TR/TopluIrsaliyeBasim.html) | Toplu irsaliye basımı | Satış ve alış / Basım | /irsaliye | KEŞFEDİLDİ | DOĞRULANAMADI |
-| P51 | [TopluFaturaBasim.html](https://yardim.univera.com.tr/Help/tr-TR/TopluFaturaBasim.html) | Toplu fatura basımı | Satış ve alış / Basım | /faturalar | KEŞFEDİLDİ | DOĞRULANAMADI |
-
-Görüntü bağlantıları tespit edildi; görüntüler henüz karşılaştırılmadı. Referans sayfası keşfi 51; tüm sayfaların toplamı bilinmiyor.
+[Başlangıç sürümü](https://github.com/osmaneriss-hub/EFE_ERP/blob/74af63f32fd770225e3213bbb28c665e8417c290/PANORAMA_REFERANS_ENVANTERI.md)

@@ -1,0 +1,655 @@
+{
+  "id": "FIN-005",
+  "title": "Banka kartları işlem kartı",
+  "module": "Finans",
+  "moduleNo": 10,
+  "folder": "10_FINANS/FIN-005_BANKA_KARTLARI_ISLEM_KARTI",
+  "kind": "işlem",
+  "spec": "6.10",
+  "menuId": "6.10.3",
+  "references": [
+    {
+      "id": "PAN-0321",
+      "url": "https://yardim.univera.com.tr/Help/tr-TR/Banka.html",
+      "path": [
+        "EnRoute Panorama",
+        "Finans İşlemleri",
+        "Tanımlamalar",
+        "Banka"
+      ],
+      "status": "Başlık eşleşmesi, kapsam incelemesi gerekli",
+      "images": [
+        {
+          "url": "https://yardim.univera.com.tr/Help/tr-TR/lib/NewItem2375.png",
+          "width": 0,
+          "height": 0,
+          "archived": false
+        }
+      ]
+    }
+  ],
+  "purpose": "Banka bilgilerinin tanımlandığı ekrandır. Öncelikle ekrana sisteme girilmiş banka listesi gelir.",
+  "panels": [
+    {
+      "name": "Alan Açıklamaları",
+      "gridX": 1,
+      "gridY": 1,
+      "gridWidth": "1/3",
+      "paddingPx": 8,
+      "columns": 2,
+      "height": "içerik; alan başına 48 px satır",
+      "fields": [
+        {
+          "label": "Alan Açıklamaları",
+          "designKey": "alan_aciklamalari",
+          "row": 1,
+          "column": 1,
+          "width": "1/2",
+          "heightPx": 30,
+          "type": "text",
+          "component": "giriş",
+          "required": null,
+          "default": "DOĞRULANAMADI",
+          "editable": true,
+          "permissions": [
+            "görme",
+            "ekleme",
+            "değiştirme"
+          ],
+          "referenceData": null,
+          "picker": null,
+          "validation": "DOĞRULANAMADI",
+          "calculation": "DOĞRULANAMADI",
+          "schema": "EKSİK",
+          "api": "EKSİK",
+          "relatedFields": [],
+          "referenceNote": "Takip Kodu"
+        },
+        {
+          "label": "Takip Kodu",
+          "designKey": "takip_kodu",
+          "row": 1,
+          "column": 2,
+          "width": "1/2",
+          "heightPx": 30,
+          "type": "text",
+          "component": "giriş",
+          "required": null,
+          "default": "DOĞRULANAMADI",
+          "editable": false,
+          "permissions": [
+            "görme"
+          ],
+          "referenceData": null,
+          "picker": null,
+          "validation": "DOĞRULANAMADI",
+          "calculation": "DOĞRULANAMADI",
+          "schema": "EKSİK",
+          "api": "EKSİK",
+          "relatedFields": [],
+          "referenceNote": "Banka tanımına program tarafından verilen artışlı numaradır."
+        },
+        {
+          "label": "Kod",
+          "designKey": "kod",
+          "row": 2,
+          "column": 1,
+          "width": "1/2",
+          "heightPx": 30,
+          "type": "text",
+          "component": "giriş",
+          "required": null,
+          "default": "DOĞRULANAMADI",
+          "editable": true,
+          "permissions": [
+            "görme",
+            "ekleme",
+            "değiştirme"
+          ],
+          "referenceData": null,
+          "picker": null,
+          "validation": "DOĞRULANAMADI",
+          "calculation": "DOĞRULANAMADI",
+          "schema": "EKSİK",
+          "api": "EKSİK",
+          "relatedFields": [],
+          "referenceNote": "Tanımlanan banka için kullanıcının belirlediği kod bilgisidir."
+        },
+        {
+          "label": "Ad",
+          "designKey": "ad",
+          "row": 2,
+          "column": 2,
+          "width": "1/2",
+          "heightPx": 30,
+          "type": "text",
+          "component": "giriş",
+          "required": null,
+          "default": "DOĞRULANAMADI",
+          "editable": true,
+          "permissions": [
+            "görme",
+            "ekleme",
+            "değiştirme"
+          ],
+          "referenceData": null,
+          "picker": null,
+          "validation": "DOĞRULANAMADI",
+          "calculation": "DOĞRULANAMADI",
+          "schema": "EKSİK",
+          "api": "EKSİK",
+          "relatedFields": [],
+          "referenceNote": "Bankanın adının girildiği metin sahasıdır."
+        },
+        {
+          "label": "Durum",
+          "designKey": "durum",
+          "row": 3,
+          "column": 1,
+          "width": "1/2",
+          "heightPx": 30,
+          "type": "text",
+          "component": "giriş",
+          "required": null,
+          "default": "DOĞRULANAMADI",
+          "editable": true,
+          "permissions": [
+            "görme",
+            "ekleme",
+            "değiştirme"
+          ],
+          "referenceData": null,
+          "picker": null,
+          "validation": "DOĞRULANAMADI",
+          "calculation": "DOĞRULANAMADI",
+          "schema": "EKSİK",
+          "api": "EKSİK",
+          "relatedFields": [],
+          "referenceNote": "Bankanın durum bilgisidir. Aktif ve Pasif değerlerini alır."
+        },
+        {
+          "label": "Referans 1",
+          "designKey": "referans_1",
+          "row": 3,
+          "column": 2,
+          "width": "1/2",
+          "heightPx": 30,
+          "type": "text",
+          "component": "giriş",
+          "required": null,
+          "default": "DOĞRULANAMADI",
+          "editable": true,
+          "permissions": [
+            "görme",
+            "ekleme",
+            "değiştirme"
+          ],
+          "referenceData": null,
+          "picker": null,
+          "validation": "DOĞRULANAMADI",
+          "calculation": "DOĞRULANAMADI",
+          "schema": "EKSİK",
+          "api": "EKSİK",
+          "relatedFields": [],
+          "referenceNote": "Tanımlanan bankaya ait referans kod1 bilgisidir. Entegrasyonlar için kullanılır."
+        },
+        {
+          "label": "Referans 2",
+          "designKey": "referans_2",
+          "row": 4,
+          "column": 1,
+          "width": "1/2",
+          "heightPx": 30,
+          "type": "text",
+          "component": "giriş",
+          "required": null,
+          "default": "DOĞRULANAMADI",
+          "editable": true,
+          "permissions": [
+            "görme",
+            "ekleme",
+            "değiştirme"
+          ],
+          "referenceData": null,
+          "picker": null,
+          "validation": "DOĞRULANAMADI",
+          "calculation": "DOĞRULANAMADI",
+          "schema": "EKSİK",
+          "api": "EKSİK",
+          "relatedFields": [],
+          "referenceNote": "Tanımlanan bankaya ait referans kod2 bilgisidir. Entegrasyonlar için kullanılır."
+        },
+        {
+          "label": "İl Kod",
+          "designKey": "il_kod",
+          "row": 4,
+          "column": 2,
+          "width": "1/2",
+          "heightPx": 30,
+          "type": "text",
+          "component": "giriş",
+          "required": null,
+          "default": "DOĞRULANAMADI",
+          "editable": true,
+          "permissions": [
+            "görme",
+            "ekleme",
+            "değiştirme"
+          ],
+          "referenceData": null,
+          "picker": null,
+          "validation": "DOĞRULANAMADI",
+          "calculation": "DOĞRULANAMADI",
+          "schema": "EKSİK",
+          "api": "EKSİK",
+          "relatedFields": [],
+          "referenceNote": "Bankanın bulunduğu il bilgisinin girilebileceği rehber alandır."
+        },
+        {
+          "label": "İlçe Kod",
+          "designKey": "ilce_kod",
+          "row": 5,
+          "column": 1,
+          "width": "1/2",
+          "heightPx": 30,
+          "type": "text",
+          "component": "giriş",
+          "required": null,
+          "default": "DOĞRULANAMADI",
+          "editable": true,
+          "permissions": [
+            "görme",
+            "ekleme",
+            "değiştirme"
+          ],
+          "referenceData": null,
+          "picker": null,
+          "validation": "DOĞRULANAMADI",
+          "calculation": "DOĞRULANAMADI",
+          "schema": "EKSİK",
+          "api": "EKSİK",
+          "relatedFields": [],
+          "referenceNote": "Bankanın bulunduğu ilçe bilgisinin girilebileceği rehber alandır."
+        },
+        {
+          "label": "Posta Kodu",
+          "designKey": "posta_kodu",
+          "row": 5,
+          "column": 2,
+          "width": "1/2",
+          "heightPx": 30,
+          "type": "text",
+          "component": "giriş",
+          "required": null,
+          "default": "DOĞRULANAMADI",
+          "editable": true,
+          "permissions": [
+            "görme",
+            "ekleme",
+            "değiştirme"
+          ],
+          "referenceData": null,
+          "picker": null,
+          "validation": "DOĞRULANAMADI",
+          "calculation": "DOĞRULANAMADI",
+          "schema": "EKSİK",
+          "api": "EKSİK",
+          "relatedFields": [],
+          "referenceNote": "Bankanın posta kodu bilgisidir."
+        },
+        {
+          "label": "İlgili Kişi",
+          "designKey": "ilgili_kisi",
+          "row": 6,
+          "column": 1,
+          "width": "1/2",
+          "heightPx": 30,
+          "type": "text",
+          "component": "giriş",
+          "required": null,
+          "default": "DOĞRULANAMADI",
+          "editable": true,
+          "permissions": [
+            "görme",
+            "ekleme",
+            "değiştirme"
+          ],
+          "referenceData": null,
+          "picker": null,
+          "validation": "DOĞRULANAMADI",
+          "calculation": "DOĞRULANAMADI",
+          "schema": "EKSİK",
+          "api": "EKSİK",
+          "relatedFields": [],
+          "referenceNote": "Bankadaki yetkili kişinin girilebileceği alandır."
+        },
+        {
+          "label": "Adres",
+          "designKey": "adres",
+          "row": 6,
+          "column": 2,
+          "width": "1/2",
+          "heightPx": 30,
+          "type": "text",
+          "component": "giriş",
+          "required": null,
+          "default": "DOĞRULANAMADI",
+          "editable": true,
+          "permissions": [
+            "görme",
+            "ekleme",
+            "değiştirme"
+          ],
+          "referenceData": null,
+          "picker": null,
+          "validation": "DOĞRULANAMADI",
+          "calculation": "DOĞRULANAMADI",
+          "schema": "EKSİK",
+          "api": "EKSİK",
+          "relatedFields": [],
+          "referenceNote": "Bankanın adres bilgisinin girilebileceği metin alanıdır."
+        },
+        {
+          "label": "Telefon",
+          "designKey": "telefon",
+          "row": 7,
+          "column": 1,
+          "width": "1/2",
+          "heightPx": 30,
+          "type": "text",
+          "component": "giriş",
+          "required": null,
+          "default": "DOĞRULANAMADI",
+          "editable": true,
+          "permissions": [
+            "görme",
+            "ekleme",
+            "değiştirme"
+          ],
+          "referenceData": null,
+          "picker": null,
+          "validation": "DOĞRULANAMADI",
+          "calculation": "DOĞRULANAMADI",
+          "schema": "EKSİK",
+          "api": "EKSİK",
+          "relatedFields": [],
+          "referenceNote": "Bankanın telefon bilgisinin girilebileceği alandır."
+        },
+        {
+          "label": "Faks",
+          "designKey": "faks",
+          "row": 7,
+          "column": 2,
+          "width": "1/2",
+          "heightPx": 30,
+          "type": "text",
+          "component": "giriş",
+          "required": null,
+          "default": "DOĞRULANAMADI",
+          "editable": true,
+          "permissions": [
+            "görme",
+            "ekleme",
+            "değiştirme"
+          ],
+          "referenceData": null,
+          "picker": null,
+          "validation": "DOĞRULANAMADI",
+          "calculation": "DOĞRULANAMADI",
+          "schema": "EKSİK",
+          "api": "EKSİK",
+          "relatedFields": [],
+          "referenceNote": "Bankanın faks bilgisinin girilebileceği alandır."
+        },
+        {
+          "label": "Swift Kodu",
+          "designKey": "swift_kodu",
+          "row": 8,
+          "column": 1,
+          "width": "1/2",
+          "heightPx": 30,
+          "type": "text",
+          "component": "giriş",
+          "required": null,
+          "default": "DOĞRULANAMADI",
+          "editable": true,
+          "permissions": [
+            "görme",
+            "ekleme",
+            "değiştirme"
+          ],
+          "referenceData": null,
+          "picker": null,
+          "validation": "DOĞRULANAMADI",
+          "calculation": "DOĞRULANAMADI",
+          "schema": "EKSİK",
+          "api": "EKSİK",
+          "relatedFields": [],
+          "referenceNote": "Bankanın uluslararası para transferlerinde kullandığı kod bilgisidir."
+        }
+      ]
+    }
+  ],
+  "columns": [
+    {
+      "label": "Belge kodu",
+      "designKey": "belge_kodu",
+      "widthPx": 106,
+      "role": "kimlik",
+      "fixed": true
+    },
+    {
+      "label": "Banka kartları",
+      "designKey": "banka_kartlari",
+      "widthPx": 138,
+      "role": "veri",
+      "fixed": false
+    },
+    {
+      "label": "Cari",
+      "designKey": "cari",
+      "widthPx": 96,
+      "role": "veri",
+      "fixed": false
+    },
+    {
+      "label": "Hesap",
+      "designKey": "hesap",
+      "widthPx": 96,
+      "role": "veri",
+      "fixed": false
+    },
+    {
+      "label": "Para birimi",
+      "designKey": "para_birimi",
+      "widthPx": 114,
+      "role": "veri",
+      "fixed": false
+    },
+    {
+      "label": "İşlem tarihi",
+      "designKey": "islem_tarihi",
+      "widthPx": 122,
+      "role": "veri",
+      "fixed": false
+    },
+    {
+      "label": "Durum",
+      "designKey": "durum",
+      "widthPx": 96,
+      "role": "veri",
+      "fixed": false
+    }
+  ],
+  "actions": [
+    {
+      "label": "Kaydet",
+      "designKey": "kaydet",
+      "position": 1,
+      "permission": "yazma ve işlem yetkisi",
+      "statesEnabled": [
+        "Yeni kayıt",
+        "Düzenleme"
+      ],
+      "rule": "Kayıt, rol ve veri kapsamı koşulları sağlanır.",
+      "api": "EKSİK"
+    },
+    {
+      "label": "Kaydet ve Yeni",
+      "designKey": "kaydet_ve_yeni",
+      "position": 2,
+      "permission": "yazma ve işlem yetkisi",
+      "statesEnabled": [
+        "Yeni kayıt",
+        "Düzenleme"
+      ],
+      "rule": "Kayıt, rol ve veri kapsamı koşulları sağlanır.",
+      "api": "EKSİK"
+    },
+    {
+      "label": "Kaydet ve Kapat",
+      "designKey": "kaydet_ve_kapat",
+      "position": 3,
+      "permission": "yazma ve işlem yetkisi",
+      "statesEnabled": [
+        "Yeni kayıt",
+        "Düzenleme"
+      ],
+      "rule": "Kayıt, rol ve veri kapsamı koşulları sağlanır.",
+      "api": "EKSİK"
+    },
+    {
+      "label": "Kopyala",
+      "designKey": "kopyala",
+      "position": 4,
+      "permission": "Kopyala",
+      "statesEnabled": [
+        "Dolu liste"
+      ],
+      "rule": "Kayıt, rol ve veri kapsamı koşulları sağlanır.",
+      "api": "EKSİK"
+    },
+    {
+      "label": "İzle",
+      "designKey": "izle",
+      "position": 5,
+      "permission": "görme",
+      "statesEnabled": [
+        "Dolu liste",
+        "Salt okunur",
+        "Onaylandı"
+      ],
+      "rule": "Kayıt, rol ve veri kapsamı koşulları sağlanır.",
+      "api": "EKSİK"
+    },
+    {
+      "label": "Yazdır",
+      "designKey": "yazdir",
+      "position": 6,
+      "permission": "Yazdır",
+      "statesEnabled": [
+        "Dolu liste",
+        "Salt okunur",
+        "Onaylandı"
+      ],
+      "rule": "Kayıt, rol ve veri kapsamı koşulları sağlanır.",
+      "api": "EKSİK"
+    },
+    {
+      "label": "Dosya Ekle",
+      "designKey": "dosya_ekle",
+      "position": 7,
+      "permission": "görme",
+      "statesEnabled": [
+        "Dolu liste",
+        "Boş liste",
+        "Yeni kayıt",
+        "Düzenleme",
+        "Salt okunur",
+        "Onay bekliyor",
+        "Onaylandı",
+        "Reddedildi",
+        "İptal edildi",
+        "Büyük veri"
+      ],
+      "rule": "Kayıt, rol ve veri kapsamı koşulları sağlanır.",
+      "api": "EKSİK"
+    },
+    {
+      "label": "Geçmiş",
+      "designKey": "gecmis",
+      "position": 8,
+      "permission": "görme",
+      "statesEnabled": [
+        "Dolu liste",
+        "Boş liste",
+        "Yeni kayıt",
+        "Düzenleme",
+        "Salt okunur",
+        "Onay bekliyor",
+        "Onaylandı",
+        "Reddedildi",
+        "İptal edildi",
+        "Büyük veri"
+      ],
+      "rule": "Kayıt, rol ve veri kapsamı koşulları sağlanır.",
+      "api": "EKSİK"
+    },
+    {
+      "label": "Kapat",
+      "designKey": "kapat",
+      "position": 9,
+      "permission": "görme",
+      "statesEnabled": [
+        "Dolu liste",
+        "Boş liste",
+        "Yeni kayıt",
+        "Düzenleme",
+        "Salt okunur",
+        "Onay bekliyor",
+        "Onaylandı",
+        "Reddedildi",
+        "İptal edildi",
+        "Büyük veri"
+      ],
+      "rule": "Kayıt, rol ve veri kapsamı koşulları sağlanır.",
+      "api": "EKSİK"
+    }
+  ],
+  "tabs": [],
+  "states": [
+    "Boş liste",
+    "Dolu liste",
+    "Yeni kayıt",
+    "Düzenleme",
+    "Salt okunur",
+    "Onay bekliyor",
+    "Onaylandı",
+    "Reddedildi",
+    "İptal edildi",
+    "Kilitli dönem",
+    "Yetkisiz",
+    "Doğrulama hatası",
+    "Yükleniyor",
+    "Büyük veri"
+  ],
+  "relations": [
+    {
+      "kind": "ana ekran",
+      "id": "FIN-004"
+    }
+  ],
+  "rules": [
+    "Finans hareketleri ilgili cari ve muhasebe kayıtlarıyla ilişkilendirilir. Kilitli dönemde değişiklik engellenir."
+  ],
+  "technical": {
+    "route": "EKSİK",
+    "routeSource": null,
+    "entity": "EKSİK",
+    "serverCandidates": [],
+    "sourceStatus": "EKSİK veya DOĞRULANAMADI",
+    "referenceStatus": "Başlık eşleşmesi, kapsam incelemesi gerekli",
+    "designStatus": "Tasarım adayı",
+    "acceptance": "NOT_RUN"
+  }
+}

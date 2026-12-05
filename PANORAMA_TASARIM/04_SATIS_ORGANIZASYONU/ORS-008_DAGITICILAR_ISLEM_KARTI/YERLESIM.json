@@ -1,0 +1,427 @@
+{
+  "id": "ORS-008",
+  "title": "Dağıtıcılar işlem kartı",
+  "module": "Satış organizasyonu",
+  "moduleNo": 4,
+  "folder": "04_SATIS_ORGANIZASYONU/ORS-008_DAGITICILAR_ISLEM_KARTI",
+  "kind": "işlem",
+  "spec": "6.4",
+  "menuId": "6.4.6",
+  "references": [
+    {
+      "id": "PAN-0099",
+      "url": "https://yardim.univera.com.tr/Help/tr-TR/listid1013.html",
+      "path": [
+        "EnRoute Panorama",
+        "Satış Ekibi",
+        "Tanımlamalar",
+        "Dağıtıcı"
+      ],
+      "status": "Başlık eşleşmesi, kapsam incelemesi gerekli",
+      "images": [
+        {
+          "url": "https://yardim.univera.com.tr/Help/tr-TR/lib/NewItem1783.png",
+          "width": 0,
+          "height": 0,
+          "archived": false
+        },
+        {
+          "url": "https://yardim.univera.com.tr/Help/tr-TR/lib/NewItem1782.png",
+          "width": 0,
+          "height": 0,
+          "archived": false
+        }
+      ]
+    }
+  ],
+  "purpose": "Dağıtıcı tanımlandığı ekrandır.",
+  "panels": [
+    {
+      "name": "Ekranı Alan Açıklamaları",
+      "gridX": 1,
+      "gridY": 1,
+      "gridWidth": "1/3",
+      "paddingPx": 8,
+      "columns": 2,
+      "height": "içerik; alan başına 48 px satır",
+      "fields": [
+        {
+          "label": "Takip Kodu",
+          "designKey": "takip_kodu",
+          "row": 1,
+          "column": 1,
+          "width": "1/2",
+          "heightPx": 30,
+          "type": "text",
+          "component": "giriş",
+          "required": null,
+          "default": "DOĞRULANAMADI",
+          "editable": false,
+          "permissions": [
+            "görme"
+          ],
+          "referenceData": null,
+          "picker": null,
+          "validation": "DOĞRULANAMADI",
+          "calculation": "DOĞRULANAMADI",
+          "schema": "EKSİK",
+          "api": "EKSİK",
+          "relatedFields": [],
+          "referenceNote": "Dağıtıcıya program tarafından verilen artışlı numaradır."
+        },
+        {
+          "label": "Kod",
+          "designKey": "kod",
+          "row": 1,
+          "column": 2,
+          "width": "1/2",
+          "heightPx": 30,
+          "type": "text",
+          "component": "giriş",
+          "required": null,
+          "default": "DOĞRULANAMADI",
+          "editable": true,
+          "permissions": [
+            "görme",
+            "ekleme",
+            "değiştirme"
+          ],
+          "referenceData": null,
+          "picker": null,
+          "validation": "DOĞRULANAMADI",
+          "calculation": "DOĞRULANAMADI",
+          "schema": "EKSİK",
+          "api": "EKSİK",
+          "relatedFields": [],
+          "referenceNote": "Tanımlanan dağıtıcı için kullanıcının verdiği koddur."
+        },
+        {
+          "label": "Distribütör Kodu",
+          "designKey": "distributor_kodu",
+          "row": 2,
+          "column": 1,
+          "width": "1/2",
+          "heightPx": 30,
+          "type": "reference",
+          "component": "rehber",
+          "required": null,
+          "default": "DOĞRULANAMADI",
+          "editable": true,
+          "permissions": [
+            "görme",
+            "ekleme",
+            "değiştirme"
+          ],
+          "referenceData": "Distribütör Kodu",
+          "picker": "Distribütör Kodu rehberi",
+          "validation": "Ana veri seçiminde kapsam kontrolü",
+          "calculation": "DOĞRULANAMADI",
+          "schema": "EKSİK",
+          "api": "EKSİK",
+          "relatedFields": [],
+          "referenceNote": "Dağıtıcının hangi distribütöre ait olduğunu belirten, distribütör kod bilgisidir."
+        },
+        {
+          "label": "Ad Soyad",
+          "designKey": "ad_soyad",
+          "row": 2,
+          "column": 2,
+          "width": "1/2",
+          "heightPx": 30,
+          "type": "text",
+          "component": "giriş",
+          "required": null,
+          "default": "DOĞRULANAMADI",
+          "editable": true,
+          "permissions": [
+            "görme",
+            "ekleme",
+            "değiştirme"
+          ],
+          "referenceData": null,
+          "picker": null,
+          "validation": "DOĞRULANAMADI",
+          "calculation": "DOĞRULANAMADI",
+          "schema": "EKSİK",
+          "api": "EKSİK",
+          "relatedFields": [],
+          "referenceNote": "Dağıtıcının isim soyadı bilgisidir."
+        },
+        {
+          "label": "Satış Temsilcisi",
+          "designKey": "satis_temsilcisi",
+          "row": 3,
+          "column": 1,
+          "width": "1/2",
+          "heightPx": 30,
+          "type": "reference",
+          "component": "rehber",
+          "required": null,
+          "default": "DOĞRULANAMADI",
+          "editable": true,
+          "permissions": [
+            "görme",
+            "ekleme",
+            "değiştirme"
+          ],
+          "referenceData": "Satış Temsilcisi",
+          "picker": "Satış Temsilcisi rehberi",
+          "validation": "Ana veri seçiminde kapsam kontrolü",
+          "calculation": "DOĞRULANAMADI",
+          "schema": "EKSİK",
+          "api": "EKSİK",
+          "relatedFields": [],
+          "referenceNote": "Dağıtıcıya tanımlanmış olan satış temsilcisi kodudur."
+        },
+        {
+          "label": "Müşteri Adı",
+          "designKey": "musteri_adi",
+          "row": 3,
+          "column": 2,
+          "width": "1/2",
+          "heightPx": 30,
+          "type": "reference",
+          "component": "rehber",
+          "required": null,
+          "default": "DOĞRULANAMADI",
+          "editable": true,
+          "permissions": [
+            "görme",
+            "ekleme",
+            "değiştirme"
+          ],
+          "referenceData": "Müşteri Adı",
+          "picker": "Müşteri Adı rehberi",
+          "validation": "Ana veri seçiminde kapsam kontrolü",
+          "calculation": "DOĞRULANAMADI",
+          "schema": "EKSİK",
+          "api": "EKSİK",
+          "relatedFields": [],
+          "referenceNote": "Dağıtıcıya satış temsilcisi tanımlamaya ek olarak müşteri adı da tanımlanabilir. Müşteri Adı kriteri özel olarak istenilen müşteriye satış temsilcisi atanması bilgisidir."
+        }
+      ]
+    }
+  ],
+  "columns": [
+    {
+      "label": "Kod",
+      "designKey": "kod",
+      "widthPx": 96,
+      "role": "kimlik",
+      "fixed": true
+    },
+    {
+      "label": "Dağıtıcılar",
+      "designKey": "dagiticilar",
+      "widthPx": 114,
+      "role": "veri",
+      "fixed": false
+    },
+    {
+      "label": "Temsilci",
+      "designKey": "temsilci",
+      "widthPx": 96,
+      "role": "veri",
+      "fixed": false
+    },
+    {
+      "label": "Distribütör",
+      "designKey": "distributor",
+      "widthPx": 114,
+      "role": "veri",
+      "fixed": false
+    },
+    {
+      "label": "Bölge",
+      "designKey": "bolge",
+      "widthPx": 96,
+      "role": "veri",
+      "fixed": false
+    },
+    {
+      "label": "Hedef dönem",
+      "designKey": "hedef_donem",
+      "widthPx": 114,
+      "role": "veri",
+      "fixed": false
+    },
+    {
+      "label": "Durum",
+      "designKey": "durum",
+      "widthPx": 96,
+      "role": "veri",
+      "fixed": false
+    }
+  ],
+  "actions": [
+    {
+      "label": "Kaydet",
+      "designKey": "kaydet",
+      "position": 1,
+      "permission": "yazma ve işlem yetkisi",
+      "statesEnabled": [
+        "Yeni kayıt",
+        "Düzenleme"
+      ],
+      "rule": "Yapılan işlemleri kaydetmek için kullanılan butondur.",
+      "api": "EKSİK"
+    },
+    {
+      "label": "Kaydet ve Yeni",
+      "designKey": "kaydet_ve_yeni",
+      "position": 2,
+      "permission": "yazma ve işlem yetkisi",
+      "statesEnabled": [
+        "Yeni kayıt",
+        "Düzenleme"
+      ],
+      "rule": "Kayıt, rol ve veri kapsamı koşulları sağlanır.",
+      "api": "EKSİK"
+    },
+    {
+      "label": "Kaydet ve Kapat",
+      "designKey": "kaydet_ve_kapat",
+      "position": 3,
+      "permission": "yazma ve işlem yetkisi",
+      "statesEnabled": [
+        "Yeni kayıt",
+        "Düzenleme"
+      ],
+      "rule": "Kayıt, rol ve veri kapsamı koşulları sağlanır.",
+      "api": "EKSİK"
+    },
+    {
+      "label": "Kopyala",
+      "designKey": "kopyala",
+      "position": 4,
+      "permission": "Kopyala",
+      "statesEnabled": [
+        "Dolu liste"
+      ],
+      "rule": "Kayıt, rol ve veri kapsamı koşulları sağlanır.",
+      "api": "EKSİK"
+    },
+    {
+      "label": "İzle",
+      "designKey": "izle",
+      "position": 5,
+      "permission": "görme",
+      "statesEnabled": [
+        "Dolu liste",
+        "Salt okunur",
+        "Onaylandı"
+      ],
+      "rule": "Kayıt, rol ve veri kapsamı koşulları sağlanır.",
+      "api": "EKSİK"
+    },
+    {
+      "label": "Yazdır",
+      "designKey": "yazdir",
+      "position": 6,
+      "permission": "Yazdır",
+      "statesEnabled": [
+        "Dolu liste",
+        "Salt okunur",
+        "Onaylandı"
+      ],
+      "rule": "Kayıt, rol ve veri kapsamı koşulları sağlanır.",
+      "api": "EKSİK"
+    },
+    {
+      "label": "Dosya Ekle",
+      "designKey": "dosya_ekle",
+      "position": 7,
+      "permission": "görme",
+      "statesEnabled": [
+        "Dolu liste",
+        "Boş liste",
+        "Yeni kayıt",
+        "Düzenleme",
+        "Salt okunur",
+        "Onay bekliyor",
+        "Onaylandı",
+        "Reddedildi",
+        "İptal edildi",
+        "Büyük veri"
+      ],
+      "rule": "Kayıt, rol ve veri kapsamı koşulları sağlanır.",
+      "api": "EKSİK"
+    },
+    {
+      "label": "Geçmiş",
+      "designKey": "gecmis",
+      "position": 8,
+      "permission": "görme",
+      "statesEnabled": [
+        "Dolu liste",
+        "Boş liste",
+        "Yeni kayıt",
+        "Düzenleme",
+        "Salt okunur",
+        "Onay bekliyor",
+        "Onaylandı",
+        "Reddedildi",
+        "İptal edildi",
+        "Büyük veri"
+      ],
+      "rule": "Kayıt, rol ve veri kapsamı koşulları sağlanır.",
+      "api": "EKSİK"
+    },
+    {
+      "label": "Kapat",
+      "designKey": "kapat",
+      "position": 9,
+      "permission": "görme",
+      "statesEnabled": [
+        "Dolu liste",
+        "Boş liste",
+        "Yeni kayıt",
+        "Düzenleme",
+        "Salt okunur",
+        "Onay bekliyor",
+        "Onaylandı",
+        "Reddedildi",
+        "İptal edildi",
+        "Büyük veri"
+      ],
+      "rule": "Kayıt, rol ve veri kapsamı koşulları sağlanır.",
+      "api": "EKSİK"
+    }
+  ],
+  "tabs": [],
+  "states": [
+    "Boş liste",
+    "Dolu liste",
+    "Yeni kayıt",
+    "Düzenleme",
+    "Salt okunur",
+    "Onay bekliyor",
+    "Onaylandı",
+    "Reddedildi",
+    "İptal edildi",
+    "Kilitli dönem",
+    "Yetkisiz",
+    "Doğrulama hatası",
+    "Yükleniyor",
+    "Büyük veri"
+  ],
+  "relations": [
+    {
+      "kind": "ana ekran",
+      "id": "ORS-007"
+    }
+  ],
+  "rules": [
+    "Temsilci değişiklikleri geçmiş satış belgelerindeki temsilciyi değiştirmez."
+  ],
+  "technical": {
+    "route": "EKSİK",
+    "routeSource": null,
+    "entity": "EKSİK",
+    "serverCandidates": [],
+    "sourceStatus": "EKSİK veya DOĞRULANAMADI",
+    "referenceStatus": "Başlık eşleşmesi, kapsam incelemesi gerekli",
+    "designStatus": "Tasarım adayı",
+    "acceptance": "NOT_RUN"
+  }
+}

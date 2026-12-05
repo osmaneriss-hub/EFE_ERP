@@ -333,3 +333,7 @@ Kalite onaylı ve fireli kısmi üretim, kısmi malzeme sarfı, 150/152 ve yans�
 ## R85-R86 toplu finans teknik kabulü
 
 Nakit bütçesi, bağımsız onay, revizyon, dönem kilidi ve yıllık entegrasyon teknik kabulden geçti. Chrome, iç transfer ayrımı ve tam banka/mizan mutabakatı açık. F PARTIAL. Ayrıntılar DURUM_DEVIR_R86.md; kanıt audit/evidence/r85-r86-20261205_153536/acceptance.log.gz.
+
+## Panorama ekran tasarım envanteri · 6 Aralık 2026
+
+Panorama ekran/işlev doğrulama açığı ve eksik alan/API bağları raporda açık. [Tasarım devri](PANORAMA_TASARIM/CODEX_TASARIM_DEVIR.md)

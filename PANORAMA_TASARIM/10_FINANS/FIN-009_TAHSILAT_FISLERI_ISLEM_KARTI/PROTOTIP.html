@@ -1,0 +1,79 @@
+<!doctype html><html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>FIN-009 Tahsilat fişleri işlem kartı</title><link rel="stylesheet" href="../../18_ORTAK_BILESENLER/prototip.css"></head><body class="">
+<header class="top" data-svg><strong>EFE ERP</strong><span>Şirket · EFE Örnek Ticaret</span><span>Şube · Merkez</span><span>Distribütör · Örnek Dağıtım</span><span>Dönem · 2026-12</span><input aria-label="Global arama" placeholder="İşlem veya ekran ara"><span>Bildirimler</span><span>Demo kullanıcı</span></header>
+<div class="shell"><nav aria-label="Modüller" data-svg><h2>Modüller</h2><span>Favoriler</span><span>Son kullanılanlar</span>
+<span class="">Organizasyon</span>
+<span class="">Ürünler</span>
+<span class="">Müşteriler ve cariler</span>
+<span class="">Satış organizasyonu</span>
+<span class="">Satış</span>
+<span class="">Satın alma</span>
+<span class="">Fiyat, iskonto ve kampanya</span>
+<span class="">Stok ve depo</span>
+<span class="">Lojistik ve dağıtım</span>
+<span class="active">Finans</span>
+<span class="">Muhasebe</span>
+<span class="">Üretim ve maliyet</span>
+<span class="">Bütçe ve harcama</span>
+<span class="">E-dönüşüm</span>
+<span class="">İş akışı</span>
+<span class="">Raporlama ve sistem</span>
+<span class="">Mobil saha satış</span>
+</nav><main class="main"><div class="workspace" data-svg><span>Tahsilat fişleri işlem kartı</span></div><div class="scope"><a href="../../index.html">Tasarım kataloğu</a><span>Finans</span><span>FIN-009</span><span>EFE ERP hedef prototipi</span><select aria-label="Tasarım durumu" class="status-select" id="scenario">
+<option >Boş liste</option>
+<option >Dolu liste</option>
+<option >Yeni kayıt</option>
+<option selected>Düzenleme</option>
+<option >Salt okunur</option>
+<option >Onay bekliyor</option>
+<option >Onaylandı</option>
+<option >Reddedildi</option>
+<option >İptal edildi</option>
+<option >Kilitli dönem</option>
+<option >Yetkisiz</option>
+<option >Doğrulama hatası</option>
+<option >Yükleniyor</option>
+<option >Büyük veri</option>
+</select></div><h1>Tahsilat fişleri işlem kartı</h1><div class="toolbar" data-svg>
+<button type="button" data-states="[&quot;Yeni kayıt&quot;, &quot;Düzenleme&quot;]" class="primary">Kaydet</button>
+<button type="button" data-states="[&quot;Yeni kayıt&quot;, &quot;Düzenleme&quot;]" class="">Kaydet ve Yeni</button>
+<button type="button" data-states="[&quot;Yeni kayıt&quot;, &quot;Düzenleme&quot;]" class="">Kaydet ve Kapat</button>
+<button type="button" data-states="[&quot;Dolu liste&quot;]" class="">Kopyala</button>
+<button type="button" data-states="[&quot;Dolu liste&quot;, &quot;Salt okunur&quot;, &quot;Onaylandı&quot;]" class="">İzle</button>
+<button type="button" data-states="[&quot;Dolu liste&quot;, &quot;Salt okunur&quot;, &quot;Onaylandı&quot;]" class="">Yazdır</button>
+<button type="button" data-states="[&quot;Dolu liste&quot;, &quot;Boş liste&quot;, &quot;Yeni kayıt&quot;, &quot;Düzenleme&quot;, &quot;Salt okunur&quot;, &quot;Onay bekliyor&quot;, &quot;Onaylandı&quot;, &quot;Reddedildi&quot;, &quot;İptal edildi&quot;, &quot;Büyük veri&quot;]" class="">Dosya Ekle</button>
+<button type="button" data-states="[&quot;Dolu liste&quot;, &quot;Boş liste&quot;, &quot;Yeni kayıt&quot;, &quot;Düzenleme&quot;, &quot;Salt okunur&quot;, &quot;Onay bekliyor&quot;, &quot;Onaylandı&quot;, &quot;Reddedildi&quot;, &quot;İptal edildi&quot;, &quot;Büyük veri&quot;]" class="">Geçmiş</button>
+<button type="button" data-states="[&quot;Dolu liste&quot;, &quot;Boş liste&quot;, &quot;Yeni kayıt&quot;, &quot;Düzenleme&quot;, &quot;Salt okunur&quot;, &quot;Onay bekliyor&quot;, &quot;Onaylandı&quot;, &quot;Reddedildi&quot;, &quot;İptal edildi&quot;, &quot;Büyük veri&quot;]" class="">Kapat</button>
+</div><div id="message" class="banner" role="status" hidden></div>
+<div class="panels">
+<section class="panel" data-svg><h2>Tahsilat</h2><div class="fields">
+<label data-svg>Fiş numarası<input aria-label="Fiş numarası" value="DMO-101" ></label>
+<label data-svg>tarih<input aria-label="tarih" type="date" value="2026-12-06"></label>
+<label data-svg>cari<input aria-label="cari" value="Örnek cari" ></label>
+<label data-svg>temsilci<select aria-label="temsilci"><option>Deniz Kaya</option></select></label>
+<label data-svg>şirket<input aria-label="şirket" value="EFE Örnek Ticaret" ></label>
+<label data-svg>şube<select aria-label="şube"><option>Merkez</option></select></label>
+<label data-svg>ödeme yöntemi<input aria-label="ödeme yöntemi" value="Vadeli" ></label>
+<label data-svg>kasa<input aria-label="kasa" value="Örnek kasa" ></label>
+<label data-svg>banka<input aria-label="banka" value="Örnek banka" ></label>
+<label data-svg>hesap<select aria-label="hesap"><option>Örnek hesap</option></select></label>
+<label data-svg>döviz<input aria-label="döviz" value="TRY" ></label>
+<label data-svg>kur<input aria-label="kur" value="Örnek kur" ></label>
+<label data-svg>tutar<input aria-label="tutar" value="36,00" ></label>
+<label data-svg>vade<input aria-label="vade" value="Örnek vade" ></label>
+<label data-svg>açıklama<input aria-label="açıklama" value="Sentetik örnek" ></label>
+<label data-svg>ilgili faturalar ve kalan tutar<input aria-label="ilgili faturalar ve kalan tutar" value="36,00" ></label>
+</div></section>
+</div>
+<div class="subnav" data-svg>
+<a href="#table" class="active">Hareketler</a>
+</div>
+<div class="grid" id="table" role="region" tabindex="0" aria-label="Sentetik veri tablosu" data-svg><table><thead><tr>
+<th scope="col">Dağıtılmamış</th>
+</tr></thead><tbody>
+<tr><td>Örnek dağıtılmamış 1</td></tr>
+<tr><td>Örnek dağıtılmamış 2</td></tr>
+<tr><td>Örnek dağıtılmamış 3</td></tr>
+<tr><td>Örnek dağıtılmamış 4</td></tr>
+<tr><td>Örnek dağıtılmamış 5</td></tr>
+</tbody></table></div>
+</main></div><footer data-svg><span>EFE Örnek Ticaret</span><span>2026-12</span><span>Demo kullanıcı</span><span id="net">Tasarım ön izlemesi</span><span id="records">5 örnek kayıt</span></footer><script src="../../18_ORTAK_BILESENLER/prototip.js"></script></body></html>

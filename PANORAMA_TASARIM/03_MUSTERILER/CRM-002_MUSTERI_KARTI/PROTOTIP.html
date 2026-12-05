@@ -1,0 +1,162 @@
+<!doctype html><html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>CRM-002 Müşteri kartı</title><link rel="stylesheet" href="../../18_ORTAK_BILESENLER/prototip.css"></head><body class="master">
+<header class="top" data-svg><strong>EFE ERP</strong><span>Şirket · EFE Örnek Ticaret</span><span>Şube · Merkez</span><span>Distribütör · Örnek Dağıtım</span><span>Dönem · 2026-12</span><input aria-label="Global arama" placeholder="İşlem veya ekran ara"><span>Bildirimler</span><span>Demo kullanıcı</span></header>
+<div class="shell"><nav aria-label="Modüller" data-svg><h2>Modüller</h2><span>Favoriler</span><span>Son kullanılanlar</span>
+<span class="">Organizasyon</span>
+<span class="">Ürünler</span>
+<span class="active">Müşteriler ve cariler</span>
+<span class="">Satış organizasyonu</span>
+<span class="">Satış</span>
+<span class="">Satın alma</span>
+<span class="">Fiyat, iskonto ve kampanya</span>
+<span class="">Stok ve depo</span>
+<span class="">Lojistik ve dağıtım</span>
+<span class="">Finans</span>
+<span class="">Muhasebe</span>
+<span class="">Üretim ve maliyet</span>
+<span class="">Bütçe ve harcama</span>
+<span class="">E-dönüşüm</span>
+<span class="">İş akışı</span>
+<span class="">Raporlama ve sistem</span>
+<span class="">Mobil saha satış</span>
+</nav><main class="main"><div class="workspace" data-svg><span>Müşteri kartı</span></div><div class="scope"><a href="../../index.html">Tasarım kataloğu</a><span>Müşteriler ve cariler</span><span>CRM-002</span><span>EFE ERP hedef prototipi</span><select aria-label="Tasarım durumu" class="status-select" id="scenario">
+<option >Boş liste</option>
+<option >Dolu liste</option>
+<option >Yeni kayıt</option>
+<option selected>Düzenleme</option>
+<option >Salt okunur</option>
+<option >Onay bekliyor</option>
+<option >Onaylandı</option>
+<option >Reddedildi</option>
+<option >İptal edildi</option>
+<option >Kilitli dönem</option>
+<option >Yetkisiz</option>
+<option >Doğrulama hatası</option>
+<option >Yükleniyor</option>
+<option >Büyük veri</option>
+</select></div><h1>Müşteri kartı</h1><div class="toolbar" data-svg>
+<button type="button" data-states="[&quot;Yeni kayıt&quot;, &quot;Düzenleme&quot;]" class="primary">Kaydet</button>
+<button type="button" data-states="[&quot;Yeni kayıt&quot;, &quot;Düzenleme&quot;]" class="">Kaydet ve Yeni</button>
+<button type="button" data-states="[&quot;Yeni kayıt&quot;, &quot;Düzenleme&quot;]" class="">Kaydet ve Kapat</button>
+<button type="button" data-states="[&quot;Dolu liste&quot;]" class="">Kopyala</button>
+<button type="button" data-states="[&quot;Dolu liste&quot;, &quot;Salt okunur&quot;, &quot;Onaylandı&quot;]" class="">İzle</button>
+<button type="button" data-states="[&quot;Dolu liste&quot;, &quot;Salt okunur&quot;, &quot;Onaylandı&quot;]" class="">Yazdır</button>
+<button type="button" data-states="[&quot;Dolu liste&quot;, &quot;Boş liste&quot;, &quot;Yeni kayıt&quot;, &quot;Düzenleme&quot;, &quot;Salt okunur&quot;, &quot;Onay bekliyor&quot;, &quot;Onaylandı&quot;, &quot;Reddedildi&quot;, &quot;İptal edildi&quot;, &quot;Büyük veri&quot;]" class="">Dosya Ekle</button>
+<button type="button" data-states="[&quot;Dolu liste&quot;, &quot;Boş liste&quot;, &quot;Yeni kayıt&quot;, &quot;Düzenleme&quot;, &quot;Salt okunur&quot;, &quot;Onay bekliyor&quot;, &quot;Onaylandı&quot;, &quot;Reddedildi&quot;, &quot;İptal edildi&quot;, &quot;Büyük veri&quot;]" class="">Geçmiş</button>
+<button type="button" data-states="[&quot;Dolu liste&quot;, &quot;Boş liste&quot;, &quot;Yeni kayıt&quot;, &quot;Düzenleme&quot;, &quot;Salt okunur&quot;, &quot;Onay bekliyor&quot;, &quot;Onaylandı&quot;, &quot;Reddedildi&quot;, &quot;İptal edildi&quot;, &quot;Büyük veri&quot;]" class="">Kapat</button>
+</div><div id="message" class="banner" role="status" hidden></div>
+<section class="totals risk" aria-label="Cari risk özeti" data-svg><span>Bakiye <strong>8.400,00</strong></span><span>Açık sipariş riski <strong>4.350,00</strong></span><span>Vadesi geçen borç <strong>1.200,00</strong></span><span>Kredi limiti <strong>50.000,00</strong></span><span>Kullanılabilir limit <strong>37.250,00</strong></span></section>
+<div class="panels">
+<section class="panel" data-svg><h2>Kimlik ve organizasyon</h2><div class="fields">
+<label data-svg>Müşteri kodu *<select aria-label="Müşteri kodu"><option>CR-100</option></select></label>
+<label data-svg>unvan *<input aria-label="unvan" value="Örnek Market" ></label>
+<label data-svg>kısa ad<input aria-label="kısa ad" value="Örnek kısa ad" ></label>
+<label data-svg>şirket<input aria-label="şirket" value="EFE Örnek Ticaret" ></label>
+<label data-svg>distribütör<select aria-label="distribütör"><option>Örnek Dağıtım</option></select></label>
+<label data-svg>müşteri tipi<select aria-label="müşteri tipi"><option>Örnek müşteri tipi</option></select></label>
+<label data-svg>aktiflik<input aria-label="aktiflik" value="Evet" ></label>
+<label data-svg>onay<input aria-label="onay" value="Taslak" readonly></label>
+<label data-svg>müşteri grubu<select aria-label="müşteri grubu"><option>Örnek müşteri grubu</option></select></label>
+<label data-svg>satış kanalı<input aria-label="satış kanalı" value="Örnek satış kanalı" ></label>
+<label data-svg>bölge<select aria-label="bölge"><option>Örnek bölge</option></select></label>
+<label data-svg>satış temsilcisi<select aria-label="satış temsilcisi"><option>Deniz Kaya</option></select></label>
+<label data-svg>sorumlu yönetici<input aria-label="sorumlu yönetici" value="Örnek sorumlu yönetici" ></label>
+</div></section>
+<section class="panel" data-svg><h2>İletişim paneli</h2><div class="fields">
+<label data-svg>İlgili kişiler<input aria-label="İlgili kişiler" value="Örnek i̇lgili kişiler" ></label>
+<label data-svg>telefonlar<input aria-label="telefonlar" value="Örnek telefonlar" ></label>
+<label data-svg>e-posta<input aria-label="e-posta" value="Örnek e-posta" ></label>
+<label data-svg>web adresi<input aria-label="web adresi" value="Örnek web adresi" ></label>
+<label data-svg>ülke<input aria-label="ülke" value="Örnek ülke" ></label>
+<label data-svg>il<input aria-label="il" value="Örnek il" ></label>
+<label data-svg>ilçe<input aria-label="ilçe" value="Örnek ilçe" ></label>
+<label data-svg>mahalle<input aria-label="mahalle" value="Örnek mahalle" ></label>
+<label data-svg>açık adres ve posta kodu<input aria-label="açık adres ve posta kodu" value="DMO-101" ></label>
+</div></section>
+<section class="panel" data-svg><h2>Mali panel</h2><div class="fields">
+<label data-svg>Vergi dairesi<input aria-label="Vergi dairesi" value="Örnek vergi dairesi" ></label>
+<label data-svg>VKN<input aria-label="VKN" value="Örnek vkn" ></label>
+<label data-svg>TCKN<input aria-label="TCKN" value="Örnek tckn" ></label>
+<label data-svg>mükellefiyet tipi<input aria-label="mükellefiyet tipi" value="Örnek mükellefiyet tipi" ></label>
+<label data-svg>cari muhasebe hesabı<input aria-label="cari muhasebe hesabı" value="Örnek cari muhasebe hesabı" ></label>
+<label data-svg>döviz türü<input aria-label="döviz türü" value="Örnek döviz türü" ></label>
+<label data-svg>ödeme şekli<input aria-label="ödeme şekli" value="Örnek ödeme şekli" ></label>
+<label data-svg>izin verilen ödeme yöntemleri<input aria-label="izin verilen ödeme yöntemleri" value="Örnek izin verilen ödeme yöntemleri" ></label>
+<label data-svg>vade<input aria-label="vade" value="Örnek vade" ></label>
+<label data-svg>çek vadesi<input aria-label="çek vadesi" value="Örnek çek vadesi" ></label>
+<label data-svg>kredi limitleri<input aria-label="kredi limitleri" value="Örnek kredi limitleri" ></label>
+<label data-svg>çek/senet risk katsayıları<input aria-label="çek/senet risk katsayıları" value="36,00" ></label>
+<label data-svg>standart iskonto<input aria-label="standart iskonto" value="0,00" ></label>
+</div></section>
+<section class="panel" data-svg><h2>Satış paneli</h2><div class="fields">
+<label data-svg>Fiyat listesi<input aria-label="Fiyat listesi" value="36,00" ></label>
+<label data-svg>müşteri segmenti<select aria-label="müşteri segmenti"><option>Örnek müşteri segmenti</option></select></label>
+<label data-svg>satış kanalı<input aria-label="satış kanalı" value="Örnek satış kanalı" ></label>
+<label data-svg>bölge<select aria-label="bölge"><option>Örnek bölge</option></select></label>
+<label data-svg>bağlı rut<input aria-label="bağlı rut" value="Örnek bağlı rut" ></label>
+<label data-svg>temsilci<select aria-label="temsilci"><option>Deniz Kaya</option></select></label>
+<label data-svg>satış potansiyeli<input aria-label="satış potansiyeli" value="Örnek satış potansiyeli" ></label>
+<label data-svg>satış hedefi<input aria-label="satış hedefi" value="Örnek satış hedefi" ></label>
+<label data-svg>iskonto yetkisi<input aria-label="iskonto yetkisi" value="0,00" ></label>
+<label data-svg>fiyat değiştirme yetkisi<input aria-label="fiyat değiştirme yetkisi" value="36,00" ></label>
+<label data-svg>ürün kısıtlamaları<input aria-label="ürün kısıtlamaları" value="Örnek ürün kısıtlamaları" ></label>
+</div></section>
+<section class="panel" data-svg><h2>Lojistik paneli</h2><div class="fields">
+<label data-svg>Teslimat şekli<input aria-label="Teslimat şekli" value="Örnek teslimat şekli" ></label>
+<label data-svg>sevk adresleri<input aria-label="sevk adresleri" value="Örnek sevk adresleri" ></label>
+<label data-svg>teslimat günleri<input aria-label="teslimat günleri" value="Örnek teslimat günleri" ></label>
+<label data-svg>teslimat sırası<input aria-label="teslimat sırası" value="Örnek teslimat sırası" ></label>
+<label data-svg>ziyaret sıklığı<input aria-label="ziyaret sıklığı" value="Örnek ziyaret sıklığı" ></label>
+<label data-svg>ziyaret süresi<input aria-label="ziyaret süresi" value="Örnek ziyaret süresi" ></label>
+<label data-svg>ziyaret saat aralığı ve izinli konum bilgisi<input aria-label="ziyaret saat aralığı ve izinli konum bilgisi" value="Örnek ziyaret saat aralığı ve izinli konum bilgisi" ></label>
+</div></section>
+<section class="panel" data-svg><h2>Ek işlem ayarları</h2><div class="fields">
+<label data-svg>E-fatura bilgileri<input aria-label="E-fatura bilgileri" value="Örnek e-fatura bilgileri" ></label>
+<label data-svg>merkeze faturalama<input aria-label="merkeze faturalama" value="Örnek merkeze faturalama" ></label>
+<label data-svg>mağazaya teslimat<input aria-label="mağazaya teslimat" value="Örnek mağazaya teslimat" ></label>
+<label data-svg>sipariş birleştirme<input aria-label="sipariş birleştirme" value="Örnek sipariş birleştirme" ></label>
+<label data-svg>irsaliye tipi<input aria-label="irsaliye tipi" value="Örnek irsaliye tipi" ></label>
+<label data-svg>iade kontrolü<input aria-label="iade kontrolü" value="Örnek iade kontrolü" ></label>
+<label data-svg>risk kontrolü<input aria-label="risk kontrolü" value="Örnek risk kontrolü" ></label>
+<label data-svg>sevkiyat engeli ve kredi kontrolü<input aria-label="sevkiyat engeli ve kredi kontrolü" value="Örnek sevkiyat engeli ve kredi kontrolü" ></label>
+</div></section>
+</div>
+<div class="subnav" data-svg>
+<a href="../../03_MUSTERILER/CRM-003_GENEL_BILGILER/PROTOTIP.html" class="active">Genel bilgiler</a>
+<a href="../../03_MUSTERILER/CRM-004_MALI_BILGILER/PROTOTIP.html" class="">Mali bilgiler</a>
+<a href="../../03_MUSTERILER/CRM-005_ADRESLER/PROTOTIP.html" class="">Adresler</a>
+<a href="../../03_MUSTERILER/CRM-006_YETKILI_KISILER/PROTOTIP.html" class="">Yetkili kişiler</a>
+<a href="../../03_MUSTERILER/CRM-007_SATIS_KRITERLERI/PROTOTIP.html" class="">Satış kriterleri</a>
+<a href="../../03_MUSTERILER/CRM-008_OZEL_FIYATLAR/PROTOTIP.html" class="">Özel fiyatlar</a>
+<a href="../../03_MUSTERILER/CRM-009_KAMPANYALAR/PROTOTIP.html" class="">Kampanyalar</a>
+<a href="../../03_MUSTERILER/CRM-010_SIPARISLER/PROTOTIP.html" class="">Siparişler</a>
+<a href="../../03_MUSTERILER/CRM-011_IRSALIYELER/PROTOTIP.html" class="">İrsaliyeler</a>
+<a href="../../03_MUSTERILER/CRM-012_FATURALAR/PROTOTIP.html" class="">Faturalar</a>
+<a href="../../03_MUSTERILER/CRM-013_IADELER/PROTOTIP.html" class="">İadeler</a>
+<a href="../../03_MUSTERILER/CRM-014_TAHSILATLAR/PROTOTIP.html" class="">Tahsilatlar</a>
+<a href="../../03_MUSTERILER/CRM-015_CARI_EKSTRE/PROTOTIP.html" class="">Cari ekstre</a>
+<a href="../../03_MUSTERILER/CRM-016_ACIK_FATURALAR/PROTOTIP.html" class="">Açık faturalar</a>
+<a href="../../03_MUSTERILER/CRM-017_RISK_VE_LIMIT/PROTOTIP.html" class="">Risk ve limit</a>
+<a href="../../03_MUSTERILER/CRM-018_BORC_YASLANDIRMA/PROTOTIP.html" class="">Borç yaşlandırma</a>
+<a href="../../03_MUSTERILER/CRM-019_CEK_VE_SENETLER/PROTOTIP.html" class="">Çek ve senetler</a>
+<a href="../../03_MUSTERILER/CRM-020_TEMSILCI_GECMISI/PROTOTIP.html" class="">Temsilci geçmişi</a>
+<a href="../../03_MUSTERILER/CRM-021_ZIYARETLER/PROTOTIP.html" class="">Ziyaretler</a>
+<a href="../../03_MUSTERILER/CRM-022_SOZLESMELER/PROTOTIP.html" class="">Sözleşmeler</a>
+<a href="../../03_MUSTERILER/CRM-023_DEMIRBAS_VE_DEPOZITOLAR/PROTOTIP.html" class="">Demirbaş ve depozitolar</a>
+<a href="../../03_MUSTERILER/CRM-024_EK_ALANLAR/PROTOTIP.html" class="">Ek alanlar</a>
+<a href="../../03_MUSTERILER/CRM-025_DOSYALAR/PROTOTIP.html" class="">Dosyalar</a>
+<a href="../../03_MUSTERILER/CRM-026_ISLEM_GECMISI/PROTOTIP.html" class="">İşlem geçmişi</a>
+</div>
+<div class="grid" id="table" role="region" tabindex="0" aria-label="Sentetik veri tablosu" data-svg><table><thead><tr>
+<th scope="col">Bakiye</th>
+<th scope="col">Açık sipariş riski</th>
+<th scope="col">Vadesi geçen borç</th>
+<th scope="col">Kredi limiti</th>
+<th scope="col">Kullanılabilir limit</th>
+</tr></thead><tbody>
+<tr><td>8.400,00</td><td>4.350,00</td><td>1.200,00</td><td>50.000,00</td><td>37.250,00</td></tr>
+<tr><td>8.400,00</td><td>4.350,00</td><td>1.200,00</td><td>50.000,00</td><td>37.250,00</td></tr>
+<tr><td>8.400,00</td><td>4.350,00</td><td>1.200,00</td><td>50.000,00</td><td>37.250,00</td></tr>
+<tr><td>8.400,00</td><td>4.350,00</td><td>1.200,00</td><td>50.000,00</td><td>37.250,00</td></tr>
+<tr><td>8.400,00</td><td>4.350,00</td><td>1.200,00</td><td>50.000,00</td><td>37.250,00</td></tr>
+</tbody></table></div>
+</main></div><footer data-svg><span>EFE Örnek Ticaret</span><span>2026-12</span><span>Demo kullanıcı</span><span id="net">Tasarım ön izlemesi</span><span id="records">5 örnek kayıt</span></footer><script src="../../18_ORTAK_BILESENLER/prototip.js"></script></body></html>

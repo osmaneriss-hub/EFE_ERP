@@ -1,0 +1,19 @@
+{
+  "browser": "Chrome/158.0.8127.108",
+  "status": "PASS",
+  "catalog": {
+    "total": 446,
+    "productCount": 1,
+    "productTitle": "Ürün kartı",
+    "fieldCount": 3,
+    "helpers": 20,
+    "reset": 446,
+    "local": true,
+    "pageFit": true
+  },
+  "prototype": {
+    "locked": true,
+    "editing": true,
+    "linked": 18
+  }
+}

@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1440" height="900" viewBox="0 0 1440 900" role="img">
+<title>ORS-013 Rut planları işlem kartı</title>
+<desc>Özgün EFE ERP prototipinin tarayıcı yerleşim ölçüleri. Gruplar ve alanlar ayrı düzenlenebilir elemanlardır.</desc>
+<rect width="1440" height="900" fill="#edf1f4"/>
+<g><rect x="0" y="0" width="1440" height="44" rx="3" fill="#ffffff" stroke="#476575"/><text x="5" y="14" fill="#183143" font-family="Arial, sans-serif" font-size="12">top</text></g>
+<g><rect x="0" y="44" width="224" height="828" rx="3" fill="#ffffff" stroke="#476575"/><text x="5" y="58" fill="#183143" font-family="Arial, sans-serif" font-size="12">Modüller</text></g>
+<g><rect x="224" y="44" width="1216" height="35" rx="3" fill="#ffffff" stroke="#476575"/><text x="229" y="58" fill="#183143" font-family="Arial, sans-serif" font-size="12">workspace</text></g>
+<g><rect x="234" y="147" width="1196" height="40" rx="3" fill="#ffffff" stroke="#476575"/><text x="239" y="161" fill="#183143" font-family="Arial, sans-serif" font-size="12">toolbar</text></g>
+<g><rect x="234" y="193" width="393" height="309" rx="3" fill="#ffffff" stroke="#476575"/><text x="239" y="207" fill="#183143" font-family="Arial, sans-serif" font-size="12">Rut başlığı</text></g>
+<g><rect x="243" y="224" width="184" height="49" rx="3" fill="#f6fbfa" stroke="#b0c2ca"/><text x="248" y="238" fill="#183143" font-family="Arial, sans-serif" font-size="12">kod</text></g>
+<g><rect x="435" y="224" width="184" height="49" rx="3" fill="#f6fbfa" stroke="#b0c2ca"/><text x="440" y="238" fill="#183143" font-family="Arial, sans-serif" font-size="12">açıklama</text></g>
+<g><rect x="243" y="279" width="184" height="49" rx="3" fill="#f6fbfa" stroke="#b0c2ca"/><text x="248" y="293" fill="#183143" font-family="Arial, sans-serif" font-size="12">distribütör</text></g>
+<g><rect x="435" y="279" width="184" height="49" rx="3" fill="#f6fbfa" stroke="#b0c2ca"/><text x="440" y="293" fill="#183143" font-family="Arial, sans-serif" font-size="12">bölge</text></g>
+<g><rect x="243" y="334" width="184" height="49" rx="3" fill="#f6fbfa" stroke="#b0c2ca"/><text x="248" y="348" fill="#183143" font-family="Arial, sans-serif" font-size="12">temsilci</text></g>
+<g><rect x="435" y="334" width="184" height="49" rx="3" fill="#f6fbfa" stroke="#b0c2ca"/><text x="440" y="348" fill="#183143" font-family="Arial, sans-serif" font-size="12">başlangıç tarihi</text></g>
+<g><rect x="243" y="389" width="184" height="49" rx="3" fill="#f6fbfa" stroke="#b0c2ca"/><text x="248" y="403" fill="#183143" font-family="Arial, sans-serif" font-size="12">geçerlilik</text></g>
+<g><rect x="435" y="389" width="184" height="49" rx="3" fill="#f6fbfa" stroke="#b0c2ca"/><text x="440" y="403" fill="#183143" font-family="Arial, sans-serif" font-size="12">çalışma günleri</text></g>
+<g><rect x="243" y="444" width="184" height="49" rx="3" fill="#f6fbfa" stroke="#b0c2ca"/><text x="248" y="458" fill="#183143" font-family="Arial, sans-serif" font-size="12">ziyaret sıklığı</text></g>
+<g><rect x="435" y="444" width="184" height="49" rx="3" fill="#f6fbfa" stroke="#b0c2ca"/><text x="440" y="458" fill="#183143" font-family="Arial, sans-serif" font-size="12">onay ve durum</text></g>
+<g><rect x="234" y="510" width="1196" height="31" rx="3" fill="#ffffff" stroke="#476575"/><text x="239" y="524" fill="#183143" font-family="Arial, sans-serif" font-size="12">subnav</text></g>
+<g><rect x="234" y="545" width="1196" height="175" rx="3" fill="#ffffff" stroke="#476575"/><text x="239" y="559" fill="#183143" font-family="Arial, sans-serif" font-size="12">Sentetik veri tablosu</text></g>
+<g><rect x="0" y="872" width="1440" height="28" rx="3" fill="#ffffff" stroke="#476575"/><text x="5" y="886" fill="#183143" font-family="Arial, sans-serif" font-size="12">FOOTER</text></g>
+</svg>

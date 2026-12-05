@@ -1,0 +1,75 @@
+<!doctype html><html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>URT-013 Üretim gerçekleşmeleri</title><link rel="stylesheet" href="../../18_ORTAK_BILESENLER/prototip.css"></head><body class="">
+<header class="top" data-svg><strong>EFE ERP</strong><span>Şirket · EFE Örnek Ticaret</span><span>Şube · Merkez</span><span>Distribütör · Örnek Dağıtım</span><span>Dönem · 2026-12</span><input aria-label="Global arama" placeholder="İşlem veya ekran ara"><span>Bildirimler</span><span>Demo kullanıcı</span></header>
+<div class="shell"><nav aria-label="Modüller" data-svg><h2>Modüller</h2><span>Favoriler</span><span>Son kullanılanlar</span>
+<span class="">Organizasyon</span>
+<span class="">Ürünler</span>
+<span class="">Müşteriler ve cariler</span>
+<span class="">Satış organizasyonu</span>
+<span class="">Satış</span>
+<span class="">Satın alma</span>
+<span class="">Fiyat, iskonto ve kampanya</span>
+<span class="">Stok ve depo</span>
+<span class="">Lojistik ve dağıtım</span>
+<span class="">Finans</span>
+<span class="">Muhasebe</span>
+<span class="active">Üretim ve maliyet</span>
+<span class="">Bütçe ve harcama</span>
+<span class="">E-dönüşüm</span>
+<span class="">İş akışı</span>
+<span class="">Raporlama ve sistem</span>
+<span class="">Mobil saha satış</span>
+</nav><main class="main"><div class="workspace" data-svg><span>Üretim gerçekleşmeleri</span></div><div class="scope"><a href="../../index.html">Tasarım kataloğu</a><span>Üretim ve maliyet</span><span>URT-013</span><span>EFE ERP hedef prototipi</span><select aria-label="Tasarım durumu" class="status-select" id="scenario">
+<option >Boş liste</option>
+<option selected>Dolu liste</option>
+<option >Yeni kayıt</option>
+<option >Düzenleme</option>
+<option >Salt okunur</option>
+<option >Onay bekliyor</option>
+<option >Onaylandı</option>
+<option >Reddedildi</option>
+<option >İptal edildi</option>
+<option >Kilitli dönem</option>
+<option >Yetkisiz</option>
+<option >Doğrulama hatası</option>
+<option >Yükleniyor</option>
+<option >Büyük veri</option>
+</select></div><h1>Üretim gerçekleşmeleri</h1><div class="toolbar" data-svg>
+<button type="button" data-states="[&quot;Dolu liste&quot;, &quot;Boş liste&quot;, &quot;Yeni kayıt&quot;, &quot;Düzenleme&quot;, &quot;Salt okunur&quot;, &quot;Onay bekliyor&quot;, &quot;Onaylandı&quot;, &quot;Reddedildi&quot;, &quot;İptal edildi&quot;, &quot;Büyük veri&quot;]" class="primary">Yeni</button>
+<button type="button" data-states="[&quot;Dolu liste&quot;]" class="">Düzenle</button>
+<button type="button" data-states="[&quot;Dolu liste&quot;, &quot;Salt okunur&quot;, &quot;Onaylandı&quot;]" class="">İzle</button>
+<button type="button" data-states="[&quot;Dolu liste&quot;, &quot;Boş liste&quot;, &quot;Yeni kayıt&quot;, &quot;Düzenleme&quot;, &quot;Salt okunur&quot;, &quot;Onay bekliyor&quot;, &quot;Onaylandı&quot;, &quot;Reddedildi&quot;, &quot;İptal edildi&quot;, &quot;Büyük veri&quot;]" class="">Yenile</button>
+<button type="button" data-states="[&quot;Dolu liste&quot;, &quot;Boş liste&quot;, &quot;Yeni kayıt&quot;, &quot;Düzenleme&quot;, &quot;Salt okunur&quot;, &quot;Onay bekliyor&quot;, &quot;Onaylandı&quot;, &quot;Reddedildi&quot;, &quot;İptal edildi&quot;, &quot;Büyük veri&quot;]" class="">Filtrele</button>
+<button type="button" data-states="[&quot;Dolu liste&quot;, &quot;Boş liste&quot;, &quot;Yeni kayıt&quot;, &quot;Düzenleme&quot;, &quot;Salt okunur&quot;, &quot;Onay bekliyor&quot;, &quot;Onaylandı&quot;, &quot;Reddedildi&quot;, &quot;İptal edildi&quot;, &quot;Büyük veri&quot;]" class="">Filtre temizle</button>
+<button type="button" data-states="[&quot;Dolu liste&quot;, &quot;Boş liste&quot;, &quot;Yeni kayıt&quot;, &quot;Düzenleme&quot;, &quot;Salt okunur&quot;, &quot;Onay bekliyor&quot;, &quot;Onaylandı&quot;, &quot;Reddedildi&quot;, &quot;İptal edildi&quot;, &quot;Büyük veri&quot;]" class="">Kolon ayarları</button>
+<button type="button" data-states="[&quot;Dolu liste&quot;, &quot;Boş liste&quot;, &quot;Yeni kayıt&quot;, &quot;Düzenleme&quot;, &quot;Salt okunur&quot;, &quot;Onay bekliyor&quot;, &quot;Onaylandı&quot;, &quot;Reddedildi&quot;, &quot;İptal edildi&quot;, &quot;Büyük veri&quot;]" class="">Excel aktar</button>
+<button type="button" data-states="[&quot;Dolu liste&quot;, &quot;Boş liste&quot;, &quot;Yeni kayıt&quot;, &quot;Düzenleme&quot;, &quot;Salt okunur&quot;, &quot;Onay bekliyor&quot;, &quot;Onaylandı&quot;, &quot;Reddedildi&quot;, &quot;İptal edildi&quot;, &quot;Büyük veri&quot;]" class="">Yardım</button>
+<button type="button" data-states="[&quot;Dolu liste&quot;, &quot;Boş liste&quot;, &quot;Yeni kayıt&quot;, &quot;Düzenleme&quot;, &quot;Salt okunur&quot;, &quot;Onay bekliyor&quot;, &quot;Onaylandı&quot;, &quot;Reddedildi&quot;, &quot;İptal edildi&quot;, &quot;Büyük veri&quot;]" class="">Kapat</button>
+</div><div id="message" class="banner" role="status" hidden></div>
+<div class="panels">
+<section class="panel" data-svg><h2>Filtreler</h2><div class="fields">
+<label data-svg>Ürün<input aria-label="Ürün" value="Demo Ürün" ></label>
+<label data-svg>İş emri<input aria-label="İş emri" value="Örnek i̇ş emri" ></label>
+<label data-svg>Operasyon<input aria-label="Operasyon" value="Örnek operasyon" ></label>
+<label data-svg>Plan tarihi<input aria-label="Plan tarihi" type="date" value="2026-12-06"></label>
+<label data-svg>Durum<input aria-label="Durum" value="Aktif" ></label>
+</div></section>
+</div>
+<div class="subnav" data-svg>
+<a href="#table" class="active">Sonuçlar</a>
+</div>
+<div class="grid" id="table" role="region" tabindex="0" aria-label="Sentetik veri tablosu" data-svg><table><thead><tr>
+<th scope="col">Kod</th>
+<th scope="col">Üretim gerçekleşmeleri</th>
+<th scope="col">Ürün</th>
+<th scope="col">İş emri</th>
+<th scope="col">Operasyon</th>
+<th scope="col">Plan tarihi</th>
+<th scope="col">Durum</th>
+</tr></thead><tbody>
+<tr><td>DMO-101</td><td>Örnek üretim gerçekleşmeleri 1</td><td>Demo Çay 500 g</td><td>Örnek i̇ş emri 1</td><td>Örnek operasyon 1</td><td>2026-12-06</td><td>Aktif</td></tr>
+<tr><td>DMO-102</td><td>Örnek üretim gerçekleşmeleri 2</td><td>Demo Kahve 250 g</td><td>Örnek i̇ş emri 2</td><td>Örnek operasyon 2</td><td>2026-12-07</td><td>Aktif</td></tr>
+<tr><td>DMO-103</td><td>Örnek üretim gerçekleşmeleri 3</td><td>Demo Bisküvi</td><td>Örnek i̇ş emri 3</td><td>Örnek operasyon 3</td><td>2026-12-08</td><td>Aktif</td></tr>
+<tr><td>DMO-104</td><td>Örnek üretim gerçekleşmeleri 4</td><td>Demo Süt 1 L</td><td>Örnek i̇ş emri 4</td><td>Örnek operasyon 4</td><td>2026-12-09</td><td>Aktif</td></tr>
+<tr><td>DMO-105</td><td>Örnek üretim gerçekleşmeleri 5</td><td>Demo Şeker 1 kg</td><td>Örnek i̇ş emri 5</td><td>Örnek operasyon 5</td><td>2026-12-10</td><td>Aktif</td></tr>
+</tbody></table></div>
+</main></div><footer data-svg><span>EFE Örnek Ticaret</span><span>2026-12</span><span>Demo kullanıcı</span><span id="net">Tasarım ön izlemesi</span><span id="records">5 örnek kayıt</span></footer><script src="../../18_ORTAK_BILESENLER/prototip.js"></script></body></html>

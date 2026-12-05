@@ -1,0 +1,88 @@
+<!doctype html><html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>ORS-018 Prim tanımları işlem kartı</title><link rel="stylesheet" href="../../18_ORTAK_BILESENLER/prototip.css"></head><body class="">
+<header class="top" data-svg><strong>EFE ERP</strong><span>Şirket · EFE Örnek Ticaret</span><span>Şube · Merkez</span><span>Distribütör · Örnek Dağıtım</span><span>Dönem · 2026-12</span><input aria-label="Global arama" placeholder="İşlem veya ekran ara"><span>Bildirimler</span><span>Demo kullanıcı</span></header>
+<div class="shell"><nav aria-label="Modüller" data-svg><h2>Modüller</h2><span>Favoriler</span><span>Son kullanılanlar</span>
+<span class="">Organizasyon</span>
+<span class="">Ürünler</span>
+<span class="">Müşteriler ve cariler</span>
+<span class="active">Satış organizasyonu</span>
+<span class="">Satış</span>
+<span class="">Satın alma</span>
+<span class="">Fiyat, iskonto ve kampanya</span>
+<span class="">Stok ve depo</span>
+<span class="">Lojistik ve dağıtım</span>
+<span class="">Finans</span>
+<span class="">Muhasebe</span>
+<span class="">Üretim ve maliyet</span>
+<span class="">Bütçe ve harcama</span>
+<span class="">E-dönüşüm</span>
+<span class="">İş akışı</span>
+<span class="">Raporlama ve sistem</span>
+<span class="">Mobil saha satış</span>
+</nav><main class="main"><div class="workspace" data-svg><span>Prim tanımları işlem kartı</span></div><div class="scope"><a href="../../index.html">Tasarım kataloğu</a><span>Satış organizasyonu</span><span>ORS-018</span><span>EFE ERP hedef prototipi</span><select aria-label="Tasarım durumu" class="status-select" id="scenario">
+<option >Boş liste</option>
+<option >Dolu liste</option>
+<option >Yeni kayıt</option>
+<option selected>Düzenleme</option>
+<option >Salt okunur</option>
+<option >Onay bekliyor</option>
+<option >Onaylandı</option>
+<option >Reddedildi</option>
+<option >İptal edildi</option>
+<option >Kilitli dönem</option>
+<option >Yetkisiz</option>
+<option >Doğrulama hatası</option>
+<option >Yükleniyor</option>
+<option >Büyük veri</option>
+</select></div><h1>Prim tanımları işlem kartı</h1><div class="toolbar" data-svg>
+<button type="button" data-states="[&quot;Yeni kayıt&quot;, &quot;Düzenleme&quot;]" class="primary">Kaydet</button>
+<button type="button" data-states="[&quot;Yeni kayıt&quot;, &quot;Düzenleme&quot;]" class="">Kaydet ve Yeni</button>
+<button type="button" data-states="[&quot;Yeni kayıt&quot;, &quot;Düzenleme&quot;]" class="">Kaydet ve Kapat</button>
+<button type="button" data-states="[&quot;Dolu liste&quot;]" class="">Kopyala</button>
+<button type="button" data-states="[&quot;Dolu liste&quot;, &quot;Salt okunur&quot;, &quot;Onaylandı&quot;]" class="">İzle</button>
+<button type="button" data-states="[&quot;Dolu liste&quot;, &quot;Salt okunur&quot;, &quot;Onaylandı&quot;]" class="">Yazdır</button>
+<button type="button" data-states="[&quot;Dolu liste&quot;, &quot;Boş liste&quot;, &quot;Yeni kayıt&quot;, &quot;Düzenleme&quot;, &quot;Salt okunur&quot;, &quot;Onay bekliyor&quot;, &quot;Onaylandı&quot;, &quot;Reddedildi&quot;, &quot;İptal edildi&quot;, &quot;Büyük veri&quot;]" class="">Dosya Ekle</button>
+<button type="button" data-states="[&quot;Dolu liste&quot;, &quot;Boş liste&quot;, &quot;Yeni kayıt&quot;, &quot;Düzenleme&quot;, &quot;Salt okunur&quot;, &quot;Onay bekliyor&quot;, &quot;Onaylandı&quot;, &quot;Reddedildi&quot;, &quot;İptal edildi&quot;, &quot;Büyük veri&quot;]" class="">Geçmiş</button>
+<button type="button" data-states="[&quot;Dolu liste&quot;, &quot;Boş liste&quot;, &quot;Yeni kayıt&quot;, &quot;Düzenleme&quot;, &quot;Salt okunur&quot;, &quot;Onay bekliyor&quot;, &quot;Onaylandı&quot;, &quot;Reddedildi&quot;, &quot;İptal edildi&quot;, &quot;Büyük veri&quot;]" class="">Kapat</button>
+</div><div id="message" class="banner" role="status" hidden></div>
+<div class="panels">
+<section class="panel" data-svg><h2>Alan  Açıklamaları</h2><div class="fields">
+<label data-svg>Kod<input aria-label="Kod" value="DMO-101" ></label>
+<label data-svg>Durum<input aria-label="Durum" value="Aktif" ></label>
+<label data-svg>Başlangıç Tarihi<input aria-label="Başlangıç Tarihi" type="date" value="2026-12-06"></label>
+<label data-svg>Bitiş Tarihi<input aria-label="Bitiş Tarihi" type="date" value="2026-12-06"></label>
+<label data-svg>Uygulama Yeri<input aria-label="Uygulama Yeri" value="Örnek uygulama yeri" ></label>
+<label data-svg>Distribütör Kriter Tipi<select aria-label="Distribütör Kriter Tipi"><option>Örnek distribütör kriter tipi</option></select></label>
+<label data-svg>Distribütör Kriteri<select aria-label="Distribütör Kriteri"><option>Örnek distribütör kriteri</option></select></label>
+<label data-svg>Müşteri Kriter Tipi<select aria-label="Müşteri Kriter Tipi"><option>Örnek müşteri kriter tipi</option></select></label>
+<label data-svg>Müşteri Kriteri<select aria-label="Müşteri Kriteri"><option>Örnek müşteri kriteri</option></select></label>
+<label data-svg>Uygulama Tipi<input aria-label="Uygulama Tipi" value="Örnek uygulama tipi" ></label>
+<label data-svg>Uygulama Kriteri<input aria-label="Uygulama Kriteri" value="Örnek uygulama kriteri" ></label>
+<label data-svg>Değerlendirme Tipi<input aria-label="Değerlendirme Tipi" value="Örnek değerlendirme tipi" ></label>
+<label data-svg>Satış Koçu hesaplamalarında kullanılsın<select aria-label="Satış Koçu hesaplamalarında kullanılsın"><option>Örnek satış koçu hesaplamalarında kullanılsın</option></select></label>
+<label data-svg>Hedef Ürün Kriter<input aria-label="Hedef Ürün Kriter" value="Örnek hedef ürün kriter" ></label>
+<label data-svg>Hedef Ürün Birimi<select aria-label="Hedef Ürün Birimi"><option>Örnek hedef ürün birimi</option></select></label>
+<label data-svg>Hedef Kriter Tipi<input aria-label="Hedef Kriter Tipi" value="Örnek hedef kriter tipi" ></label>
+<label data-svg>İade Faturası<input aria-label="İade Faturası" value="Örnek i̇ade faturası" ></label>
+<label data-svg>Değerlendirilecek Kayıtları<input aria-label="Değerlendirilecek Kayıtları" value="Örnek değerlendirilecek kayıtları" ></label>
+<label data-svg>Hedef Zaman Birimi<select aria-label="Hedef Zaman Birimi"><option>Örnek hedef zaman birimi</option></select></label>
+</div></section>
+</div>
+<div class="subnav" data-svg>
+<a href="#table" class="active">Hareketler</a>
+</div>
+<div class="grid" id="table" role="region" tabindex="0" aria-label="Sentetik veri tablosu" data-svg><table><thead><tr>
+<th scope="col">Kod</th>
+<th scope="col">Prim tanımları</th>
+<th scope="col">Temsilci</th>
+<th scope="col">Distribütör</th>
+<th scope="col">Bölge</th>
+<th scope="col">Hedef dönem</th>
+<th scope="col">Durum</th>
+</tr></thead><tbody>
+<tr><td>DMO-101</td><td>Örnek prim tanımları 1</td><td>Deniz Kaya</td><td>Örnek Dağıtım</td><td>Örnek bölge 1</td><td>Örnek hedef dönem 1</td><td>Aktif</td></tr>
+<tr><td>DMO-102</td><td>Örnek prim tanımları 2</td><td>Deniz Kaya</td><td>Örnek Dağıtım</td><td>Örnek bölge 2</td><td>Örnek hedef dönem 2</td><td>Aktif</td></tr>
+<tr><td>DMO-103</td><td>Örnek prim tanımları 3</td><td>Deniz Kaya</td><td>Örnek Dağıtım</td><td>Örnek bölge 3</td><td>Örnek hedef dönem 3</td><td>Aktif</td></tr>
+<tr><td>DMO-104</td><td>Örnek prim tanımları 4</td><td>Deniz Kaya</td><td>Örnek Dağıtım</td><td>Örnek bölge 4</td><td>Örnek hedef dönem 4</td><td>Aktif</td></tr>
+<tr><td>DMO-105</td><td>Örnek prim tanımları 5</td><td>Deniz Kaya</td><td>Örnek Dağıtım</td><td>Örnek bölge 5</td><td>Örnek hedef dönem 5</td><td>Aktif</td></tr>
+</tbody></table></div>
+</main></div><footer data-svg><span>EFE Örnek Ticaret</span><span>2026-12</span><span>Demo kullanıcı</span><span id="net">Tasarım ön izlemesi</span><span id="records">5 örnek kayıt</span></footer><script src="../../18_ORTAK_BILESENLER/prototip.js"></script></body></html>

@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1440" height="900" viewBox="0 0 1440 900" role="img">
+<title>YRD-020 Yazdırma ve ön izleme</title>
+<desc>Özgün EFE ERP prototipinin tarayıcı yerleşim ölçüleri. Gruplar ve alanlar ayrı düzenlenebilir elemanlardır.</desc>
+<rect width="1440" height="900" fill="#edf1f4"/>
+<g><rect x="0" y="0" width="1440" height="44" rx="3" fill="#ffffff" stroke="#476575"/><text x="5" y="14" fill="#183143" font-family="Arial, sans-serif" font-size="12">top</text></g>
+<g><rect x="0" y="44" width="224" height="828" rx="3" fill="#ffffff" stroke="#476575"/><text x="5" y="58" fill="#183143" font-family="Arial, sans-serif" font-size="12">Modüller</text></g>
+<g><rect x="234" y="56" width="1196" height="35" rx="3" fill="#ffffff" stroke="#476575"/><text x="239" y="70" fill="#183143" font-family="Arial, sans-serif" font-size="12">workspace</text></g>
+<g><rect x="244" y="159" width="1176" height="40" rx="3" fill="#ffffff" stroke="#476575"/><text x="249" y="173" fill="#183143" font-family="Arial, sans-serif" font-size="12">toolbar</text></g>
+<g><rect x="244" y="205" width="387" height="199" rx="3" fill="#ffffff" stroke="#476575"/><text x="249" y="219" fill="#183143" font-family="Arial, sans-serif" font-size="12">Yazdırma ve ön izleme</text></g>
+<g><rect x="253" y="236" width="180" height="49" rx="3" fill="#f6fbfa" stroke="#b0c2ca"/><text x="258" y="250" fill="#183143" font-family="Arial, sans-serif" font-size="12">Belge</text></g>
+<g><rect x="441" y="236" width="180" height="49" rx="3" fill="#f6fbfa" stroke="#b0c2ca"/><text x="446" y="250" fill="#183143" font-family="Arial, sans-serif" font-size="12">Şablon</text></g>
+<g><rect x="253" y="291" width="180" height="49" rx="3" fill="#f6fbfa" stroke="#b0c2ca"/><text x="258" y="305" fill="#183143" font-family="Arial, sans-serif" font-size="12">Yazıcı</text></g>
+<g><rect x="441" y="291" width="180" height="49" rx="3" fill="#f6fbfa" stroke="#b0c2ca"/><text x="446" y="305" fill="#183143" font-family="Arial, sans-serif" font-size="12">Kopya</text></g>
+<g><rect x="253" y="346" width="180" height="49" rx="3" fill="#f6fbfa" stroke="#b0c2ca"/><text x="258" y="360" fill="#183143" font-family="Arial, sans-serif" font-size="12">Sayfa aralığı</text></g>
+<g><rect x="244" y="412" width="1176" height="31" rx="3" fill="#ffffff" stroke="#476575"/><text x="249" y="426" fill="#183143" font-family="Arial, sans-serif" font-size="12">subnav</text></g>
+<g><rect x="244" y="447" width="1176" height="175" rx="3" fill="#ffffff" stroke="#476575"/><text x="249" y="461" fill="#183143" font-family="Arial, sans-serif" font-size="12">Sentetik veri tablosu</text></g>
+<g><rect x="0" y="872" width="1440" height="28" rx="3" fill="#ffffff" stroke="#476575"/><text x="5" y="886" fill="#183143" font-family="Arial, sans-serif" font-size="12">FOOTER</text></g>
+</svg>

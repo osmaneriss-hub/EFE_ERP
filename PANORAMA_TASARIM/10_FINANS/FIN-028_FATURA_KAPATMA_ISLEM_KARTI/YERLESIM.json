@@ -1,0 +1,476 @@
+{
+  "id": "FIN-028",
+  "title": "Fatura kapatma işlem kartı",
+  "module": "Finans",
+  "moduleNo": 10,
+  "folder": "10_FINANS/FIN-028_FATURA_KAPATMA_ISLEM_KARTI",
+  "kind": "işlem",
+  "spec": "14",
+  "menuId": "6.10.22",
+  "references": [
+    {
+      "id": "PAN-0353",
+      "url": "https://yardim.univera.com.tr/Help/tr-TR/FaturaKapatma.html",
+      "path": [
+        "EnRoute Panorama",
+        "Finans İşlemleri",
+        "İşlemler",
+        "Fatura Kapatma"
+      ],
+      "status": "Başlık eşleşmesi, kapsam incelemesi gerekli",
+      "images": [
+        {
+          "url": "https://yardim.univera.com.tr/Help/tr-TR/lib/2022-12-20_10h09_54.png",
+          "width": 0,
+          "height": 0,
+          "archived": false
+        },
+        {
+          "url": "https://yardim.univera.com.tr/Help/tr-TR/lib/2022-12-20_10h10_09.png",
+          "width": 0,
+          "height": 0,
+          "archived": false
+        },
+        {
+          "url": "https://yardim.univera.com.tr/Help/tr-TR/lib/NewItem2447.png",
+          "width": 0,
+          "height": 0,
+          "archived": false
+        },
+        {
+          "url": "https://yardim.univera.com.tr/Help/tr-TR/lib/NewItem2446.png",
+          "width": 0,
+          "height": 0,
+          "archived": false
+        }
+      ]
+    }
+  ],
+  "purpose": "Fatura kapatma işlemlerinin gerçeklerştirildiği ekrandır.",
+  "panels": [
+    {
+      "name": "Eşleştirme",
+      "gridX": 1,
+      "gridY": 1,
+      "gridWidth": "1/3",
+      "paddingPx": 8,
+      "columns": 2,
+      "height": "içerik; alan başına 48 px satır",
+      "fields": [
+        {
+          "label": "Cari",
+          "designKey": "cari",
+          "row": 1,
+          "column": 1,
+          "width": "1/2",
+          "heightPx": 30,
+          "type": "text",
+          "component": "giriş",
+          "required": null,
+          "default": "DOĞRULANAMADI",
+          "editable": true,
+          "permissions": [
+            "görme",
+            "ekleme",
+            "değiştirme"
+          ],
+          "referenceData": null,
+          "picker": null,
+          "validation": "DOĞRULANAMADI",
+          "calculation": "DOĞRULANAMADI",
+          "schema": "EKSİK",
+          "api": "EKSİK",
+          "relatedFields": [],
+          "referenceNote": null
+        },
+        {
+          "label": "Açık fatura",
+          "designKey": "acik_fatura",
+          "row": 1,
+          "column": 2,
+          "width": "1/2",
+          "heightPx": 30,
+          "type": "text",
+          "component": "giriş",
+          "required": null,
+          "default": "DOĞRULANAMADI",
+          "editable": true,
+          "permissions": [
+            "görme",
+            "ekleme",
+            "değiştirme"
+          ],
+          "referenceData": null,
+          "picker": null,
+          "validation": "DOĞRULANAMADI",
+          "calculation": "DOĞRULANAMADI",
+          "schema": "EKSİK",
+          "api": "EKSİK",
+          "relatedFields": [],
+          "referenceNote": null
+        },
+        {
+          "label": "Tahsilat",
+          "designKey": "tahsilat",
+          "row": 2,
+          "column": 1,
+          "width": "1/2",
+          "heightPx": 30,
+          "type": "text",
+          "component": "giriş",
+          "required": null,
+          "default": "DOĞRULANAMADI",
+          "editable": true,
+          "permissions": [
+            "görme",
+            "ekleme",
+            "değiştirme"
+          ],
+          "referenceData": null,
+          "picker": null,
+          "validation": "DOĞRULANAMADI",
+          "calculation": "DOĞRULANAMADI",
+          "schema": "EKSİK",
+          "api": "EKSİK",
+          "relatedFields": [],
+          "referenceNote": null
+        },
+        {
+          "label": "Kapatılan tutar",
+          "designKey": "kapatilan_tutar",
+          "row": 2,
+          "column": 2,
+          "width": "1/2",
+          "heightPx": 30,
+          "type": "decimal",
+          "component": "giriş",
+          "required": null,
+          "default": "DOĞRULANAMADI",
+          "editable": true,
+          "permissions": [
+            "görme",
+            "ekleme",
+            "değiştirme"
+          ],
+          "referenceData": null,
+          "picker": null,
+          "validation": "DOĞRULANAMADI",
+          "calculation": "DOĞRULANAMADI",
+          "schema": "EKSİK",
+          "api": "EKSİK",
+          "relatedFields": [],
+          "referenceNote": "Kapatılan tutar bilgisidir."
+        },
+        {
+          "label": "Kalan tutar",
+          "designKey": "kalan_tutar",
+          "row": 3,
+          "column": 1,
+          "width": "1/2",
+          "heightPx": 30,
+          "type": "decimal",
+          "component": "giriş",
+          "required": null,
+          "default": "DOĞRULANAMADI",
+          "editable": true,
+          "permissions": [
+            "görme",
+            "ekleme",
+            "değiştirme"
+          ],
+          "referenceData": null,
+          "picker": null,
+          "validation": "DOĞRULANAMADI",
+          "calculation": "DOĞRULANAMADI",
+          "schema": "EKSİK",
+          "api": "EKSİK",
+          "relatedFields": [],
+          "referenceNote": "Kalan tutar bilgisidir."
+        },
+        {
+          "label": "Dağıtım yöntemi",
+          "designKey": "dagitim_yontemi",
+          "row": 3,
+          "column": 2,
+          "width": "1/2",
+          "heightPx": 30,
+          "type": "text",
+          "component": "giriş",
+          "required": null,
+          "default": "DOĞRULANAMADI",
+          "editable": true,
+          "permissions": [
+            "görme",
+            "ekleme",
+            "değiştirme"
+          ],
+          "referenceData": null,
+          "picker": null,
+          "validation": "DOĞRULANAMADI",
+          "calculation": "DOĞRULANAMADI",
+          "schema": "EKSİK",
+          "api": "EKSİK",
+          "relatedFields": [],
+          "referenceNote": null
+        }
+      ]
+    }
+  ],
+  "columns": [
+    {
+      "label": "Vade Tarihi",
+      "designKey": "vade_tarihi",
+      "widthPx": 114,
+      "role": "kimlik",
+      "fixed": true
+    },
+    {
+      "label": "İşlem Tarihi",
+      "designKey": "islem_tarihi",
+      "widthPx": 122,
+      "role": "veri",
+      "fixed": false
+    },
+    {
+      "label": "Belge Tür",
+      "designKey": "belge_tur",
+      "widthPx": 98,
+      "role": "veri",
+      "fixed": false
+    },
+    {
+      "label": "Matbu No",
+      "designKey": "matbu_no",
+      "widthPx": 96,
+      "role": "veri",
+      "fixed": false
+    },
+    {
+      "label": "Belge Kod",
+      "designKey": "belge_kod",
+      "widthPx": 98,
+      "role": "veri",
+      "fixed": false
+    },
+    {
+      "label": "Yıl",
+      "designKey": "yil",
+      "widthPx": 96,
+      "role": "veri",
+      "fixed": false
+    },
+    {
+      "label": "Net Tutar",
+      "designKey": "net_tutar",
+      "widthPx": 98,
+      "role": "veri",
+      "fixed": false
+    },
+    {
+      "label": "Kalan Tutar",
+      "designKey": "kalan_tutar",
+      "widthPx": 114,
+      "role": "veri",
+      "fixed": false
+    },
+    {
+      "label": "Kapatılan Tutar",
+      "designKey": "kapatilan_tutar",
+      "widthPx": 146,
+      "role": "veri",
+      "fixed": false
+    },
+    {
+      "label": "Kapatma Durum",
+      "designKey": "kapatma_durum",
+      "widthPx": 130,
+      "role": "veri",
+      "fixed": false
+    },
+    {
+      "label": "Kapatma Tipi",
+      "designKey": "kapatma_tipi",
+      "widthPx": 122,
+      "role": "veri",
+      "fixed": false
+    },
+    {
+      "label": "ST",
+      "designKey": "st",
+      "widthPx": 96,
+      "role": "veri",
+      "fixed": false
+    }
+  ],
+  "actions": [
+    {
+      "label": "Kaydet",
+      "designKey": "kaydet",
+      "position": 1,
+      "permission": "yazma ve işlem yetkisi",
+      "statesEnabled": [
+        "Yeni kayıt",
+        "Düzenleme"
+      ],
+      "rule": "Kayıt, rol ve veri kapsamı koşulları sağlanır.",
+      "api": "EKSİK"
+    },
+    {
+      "label": "Kaydet ve Yeni",
+      "designKey": "kaydet_ve_yeni",
+      "position": 2,
+      "permission": "yazma ve işlem yetkisi",
+      "statesEnabled": [
+        "Yeni kayıt",
+        "Düzenleme"
+      ],
+      "rule": "Kayıt, rol ve veri kapsamı koşulları sağlanır.",
+      "api": "EKSİK"
+    },
+    {
+      "label": "Kaydet ve Kapat",
+      "designKey": "kaydet_ve_kapat",
+      "position": 3,
+      "permission": "yazma ve işlem yetkisi",
+      "statesEnabled": [
+        "Yeni kayıt",
+        "Düzenleme"
+      ],
+      "rule": "Kayıt, rol ve veri kapsamı koşulları sağlanır.",
+      "api": "EKSİK"
+    },
+    {
+      "label": "Kopyala",
+      "designKey": "kopyala",
+      "position": 4,
+      "permission": "Kopyala",
+      "statesEnabled": [
+        "Dolu liste"
+      ],
+      "rule": "Kayıt, rol ve veri kapsamı koşulları sağlanır.",
+      "api": "EKSİK"
+    },
+    {
+      "label": "İzle",
+      "designKey": "izle",
+      "position": 5,
+      "permission": "görme",
+      "statesEnabled": [
+        "Dolu liste",
+        "Salt okunur",
+        "Onaylandı"
+      ],
+      "rule": "Kayıt, rol ve veri kapsamı koşulları sağlanır.",
+      "api": "EKSİK"
+    },
+    {
+      "label": "Yazdır",
+      "designKey": "yazdir",
+      "position": 6,
+      "permission": "Yazdır",
+      "statesEnabled": [
+        "Dolu liste",
+        "Salt okunur",
+        "Onaylandı"
+      ],
+      "rule": "Kayıt, rol ve veri kapsamı koşulları sağlanır.",
+      "api": "EKSİK"
+    },
+    {
+      "label": "Dosya Ekle",
+      "designKey": "dosya_ekle",
+      "position": 7,
+      "permission": "görme",
+      "statesEnabled": [
+        "Dolu liste",
+        "Boş liste",
+        "Yeni kayıt",
+        "Düzenleme",
+        "Salt okunur",
+        "Onay bekliyor",
+        "Onaylandı",
+        "Reddedildi",
+        "İptal edildi",
+        "Büyük veri"
+      ],
+      "rule": "Kayıt, rol ve veri kapsamı koşulları sağlanır.",
+      "api": "EKSİK"
+    },
+    {
+      "label": "Geçmiş",
+      "designKey": "gecmis",
+      "position": 8,
+      "permission": "görme",
+      "statesEnabled": [
+        "Dolu liste",
+        "Boş liste",
+        "Yeni kayıt",
+        "Düzenleme",
+        "Salt okunur",
+        "Onay bekliyor",
+        "Onaylandı",
+        "Reddedildi",
+        "İptal edildi",
+        "Büyük veri"
+      ],
+      "rule": "Kayıt, rol ve veri kapsamı koşulları sağlanır.",
+      "api": "EKSİK"
+    },
+    {
+      "label": "Kapat",
+      "designKey": "kapat",
+      "position": 9,
+      "permission": "görme",
+      "statesEnabled": [
+        "Dolu liste",
+        "Boş liste",
+        "Yeni kayıt",
+        "Düzenleme",
+        "Salt okunur",
+        "Onay bekliyor",
+        "Onaylandı",
+        "Reddedildi",
+        "İptal edildi",
+        "Büyük veri"
+      ],
+      "rule": "Ekranı kapatmak için kullanılır.",
+      "api": "EKSİK"
+    }
+  ],
+  "tabs": [],
+  "states": [
+    "Boş liste",
+    "Dolu liste",
+    "Yeni kayıt",
+    "Düzenleme",
+    "Salt okunur",
+    "Onay bekliyor",
+    "Onaylandı",
+    "Reddedildi",
+    "İptal edildi",
+    "Kilitli dönem",
+    "Yetkisiz",
+    "Doğrulama hatası",
+    "Yükleniyor",
+    "Büyük veri"
+  ],
+  "relations": [
+    {
+      "kind": "ana ekran",
+      "id": "FIN-027"
+    }
+  ],
+  "rules": [
+    "Finans hareketleri ilgili cari ve muhasebe kayıtlarıyla ilişkilendirilir. Kilitli dönemde değişiklik engellenir."
+  ],
+  "technical": {
+    "route": "EKSİK",
+    "routeSource": null,
+    "entity": "EKSİK",
+    "serverCandidates": [],
+    "sourceStatus": "EKSİK veya DOĞRULANAMADI",
+    "referenceStatus": "Başlık eşleşmesi, kapsam incelemesi gerekli",
+    "designStatus": "Tasarım adayı",
+    "acceptance": "NOT_RUN"
+  }
+}

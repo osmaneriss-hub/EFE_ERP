@@ -1,0 +1,87 @@
+<!doctype html><html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>MUH-019 Ay sonu işlemleri işlem kartı</title><link rel="stylesheet" href="../../18_ORTAK_BILESENLER/prototip.css"></head><body class="">
+<header class="top" data-svg><strong>EFE ERP</strong><span>Şirket · EFE Örnek Ticaret</span><span>Şube · Merkez</span><span>Distribütör · Örnek Dağıtım</span><span>Dönem · 2026-12</span><input aria-label="Global arama" placeholder="İşlem veya ekran ara"><span>Bildirimler</span><span>Demo kullanıcı</span></header>
+<div class="shell"><nav aria-label="Modüller" data-svg><h2>Modüller</h2><span>Favoriler</span><span>Son kullanılanlar</span>
+<span class="">Organizasyon</span>
+<span class="">Ürünler</span>
+<span class="">Müşteriler ve cariler</span>
+<span class="">Satış organizasyonu</span>
+<span class="">Satış</span>
+<span class="">Satın alma</span>
+<span class="">Fiyat, iskonto ve kampanya</span>
+<span class="">Stok ve depo</span>
+<span class="">Lojistik ve dağıtım</span>
+<span class="">Finans</span>
+<span class="active">Muhasebe</span>
+<span class="">Üretim ve maliyet</span>
+<span class="">Bütçe ve harcama</span>
+<span class="">E-dönüşüm</span>
+<span class="">İş akışı</span>
+<span class="">Raporlama ve sistem</span>
+<span class="">Mobil saha satış</span>
+</nav><main class="main"><div class="workspace" data-svg><span>Ay sonu işlemleri işlem kartı</span></div><div class="scope"><a href="../../index.html">Tasarım kataloğu</a><span>Muhasebe</span><span>MUH-019</span><span>EFE ERP hedef prototipi</span><select aria-label="Tasarım durumu" class="status-select" id="scenario">
+<option >Boş liste</option>
+<option >Dolu liste</option>
+<option >Yeni kayıt</option>
+<option selected>Düzenleme</option>
+<option >Salt okunur</option>
+<option >Onay bekliyor</option>
+<option >Onaylandı</option>
+<option >Reddedildi</option>
+<option >İptal edildi</option>
+<option >Kilitli dönem</option>
+<option >Yetkisiz</option>
+<option >Doğrulama hatası</option>
+<option >Yükleniyor</option>
+<option >Büyük veri</option>
+</select></div><h1>Ay sonu işlemleri işlem kartı</h1><div class="toolbar" data-svg>
+<button type="button" data-states="[&quot;Yeni kayıt&quot;, &quot;Düzenleme&quot;]" class="primary">Kaydet</button>
+<button type="button" data-states="[&quot;Yeni kayıt&quot;, &quot;Düzenleme&quot;]" class="">Kaydet ve Yeni</button>
+<button type="button" data-states="[&quot;Yeni kayıt&quot;, &quot;Düzenleme&quot;]" class="">Kaydet ve Kapat</button>
+<button type="button" data-states="[&quot;Dolu liste&quot;]" class="">Kopyala</button>
+<button type="button" data-states="[&quot;Dolu liste&quot;, &quot;Salt okunur&quot;, &quot;Onaylandı&quot;]" class="">İzle</button>
+<button type="button" data-states="[&quot;Dolu liste&quot;, &quot;Salt okunur&quot;, &quot;Onaylandı&quot;]" class="">Yazdır</button>
+<button type="button" data-states="[&quot;Dolu liste&quot;, &quot;Boş liste&quot;, &quot;Yeni kayıt&quot;, &quot;Düzenleme&quot;, &quot;Salt okunur&quot;, &quot;Onay bekliyor&quot;, &quot;Onaylandı&quot;, &quot;Reddedildi&quot;, &quot;İptal edildi&quot;, &quot;Büyük veri&quot;]" class="">Dosya Ekle</button>
+<button type="button" data-states="[&quot;Dolu liste&quot;, &quot;Boş liste&quot;, &quot;Yeni kayıt&quot;, &quot;Düzenleme&quot;, &quot;Salt okunur&quot;, &quot;Onay bekliyor&quot;, &quot;Onaylandı&quot;, &quot;Reddedildi&quot;, &quot;İptal edildi&quot;, &quot;Büyük veri&quot;]" class="">Geçmiş</button>
+<button type="button" data-states="[&quot;Dolu liste&quot;, &quot;Boş liste&quot;, &quot;Yeni kayıt&quot;, &quot;Düzenleme&quot;, &quot;Salt okunur&quot;, &quot;Onay bekliyor&quot;, &quot;Onaylandı&quot;, &quot;Reddedildi&quot;, &quot;İptal edildi&quot;, &quot;Büyük veri&quot;]" class="">Kapat</button>
+</div><div id="message" class="banner" role="status" hidden></div>
+<div class="panels">
+<section class="panel" data-svg><h2>Alan Açıklamaları</h2><div class="fields">
+<label data-svg>Kod<input aria-label="Kod" value="DMO-101" ></label>
+<label data-svg>Durum<input aria-label="Durum" value="Aktif" ></label>
+<label data-svg>Giriş Tipi<input aria-label="Giriş Tipi" value="Örnek giriş tipi" ></label>
+<label data-svg>Yıl<input aria-label="Yıl" value="Örnek yıl" ></label>
+<label data-svg>Ay<input aria-label="Ay" value="Örnek ay" ></label>
+<label data-svg>Başlangıç Tarihi *<input aria-label="Başlangıç Tarihi" type="date" value="2026-12-06"></label>
+<label data-svg>Bitiş Tarihi *<input aria-label="Bitiş Tarihi" type="date" value="2026-12-06"></label>
+<label data-svg>Distribütör / Bayi<select aria-label="Distribütör / Bayi"><option>Örnek distribütör / bayi</option></select></label>
+<label data-svg>Seviyeli Ürün-2<input aria-label="Seviyeli Ürün-2" value="Örnek seviyeli ürün-2" ></label>
+<label data-svg>Merkez Müşteri Kodu<select aria-label="Merkez Müşteri Kodu"><option>DMO-101</option></select></label>
+<label data-svg>Müşteri Kodu<select aria-label="Müşteri Kodu"><option>CR-100</option></select></label>
+<label data-svg>Distribütör Grup<select aria-label="Distribütör Grup"><option>Örnek distribütör grup</option></select></label>
+<label data-svg>Kampanya %<input aria-label="Kampanya %" value="Örnek kampanya %" ></label>
+<label data-svg>Aksiyon İskonto %<input aria-label="Aksiyon İskonto %" value="0,00" ></label>
+<label data-svg>Toplam İskonto %<input aria-label="Toplam İskonto %" value="0,00" ></label>
+<label data-svg>Bayi Desteği Oranı %<input aria-label="Bayi Desteği Oranı %" value="Örnek bayi desteği oranı %" ></label>
+<label data-svg>Bütçe Bölge Fon Oranı %<select aria-label="Bütçe Bölge Fon Oranı %"><option>Örnek bütçe bölge fon oranı %</option></select></label>
+<label data-svg>Bayi Alış Çıkış Oranı<input aria-label="Bayi Alış Çıkış Oranı" value="Örnek bayi alış çıkış oranı" ></label>
+</div></section>
+</div>
+<div class="subnav" data-svg>
+<a href="#table" class="active">Hareketler</a>
+</div>
+<div class="grid" id="table" role="region" tabindex="0" aria-label="Sentetik veri tablosu" data-svg><table><thead><tr>
+<th scope="col">Belge kodu</th>
+<th scope="col">Ay sonu işlemleri</th>
+<th scope="col">Hesap kodu</th>
+<th scope="col">Şirket</th>
+<th scope="col">Mali dönem</th>
+<th scope="col">Fiş türü</th>
+<th scope="col">Durum</th>
+</tr></thead><tbody>
+<tr><td>DMO-101</td><td>Örnek ay sonu işlemleri 1</td><td>DMO-101</td><td>EFE Örnek Ticaret</td><td>2026-12</td><td>Örnek fiş türü 1</td><td>Aktif</td></tr>
+<tr><td>DMO-102</td><td>Örnek ay sonu işlemleri 2</td><td>DMO-102</td><td>EFE Örnek Ticaret</td><td>2026-12</td><td>Örnek fiş türü 2</td><td>Aktif</td></tr>
+<tr><td>DMO-103</td><td>Örnek ay sonu işlemleri 3</td><td>DMO-103</td><td>EFE Örnek Ticaret</td><td>2026-12</td><td>Örnek fiş türü 3</td><td>Aktif</td></tr>
+<tr><td>DMO-104</td><td>Örnek ay sonu işlemleri 4</td><td>DMO-104</td><td>EFE Örnek Ticaret</td><td>2026-12</td><td>Örnek fiş türü 4</td><td>Aktif</td></tr>
+<tr><td>DMO-105</td><td>Örnek ay sonu işlemleri 5</td><td>DMO-105</td><td>EFE Örnek Ticaret</td><td>2026-12</td><td>Örnek fiş türü 5</td><td>Aktif</td></tr>
+</tbody></table></div>
+</main></div><footer data-svg><span>EFE Örnek Ticaret</span><span>2026-12</span><span>Demo kullanıcı</span><span id="net">Tasarım ön izlemesi</span><span id="records">5 örnek kayıt</span></footer><script src="../../18_ORTAK_BILESENLER/prototip.js"></script></body></html>

@@ -1,0 +1,78 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1440" height="900" viewBox="0 0 1440 900" role="img">
+<title>CRM-002 Müşteri kartı</title>
+<desc>Özgün EFE ERP prototipinin tarayıcı yerleşim ölçüleri. Gruplar ve alanlar ayrı düzenlenebilir elemanlardır.</desc>
+<rect width="1440" height="900" fill="#edf1f4"/>
+<g><rect x="0" y="0" width="1440" height="44" rx="3" fill="#ffffff" stroke="#476575"/><text x="5" y="14" fill="#183143" font-family="Arial, sans-serif" font-size="12">top</text></g>
+<g><rect x="0" y="44" width="224" height="828" rx="3" fill="#ffffff" stroke="#476575"/><text x="5" y="58" fill="#183143" font-family="Arial, sans-serif" font-size="12">Modüller</text></g>
+<g><rect x="224" y="44" width="1216" height="35" rx="3" fill="#ffffff" stroke="#476575"/><text x="229" y="58" fill="#183143" font-family="Arial, sans-serif" font-size="12">workspace</text></g>
+<g><rect x="234" y="147" width="1196" height="40" rx="3" fill="#ffffff" stroke="#476575"/><text x="239" y="161" fill="#183143" font-family="Arial, sans-serif" font-size="12">toolbar</text></g>
+<g><rect x="234" y="193" width="1196" height="28" rx="3" fill="#ffffff" stroke="#476575"/><text x="239" y="207" fill="#183143" font-family="Arial, sans-serif" font-size="12">Cari risk özeti</text></g>
+<g><rect x="234" y="229" width="393" height="419" rx="3" fill="#ffffff" stroke="#476575"/><text x="239" y="243" fill="#183143" font-family="Arial, sans-serif" font-size="12">Kimlik ve organizasyon</text></g>
+<g><rect x="243" y="260" width="184" height="49" rx="3" fill="#f6fbfa" stroke="#b0c2ca"/><text x="248" y="274" fill="#183143" font-family="Arial, sans-serif" font-size="12">Müşteri kodu *</text></g>
+<g><rect x="435" y="260" width="184" height="49" rx="3" fill="#f6fbfa" stroke="#b0c2ca"/><text x="440" y="274" fill="#183143" font-family="Arial, sans-serif" font-size="12">unvan *</text></g>
+<g><rect x="243" y="315" width="184" height="49" rx="3" fill="#f6fbfa" stroke="#b0c2ca"/><text x="248" y="329" fill="#183143" font-family="Arial, sans-serif" font-size="12">kısa ad</text></g>
+<g><rect x="435" y="315" width="184" height="49" rx="3" fill="#f6fbfa" stroke="#b0c2ca"/><text x="440" y="329" fill="#183143" font-family="Arial, sans-serif" font-size="12">şirket</text></g>
+<g><rect x="243" y="370" width="184" height="49" rx="3" fill="#f6fbfa" stroke="#b0c2ca"/><text x="248" y="384" fill="#183143" font-family="Arial, sans-serif" font-size="12">distribütör</text></g>
+<g><rect x="435" y="370" width="184" height="49" rx="3" fill="#f6fbfa" stroke="#b0c2ca"/><text x="440" y="384" fill="#183143" font-family="Arial, sans-serif" font-size="12">müşteri tipi</text></g>
+<g><rect x="243" y="425" width="184" height="49" rx="3" fill="#f6fbfa" stroke="#b0c2ca"/><text x="248" y="439" fill="#183143" font-family="Arial, sans-serif" font-size="12">aktiflik</text></g>
+<g><rect x="435" y="425" width="184" height="49" rx="3" fill="#f6fbfa" stroke="#b0c2ca"/><text x="440" y="439" fill="#183143" font-family="Arial, sans-serif" font-size="12">onay</text></g>
+<g><rect x="243" y="480" width="184" height="49" rx="3" fill="#f6fbfa" stroke="#b0c2ca"/><text x="248" y="494" fill="#183143" font-family="Arial, sans-serif" font-size="12">müşteri grubu</text></g>
+<g><rect x="435" y="480" width="184" height="49" rx="3" fill="#f6fbfa" stroke="#b0c2ca"/><text x="440" y="494" fill="#183143" font-family="Arial, sans-serif" font-size="12">satış kanalı</text></g>
+<g><rect x="243" y="535" width="184" height="49" rx="3" fill="#f6fbfa" stroke="#b0c2ca"/><text x="248" y="549" fill="#183143" font-family="Arial, sans-serif" font-size="12">bölge</text></g>
+<g><rect x="435" y="535" width="184" height="49" rx="3" fill="#f6fbfa" stroke="#b0c2ca"/><text x="440" y="549" fill="#183143" font-family="Arial, sans-serif" font-size="12">satış temsilcisi</text></g>
+<g><rect x="243" y="590" width="184" height="49" rx="3" fill="#f6fbfa" stroke="#b0c2ca"/><text x="248" y="604" fill="#183143" font-family="Arial, sans-serif" font-size="12">sorumlu yönetici</text></g>
+<g><rect x="635" y="229" width="393" height="309" rx="3" fill="#ffffff" stroke="#476575"/><text x="640" y="243" fill="#183143" font-family="Arial, sans-serif" font-size="12">İletişim paneli</text></g>
+<g><rect x="644" y="260" width="184" height="49" rx="3" fill="#f6fbfa" stroke="#b0c2ca"/><text x="649" y="274" fill="#183143" font-family="Arial, sans-serif" font-size="12">İlgili kişiler</text></g>
+<g><rect x="836" y="260" width="184" height="49" rx="3" fill="#f6fbfa" stroke="#b0c2ca"/><text x="841" y="274" fill="#183143" font-family="Arial, sans-serif" font-size="12">telefonlar</text></g>
+<g><rect x="644" y="315" width="184" height="49" rx="3" fill="#f6fbfa" stroke="#b0c2ca"/><text x="649" y="329" fill="#183143" font-family="Arial, sans-serif" font-size="12">e-posta</text></g>
+<g><rect x="836" y="315" width="184" height="49" rx="3" fill="#f6fbfa" stroke="#b0c2ca"/><text x="841" y="329" fill="#183143" font-family="Arial, sans-serif" font-size="12">web adresi</text></g>
+<g><rect x="644" y="370" width="184" height="49" rx="3" fill="#f6fbfa" stroke="#b0c2ca"/><text x="649" y="384" fill="#183143" font-family="Arial, sans-serif" font-size="12">ülke</text></g>
+<g><rect x="836" y="370" width="184" height="49" rx="3" fill="#f6fbfa" stroke="#b0c2ca"/><text x="841" y="384" fill="#183143" font-family="Arial, sans-serif" font-size="12">il</text></g>
+<g><rect x="644" y="425" width="184" height="49" rx="3" fill="#f6fbfa" stroke="#b0c2ca"/><text x="649" y="439" fill="#183143" font-family="Arial, sans-serif" font-size="12">ilçe</text></g>
+<g><rect x="836" y="425" width="184" height="49" rx="3" fill="#f6fbfa" stroke="#b0c2ca"/><text x="841" y="439" fill="#183143" font-family="Arial, sans-serif" font-size="12">mahalle</text></g>
+<g><rect x="644" y="480" width="184" height="49" rx="3" fill="#f6fbfa" stroke="#b0c2ca"/><text x="649" y="494" fill="#183143" font-family="Arial, sans-serif" font-size="12">açık adres ve posta kodu</text></g>
+<g><rect x="1037" y="229" width="393" height="419" rx="3" fill="#ffffff" stroke="#476575"/><text x="1042" y="243" fill="#183143" font-family="Arial, sans-serif" font-size="12">Mali panel</text></g>
+<g><rect x="1046" y="260" width="184" height="49" rx="3" fill="#f6fbfa" stroke="#b0c2ca"/><text x="1051" y="274" fill="#183143" font-family="Arial, sans-serif" font-size="12">Vergi dairesi</text></g>
+<g><rect x="1237" y="260" width="184" height="49" rx="3" fill="#f6fbfa" stroke="#b0c2ca"/><text x="1242" y="274" fill="#183143" font-family="Arial, sans-serif" font-size="12">VKN</text></g>
+<g><rect x="1046" y="315" width="184" height="49" rx="3" fill="#f6fbfa" stroke="#b0c2ca"/><text x="1051" y="329" fill="#183143" font-family="Arial, sans-serif" font-size="12">TCKN</text></g>
+<g><rect x="1237" y="315" width="184" height="49" rx="3" fill="#f6fbfa" stroke="#b0c2ca"/><text x="1242" y="329" fill="#183143" font-family="Arial, sans-serif" font-size="12">mükellefiyet tipi</text></g>
+<g><rect x="1046" y="370" width="184" height="49" rx="3" fill="#f6fbfa" stroke="#b0c2ca"/><text x="1051" y="384" fill="#183143" font-family="Arial, sans-serif" font-size="12">cari muhasebe hesabı</text></g>
+<g><rect x="1237" y="370" width="184" height="49" rx="3" fill="#f6fbfa" stroke="#b0c2ca"/><text x="1242" y="384" fill="#183143" font-family="Arial, sans-serif" font-size="12">döviz türü</text></g>
+<g><rect x="1046" y="425" width="184" height="49" rx="3" fill="#f6fbfa" stroke="#b0c2ca"/><text x="1051" y="439" fill="#183143" font-family="Arial, sans-serif" font-size="12">ödeme şekli</text></g>
+<g><rect x="1237" y="425" width="184" height="49" rx="3" fill="#f6fbfa" stroke="#b0c2ca"/><text x="1242" y="439" fill="#183143" font-family="Arial, sans-serif" font-size="12">izin verilen ödeme yöntemleri</text></g>
+<g><rect x="1046" y="480" width="184" height="49" rx="3" fill="#f6fbfa" stroke="#b0c2ca"/><text x="1051" y="494" fill="#183143" font-family="Arial, sans-serif" font-size="12">vade</text></g>
+<g><rect x="1237" y="480" width="184" height="49" rx="3" fill="#f6fbfa" stroke="#b0c2ca"/><text x="1242" y="494" fill="#183143" font-family="Arial, sans-serif" font-size="12">çek vadesi</text></g>
+<g><rect x="1046" y="535" width="184" height="49" rx="3" fill="#f6fbfa" stroke="#b0c2ca"/><text x="1051" y="549" fill="#183143" font-family="Arial, sans-serif" font-size="12">kredi limitleri</text></g>
+<g><rect x="1237" y="535" width="184" height="49" rx="3" fill="#f6fbfa" stroke="#b0c2ca"/><text x="1242" y="549" fill="#183143" font-family="Arial, sans-serif" font-size="12">çek/senet risk katsayıları</text></g>
+<g><rect x="1046" y="590" width="184" height="49" rx="3" fill="#f6fbfa" stroke="#b0c2ca"/><text x="1051" y="604" fill="#183143" font-family="Arial, sans-serif" font-size="12">standart iskonto</text></g>
+<g><rect x="234" y="656" width="393" height="364" rx="3" fill="#ffffff" stroke="#476575"/><text x="239" y="670" fill="#183143" font-family="Arial, sans-serif" font-size="12">Satış paneli</text></g>
+<g><rect x="243" y="687" width="184" height="49" rx="3" fill="#f6fbfa" stroke="#b0c2ca"/><text x="248" y="701" fill="#183143" font-family="Arial, sans-serif" font-size="12">Fiyat listesi</text></g>
+<g><rect x="435" y="687" width="184" height="49" rx="3" fill="#f6fbfa" stroke="#b0c2ca"/><text x="440" y="701" fill="#183143" font-family="Arial, sans-serif" font-size="12">müşteri segmenti</text></g>
+<g><rect x="243" y="742" width="184" height="49" rx="3" fill="#f6fbfa" stroke="#b0c2ca"/><text x="248" y="756" fill="#183143" font-family="Arial, sans-serif" font-size="12">satış kanalı</text></g>
+<g><rect x="435" y="742" width="184" height="49" rx="3" fill="#f6fbfa" stroke="#b0c2ca"/><text x="440" y="756" fill="#183143" font-family="Arial, sans-serif" font-size="12">bölge</text></g>
+<g><rect x="243" y="797" width="184" height="49" rx="3" fill="#f6fbfa" stroke="#b0c2ca"/><text x="248" y="811" fill="#183143" font-family="Arial, sans-serif" font-size="12">bağlı rut</text></g>
+<g><rect x="435" y="797" width="184" height="49" rx="3" fill="#f6fbfa" stroke="#b0c2ca"/><text x="440" y="811" fill="#183143" font-family="Arial, sans-serif" font-size="12">temsilci</text></g>
+<g><rect x="243" y="852" width="184" height="49" rx="3" fill="#f6fbfa" stroke="#b0c2ca"/><text x="248" y="866" fill="#183143" font-family="Arial, sans-serif" font-size="12">satış potansiyeli</text></g>
+<g><rect x="435" y="852" width="184" height="49" rx="3" fill="#f6fbfa" stroke="#b0c2ca"/><text x="440" y="866" fill="#183143" font-family="Arial, sans-serif" font-size="12">satış hedefi</text></g>
+<g><rect x="635" y="656" width="393" height="270" rx="3" fill="#ffffff" stroke="#476575"/><text x="640" y="670" fill="#183143" font-family="Arial, sans-serif" font-size="12">Lojistik paneli</text></g>
+<g><rect x="644" y="687" width="184" height="49" rx="3" fill="#f6fbfa" stroke="#b0c2ca"/><text x="649" y="701" fill="#183143" font-family="Arial, sans-serif" font-size="12">Teslimat şekli</text></g>
+<g><rect x="836" y="687" width="184" height="49" rx="3" fill="#f6fbfa" stroke="#b0c2ca"/><text x="841" y="701" fill="#183143" font-family="Arial, sans-serif" font-size="12">sevk adresleri</text></g>
+<g><rect x="644" y="742" width="184" height="49" rx="3" fill="#f6fbfa" stroke="#b0c2ca"/><text x="649" y="756" fill="#183143" font-family="Arial, sans-serif" font-size="12">teslimat günleri</text></g>
+<g><rect x="836" y="742" width="184" height="49" rx="3" fill="#f6fbfa" stroke="#b0c2ca"/><text x="841" y="756" fill="#183143" font-family="Arial, sans-serif" font-size="12">teslimat sırası</text></g>
+<g><rect x="644" y="797" width="184" height="49" rx="3" fill="#f6fbfa" stroke="#b0c2ca"/><text x="649" y="811" fill="#183143" font-family="Arial, sans-serif" font-size="12">ziyaret sıklığı</text></g>
+<g><rect x="836" y="797" width="184" height="49" rx="3" fill="#f6fbfa" stroke="#b0c2ca"/><text x="841" y="811" fill="#183143" font-family="Arial, sans-serif" font-size="12">ziyaret süresi</text></g>
+<g><rect x="644" y="852" width="184" height="65" rx="3" fill="#f6fbfa" stroke="#b0c2ca"/><text x="649" y="866" fill="#183143" font-family="Arial, sans-serif" font-size="12">ziyaret saat aralığı ve izinli konum bilgisi</text></g>
+<g><rect x="1037" y="656" width="393" height="270" rx="3" fill="#ffffff" stroke="#476575"/><text x="1042" y="670" fill="#183143" font-family="Arial, sans-serif" font-size="12">Ek işlem ayarları</text></g>
+<g><rect x="1046" y="687" width="184" height="49" rx="3" fill="#f6fbfa" stroke="#b0c2ca"/><text x="1051" y="701" fill="#183143" font-family="Arial, sans-serif" font-size="12">E-fatura bilgileri</text></g>
+<g><rect x="1237" y="687" width="184" height="49" rx="3" fill="#f6fbfa" stroke="#b0c2ca"/><text x="1242" y="701" fill="#183143" font-family="Arial, sans-serif" font-size="12">merkeze faturalama</text></g>
+<g><rect x="1046" y="742" width="184" height="49" rx="3" fill="#f6fbfa" stroke="#b0c2ca"/><text x="1051" y="756" fill="#183143" font-family="Arial, sans-serif" font-size="12">mağazaya teslimat</text></g>
+<g><rect x="1237" y="742" width="184" height="49" rx="3" fill="#f6fbfa" stroke="#b0c2ca"/><text x="1242" y="756" fill="#183143" font-family="Arial, sans-serif" font-size="12">sipariş birleştirme</text></g>
+<g><rect x="1046" y="797" width="184" height="49" rx="3" fill="#f6fbfa" stroke="#b0c2ca"/><text x="1051" y="811" fill="#183143" font-family="Arial, sans-serif" font-size="12">irsaliye tipi</text></g>
+<g><rect x="1237" y="797" width="184" height="49" rx="3" fill="#f6fbfa" stroke="#b0c2ca"/><text x="1242" y="811" fill="#183143" font-family="Arial, sans-serif" font-size="12">iade kontrolü</text></g>
+<g><rect x="1046" y="852" width="184" height="65" rx="3" fill="#f6fbfa" stroke="#b0c2ca"/><text x="1051" y="866" fill="#183143" font-family="Arial, sans-serif" font-size="12">risk kontrolü</text></g>
+<g><rect x="1237" y="852" width="184" height="65" rx="3" fill="#f6fbfa" stroke="#b0c2ca"/><text x="1242" y="866" fill="#183143" font-family="Arial, sans-serif" font-size="12">sevkiyat engeli ve kredi kontrolü</text></g>
+<g><rect x="234" y="588" width="1196" height="31" rx="3" fill="#ffffff" stroke="#476575"/><text x="239" y="602" fill="#183143" font-family="Arial, sans-serif" font-size="12">subnav</text></g>
+<g><rect x="234" y="623" width="1196" height="175" rx="3" fill="#ffffff" stroke="#476575"/><text x="239" y="637" fill="#183143" font-family="Arial, sans-serif" font-size="12">Sentetik veri tablosu</text></g>
+<g><rect x="0" y="872" width="1440" height="28" rx="3" fill="#ffffff" stroke="#476575"/><text x="5" y="886" fill="#183143" font-family="Arial, sans-serif" font-size="12">FOOTER</text></g>
+</svg>

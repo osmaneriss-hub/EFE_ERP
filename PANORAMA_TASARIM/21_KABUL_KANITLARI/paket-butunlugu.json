@@ -1,0 +1,11 @@
+{
+  "status": "PASS",
+  "screens": 446,
+  "verifiedRenderFiles": 1437,
+  "relativeHtmlLinks": 8171,
+  "maxDesignFileBytes": 6672381,
+  "evidenceBytes": 207543387,
+  "pngDimensions": "IHDR width and height verified per screenshot",
+  "referenceAssetsInEfeCode": 0,
+  "scope": "Dosya bütünlüğü, katalog linkleri, PNG boyutları ve ekran kimliği kontrolü. Çalışan ERP kabulü kapsam dışı."
+}

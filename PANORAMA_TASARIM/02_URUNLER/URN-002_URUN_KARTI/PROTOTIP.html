@@ -1,0 +1,162 @@
+<!doctype html><html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>URN-002 Ürün kartı</title><link rel="stylesheet" href="../../18_ORTAK_BILESENLER/prototip.css"></head><body class="master">
+<header class="top" data-svg><strong>EFE ERP</strong><span>Şirket · EFE Örnek Ticaret</span><span>Şube · Merkez</span><span>Distribütör · Örnek Dağıtım</span><span>Dönem · 2026-12</span><input aria-label="Global arama" placeholder="İşlem veya ekran ara"><span>Bildirimler</span><span>Demo kullanıcı</span></header>
+<div class="shell"><nav aria-label="Modüller" data-svg><h2>Modüller</h2><span>Favoriler</span><span>Son kullanılanlar</span>
+<span class="">Organizasyon</span>
+<span class="active">Ürünler</span>
+<span class="">Müşteriler ve cariler</span>
+<span class="">Satış organizasyonu</span>
+<span class="">Satış</span>
+<span class="">Satın alma</span>
+<span class="">Fiyat, iskonto ve kampanya</span>
+<span class="">Stok ve depo</span>
+<span class="">Lojistik ve dağıtım</span>
+<span class="">Finans</span>
+<span class="">Muhasebe</span>
+<span class="">Üretim ve maliyet</span>
+<span class="">Bütçe ve harcama</span>
+<span class="">E-dönüşüm</span>
+<span class="">İş akışı</span>
+<span class="">Raporlama ve sistem</span>
+<span class="">Mobil saha satış</span>
+</nav><main class="main"><div class="workspace" data-svg><span>Ürün kartı</span></div><div class="scope"><a href="../../index.html">Tasarım kataloğu</a><span>Ürünler</span><span>URN-002</span><span>EFE ERP hedef prototipi</span><select aria-label="Tasarım durumu" class="status-select" id="scenario">
+<option >Boş liste</option>
+<option >Dolu liste</option>
+<option >Yeni kayıt</option>
+<option selected>Düzenleme</option>
+<option >Salt okunur</option>
+<option >Onay bekliyor</option>
+<option >Onaylandı</option>
+<option >Reddedildi</option>
+<option >İptal edildi</option>
+<option >Kilitli dönem</option>
+<option >Yetkisiz</option>
+<option >Doğrulama hatası</option>
+<option >Yükleniyor</option>
+<option >Büyük veri</option>
+</select></div><h1>Ürün kartı</h1><div class="toolbar" data-svg>
+<button type="button" data-states="[&quot;Yeni kayıt&quot;, &quot;Düzenleme&quot;]" class="primary">Kaydet</button>
+<button type="button" data-states="[&quot;Yeni kayıt&quot;, &quot;Düzenleme&quot;]" class="">Kaydet ve Yeni</button>
+<button type="button" data-states="[&quot;Yeni kayıt&quot;, &quot;Düzenleme&quot;]" class="">Kaydet ve Kapat</button>
+<button type="button" data-states="[&quot;Dolu liste&quot;]" class="">Kopyala</button>
+<button type="button" data-states="[&quot;Dolu liste&quot;, &quot;Salt okunur&quot;, &quot;Onaylandı&quot;]" class="">İzle</button>
+<button type="button" data-states="[&quot;Dolu liste&quot;, &quot;Salt okunur&quot;, &quot;Onaylandı&quot;]" class="">Yazdır</button>
+<button type="button" data-states="[&quot;Dolu liste&quot;, &quot;Boş liste&quot;, &quot;Yeni kayıt&quot;, &quot;Düzenleme&quot;, &quot;Salt okunur&quot;, &quot;Onay bekliyor&quot;, &quot;Onaylandı&quot;, &quot;Reddedildi&quot;, &quot;İptal edildi&quot;, &quot;Büyük veri&quot;]" class="">Dosya Ekle</button>
+<button type="button" data-states="[&quot;Dolu liste&quot;, &quot;Boş liste&quot;, &quot;Yeni kayıt&quot;, &quot;Düzenleme&quot;, &quot;Salt okunur&quot;, &quot;Onay bekliyor&quot;, &quot;Onaylandı&quot;, &quot;Reddedildi&quot;, &quot;İptal edildi&quot;, &quot;Büyük veri&quot;]" class="">Geçmiş</button>
+<button type="button" data-states="[&quot;Dolu liste&quot;, &quot;Boş liste&quot;, &quot;Yeni kayıt&quot;, &quot;Düzenleme&quot;, &quot;Salt okunur&quot;, &quot;Onay bekliyor&quot;, &quot;Onaylandı&quot;, &quot;Reddedildi&quot;, &quot;İptal edildi&quot;, &quot;Büyük veri&quot;]" class="">Kapat</button>
+</div><div id="message" class="banner" role="status" hidden></div>
+<div class="panels">
+<section class="panel" data-svg><h2>Kimlik</h2><div class="fields">
+<label data-svg>Ürün kodu *<select aria-label="Ürün kodu"><option>UR-012</option></select></label>
+<label data-svg>takip numarası<input aria-label="takip numarası" value="DMO-101" readonly></label>
+<label data-svg>ürün adı *<input aria-label="ürün adı" value="Demo Ürün" ></label>
+<label data-svg>kısa ad<input aria-label="kısa ad" value="Örnek kısa ad" ></label>
+<label data-svg>açıklama<input aria-label="açıklama" value="Sentetik örnek" ></label>
+<label data-svg>şirket<input aria-label="şirket" value="EFE Örnek Ticaret" ></label>
+<label data-svg>distribütör<select aria-label="distribütör"><option>Örnek Dağıtım</option></select></label>
+<label data-svg>durum<input aria-label="durum" value="Aktif" ></label>
+<label data-svg>onay<input aria-label="onay" value="Taslak" readonly></label>
+<label data-svg>OEM kodu<input aria-label="OEM kodu" value="DMO-101" ></label>
+<label data-svg>dış sistem kodu<input aria-label="dış sistem kodu" value="DMO-101" ></label>
+<label data-svg>Kullanım yeri<input aria-label="Kullanım yeri" value="Örnek kullanım yeri" ></label>
+<label data-svg>Ürün görseli<input aria-label="Ürün görseli" value="Örnek ürün görseli" ></label>
+</div></section>
+<section class="panel" data-svg><h2>Gruplamalar paneli</h2><div class="fields">
+<label data-svg>Kategori<select aria-label="Kategori"><option>Örnek kategori</option></select></label>
+<label data-svg>alt kategori<select aria-label="alt kategori"><option>Örnek alt kategori</option></select></label>
+<label data-svg>marka<select aria-label="marka"><option>Örnek marka</option></select></label>
+<label data-svg>üretici<input aria-label="üretici" value="Örnek üretici" ></label>
+<label data-svg>ana ürün grubu<input aria-label="ana ürün grubu" value="Örnek ana ürün grubu" ></label>
+<label data-svg>ek grup<input aria-label="ek grup" value="Örnek ek grup" ></label>
+<label data-svg>dinamik grup<input aria-label="dinamik grup" value="Örnek dinamik grup" ></label>
+<label data-svg>seviyeli gruplar<input aria-label="seviyeli gruplar" value="Örnek seviyeli gruplar" ></label>
+<label data-svg>merkez kodu<input aria-label="merkez kodu" value="DMO-101" ></label>
+<label data-svg>özel kodlar<input aria-label="özel kodlar" value="DMO-101" ></label>
+<label data-svg>Ürün sorumlusu<input aria-label="Ürün sorumlusu" value="Örnek ürün sorumlusu" ></label>
+<label data-svg>Ürün temsilcisi<select aria-label="Ürün temsilcisi"><option>Örnek ürün temsilcisi</option></select></label>
+</div></section>
+<section class="panel" data-svg><h2>Vergi ve ticari özellikler</h2><div class="fields">
+<label data-svg>Alış KDV oranı<input aria-label="Alış KDV oranı" value="36,00" ></label>
+<label data-svg>Satış KDV oranı<input aria-label="Satış KDV oranı" value="36,00" ></label>
+<label data-svg>GTİP<input aria-label="GTİP" value="Örnek gti̇p" ></label>
+<label data-svg>ÖTV<input aria-label="ÖTV" value="Örnek ötv" ></label>
+<label data-svg>ÖİV<input aria-label="ÖİV" value="Örnek öi̇v" ></label>
+<label data-svg>Vergi hesaplama yöntemi<select aria-label="Vergi hesaplama yöntemi"><option>Örnek vergi hesaplama yöntemi</option></select></label>
+<label data-svg>Maksimum iskonto tutarı<input aria-label="Maksimum iskonto tutarı" value="0,00" ></label>
+<label data-svg>Maksimum iskonto oranı<input aria-label="Maksimum iskonto oranı" value="0,00" ></label>
+<label data-svg>Alış durumu<input aria-label="Alış durumu" value="Örnek alış durumu" ></label>
+<label data-svg>Satış durumu<input aria-label="Satış durumu" value="Örnek satış durumu" ></label>
+<label data-svg>Standart alış birimi<select aria-label="Standart alış birimi"><option>Örnek standart alış birimi</option></select></label>
+<label data-svg>Standart satış birimi<select aria-label="Standart satış birimi"><option>Örnek standart satış birimi</option></select></label>
+<label data-svg>Kampanya uygunluğu<input aria-label="Kampanya uygunluğu" value="Örnek kampanya uygunluğu" ></label>
+</div></section>
+<section class="panel" data-svg><h2>Fiziksel özellikler</h2><div class="fields">
+<label data-svg>En<input aria-label="En" value="Örnek en" ></label>
+<label data-svg>boy<input aria-label="boy" value="Örnek boy" ></label>
+<label data-svg>yükseklik<input aria-label="yükseklik" value="Örnek yükseklik" ></label>
+<label data-svg>brüt ağırlık<input aria-label="brüt ağırlık" value="36,00" ></label>
+<label data-svg>net ağırlık<input aria-label="net ağırlık" value="36,00" ></label>
+<label data-svg>hacim<input aria-label="hacim" value="36,00" ></label>
+<label data-svg>litre<input aria-label="litre" value="Örnek litre" ></label>
+<label data-svg>ambalaj tipi<input aria-label="ambalaj tipi" value="Örnek ambalaj tipi" ></label>
+</div></section>
+<section class="panel" data-svg><h2>Stok özellikleri</h2><div class="fields">
+<label data-svg>Seri takibi<input aria-label="Seri takibi" value="DMO-101" ></label>
+<label data-svg>seri biçimi<input aria-label="seri biçimi" value="DMO-101" ></label>
+<label data-svg>lot takibi<input aria-label="lot takibi" value="Örnek lot takibi" ></label>
+<label data-svg>SKT takibi<input aria-label="SKT takibi" value="Örnek skt takibi" ></label>
+<label data-svg>raf ömrü<input aria-label="raf ömrü" value="Örnek raf ömrü" ></label>
+<label data-svg>negatif stok politikası<input aria-label="negatif stok politikası" value="Örnek negatif stok politikası" ></label>
+<label data-svg>minimum stok<input aria-label="minimum stok" value="Örnek minimum stok" ></label>
+<label data-svg>maksimum stok<input aria-label="maksimum stok" value="Örnek maksimum stok" ></label>
+<label data-svg>güvenlik stoğu<input aria-label="güvenlik stoğu" value="Örnek güvenlik stoğu" ></label>
+<label data-svg>Varsayılan depo<select aria-label="Varsayılan depo"><option>Örnek varsayılan depo</option></select></label>
+<label data-svg>Varsayılan raf<input aria-label="Varsayılan raf" value="Örnek varsayılan raf" ></label>
+</div></section>
+<section class="panel" data-svg><h2>Birim ve ambalaj</h2><div class="fields">
+<label data-svg>Ana birim<select aria-label="Ana birim"><option>Adet</option></select></label>
+<label data-svg>Alternatif birimler<select aria-label="Alternatif birimler"><option>Örnek alternatif birimler</option></select></label>
+<label data-svg>Çevrim katsayıları<input aria-label="Çevrim katsayıları" value="36,00" ></label>
+<label data-svg>Barkod<input aria-label="Barkod" value="2000000000015" ></label>
+<label data-svg>Ağırlık<input aria-label="Ağırlık" value="36,00" ></label>
+<label data-svg>Paket içi adet<input aria-label="Paket içi adet" value="Örnek paket içi adet" ></label>
+<label data-svg>Koli içi adet<input aria-label="Koli içi adet" value="Örnek koli içi adet" ></label>
+<label data-svg>Palet içi koli<input aria-label="Palet içi koli" value="Örnek palet içi koli" ></label>
+</div></section>
+</div>
+<div class="subnav" data-svg>
+<a href="../../02_URUNLER/URN-003_GENEL_BILGILER/PROTOTIP.html" class="active">Genel bilgiler</a>
+<a href="../../02_URUNLER/URN-004_BIRIMLER_VE_BARKODLAR/PROTOTIP.html" class="">Birimler ve barkodlar</a>
+<a href="../../02_URUNLER/URN-005_FIYATLAR/PROTOTIP.html" class="">Fiyatlar</a>
+<a href="../../02_URUNLER/URN-006_VERGILER/PROTOTIP.html" class="">Vergiler</a>
+<a href="../../02_URUNLER/URN-007_DEPO_BAZLI_STOKLAR/PROTOTIP.html" class="">Depo bazlı stoklar</a>
+<a href="../../02_URUNLER/URN-008_STOK_HAREKETLERI/PROTOTIP.html" class="">Stok hareketleri</a>
+<a href="../../02_URUNLER/URN-009_ALIS_GECMISI/PROTOTIP.html" class="">Alış geçmişi</a>
+<a href="../../02_URUNLER/URN-010_SATIS_GECMISI/PROTOTIP.html" class="">Satış geçmişi</a>
+<a href="../../02_URUNLER/URN-011_SERI_VE_LOT_HAREKETLERI/PROTOTIP.html" class="">Seri ve lot hareketleri</a>
+<a href="../../02_URUNLER/URN-012_MUADIL_URUNLER/PROTOTIP.html" class="">Muadil ürünler</a>
+<a href="../../02_URUNLER/URN-013_RECETE/PROTOTIP.html" class="">Reçete</a>
+<a href="../../02_URUNLER/URN-014_DEPOZITO_ILISKILERI/PROTOTIP.html" class="">Depozito ilişkileri</a>
+<a href="../../02_URUNLER/URN-015_TEDARIKCILER/PROTOTIP.html" class="">Tedarikçiler</a>
+<a href="../../02_URUNLER/URN-016_KAMPANYALAR/PROTOTIP.html" class="">Kampanyalar</a>
+<a href="../../02_URUNLER/URN-017_MALIYET_GECMISI/PROTOTIP.html" class="">Maliyet geçmişi</a>
+<a href="../../02_URUNLER/URN-018_EK_ALANLAR/PROTOTIP.html" class="">Ek alanlar</a>
+<a href="../../02_URUNLER/URN-019_DOSYALAR/PROTOTIP.html" class="">Dosyalar</a>
+<a href="../../02_URUNLER/URN-020_DENETIM_GECMISI/PROTOTIP.html" class="">Denetim geçmişi</a>
+</div>
+<div class="grid" id="table" role="region" tabindex="0" aria-label="Sentetik veri tablosu" data-svg><table><thead><tr>
+<th scope="col">Ana birim</th>
+<th scope="col">Alternatif birimler</th>
+<th scope="col">Çevrim katsayıları</th>
+<th scope="col">Barkod</th>
+<th scope="col">Ağırlık</th>
+<th scope="col">Paket içi adet</th>
+<th scope="col">Koli içi adet</th>
+<th scope="col">Palet içi koli</th>
+</tr></thead><tbody>
+<tr><td>Adet</td><td>Adet</td><td>36,00</td><td>2000000000015</td><td>36,00</td><td>Örnek paket içi adet 1</td><td>Örnek koli içi adet 1</td><td>Örnek palet içi koli 1</td></tr>
+<tr><td>Paket</td><td>Paket</td><td>48,00</td><td>2000000000015</td><td>48,00</td><td>Örnek paket içi adet 2</td><td>Örnek koli içi adet 2</td><td>Örnek palet içi koli 2</td></tr>
+<tr><td>Koli</td><td>Koli</td><td>60,00</td><td>2000000000015</td><td>60,00</td><td>Örnek paket içi adet 3</td><td>Örnek koli içi adet 3</td><td>Örnek palet içi koli 3</td></tr>
+<tr><td>Palet</td><td>Palet</td><td>72,00</td><td>2000000000015</td><td>72,00</td><td>Örnek paket içi adet 4</td><td>Örnek koli içi adet 4</td><td>Örnek palet içi koli 4</td></tr>
+<tr><td>Set</td><td>Set</td><td>84,00</td><td>2000000000015</td><td>84,00</td><td>Örnek paket içi adet 5</td><td>Örnek koli içi adet 5</td><td>Örnek palet içi koli 5</td></tr>
+</tbody></table></div>
+</main></div><footer data-svg><span>EFE Örnek Ticaret</span><span>2026-12</span><span>Demo kullanıcı</span><span id="net">Tasarım ön izlemesi</span><span id="records">5 örnek kayıt</span></footer><script src="../../18_ORTAK_BILESENLER/prototip.js"></script></body></html>

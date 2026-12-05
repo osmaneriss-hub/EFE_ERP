@@ -1,0 +1,495 @@
+{
+  "id": "KMP-009",
+  "title": "Kampanyalar",
+  "module": "Fiyat, iskonto ve kampanya",
+  "moduleNo": 7,
+  "folder": "07_KAMPANYALAR/KMP-009_KAMPANYALAR",
+  "kind": "liste",
+  "spec": "6.7",
+  "menuId": "6.7.8",
+  "references": [
+    {
+      "id": "PAN-0150",
+      "url": "https://yardim.univera.com.tr/Help/tr-TR/IskPro.html",
+      "path": [
+        "EnRoute Panorama",
+        "Satış ve Pazarlama Kriterleri",
+        "İskonto/ Promosyon",
+        "İsk/Pro"
+      ],
+      "status": "Şartname bağlantısı",
+      "images": [
+        {
+          "url": "https://yardim.univera.com.tr/Help/tr-TR/lib/NewItem1882.png",
+          "width": 0,
+          "height": 0,
+          "archived": false
+        },
+        {
+          "url": "https://yardim.univera.com.tr/Help/tr-TR/lib/NewItem1883.png",
+          "width": 0,
+          "height": 0,
+          "archived": false
+        },
+        {
+          "url": "https://yardim.univera.com.tr/Help/tr-TR/lib/NewItem1884.png",
+          "width": 0,
+          "height": 0,
+          "archived": false
+        },
+        {
+          "url": "https://yardim.univera.com.tr/Help/tr-TR/lib/NewItem1885.png",
+          "width": 0,
+          "height": 0,
+          "archived": false
+        },
+        {
+          "url": "https://yardim.univera.com.tr/Help/tr-TR/lib/NewItem1886.png",
+          "width": 0,
+          "height": 0,
+          "archived": false
+        },
+        {
+          "url": "https://yardim.univera.com.tr/Help/tr-TR/lib/NewItem1887.png",
+          "width": 0,
+          "height": 0,
+          "archived": false
+        },
+        {
+          "url": "https://yardim.univera.com.tr/Help/tr-TR/lib/NewItem1888.png",
+          "width": 0,
+          "height": 0,
+          "archived": false
+        }
+      ]
+    }
+  ],
+  "purpose": "Iskonto/Promosyon bilgilerinin tanımlandığı ekrandır.",
+  "panels": [
+    {
+      "name": "Filtreler",
+      "gridX": 1,
+      "gridY": 1,
+      "gridWidth": "1/3",
+      "paddingPx": 8,
+      "columns": 2,
+      "height": "içerik; alan başına 48 px satır",
+      "fields": [
+        {
+          "label": "Müşteri grubu",
+          "designKey": "musteri_grubu",
+          "row": 1,
+          "column": 1,
+          "width": "1/2",
+          "heightPx": 30,
+          "type": "reference",
+          "component": "rehber",
+          "required": null,
+          "default": "DOĞRULANAMADI",
+          "editable": true,
+          "permissions": [
+            "görme",
+            "ekleme",
+            "değiştirme"
+          ],
+          "referenceData": "Müşteri grubu",
+          "picker": "Müşteri grubu rehberi",
+          "validation": "Ana veri seçiminde kapsam kontrolü",
+          "calculation": "DOĞRULANAMADI",
+          "schema": "EKSİK",
+          "api": "EKSİK",
+          "relatedFields": [],
+          "referenceNote": null
+        },
+        {
+          "label": "Ürün grubu",
+          "designKey": "urun_grubu",
+          "row": 1,
+          "column": 2,
+          "width": "1/2",
+          "heightPx": 30,
+          "type": "text",
+          "component": "giriş",
+          "required": null,
+          "default": "DOĞRULANAMADI",
+          "editable": true,
+          "permissions": [
+            "görme",
+            "ekleme",
+            "değiştirme"
+          ],
+          "referenceData": null,
+          "picker": null,
+          "validation": "DOĞRULANAMADI",
+          "calculation": "DOĞRULANAMADI",
+          "schema": "EKSİK",
+          "api": "EKSİK",
+          "relatedFields": [],
+          "referenceNote": null
+        },
+        {
+          "label": "Başlangıç tarihi",
+          "designKey": "baslangic_tarihi",
+          "row": 2,
+          "column": 1,
+          "width": "1/2",
+          "heightPx": 30,
+          "type": "date",
+          "component": "tarih",
+          "required": null,
+          "default": "DOĞRULANAMADI",
+          "editable": true,
+          "permissions": [
+            "görme",
+            "ekleme",
+            "değiştirme"
+          ],
+          "referenceData": null,
+          "picker": null,
+          "validation": "DOĞRULANAMADI",
+          "calculation": "DOĞRULANAMADI",
+          "schema": "EKSİK",
+          "api": "EKSİK",
+          "relatedFields": [],
+          "referenceNote": "Iskonto/Promosyon başlangıç tarihidir."
+        },
+        {
+          "label": "Bitiş tarihi",
+          "designKey": "bitis_tarihi",
+          "row": 2,
+          "column": 2,
+          "width": "1/2",
+          "heightPx": 30,
+          "type": "date",
+          "component": "tarih",
+          "required": null,
+          "default": "DOĞRULANAMADI",
+          "editable": true,
+          "permissions": [
+            "görme",
+            "ekleme",
+            "değiştirme"
+          ],
+          "referenceData": null,
+          "picker": null,
+          "validation": "DOĞRULANAMADI",
+          "calculation": "DOĞRULANAMADI",
+          "schema": "EKSİK",
+          "api": "EKSİK",
+          "relatedFields": [],
+          "referenceNote": "Iskonto/Promosyon bitiş tarihidir."
+        },
+        {
+          "label": "Durum",
+          "designKey": "durum",
+          "row": 3,
+          "column": 1,
+          "width": "1/2",
+          "heightPx": 30,
+          "type": "text",
+          "component": "giriş",
+          "required": null,
+          "default": "DOĞRULANAMADI",
+          "editable": true,
+          "permissions": [
+            "görme",
+            "ekleme",
+            "değiştirme"
+          ],
+          "referenceData": null,
+          "picker": null,
+          "validation": "DOĞRULANAMADI",
+          "calculation": "DOĞRULANAMADI",
+          "schema": "EKSİK",
+          "api": "EKSİK",
+          "relatedFields": [],
+          "referenceNote": "Iskonto/Promosyon durum bilgisidir. Aktif ve Pasif değerini alabilir. Pasif olan ıskonto/Promosyonlar belgelerde uygulanmaz."
+        }
+      ]
+    }
+  ],
+  "columns": [
+    {
+      "label": "Kod",
+      "designKey": "kod",
+      "widthPx": 96,
+      "role": "kimlik",
+      "fixed": true
+    },
+    {
+      "label": "Kampanyalar",
+      "designKey": "kampanyalar",
+      "widthPx": 114,
+      "role": "veri",
+      "fixed": false
+    },
+    {
+      "label": "Müşteri grubu",
+      "designKey": "musteri_grubu",
+      "widthPx": 130,
+      "role": "veri",
+      "fixed": false
+    },
+    {
+      "label": "Ürün grubu",
+      "designKey": "urun_grubu",
+      "widthPx": 106,
+      "role": "veri",
+      "fixed": false
+    },
+    {
+      "label": "Başlangıç tarihi",
+      "designKey": "baslangic_tarihi",
+      "widthPx": 154,
+      "role": "veri",
+      "fixed": false
+    },
+    {
+      "label": "Bitiş tarihi",
+      "designKey": "bitis_tarihi",
+      "widthPx": 122,
+      "role": "veri",
+      "fixed": false
+    },
+    {
+      "label": "Durum",
+      "designKey": "durum",
+      "widthPx": 96,
+      "role": "veri",
+      "fixed": false
+    }
+  ],
+  "actions": [
+    {
+      "label": "Yeni",
+      "designKey": "yeni",
+      "position": 1,
+      "permission": "Yeni",
+      "statesEnabled": [
+        "Dolu liste",
+        "Boş liste",
+        "Yeni kayıt",
+        "Düzenleme",
+        "Salt okunur",
+        "Onay bekliyor",
+        "Onaylandı",
+        "Reddedildi",
+        "İptal edildi",
+        "Büyük veri"
+      ],
+      "rule": "Kademe giriş sayfasını açar.",
+      "api": "EKSİK"
+    },
+    {
+      "label": "Düzenle",
+      "designKey": "duzenle",
+      "position": 2,
+      "permission": "Düzenle",
+      "statesEnabled": [
+        "Dolu liste"
+      ],
+      "rule": "Girilmiş olan kademe bilgisini düzenler.",
+      "api": "EKSİK"
+    },
+    {
+      "label": "İzle",
+      "designKey": "izle",
+      "position": 3,
+      "permission": "görme",
+      "statesEnabled": [
+        "Dolu liste",
+        "Salt okunur",
+        "Onaylandı"
+      ],
+      "rule": "Girilmiş olan kademe sayfasını izle modunda açar.",
+      "api": "EKSİK"
+    },
+    {
+      "label": "Yenile",
+      "designKey": "yenile",
+      "position": 4,
+      "permission": "görme",
+      "statesEnabled": [
+        "Dolu liste",
+        "Boş liste",
+        "Yeni kayıt",
+        "Düzenleme",
+        "Salt okunur",
+        "Onay bekliyor",
+        "Onaylandı",
+        "Reddedildi",
+        "İptal edildi",
+        "Büyük veri"
+      ],
+      "rule": "Kademe giriş sayfasını yeniler.",
+      "api": "EKSİK"
+    },
+    {
+      "label": "Filtrele",
+      "designKey": "filtrele",
+      "position": 5,
+      "permission": "görme",
+      "statesEnabled": [
+        "Dolu liste",
+        "Boş liste",
+        "Yeni kayıt",
+        "Düzenleme",
+        "Salt okunur",
+        "Onay bekliyor",
+        "Onaylandı",
+        "Reddedildi",
+        "İptal edildi",
+        "Büyük veri"
+      ],
+      "rule": "Kayıt, rol ve veri kapsamı koşulları sağlanır.",
+      "api": "EKSİK"
+    },
+    {
+      "label": "Filtre temizle",
+      "designKey": "filtre_temizle",
+      "position": 6,
+      "permission": "görme",
+      "statesEnabled": [
+        "Dolu liste",
+        "Boş liste",
+        "Yeni kayıt",
+        "Düzenleme",
+        "Salt okunur",
+        "Onay bekliyor",
+        "Onaylandı",
+        "Reddedildi",
+        "İptal edildi",
+        "Büyük veri"
+      ],
+      "rule": "Kayıt, rol ve veri kapsamı koşulları sağlanır.",
+      "api": "EKSİK"
+    },
+    {
+      "label": "Kolon ayarları",
+      "designKey": "kolon_ayarlari",
+      "position": 7,
+      "permission": "görme",
+      "statesEnabled": [
+        "Dolu liste",
+        "Boş liste",
+        "Yeni kayıt",
+        "Düzenleme",
+        "Salt okunur",
+        "Onay bekliyor",
+        "Onaylandı",
+        "Reddedildi",
+        "İptal edildi",
+        "Büyük veri"
+      ],
+      "rule": "Kayıt, rol ve veri kapsamı koşulları sağlanır.",
+      "api": "EKSİK"
+    },
+    {
+      "label": "Excel aktar",
+      "designKey": "excel_aktar",
+      "position": 8,
+      "permission": "Excel aktar",
+      "statesEnabled": [
+        "Dolu liste",
+        "Boş liste",
+        "Yeni kayıt",
+        "Düzenleme",
+        "Salt okunur",
+        "Onay bekliyor",
+        "Onaylandı",
+        "Reddedildi",
+        "İptal edildi",
+        "Büyük veri"
+      ],
+      "rule": "Kayıt, rol ve veri kapsamı koşulları sağlanır.",
+      "api": "EKSİK"
+    },
+    {
+      "label": "Yardım",
+      "designKey": "yardim",
+      "position": 9,
+      "permission": "görme",
+      "statesEnabled": [
+        "Dolu liste",
+        "Boş liste",
+        "Yeni kayıt",
+        "Düzenleme",
+        "Salt okunur",
+        "Onay bekliyor",
+        "Onaylandı",
+        "Reddedildi",
+        "İptal edildi",
+        "Büyük veri"
+      ],
+      "rule": "Kayıt, rol ve veri kapsamı koşulları sağlanır.",
+      "api": "EKSİK"
+    },
+    {
+      "label": "Kapat",
+      "designKey": "kapat",
+      "position": 10,
+      "permission": "görme",
+      "statesEnabled": [
+        "Dolu liste",
+        "Boş liste",
+        "Yeni kayıt",
+        "Düzenleme",
+        "Salt okunur",
+        "Onay bekliyor",
+        "Onaylandı",
+        "Reddedildi",
+        "İptal edildi",
+        "Büyük veri"
+      ],
+      "rule": "Iskonto formu kapatılır. Girilen veriler kaydedilmez.",
+      "api": "EKSİK"
+    },
+    {
+      "label": "Sil",
+      "designKey": "sil",
+      "position": 11,
+      "permission": "Sil",
+      "statesEnabled": [
+        "Dolu liste"
+      ],
+      "rule": "Girilmiş olan kademe satırını siler.",
+      "api": "EKSİK"
+    }
+  ],
+  "tabs": [],
+  "states": [
+    "Boş liste",
+    "Dolu liste",
+    "Yeni kayıt",
+    "Düzenleme",
+    "Salt okunur",
+    "Onay bekliyor",
+    "Onaylandı",
+    "Reddedildi",
+    "İptal edildi",
+    "Kilitli dönem",
+    "Yetkisiz",
+    "Doğrulama hatası",
+    "Yükleniyor",
+    "Büyük veri"
+  ],
+  "relations": [
+    {
+      "kind": "kart",
+      "id": "KMP-010"
+    }
+  ],
+  "rules": [
+    "Kriter uygunluğu, tarih, stok, bütçe, öncelik ve kampanya çakışmaları kontrol edilir."
+  ],
+  "technical": {
+    "route": "EKSİK",
+    "routeSource": null,
+    "entity": "EKSİK",
+    "serverCandidates": [],
+    "sourceStatus": "EKSİK veya DOĞRULANAMADI",
+    "referenceStatus": "Şartname bağlantısı",
+    "designStatus": "Tasarım adayı",
+    "acceptance": "NOT_RUN"
+  }
+}

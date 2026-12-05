@@ -43,3 +43,7 @@ R86 temiz GitHub başlangıcı: 6bfaf4d1eb5ef7ba97c6dcf5f39ebfc8644301ce. Bütç
 ## R85-R86 toplu finans teknik kabulü
 
 Nakit bütçesi, bağımsız onay, revizyon, dönem kilidi ve yıllık entegrasyon teknik kabulden geçti. Chrome, iç transfer ayrımı ve tam banka/mizan mutabakatı açık. F PARTIAL. Ayrıntılar DURUM_DEVIR_R86.md; kanıt audit/evidence/r85-r86-20261205_153536/acceptance.log.gz.
+
+## Panorama ekran tasarım envanteri · 6 Aralık 2026
+
+275 şartname menü işlevi ve 446 tasarım ekranı çevrimdışı başvuru kataloğuna alındı. [Tasarım devri](PANORAMA_TASARIM/CODEX_TASARIM_DEVIR.md)

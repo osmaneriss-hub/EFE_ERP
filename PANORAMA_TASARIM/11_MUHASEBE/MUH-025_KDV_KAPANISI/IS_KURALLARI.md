@@ -1,0 +1,7 @@
+# MUH-025 · KDV kapanışı
+
+- R93 işlevi korunur. Ayrıntılı iş akışı için kaynak rota ve bağlı bileşenler incelenmelidir.
+- Fişin toplam borç ve alacağı eşit olmadan kesin kayıt yapılamaz.
+
+## Referans alan açıklamaları
+

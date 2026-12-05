@@ -1,0 +1,83 @@
+<!doctype html><html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>MUH-003 Muhasebe fişleri işlem kartı</title><link rel="stylesheet" href="../../18_ORTAK_BILESENLER/prototip.css"></head><body class="">
+<header class="top" data-svg><strong>EFE ERP</strong><span>Şirket · EFE Örnek Ticaret</span><span>Şube · Merkez</span><span>Distribütör · Örnek Dağıtım</span><span>Dönem · 2026-12</span><input aria-label="Global arama" placeholder="İşlem veya ekran ara"><span>Bildirimler</span><span>Demo kullanıcı</span></header>
+<div class="shell"><nav aria-label="Modüller" data-svg><h2>Modüller</h2><span>Favoriler</span><span>Son kullanılanlar</span>
+<span class="">Organizasyon</span>
+<span class="">Ürünler</span>
+<span class="">Müşteriler ve cariler</span>
+<span class="">Satış organizasyonu</span>
+<span class="">Satış</span>
+<span class="">Satın alma</span>
+<span class="">Fiyat, iskonto ve kampanya</span>
+<span class="">Stok ve depo</span>
+<span class="">Lojistik ve dağıtım</span>
+<span class="">Finans</span>
+<span class="active">Muhasebe</span>
+<span class="">Üretim ve maliyet</span>
+<span class="">Bütçe ve harcama</span>
+<span class="">E-dönüşüm</span>
+<span class="">İş akışı</span>
+<span class="">Raporlama ve sistem</span>
+<span class="">Mobil saha satış</span>
+</nav><main class="main"><div class="workspace" data-svg><span>Muhasebe fişleri işlem kartı</span></div><div class="scope"><a href="../../index.html">Tasarım kataloğu</a><span>Muhasebe</span><span>MUH-003</span><span>EFE ERP hedef prototipi</span><select aria-label="Tasarım durumu" class="status-select" id="scenario">
+<option >Boş liste</option>
+<option >Dolu liste</option>
+<option >Yeni kayıt</option>
+<option selected>Düzenleme</option>
+<option >Salt okunur</option>
+<option >Onay bekliyor</option>
+<option >Onaylandı</option>
+<option >Reddedildi</option>
+<option >İptal edildi</option>
+<option >Kilitli dönem</option>
+<option >Yetkisiz</option>
+<option >Doğrulama hatası</option>
+<option >Yükleniyor</option>
+<option >Büyük veri</option>
+</select></div><h1>Muhasebe fişleri işlem kartı</h1><div class="toolbar" data-svg>
+<button type="button" data-states="[&quot;Yeni kayıt&quot;, &quot;Düzenleme&quot;]" class="primary">Kaydet</button>
+<button type="button" data-states="[&quot;Yeni kayıt&quot;, &quot;Düzenleme&quot;]" class="">Kaydet ve Yeni</button>
+<button type="button" data-states="[&quot;Yeni kayıt&quot;, &quot;Düzenleme&quot;]" class="">Kaydet ve Kapat</button>
+<button type="button" data-states="[&quot;Dolu liste&quot;]" class="">Kopyala</button>
+<button type="button" data-states="[&quot;Dolu liste&quot;, &quot;Salt okunur&quot;, &quot;Onaylandı&quot;]" class="">İzle</button>
+<button type="button" data-states="[&quot;Dolu liste&quot;, &quot;Salt okunur&quot;, &quot;Onaylandı&quot;]" class="">Yazdır</button>
+<button type="button" data-states="[&quot;Dolu liste&quot;, &quot;Boş liste&quot;, &quot;Yeni kayıt&quot;, &quot;Düzenleme&quot;, &quot;Salt okunur&quot;, &quot;Onay bekliyor&quot;, &quot;Onaylandı&quot;, &quot;Reddedildi&quot;, &quot;İptal edildi&quot;, &quot;Büyük veri&quot;]" class="">Dosya Ekle</button>
+<button type="button" data-states="[&quot;Dolu liste&quot;, &quot;Boş liste&quot;, &quot;Yeni kayıt&quot;, &quot;Düzenleme&quot;, &quot;Salt okunur&quot;, &quot;Onay bekliyor&quot;, &quot;Onaylandı&quot;, &quot;Reddedildi&quot;, &quot;İptal edildi&quot;, &quot;Büyük veri&quot;]" class="">Geçmiş</button>
+<button type="button" data-states="[&quot;Dolu liste&quot;, &quot;Boş liste&quot;, &quot;Yeni kayıt&quot;, &quot;Düzenleme&quot;, &quot;Salt okunur&quot;, &quot;Onay bekliyor&quot;, &quot;Onaylandı&quot;, &quot;Reddedildi&quot;, &quot;İptal edildi&quot;, &quot;Büyük veri&quot;]" class="">Kapat</button>
+</div><div id="message" class="banner" role="status" hidden></div>
+<div class="panels">
+<section class="panel" data-svg><h2>Fiş</h2><div class="fields">
+<label data-svg>Fiş numarası<input aria-label="Fiş numarası" value="DMO-101" ></label>
+<label data-svg>fiş türü<input aria-label="fiş türü" value="Örnek fiş türü" ></label>
+<label data-svg>tarih *<input aria-label="tarih" value="2026-12-06" ></label>
+<label data-svg>mali dönem<input aria-label="mali dönem" value="2026-12" ></label>
+<label data-svg>şirket<input aria-label="şirket" value="EFE Örnek Ticaret" ></label>
+<label data-svg>şube<select aria-label="şube"><option>Merkez</option></select></label>
+<label data-svg>kaynak modül<input aria-label="kaynak modül" value="Örnek kaynak modül" ></label>
+<label data-svg>kaynak belge<input aria-label="kaynak belge" value="DMO-101" ></label>
+<label data-svg>açıklama *<input aria-label="açıklama" value="Sentetik örnek" ></label>
+<label data-svg>onay ve kayıt durumu<input aria-label="onay ve kayıt durumu" value="Örnek onay ve kayıt durumu" ></label>
+</div></section>
+</div>
+<div class="subnav" data-svg>
+<a href="#table" class="active">Hareketler</a>
+</div>
+<div class="grid" id="table" role="region" tabindex="0" aria-label="Sentetik veri tablosu" data-svg><table><thead><tr>
+<th scope="col">Hesap kodu</th>
+<th scope="col">hesap adı</th>
+<th scope="col">borç</th>
+<th scope="col">alacak</th>
+<th scope="col">para birimi</th>
+<th scope="col">kur</th>
+<th scope="col">döviz borç/alacak</th>
+<th scope="col">cari</th>
+<th scope="col">masraf merkezi</th>
+<th scope="col">proje</th>
+<th scope="col">belge numarası ve açıklama</th>
+</tr></thead><tbody>
+<tr><td>DMO-101</td><td>Örnek hesap adı 1</td><td>Örnek borç 1</td><td>Örnek alacak 1</td><td>TRY</td><td>Örnek kur 1</td><td>Örnek döviz borç/alacak 1</td><td>Örnek cari 1</td><td>Örnek masraf merkezi 1</td><td>Örnek proje 1</td><td>DMO-101</td></tr>
+<tr><td>DMO-102</td><td>Örnek hesap adı 2</td><td>Örnek borç 2</td><td>Örnek alacak 2</td><td>TRY</td><td>Örnek kur 2</td><td>Örnek döviz borç/alacak 2</td><td>Örnek cari 2</td><td>Örnek masraf merkezi 2</td><td>Örnek proje 2</td><td>DMO-102</td></tr>
+<tr><td>DMO-103</td><td>Örnek hesap adı 3</td><td>Örnek borç 3</td><td>Örnek alacak 3</td><td>TRY</td><td>Örnek kur 3</td><td>Örnek döviz borç/alacak 3</td><td>Örnek cari 3</td><td>Örnek masraf merkezi 3</td><td>Örnek proje 3</td><td>DMO-103</td></tr>
+<tr><td>DMO-104</td><td>Örnek hesap adı 4</td><td>Örnek borç 4</td><td>Örnek alacak 4</td><td>TRY</td><td>Örnek kur 4</td><td>Örnek döviz borç/alacak 4</td><td>Örnek cari 4</td><td>Örnek masraf merkezi 4</td><td>Örnek proje 4</td><td>DMO-104</td></tr>
+<tr><td>DMO-105</td><td>Örnek hesap adı 5</td><td>Örnek borç 5</td><td>Örnek alacak 5</td><td>TRY</td><td>Örnek kur 5</td><td>Örnek döviz borç/alacak 5</td><td>Örnek cari 5</td><td>Örnek masraf merkezi 5</td><td>Örnek proje 5</td><td>DMO-105</td></tr>
+</tbody></table></div>
+</main></div><footer data-svg><span>EFE Örnek Ticaret</span><span>2026-12</span><span>Demo kullanıcı</span><span id="net">Tasarım ön izlemesi</span><span id="records">5 örnek kayıt</span></footer><script src="../../18_ORTAK_BILESENLER/prototip.js"></script></body></html>

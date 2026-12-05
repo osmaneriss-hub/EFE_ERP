@@ -1,0 +1,96 @@
+<!doctype html><html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>FIN-016 Ticari kartlar işlem kartı</title><link rel="stylesheet" href="../../18_ORTAK_BILESENLER/prototip.css"></head><body class="">
+<header class="top" data-svg><strong>EFE ERP</strong><span>Şirket · EFE Örnek Ticaret</span><span>Şube · Merkez</span><span>Distribütör · Örnek Dağıtım</span><span>Dönem · 2026-12</span><input aria-label="Global arama" placeholder="İşlem veya ekran ara"><span>Bildirimler</span><span>Demo kullanıcı</span></header>
+<div class="shell"><nav aria-label="Modüller" data-svg><h2>Modüller</h2><span>Favoriler</span><span>Son kullanılanlar</span>
+<span class="">Organizasyon</span>
+<span class="">Ürünler</span>
+<span class="">Müşteriler ve cariler</span>
+<span class="">Satış organizasyonu</span>
+<span class="">Satış</span>
+<span class="">Satın alma</span>
+<span class="">Fiyat, iskonto ve kampanya</span>
+<span class="">Stok ve depo</span>
+<span class="">Lojistik ve dağıtım</span>
+<span class="active">Finans</span>
+<span class="">Muhasebe</span>
+<span class="">Üretim ve maliyet</span>
+<span class="">Bütçe ve harcama</span>
+<span class="">E-dönüşüm</span>
+<span class="">İş akışı</span>
+<span class="">Raporlama ve sistem</span>
+<span class="">Mobil saha satış</span>
+</nav><main class="main"><div class="workspace" data-svg><span>Ticari kartlar işlem kartı</span></div><div class="scope"><a href="../../index.html">Tasarım kataloğu</a><span>Finans</span><span>FIN-016</span><span>EFE ERP hedef prototipi</span><select aria-label="Tasarım durumu" class="status-select" id="scenario">
+<option >Boş liste</option>
+<option >Dolu liste</option>
+<option >Yeni kayıt</option>
+<option selected>Düzenleme</option>
+<option >Salt okunur</option>
+<option >Onay bekliyor</option>
+<option >Onaylandı</option>
+<option >Reddedildi</option>
+<option >İptal edildi</option>
+<option >Kilitli dönem</option>
+<option >Yetkisiz</option>
+<option >Doğrulama hatası</option>
+<option >Yükleniyor</option>
+<option >Büyük veri</option>
+</select></div><h1>Ticari kartlar işlem kartı</h1><div class="toolbar" data-svg>
+<button type="button" data-states="[&quot;Yeni kayıt&quot;, &quot;Düzenleme&quot;]" class="primary">Kaydet</button>
+<button type="button" data-states="[&quot;Yeni kayıt&quot;, &quot;Düzenleme&quot;]" class="">Kaydet ve Yeni</button>
+<button type="button" data-states="[&quot;Yeni kayıt&quot;, &quot;Düzenleme&quot;]" class="">Kaydet ve Kapat</button>
+<button type="button" data-states="[&quot;Dolu liste&quot;]" class="">Kopyala</button>
+<button type="button" data-states="[&quot;Dolu liste&quot;, &quot;Salt okunur&quot;, &quot;Onaylandı&quot;]" class="">İzle</button>
+<button type="button" data-states="[&quot;Dolu liste&quot;, &quot;Salt okunur&quot;, &quot;Onaylandı&quot;]" class="">Yazdır</button>
+<button type="button" data-states="[&quot;Dolu liste&quot;, &quot;Boş liste&quot;, &quot;Yeni kayıt&quot;, &quot;Düzenleme&quot;, &quot;Salt okunur&quot;, &quot;Onay bekliyor&quot;, &quot;Onaylandı&quot;, &quot;Reddedildi&quot;, &quot;İptal edildi&quot;, &quot;Büyük veri&quot;]" class="">Dosya Ekle</button>
+<button type="button" data-states="[&quot;Dolu liste&quot;, &quot;Boş liste&quot;, &quot;Yeni kayıt&quot;, &quot;Düzenleme&quot;, &quot;Salt okunur&quot;, &quot;Onay bekliyor&quot;, &quot;Onaylandı&quot;, &quot;Reddedildi&quot;, &quot;İptal edildi&quot;, &quot;Büyük veri&quot;]" class="">Geçmiş</button>
+<button type="button" data-states="[&quot;Dolu liste&quot;, &quot;Boş liste&quot;, &quot;Yeni kayıt&quot;, &quot;Düzenleme&quot;, &quot;Salt okunur&quot;, &quot;Onay bekliyor&quot;, &quot;Onaylandı&quot;, &quot;Reddedildi&quot;, &quot;İptal edildi&quot;, &quot;Büyük veri&quot;]" class="">Kapat</button>
+</div><div id="message" class="banner" role="status" hidden></div>
+<div class="panels">
+<section class="panel" data-svg><h2>Alan Açıklamaları</h2><div class="fields">
+<label data-svg>Alan Açıklamaları<input aria-label="Alan Açıklamaları" value="Örnek alan açıklamaları" ></label>
+<label data-svg>Kod<input aria-label="Kod" value="DMO-101" ></label>
+<label data-svg>Belge No<input aria-label="Belge No" value="DMO-101" ></label>
+<label data-svg>Makbuz No<input aria-label="Makbuz No" value="Örnek makbuz no" ></label>
+<label data-svg>İşlem Tarihi<input aria-label="İşlem Tarihi" type="date" value="2026-12-06"></label>
+<label data-svg>Distribütör Adı<select aria-label="Distribütör Adı"><option>Örnek distribütör adı</option></select></label>
+<label data-svg>Müşteri<select aria-label="Müşteri"><option>Örnek Market</option></select></label>
+<label data-svg>Satış Temsilcisi<select aria-label="Satış Temsilcisi"><option>Deniz Kaya</option></select></label>
+<label data-svg>Tahsilat ST Kod<input aria-label="Tahsilat ST Kod" value="DMO-101" ></label>
+<label data-svg>İşlem Tipi<input aria-label="İşlem Tipi" value="Örnek i̇şlem tipi" ></label>
+<label data-svg>Döviz Tipi<input aria-label="Döviz Tipi" value="Örnek döviz tipi" ></label>
+<label data-svg>Dövizli Tutar<input aria-label="Dövizli Tutar" value="36,00" ></label>
+<label data-svg>Kur<input aria-label="Kur" value="Örnek kur" ></label>
+<label data-svg>Tutar<input aria-label="Tutar" value="36,00" ></label>
+<label data-svg>Ödeme Planı<input aria-label="Ödeme Planı" value="30 gün" ></label>
+<label data-svg>Vade Tarihi<input aria-label="Vade Tarihi" type="date" value="2027-01-05"></label>
+<label data-svg>Banka<input aria-label="Banka" value="Örnek banka" ></label>
+<label data-svg>Kredi Kart No<input aria-label="Kredi Kart No" value="Örnek kredi kart no" ></label>
+<label data-svg>Bakiye<input aria-label="Bakiye" value="8.400,00" readonly></label>
+<label data-svg>Basım<input aria-label="Basım" value="Örnek basım" ></label>
+<label data-svg>Giriş Tip<input aria-label="Giriş Tip" value="Örnek giriş tip" ></label>
+<label data-svg>Durum<input aria-label="Durum" value="Aktif" ></label>
+<label data-svg>Fatura Kodu<input aria-label="Fatura Kodu" value="DMO-101" ></label>
+<label data-svg>Sipariş Kodu<input aria-label="Sipariş Kodu" value="DMO-101" ></label>
+<label data-svg>Aktarım Durumu<input aria-label="Aktarım Durumu" value="Örnek aktarım durumu" ></label>
+<label data-svg>Tahsilat İptal Nedeni<input aria-label="Tahsilat İptal Nedeni" value="Örnek tahsilat i̇ptal nedeni" ></label>
+<label data-svg>Proforma Fatura Kodu<input aria-label="Proforma Fatura Kodu" value="DMO-101" ></label>
+</div></section>
+</div>
+<div class="subnav" data-svg>
+<a href="#table" class="active">Hareketler</a>
+</div>
+<div class="grid" id="table" role="region" tabindex="0" aria-label="Sentetik veri tablosu" data-svg><table><thead><tr>
+<th scope="col">Belge kodu</th>
+<th scope="col">Ticari kartlar</th>
+<th scope="col">Cari</th>
+<th scope="col">Hesap</th>
+<th scope="col">Para birimi</th>
+<th scope="col">İşlem tarihi</th>
+<th scope="col">Durum</th>
+</tr></thead><tbody>
+<tr><td>DMO-101</td><td>Örnek ticari kartlar 1</td><td>Örnek cari 1</td><td>Örnek hesap 1</td><td>TRY</td><td>2026-12-06</td><td>Aktif</td></tr>
+<tr><td>DMO-102</td><td>Örnek ticari kartlar 2</td><td>Örnek cari 2</td><td>Örnek hesap 2</td><td>TRY</td><td>2026-12-07</td><td>Aktif</td></tr>
+<tr><td>DMO-103</td><td>Örnek ticari kartlar 3</td><td>Örnek cari 3</td><td>Örnek hesap 3</td><td>TRY</td><td>2026-12-08</td><td>Aktif</td></tr>
+<tr><td>DMO-104</td><td>Örnek ticari kartlar 4</td><td>Örnek cari 4</td><td>Örnek hesap 4</td><td>TRY</td><td>2026-12-09</td><td>Aktif</td></tr>
+<tr><td>DMO-105</td><td>Örnek ticari kartlar 5</td><td>Örnek cari 5</td><td>Örnek hesap 5</td><td>TRY</td><td>2026-12-10</td><td>Aktif</td></tr>
+</tbody></table></div>
+</main></div><footer data-svg><span>EFE Örnek Ticaret</span><span>2026-12</span><span>Demo kullanıcı</span><span id="net">Tasarım ön izlemesi</span><span id="records">5 örnek kayıt</span></footer><script src="../../18_ORTAK_BILESENLER/prototip.js"></script></body></html>

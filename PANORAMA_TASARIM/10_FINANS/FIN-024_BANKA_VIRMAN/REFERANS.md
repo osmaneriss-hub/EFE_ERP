@@ -1,0 +1,11 @@
+# FIN-024 · Banka virman
+
+Şartname § 6.10. DOĞRULANAMADI.
+
+Panorama karşılığı DOĞRULANAMADI.
+
+Kaynak açıklaması veya hedef amaç
+
+Banka virman işlevi için liste çalışma alanı.
+
+[Özgün EFE ERP prototipi](PROTOTIP.html) · [Hedef PNG](EKRAN_TASARIMI.png) · [SVG yerleşim](YERLESIM.svg)

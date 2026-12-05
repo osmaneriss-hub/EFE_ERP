@@ -1,0 +1,2298 @@
+[
+  {
+    "id": "ORG-006",
+    "title": "Bayiler",
+    "options": [
+      {
+        "id": "PAN-0079",
+        "url": "https://yardim.univera.com.tr/Help/tr-TR/BayiTanim.html",
+        "path": [
+          "EnRoute Panorama",
+          "Dağıtım Kanalı",
+          "Tanımlamalar",
+          "Bayi Tanım"
+        ],
+        "shared": [
+          "bayi"
+        ]
+      },
+      {
+        "id": "PAN-0309",
+        "url": "https://yardim.univera.com.tr/Help/tr-TR/BayiRiskLimit.html",
+        "path": [
+          "EnRoute Panorama",
+          "Satış ve Alış İşlemleri",
+          "DBS İşlemleri",
+          "Bayi Risk Limit"
+        ],
+        "shared": [
+          "bayi"
+        ]
+      }
+    ],
+    "state": "DOĞRULANAMADI"
+  },
+  {
+    "id": "ORG-015",
+    "title": "Depolar",
+    "options": [
+      {
+        "id": "PAN-0374",
+        "url": "https://yardim.univera.com.tr/Help/tr-TR/Depo.html",
+        "path": [
+          "EnRoute Panorama",
+          "Dağıtım ve Stok İşlemleri",
+          "Tanımlamalar",
+          "Depo"
+        ],
+        "shared": [
+          "depo"
+        ]
+      },
+      {
+        "id": "PAN-0671",
+        "url": "https://yardim.univera.com.tr/Help/tr-TR/TCPDepoEslestirme.html",
+        "path": [
+          "EnRoute Panorama",
+          "Entegrasyon",
+          "SmartConnect",
+          "Ticari Paket",
+          "Eşleştirme",
+          "Depo"
+        ],
+        "shared": [
+          "depo"
+        ]
+      },
+      {
+        "id": "PAN-0378",
+        "url": "https://yardim.univera.com.tr/Help/tr-TR/DepoGrup.html",
+        "path": [
+          "EnRoute Panorama",
+          "Dağıtım ve Stok İşlemleri",
+          "Tanımlamalar",
+          "Depo Grup"
+        ],
+        "shared": [
+          "depo"
+        ]
+      }
+    ],
+    "state": "DOĞRULANAMADI"
+  },
+  {
+    "id": "URN-027",
+    "title": "Ek ürün grupları",
+    "options": [
+      {
+        "id": "PAN-0010",
+        "url": "https://yardim.univera.com.tr/Help/tr-TR/listid128.html",
+        "path": [
+          "EnRoute Panorama",
+          "Ürünler",
+          "Tanımlamalar",
+          "Ürün Ek Grup"
+        ],
+        "shared": [
+          "ek",
+          "grup",
+          "urun"
+        ]
+      },
+      {
+        "id": "PAN-0009",
+        "url": "https://yardim.univera.com.tr/Help/tr-TR/listid127.html",
+        "path": [
+          "EnRoute Panorama",
+          "Ürünler",
+          "Tanımlamalar",
+          "Ürün Grup"
+        ],
+        "shared": [
+          "grup",
+          "urun"
+        ]
+      },
+      {
+        "id": "PAN-0034",
+        "url": "https://yardim.univera.com.tr/Help/tr-TR/UrunEkSaha.html",
+        "path": [
+          "EnRoute Panorama",
+          "Ürünler",
+          "Parametreler",
+          "Ürün Ek Saha"
+        ],
+        "shared": [
+          "ek",
+          "urun"
+        ]
+      }
+    ],
+    "state": "DOĞRULANAMADI"
+  },
+  {
+    "id": "URN-028",
+    "title": "Dinamik gruplar",
+    "options": [
+      {
+        "id": "PAN-0012",
+        "url": "https://yardim.univera.com.tr/Help/tr-TR/UrunDinamik.html",
+        "path": [
+          "EnRoute Panorama",
+          "Ürünler",
+          "Tanımlamalar",
+          "Ürün Dinamik Grup"
+        ],
+        "shared": [
+          "dinamik",
+          "grup"
+        ]
+      },
+      {
+        "id": "PAN-0044",
+        "url": "https://yardim.univera.com.tr/Help/tr-TR/MusteriDinamikGrup.html",
+        "path": [
+          "EnRoute Panorama",
+          "Müşteriler",
+          "Tanımlamalar",
+          "Müşteri Dinamik Grup"
+        ],
+        "shared": [
+          "dinamik",
+          "grup"
+        ]
+      },
+      {
+        "id": "PAN-0077",
+        "url": "https://yardim.univera.com.tr/Help/tr-TR/DistributorDinamikGrup.html",
+        "path": [
+          "EnRoute Panorama",
+          "Dağıtım Kanalı",
+          "Tanımlamalar",
+          "Distribütör Dinamik Grup"
+        ],
+        "shared": [
+          "dinamik",
+          "grup"
+        ]
+      }
+    ],
+    "state": "DOĞRULANAMADI"
+  },
+  {
+    "id": "URN-029",
+    "title": "Seviyeli ürün grupları",
+    "options": [
+      {
+        "id": "PAN-0031",
+        "url": "https://yardim.univera.com.tr/Help/tr-TR/UrunSeviyeliGrup1.html",
+        "path": [
+          "EnRoute Panorama",
+          "Ürünler",
+          "Parametreler",
+          "Ürün Seviyeli Grup 1"
+        ],
+        "shared": [
+          "grup",
+          "seviyeli",
+          "urun"
+        ]
+      },
+      {
+        "id": "PAN-0032",
+        "url": "https://yardim.univera.com.tr/Help/tr-TR/UrunSeviyleiGrup2.html",
+        "path": [
+          "EnRoute Panorama",
+          "Ürünler",
+          "Parametreler",
+          "Ürün Seviyeli Grup 2"
+        ],
+        "shared": [
+          "grup",
+          "seviyeli",
+          "urun"
+        ]
+      },
+      {
+        "id": "PAN-0009",
+        "url": "https://yardim.univera.com.tr/Help/tr-TR/listid127.html",
+        "path": [
+          "EnRoute Panorama",
+          "Ürünler",
+          "Tanımlamalar",
+          "Ürün Grup"
+        ],
+        "shared": [
+          "grup",
+          "urun"
+        ]
+      }
+    ],
+    "state": "DOĞRULANAMADI"
+  },
+  {
+    "id": "URN-030",
+    "title": "Birimler",
+    "options": [
+      {
+        "id": "PAN-0678",
+        "url": "https://yardim.univera.com.tr/Help/tr-TR/TopuBirimEslestirme.html",
+        "path": [
+          "EnRoute Panorama",
+          "Entegrasyon",
+          "SmartConnect",
+          "Ticari Paket",
+          "Eşleştirme",
+          "Toplu Birim Eşleştirme"
+        ],
+        "shared": [
+          "birim"
+        ]
+      }
+    ],
+    "state": "DOĞRULANAMADI"
+  },
+  {
+    "id": "URN-033",
+    "title": "Depozito tanımları",
+    "options": [
+      {
+        "id": "PAN-0288",
+        "url": "https://yardim.univera.com.tr/Help/tr-TR/DepozitoIade.html",
+        "path": [
+          "EnRoute Panorama",
+          "Satış ve Alış İşlemleri",
+          "Müşteriden İade İşlemleri",
+          "Depozito İade"
+        ],
+        "shared": [
+          "depozito"
+        ]
+      }
+    ],
+    "state": "DOĞRULANAMADI"
+  },
+  {
+    "id": "URN-044",
+    "title": "Toplu ürün güncelleme",
+    "options": [
+      {
+        "id": "PAN-0340",
+        "url": "https://yardim.univera.com.tr/Help/tr-TR/TopluOdendiBilgisiGuncelleme.html",
+        "path": [
+          "EnRoute Panorama",
+          "Finans İşlemleri",
+          "Tahsilat İşlemleri",
+          "Toplu Ödendi Bilgisi Güncelleme"
+        ],
+        "shared": [
+          "guncelleme",
+          "toplu"
+        ]
+      }
+    ],
+    "state": "DOĞRULANAMADI"
+  },
+  {
+    "id": "URN-045",
+    "title": "Ürün raporları",
+    "options": [
+      {
+        "id": "PAN-0004",
+        "url": "https://yardim.univera.com.tr/Help/tr-TR/Urun.html",
+        "path": [
+          "EnRoute Panorama",
+          "Ürünler",
+          "Tanımlamalar",
+          "Ürün"
+        ],
+        "shared": [
+          "urun"
+        ]
+      },
+      {
+        "id": "PAN-0643",
+        "url": "https://yardim.univera.com.tr/Help/tr-TR/Urun7.html",
+        "path": [
+          "EnRoute Panorama",
+          "İş Akış",
+          "Onay İşlemi",
+          "Ürün"
+        ],
+        "shared": [
+          "urun"
+        ]
+      },
+      {
+        "id": "PAN-0670",
+        "url": "https://yardim.univera.com.tr/Help/tr-TR/TCPUrunEslestirme.html",
+        "path": [
+          "EnRoute Panorama",
+          "Entegrasyon",
+          "SmartConnect",
+          "Ticari Paket",
+          "Eşleştirme",
+          "Ürün"
+        ],
+        "shared": [
+          "urun"
+        ]
+      }
+    ],
+    "state": "DOĞRULANAMADI"
+  },
+  {
+    "id": "CRM-029",
+    "title": "Müşteri grupları",
+    "options": [
+      {
+        "id": "PAN-0044",
+        "url": "https://yardim.univera.com.tr/Help/tr-TR/MusteriDinamikGrup.html",
+        "path": [
+          "EnRoute Panorama",
+          "Müşteriler",
+          "Tanımlamalar",
+          "Müşteri Dinamik Grup"
+        ],
+        "shared": [
+          "cari",
+          "grup"
+        ]
+      }
+    ],
+    "state": "DOĞRULANAMADI"
+  },
+  {
+    "id": "CRM-030",
+    "title": "Dinamik müşteri grupları",
+    "options": [
+      {
+        "id": "PAN-0044",
+        "url": "https://yardim.univera.com.tr/Help/tr-TR/MusteriDinamikGrup.html",
+        "path": [
+          "EnRoute Panorama",
+          "Müşteriler",
+          "Tanımlamalar",
+          "Müşteri Dinamik Grup"
+        ],
+        "shared": [
+          "cari",
+          "dinamik",
+          "grup"
+        ]
+      },
+      {
+        "id": "PAN-0012",
+        "url": "https://yardim.univera.com.tr/Help/tr-TR/UrunDinamik.html",
+        "path": [
+          "EnRoute Panorama",
+          "Ürünler",
+          "Tanımlamalar",
+          "Ürün Dinamik Grup"
+        ],
+        "shared": [
+          "dinamik",
+          "grup"
+        ]
+      },
+      {
+        "id": "PAN-0077",
+        "url": "https://yardim.univera.com.tr/Help/tr-TR/DistributorDinamikGrup.html",
+        "path": [
+          "EnRoute Panorama",
+          "Dağıtım Kanalı",
+          "Tanımlamalar",
+          "Distribütör Dinamik Grup"
+        ],
+        "shared": [
+          "dinamik",
+          "grup"
+        ]
+      }
+    ],
+    "state": "DOĞRULANAMADI"
+  },
+  {
+    "id": "CRM-038",
+    "title": "Risk tanımları",
+    "options": [
+      {
+        "id": "PAN-0309",
+        "url": "https://yardim.univera.com.tr/Help/tr-TR/BayiRiskLimit.html",
+        "path": [
+          "EnRoute Panorama",
+          "Satış ve Alış İşlemleri",
+          "DBS İşlemleri",
+          "Bayi Risk Limit"
+        ],
+        "shared": [
+          "risk"
+        ]
+      }
+    ],
+    "state": "DOĞRULANAMADI"
+  },
+  {
+    "id": "CRM-041",
+    "title": "Mutabakat",
+    "options": [
+      {
+        "id": "PAN-0307",
+        "url": "https://yardim.univera.com.tr/Help/tr-TR/FaturaMutabakat.html",
+        "path": [
+          "EnRoute Panorama",
+          "Satış ve Alış İşlemleri",
+          "DBS İşlemleri",
+          "Fatura Mütabakat"
+        ],
+        "shared": [
+          "mutabakat"
+        ]
+      }
+    ],
+    "state": "DOĞRULANAMADI"
+  },
+  {
+    "id": "CRM-043",
+    "title": "Müşteri raporları",
+    "options": [
+      {
+        "id": "PAN-0039",
+        "url": "https://yardim.univera.com.tr/Help/tr-TR/Musteri.html",
+        "path": [
+          "EnRoute Panorama",
+          "Müşteriler",
+          "Tanımlamalar",
+          "Müşteri"
+        ],
+        "shared": [
+          "cari"
+        ]
+      },
+      {
+        "id": "PAN-0624",
+        "url": "https://yardim.univera.com.tr/Help/tr-TR/Musteri3.html",
+        "path": [
+          "EnRoute Panorama",
+          "İş Akış",
+          "Onay İşlemi",
+          "Müşteri"
+        ],
+        "shared": [
+          "cari"
+        ]
+      },
+      {
+        "id": "PAN-0669",
+        "url": "https://yardim.univera.com.tr/Help/tr-TR/Musteri1.html",
+        "path": [
+          "EnRoute Panorama",
+          "Entegrasyon",
+          "SmartConnect",
+          "Ticari Paket",
+          "Eşleştirme",
+          "Müşteri"
+        ],
+        "shared": [
+          "cari"
+        ]
+      }
+    ],
+    "state": "DOĞRULANAMADI"
+  },
+  {
+    "id": "ORS-006",
+    "title": "Plasiyerler",
+    "options": [
+      {
+        "id": "PAN-0399",
+        "url": "https://yardim.univera.com.tr/Help/tr-TR/TuccarPlasiyerOnayEkrani.html",
+        "path": [
+          "EnRoute Panorama",
+          "Dağıtım ve Stok İşlemleri",
+          "Stok Hareketleri",
+          "Tüccar Plasiyer Onay Ekranı"
+        ],
+        "shared": [
+          "plasiyer"
+        ]
+      }
+    ],
+    "state": "DOĞRULANAMADI"
+  },
+  {
+    "id": "ORS-011",
+    "title": "Rut tanımları",
+    "options": [
+      {
+        "id": "PAN-0121",
+        "url": "https://yardim.univera.com.tr/Help/tr-TR/RutTanim.html",
+        "path": [
+          "EnRoute Panorama",
+          "Satış Ekibi",
+          "Rut ve İş Emri Planlama",
+          "Rut Tanım"
+        ],
+        "shared": [
+          "rut"
+        ]
+      },
+      {
+        "id": "PAN-0644",
+        "url": "https://yardim.univera.com.tr/Help/tr-TR/RutTanim1.html",
+        "path": [
+          "EnRoute Panorama",
+          "İş Akış",
+          "Onay İşlemi",
+          "Rut Tanım"
+        ],
+        "shared": [
+          "rut"
+        ]
+      },
+      {
+        "id": "PAN-0122",
+        "url": "https://yardim.univera.com.tr/Help/tr-TR/listid1860.html",
+        "path": [
+          "EnRoute Panorama",
+          "Satış Ekibi",
+          "Rut ve İş Emri Planlama",
+          "Rut Grup Tanım"
+        ],
+        "shared": [
+          "rut"
+        ]
+      }
+    ],
+    "state": "DOĞRULANAMADI"
+  },
+  {
+    "id": "SAT-009",
+    "title": "Satış iadeleri",
+    "options": [
+      {
+        "id": "PAN-0108",
+        "url": "https://yardim.univera.com.tr/Help/tr-TR/listid1344.html",
+        "path": [
+          "EnRoute Panorama",
+          "Satış Ekibi",
+          "Tanımlamalar",
+          "Satış Temsilcisi İade Limit"
+        ],
+        "shared": [
+          "iade",
+          "sat"
+        ]
+      },
+      {
+        "id": "PAN-0245",
+        "url": "https://yardim.univera.com.tr/Help/tr-TR/AracYuklemeIrsaliyeSatisToSlade.html",
+        "path": [
+          "EnRoute Panorama",
+          "Satış ve Alış İşlemleri",
+          "Satış İşlemleri",
+          "Satış İrs. S.İade Fatura Oluşturma"
+        ],
+        "shared": [
+          "iade",
+          "sat"
+        ]
+      }
+    ],
+    "state": "DOĞRULANAMADI"
+  },
+  {
+    "id": "SAT-010",
+    "title": "Satış iadeleri belge kartı",
+    "options": [
+      {
+        "id": "PAN-0108",
+        "url": "https://yardim.univera.com.tr/Help/tr-TR/listid1344.html",
+        "path": [
+          "EnRoute Panorama",
+          "Satış Ekibi",
+          "Tanımlamalar",
+          "Satış Temsilcisi İade Limit"
+        ],
+        "shared": [
+          "iade",
+          "sat"
+        ]
+      },
+      {
+        "id": "PAN-0245",
+        "url": "https://yardim.univera.com.tr/Help/tr-TR/AracYuklemeIrsaliyeSatisToSlade.html",
+        "path": [
+          "EnRoute Panorama",
+          "Satış ve Alış İşlemleri",
+          "Satış İşlemleri",
+          "Satış İrs. S.İade Fatura Oluşturma"
+        ],
+        "shared": [
+          "iade",
+          "sat"
+        ]
+      }
+    ],
+    "state": "DOĞRULANAMADI"
+  },
+  {
+    "id": "SAT-011",
+    "title": "Sağlam iadeler",
+    "options": [
+      {
+        "id": "PAN-0280",
+        "url": "https://yardim.univera.com.tr/Help/tr-TR/IadeFaturasiSaglam.html",
+        "path": [
+          "EnRoute Panorama",
+          "Satış ve Alış İşlemleri",
+          "Müşteriden İade İşlemleri",
+          "İade Faturası(Sağlam)"
+        ],
+        "shared": [
+          "iade",
+          "saglam"
+        ]
+      },
+      {
+        "id": "PAN-0282",
+        "url": "https://yardim.univera.com.tr/Help/tr-TR/IadeIrsaliyesiSaglam.html",
+        "path": [
+          "EnRoute Panorama",
+          "Satış ve Alış İşlemleri",
+          "Müşteriden İade İşlemleri",
+          "İade Irsaliyesi (Sağlam)"
+        ],
+        "shared": [
+          "iade",
+          "saglam"
+        ]
+      },
+      {
+        "id": "PAN-0629",
+        "url": "https://yardim.univera.com.tr/Help/tr-TR/IsAkisOnayIadeFaturasiSaglam.html",
+        "path": [
+          "EnRoute Panorama",
+          "İş Akış",
+          "Onay İşlemi",
+          "Müşteriden İade Faturası(Sağlam)"
+        ],
+        "shared": [
+          "iade",
+          "saglam"
+        ]
+      }
+    ],
+    "state": "DOĞRULANAMADI"
+  },
+  {
+    "id": "SAT-019",
+    "title": "Belge birleştirme",
+    "options": [
+      {
+        "id": "PAN-0016",
+        "url": "https://yardim.univera.com.tr/Help/tr-TR/UrunBirlestirme.html",
+        "path": [
+          "EnRoute Panorama",
+          "Ürünler",
+          "Tanımlamalar",
+          "Ürün Birleştirme"
+        ],
+        "shared": [
+          "birlestirme"
+        ]
+      },
+      {
+        "id": "PAN-0251",
+        "url": "https://yardim.univera.com.tr/Help/tr-TR/AracYuklemeIrsaliyeBirlestirmeSa.html",
+        "path": [
+          "EnRoute Panorama",
+          "Satış ve Alış İşlemleri",
+          "Satış İşlemleri",
+          "İrsaliye Birleştirme ve Fatura Oluşturma"
+        ],
+        "shared": [
+          "birlestirme"
+        ]
+      },
+      {
+        "id": "PAN-0252",
+        "url": "https://yardim.univera.com.tr/Help/tr-TR/IrsaliyeBirlestirmeveSaticiyaIad.html",
+        "path": [
+          "EnRoute Panorama",
+          "Satış ve Alış İşlemleri",
+          "Satış İşlemleri",
+          "İrsaliye Birleştirme ve Satıcıya İade Faturası Oluşturma"
+        ],
+        "shared": [
+          "birlestirme"
+        ]
+      }
+    ],
+    "state": "DOĞRULANAMADI"
+  },
+  {
+    "id": "SAT-020",
+    "title": "Belge bölme",
+    "options": [
+      {
+        "id": "PAN-0253",
+        "url": "https://yardim.univera.com.tr/Help/tr-TR/SiparisBolmeveYonlendirme.html",
+        "path": [
+          "EnRoute Panorama",
+          "Satış ve Alış İşlemleri",
+          "Satış İşlemleri",
+          "Sipariş Bölme ve Yönlendirme"
+        ],
+        "shared": [
+          "bolme"
+        ]
+      }
+    ],
+    "state": "DOĞRULANAMADI"
+  },
+  {
+    "id": "SAT-021",
+    "title": "Belge kapatma",
+    "options": [
+      {
+        "id": "PAN-0246",
+        "url": "https://yardim.univera.com.tr/Help/tr-TR/HesapKapatma.html",
+        "path": [
+          "EnRoute Panorama",
+          "Satış ve Alış İşlemleri",
+          "Satış İşlemleri",
+          "Hesap Kapatma"
+        ],
+        "shared": [
+          "kapatma"
+        ]
+      },
+      {
+        "id": "PAN-0353",
+        "url": "https://yardim.univera.com.tr/Help/tr-TR/FaturaKapatma.html",
+        "path": [
+          "EnRoute Panorama",
+          "Finans İşlemleri",
+          "İşlemler",
+          "Fatura Kapatma"
+        ],
+        "shared": [
+          "kapatma"
+        ]
+      }
+    ],
+    "state": "DOĞRULANAMADI"
+  },
+  {
+    "id": "ALI-008",
+    "title": "Mal kabul",
+    "options": [
+      {
+        "id": "PAN-0274",
+        "url": "https://yardim.univera.com.tr/Help/tr-TR/MalKabulKarsilastirma.html",
+        "path": [
+          "EnRoute Panorama",
+          "Satış ve Alış İşlemleri",
+          "Alış İşlemleri",
+          "Irsaliye Mal Kabul Karşılaştırma"
+        ],
+        "shared": [
+          "kabul",
+          "mal"
+        ]
+      }
+    ],
+    "state": "DOĞRULANAMADI"
+  },
+  {
+    "id": "ALI-009",
+    "title": "Alış irsaliyeleri",
+    "options": [
+      {
+        "id": "PAN-0654",
+        "url": "https://yardim.univera.com.tr/Help/tr-TR/AlisIrsaliyesiOnay.html",
+        "path": [
+          "EnRoute Panorama",
+          "İş Akış",
+          "Onay İşlemi",
+          "Alış Irsaliyesi Onay"
+        ],
+        "shared": [
+          "irsaliye",
+          "satin"
+        ]
+      }
+    ],
+    "state": "DOĞRULANAMADI"
+  },
+  {
+    "id": "ALI-010",
+    "title": "Alış irsaliyeleri belge kartı",
+    "options": [
+      {
+        "id": "PAN-0654",
+        "url": "https://yardim.univera.com.tr/Help/tr-TR/AlisIrsaliyesiOnay.html",
+        "path": [
+          "EnRoute Panorama",
+          "İş Akış",
+          "Onay İşlemi",
+          "Alış Irsaliyesi Onay"
+        ],
+        "shared": [
+          "irsaliye",
+          "satin"
+        ]
+      }
+    ],
+    "state": "DOĞRULANAMADI"
+  },
+  {
+    "id": "KMP-005",
+    "title": "Fiyat yetkileri",
+    "options": [
+      {
+        "id": "PAN-0143",
+        "url": "https://yardim.univera.com.tr/Help/tr-TR/FiyatDegistirmeYetki.html",
+        "path": [
+          "EnRoute Panorama",
+          "Satış Ekibi",
+          "Parametreler",
+          "Fiyat Değiştirme Yetki Tanımlama"
+        ],
+        "shared": [
+          "fiyat",
+          "yetki"
+        ]
+      }
+    ],
+    "state": "DOĞRULANAMADI"
+  },
+  {
+    "id": "KMP-007",
+    "title": "İskonto tanımları",
+    "options": [
+      {
+        "id": "PAN-0152",
+        "url": "https://yardim.univera.com.tr/Help/tr-TR/IskontoPromosyonOnaylama.html",
+        "path": [
+          "EnRoute Panorama",
+          "Satış ve Pazarlama Kriterleri",
+          "İskonto/ Promosyon",
+          "İskonto Promosyon Onaylama"
+        ],
+        "shared": [
+          "iskonto"
+        ]
+      },
+      {
+        "id": "PAN-0156",
+        "url": "https://yardim.univera.com.tr/Help/tr-TR/listid154.html",
+        "path": [
+          "EnRoute Panorama",
+          "Satış ve Pazarlama Kriterleri",
+          "İskonto/ Promosyon",
+          "E-İskonto Tipi"
+        ],
+        "shared": [
+          "iskonto"
+        ]
+      },
+      {
+        "id": "PAN-0157",
+        "url": "https://yardim.univera.com.tr/Help/tr-TR/listid155.html",
+        "path": [
+          "EnRoute Panorama",
+          "Satış ve Pazarlama Kriterleri",
+          "İskonto/ Promosyon",
+          "E-İskonto Değeri"
+        ],
+        "shared": [
+          "iskonto"
+        ]
+      }
+    ],
+    "state": "DOĞRULANAMADI"
+  },
+  {
+    "id": "KMP-008",
+    "title": "Promosyon tanımları",
+    "options": [
+      {
+        "id": "PAN-0158",
+        "url": "https://yardim.univera.com.tr/Help/tr-TR/MsdButceBakiyeBaslik.html",
+        "path": [
+          "EnRoute Panorama",
+          "Satış ve Pazarlama Kriterleri",
+          "İskonto/ Promosyon",
+          "Promosyon Bütçe Tanımı"
+        ],
+        "shared": [
+          "promosyon"
+        ]
+      },
+      {
+        "id": "PAN-0152",
+        "url": "https://yardim.univera.com.tr/Help/tr-TR/IskontoPromosyonOnaylama.html",
+        "path": [
+          "EnRoute Panorama",
+          "Satış ve Pazarlama Kriterleri",
+          "İskonto/ Promosyon",
+          "İskonto Promosyon Onaylama"
+        ],
+        "shared": [
+          "promosyon"
+        ]
+      },
+      {
+        "id": "PAN-0155",
+        "url": "https://yardim.univera.com.tr/Help/tr-TR/IIskontoKriter.html",
+        "path": [
+          "EnRoute Panorama",
+          "Satış ve Pazarlama Kriterleri",
+          "İskonto/ Promosyon",
+          "Iskonto/ Promosyon Uygulama Kriterleri"
+        ],
+        "shared": [
+          "promosyon"
+        ]
+      }
+    ],
+    "state": "DOĞRULANAMADI"
+  },
+  {
+    "id": "KMP-011",
+    "title": "Kampanya uygulama kriterleri",
+    "options": [
+      {
+        "id": "PAN-0175",
+        "url": "https://yardim.univera.com.tr/Help/tr-TR/KapakUygulamaKriterleri.html",
+        "path": [
+          "EnRoute Panorama",
+          "Satış ve Pazarlama Kriterleri",
+          "Satış Kriterleri",
+          "Kapak Uygulama Kriterleri"
+        ],
+        "shared": [
+          "kriter",
+          "uygulama"
+        ]
+      },
+      {
+        "id": "PAN-0227",
+        "url": "https://yardim.univera.com.tr/Help/tr-TR/AnketKriter.html",
+        "path": [
+          "EnRoute Panorama",
+          "Satış ve Pazarlama Kriterleri",
+          "Anket ve Bulunurluk",
+          "Anket Uygulama Kriterleri"
+        ],
+        "shared": [
+          "kriter",
+          "uygulama"
+        ]
+      },
+      {
+        "id": "PAN-0155",
+        "url": "https://yardim.univera.com.tr/Help/tr-TR/IIskontoKriter.html",
+        "path": [
+          "EnRoute Panorama",
+          "Satış ve Pazarlama Kriterleri",
+          "İskonto/ Promosyon",
+          "Iskonto/ Promosyon Uygulama Kriterleri"
+        ],
+        "shared": [
+          "kriter",
+          "uygulama"
+        ]
+      }
+    ],
+    "state": "DOĞRULANAMADI"
+  },
+  {
+    "id": "KMP-015",
+    "title": "Satış kotaları",
+    "options": [
+      {
+        "id": "PAN-0154",
+        "url": "https://yardim.univera.com.tr/Help/tr-TR/DistStKota.html",
+        "path": [
+          "EnRoute Panorama",
+          "Satış ve Pazarlama Kriterleri",
+          "İskonto/ Promosyon",
+          "Satış Temsilcisi Kota Dağıtımı"
+        ],
+        "shared": [
+          "kota",
+          "sat"
+        ]
+      }
+    ],
+    "state": "DOĞRULANAMADI"
+  },
+  {
+    "id": "KMP-020",
+    "title": "Ticari harcama bildirimleri",
+    "options": [
+      {
+        "id": "PAN-0220",
+        "url": "https://yardim.univera.com.tr/Help/tr-TR/DistButceKapatmaBaslik.html",
+        "path": [
+          "EnRoute Panorama",
+          "Satış ve Pazarlama Kriterleri",
+          "Fon ve Bütçe Yönetimi",
+          "İşlemler",
+          "Distribütör Harcama Bildirim"
+        ],
+        "shared": [
+          "bildirim",
+          "harcama"
+        ]
+      }
+    ],
+    "state": "DOĞRULANAMADI"
+  },
+  {
+    "id": "DEP-003",
+    "title": "Depo kartları",
+    "options": [
+      {
+        "id": "PAN-0374",
+        "url": "https://yardim.univera.com.tr/Help/tr-TR/Depo.html",
+        "path": [
+          "EnRoute Panorama",
+          "Dağıtım ve Stok İşlemleri",
+          "Tanımlamalar",
+          "Depo"
+        ],
+        "shared": [
+          "depo"
+        ]
+      },
+      {
+        "id": "PAN-0671",
+        "url": "https://yardim.univera.com.tr/Help/tr-TR/TCPDepoEslestirme.html",
+        "path": [
+          "EnRoute Panorama",
+          "Entegrasyon",
+          "SmartConnect",
+          "Ticari Paket",
+          "Eşleştirme",
+          "Depo"
+        ],
+        "shared": [
+          "depo"
+        ]
+      },
+      {
+        "id": "PAN-0378",
+        "url": "https://yardim.univera.com.tr/Help/tr-TR/DepoGrup.html",
+        "path": [
+          "EnRoute Panorama",
+          "Dağıtım ve Stok İşlemleri",
+          "Tanımlamalar",
+          "Depo Grup"
+        ],
+        "shared": [
+          "depo"
+        ]
+      }
+    ],
+    "state": "DOĞRULANAMADI"
+  },
+  {
+    "id": "DEP-004",
+    "title": "Depo kartları işlem kartı",
+    "options": [
+      {
+        "id": "PAN-0374",
+        "url": "https://yardim.univera.com.tr/Help/tr-TR/Depo.html",
+        "path": [
+          "EnRoute Panorama",
+          "Dağıtım ve Stok İşlemleri",
+          "Tanımlamalar",
+          "Depo"
+        ],
+        "shared": [
+          "depo"
+        ]
+      },
+      {
+        "id": "PAN-0671",
+        "url": "https://yardim.univera.com.tr/Help/tr-TR/TCPDepoEslestirme.html",
+        "path": [
+          "EnRoute Panorama",
+          "Entegrasyon",
+          "SmartConnect",
+          "Ticari Paket",
+          "Eşleştirme",
+          "Depo"
+        ],
+        "shared": [
+          "depo"
+        ]
+      },
+      {
+        "id": "PAN-0378",
+        "url": "https://yardim.univera.com.tr/Help/tr-TR/DepoGrup.html",
+        "path": [
+          "EnRoute Panorama",
+          "Dağıtım ve Stok İşlemleri",
+          "Tanımlamalar",
+          "Depo Grup"
+        ],
+        "shared": [
+          "depo"
+        ]
+      }
+    ],
+    "state": "DOĞRULANAMADI"
+  },
+  {
+    "id": "LOJ-008",
+    "title": "Siparişten yükleme",
+    "options": [
+      {
+        "id": "PAN-0385",
+        "url": "https://yardim.univera.com.tr/Help/tr-TR/SiparistenAracYukleme.html",
+        "path": [
+          "EnRoute Panorama",
+          "Dağıtım ve Stok İşlemleri",
+          "Dağıtım İşlemleri",
+          "Siparişten Araç Yükleme"
+        ],
+        "shared": [
+          "siparisten",
+          "yukleme"
+        ]
+      }
+    ],
+    "state": "DOĞRULANAMADI"
+  },
+  {
+    "id": "LOJ-009",
+    "title": "Araç yükleme",
+    "options": [
+      {
+        "id": "PAN-0385",
+        "url": "https://yardim.univera.com.tr/Help/tr-TR/SiparistenAracYukleme.html",
+        "path": [
+          "EnRoute Panorama",
+          "Dağıtım ve Stok İşlemleri",
+          "Dağıtım İşlemleri",
+          "Siparişten Araç Yükleme"
+        ],
+        "shared": [
+          "arac",
+          "yukleme"
+        ]
+      }
+    ],
+    "state": "DOĞRULANAMADI"
+  },
+  {
+    "id": "LOJ-010",
+    "title": "Araç yükleme işlem kartı",
+    "options": [
+      {
+        "id": "PAN-0385",
+        "url": "https://yardim.univera.com.tr/Help/tr-TR/SiparistenAracYukleme.html",
+        "path": [
+          "EnRoute Panorama",
+          "Dağıtım ve Stok İşlemleri",
+          "Dağıtım İşlemleri",
+          "Siparişten Araç Yükleme"
+        ],
+        "shared": [
+          "arac",
+          "yukleme"
+        ]
+      }
+    ],
+    "state": "DOĞRULANAMADI"
+  },
+  {
+    "id": "LOJ-011",
+    "title": "Yükleme listeleri",
+    "options": [
+      {
+        "id": "PAN-0386",
+        "url": "https://yardim.univera.com.tr/Help/tr-TR/listid1160.html",
+        "path": [
+          "EnRoute Panorama",
+          "Dağıtım ve Stok İşlemleri",
+          "Dağıtım İşlemleri",
+          "Yükleme Düzenleme"
+        ],
+        "shared": [
+          "yukleme"
+        ]
+      },
+      {
+        "id": "PAN-0397",
+        "url": "https://yardim.univera.com.tr/Help/tr-TR/DepoYukleme.html",
+        "path": [
+          "EnRoute Panorama",
+          "Dağıtım ve Stok İşlemleri",
+          "Stok Hareketleri",
+          "Depo Yükleme"
+        ],
+        "shared": [
+          "yukleme"
+        ]
+      },
+      {
+        "id": "PAN-0385",
+        "url": "https://yardim.univera.com.tr/Help/tr-TR/SiparistenAracYukleme.html",
+        "path": [
+          "EnRoute Panorama",
+          "Dağıtım ve Stok İşlemleri",
+          "Dağıtım İşlemleri",
+          "Siparişten Araç Yükleme"
+        ],
+        "shared": [
+          "yukleme"
+        ]
+      }
+    ],
+    "state": "DOĞRULANAMADI"
+  },
+  {
+    "id": "LOJ-013",
+    "title": "Teslimat işlemleri",
+    "options": [
+      {
+        "id": "PAN-0381",
+        "url": "https://yardim.univera.com.tr/Help/tr-TR/listid1773.html",
+        "path": [
+          "EnRoute Panorama",
+          "Dağıtım ve Stok İşlemleri",
+          "Tanımlamalar",
+          "İhracat Tanımları",
+          "Teslimat Şekli"
+        ],
+        "shared": [
+          "teslimat"
+        ]
+      },
+      {
+        "id": "PAN-0382",
+        "url": "https://yardim.univera.com.tr/Help/tr-TR/listid1774.html",
+        "path": [
+          "EnRoute Panorama",
+          "Dağıtım ve Stok İşlemleri",
+          "Tanımlamalar",
+          "İhracat Tanımları",
+          "Teslimat Yeri"
+        ],
+        "shared": [
+          "teslimat"
+        ]
+      },
+      {
+        "id": "PAN-0109",
+        "url": "https://yardim.univera.com.tr/Help/tr-TR/listid1550.html",
+        "path": [
+          "EnRoute Panorama",
+          "Satış Ekibi",
+          "Tanımlamalar",
+          "Fatura/İrsaliye Teslimat İptal Neden"
+        ],
+        "shared": [
+          "teslimat"
+        ]
+      }
+    ],
+    "state": "DOĞRULANAMADI"
+  },
+  {
+    "id": "LOJ-014",
+    "title": "Teslimat işlemleri işlem kartı",
+    "options": [
+      {
+        "id": "PAN-0381",
+        "url": "https://yardim.univera.com.tr/Help/tr-TR/listid1773.html",
+        "path": [
+          "EnRoute Panorama",
+          "Dağıtım ve Stok İşlemleri",
+          "Tanımlamalar",
+          "İhracat Tanımları",
+          "Teslimat Şekli"
+        ],
+        "shared": [
+          "teslimat"
+        ]
+      },
+      {
+        "id": "PAN-0382",
+        "url": "https://yardim.univera.com.tr/Help/tr-TR/listid1774.html",
+        "path": [
+          "EnRoute Panorama",
+          "Dağıtım ve Stok İşlemleri",
+          "Tanımlamalar",
+          "İhracat Tanımları",
+          "Teslimat Yeri"
+        ],
+        "shared": [
+          "teslimat"
+        ]
+      },
+      {
+        "id": "PAN-0109",
+        "url": "https://yardim.univera.com.tr/Help/tr-TR/listid1550.html",
+        "path": [
+          "EnRoute Panorama",
+          "Satış Ekibi",
+          "Tanımlamalar",
+          "Fatura/İrsaliye Teslimat İptal Neden"
+        ],
+        "shared": [
+          "teslimat"
+        ]
+      }
+    ],
+    "state": "DOĞRULANAMADI"
+  },
+  {
+    "id": "LOJ-021",
+    "title": "Araç hesap kapatma",
+    "options": [
+      {
+        "id": "PAN-0246",
+        "url": "https://yardim.univera.com.tr/Help/tr-TR/HesapKapatma.html",
+        "path": [
+          "EnRoute Panorama",
+          "Satış ve Alış İşlemleri",
+          "Satış İşlemleri",
+          "Hesap Kapatma"
+        ],
+        "shared": [
+          "hesap",
+          "kapatma"
+        ]
+      }
+    ],
+    "state": "DOĞRULANAMADI"
+  },
+  {
+    "id": "FIN-012",
+    "title": "Havale ve EFT",
+    "options": [
+      {
+        "id": "PAN-0337",
+        "url": "https://yardim.univera.com.tr/Help/tr-TR/HavaleEFTTahsilat.html",
+        "path": [
+          "EnRoute Panorama",
+          "Finans İşlemleri",
+          "Tahsilat İşlemleri",
+          "Havale/EFT"
+        ],
+        "shared": [
+          "eft",
+          "havale"
+        ]
+      },
+      {
+        "id": "PAN-0349",
+        "url": "https://yardim.univera.com.tr/Help/tr-TR/HavaleEFTOdeme.html",
+        "path": [
+          "EnRoute Panorama",
+          "Finans İşlemleri",
+          "Ödeme İşlemleri",
+          "Havale/EFT"
+        ],
+        "shared": [
+          "eft",
+          "havale"
+        ]
+      }
+    ],
+    "state": "DOĞRULANAMADI"
+  },
+  {
+    "id": "FIN-013",
+    "title": "POS işlemleri",
+    "options": [
+      {
+        "id": "PAN-0302",
+        "url": "https://yardim.univera.com.tr/Help/tr-TR/PosSiparis.html",
+        "path": [
+          "EnRoute Panorama",
+          "Satış ve Alış İşlemleri",
+          "Pos İşlemleri",
+          "Tüketici Hızlı Pos İşlemleri",
+          "Pos Sipariş"
+        ],
+        "shared": [
+          "pos"
+        ]
+      },
+      {
+        "id": "PAN-0303",
+        "url": "https://yardim.univera.com.tr/Help/tr-TR/PosIrsaliye.html",
+        "path": [
+          "EnRoute Panorama",
+          "Satış ve Alış İşlemleri",
+          "Pos İşlemleri",
+          "Tüketici Hızlı Pos İşlemleri",
+          "Pos İrsaliye"
+        ],
+        "shared": [
+          "pos"
+        ]
+      },
+      {
+        "id": "PAN-0304",
+        "url": "https://yardim.univera.com.tr/Help/tr-TR/PosFatura.html",
+        "path": [
+          "EnRoute Panorama",
+          "Satış ve Alış İşlemleri",
+          "Pos İşlemleri",
+          "Tüketici Hızlı Pos İşlemleri",
+          "Pos Fatura"
+        ],
+        "shared": [
+          "pos"
+        ]
+      }
+    ],
+    "state": "DOĞRULANAMADI"
+  },
+  {
+    "id": "FIN-014",
+    "title": "Kredi kartları",
+    "options": [
+      {
+        "id": "PAN-0333",
+        "url": "https://yardim.univera.com.tr/Help/tr-TR/KrediKartiTahsilat.html",
+        "path": [
+          "EnRoute Panorama",
+          "Finans İşlemleri",
+          "Tahsilat İşlemleri",
+          "Kredi Kartı"
+        ],
+        "shared": [
+          "kredi"
+        ]
+      },
+      {
+        "id": "PAN-0346",
+        "url": "https://yardim.univera.com.tr/Help/tr-TR/KrediKartiOdeme.html",
+        "path": [
+          "EnRoute Panorama",
+          "Finans İşlemleri",
+          "Ödeme İşlemleri",
+          "Kredi Kartı"
+        ],
+        "shared": [
+          "kredi"
+        ]
+      }
+    ],
+    "state": "DOĞRULANAMADI"
+  },
+  {
+    "id": "FIN-017",
+    "title": "DBS işlemleri",
+    "options": [
+      {
+        "id": "PAN-0336",
+        "url": "https://yardim.univera.com.tr/Help/tr-TR/DBSTahsilat.html",
+        "path": [
+          "EnRoute Panorama",
+          "Finans İşlemleri",
+          "Tahsilat İşlemleri",
+          "DBS"
+        ],
+        "shared": [
+          "dbs"
+        ]
+      },
+      {
+        "id": "PAN-0348",
+        "url": "https://yardim.univera.com.tr/Help/tr-TR/DBS.html",
+        "path": [
+          "EnRoute Panorama",
+          "Finans İşlemleri",
+          "Ödeme İşlemleri",
+          "DBS"
+        ],
+        "shared": [
+          "dbs"
+        ]
+      }
+    ],
+    "state": "DOĞRULANAMADI"
+  },
+  {
+    "id": "FIN-022",
+    "title": "Cari virman",
+    "options": [
+      {
+        "id": "PAN-0338",
+        "url": "https://yardim.univera.com.tr/Help/tr-TR/CariHesapVirmanFisi.html",
+        "path": [
+          "EnRoute Panorama",
+          "Finans İşlemleri",
+          "Tahsilat İşlemleri",
+          "Cari Hesap Virman Fişi"
+        ],
+        "shared": [
+          "cari",
+          "virman"
+        ]
+      },
+      {
+        "id": "PAN-0350",
+        "url": "https://yardim.univera.com.tr/Help/tr-TR/VirmanFisi.html",
+        "path": [
+          "EnRoute Panorama",
+          "Finans İşlemleri",
+          "Ödeme İşlemleri",
+          "Cari Hesap Virman Fişi"
+        ],
+        "shared": [
+          "cari",
+          "virman"
+        ]
+      }
+    ],
+    "state": "DOĞRULANAMADI"
+  },
+  {
+    "id": "MUH-017",
+    "title": "Dönem işlemleri",
+    "options": [
+      {
+        "id": "PAN-0206",
+        "url": "https://yardim.univera.com.tr/Help/tr-TR/ButceDonem.html",
+        "path": [
+          "EnRoute Panorama",
+          "Satış ve Pazarlama Kriterleri",
+          "Fon ve Bütçe Yönetimi",
+          "Tanımlamalar",
+          "Bütçe Dönem"
+        ],
+        "shared": [
+          "donem"
+        ]
+      }
+    ],
+    "state": "DOĞRULANAMADI"
+  },
+  {
+    "id": "MUH-022",
+    "title": "Vergi raporları",
+    "options": [
+      {
+        "id": "PAN-0722",
+        "url": "https://yardim.univera.com.tr/Help/tr-TR/listid1095.html",
+        "path": [
+          "EnRoute Panorama",
+          "Sistem Yönetimi",
+          "Genel Tanımlamalar",
+          "Vergi Dairesi"
+        ],
+        "shared": [
+          "vergi"
+        ]
+      }
+    ],
+    "state": "DOĞRULANAMADI"
+  },
+  {
+    "id": "BTC-012",
+    "title": "Distribütör harcamaları",
+    "options": [
+      {
+        "id": "PAN-0220",
+        "url": "https://yardim.univera.com.tr/Help/tr-TR/DistButceKapatmaBaslik.html",
+        "path": [
+          "EnRoute Panorama",
+          "Satış ve Pazarlama Kriterleri",
+          "Fon ve Bütçe Yönetimi",
+          "İşlemler",
+          "Distribütör Harcama Bildirim"
+        ],
+        "shared": [
+          "distributor",
+          "harcama"
+        ]
+      }
+    ],
+    "state": "DOĞRULANAMADI"
+  },
+  {
+    "id": "EDO-002",
+    "title": "E-arşiv",
+    "options": [
+      {
+        "id": "PAN-0315",
+        "url": "https://yardim.univera.com.tr/Help/tr-TR/EArsivMail.html",
+        "path": [
+          "EnRoute Panorama",
+          "Satış ve Alış İşlemleri",
+          "E-Arşiv Mail"
+        ],
+        "shared": [
+          "arsiv",
+          "e"
+        ]
+      }
+    ],
+    "state": "DOĞRULANAMADI"
+  },
+  {
+    "id": "EDO-009",
+    "title": "Belge eşleştirme",
+    "options": [
+      {
+        "id": "PAN-0678",
+        "url": "https://yardim.univera.com.tr/Help/tr-TR/TopuBirimEslestirme.html",
+        "path": [
+          "EnRoute Panorama",
+          "Entegrasyon",
+          "SmartConnect",
+          "Ticari Paket",
+          "Eşleştirme",
+          "Toplu Birim Eşleştirme"
+        ],
+        "shared": [
+          "eslestirme"
+        ]
+      },
+      {
+        "id": "PAN-0677",
+        "url": "https://yardim.univera.com.tr/Help/tr-TR/TCPIslemTipiBankaFisiEslestirme.html",
+        "path": [
+          "EnRoute Panorama",
+          "Entegrasyon",
+          "SmartConnect",
+          "Ticari Paket",
+          "Eşleştirme",
+          "İşlem Tip- Banka Fişi Eşleştirme"
+        ],
+        "shared": [
+          "eslestirme"
+        ]
+      },
+      {
+        "id": "PAN-0674",
+        "url": "https://yardim.univera.com.tr/Help/tr-TR/TCPTahsilatDekontHesapEslestirme.html",
+        "path": [
+          "EnRoute Panorama",
+          "Entegrasyon",
+          "SmartConnect",
+          "Ticari Paket",
+          "Eşleştirme",
+          "Tahsilat İşlem Tipi - Dekont Hesap Eşleştirme"
+        ],
+        "shared": [
+          "eslestirme"
+        ]
+      }
+    ],
+    "state": "DOĞRULANAMADI"
+  },
+  {
+    "id": "ISA-001",
+    "title": "Onay tanımları",
+    "options": [
+      {
+        "id": "PAN-0652",
+        "url": "https://yardim.univera.com.tr/Help/tr-TR/KontratTanimlamaOnay.html",
+        "path": [
+          "EnRoute Panorama",
+          "İş Akış",
+          "Onay İşlemi",
+          "Kontrat Tanımlama Onay"
+        ],
+        "shared": [
+          "onay"
+        ]
+      },
+      {
+        "id": "PAN-0654",
+        "url": "https://yardim.univera.com.tr/Help/tr-TR/AlisIrsaliyesiOnay.html",
+        "path": [
+          "EnRoute Panorama",
+          "İş Akış",
+          "Onay İşlemi",
+          "Alış Irsaliyesi Onay"
+        ],
+        "shared": [
+          "onay"
+        ]
+      },
+      {
+        "id": "PAN-0655",
+        "url": "https://yardim.univera.com.tr/Help/tr-TR/IsAkisOnaySatisIrsaliyesi.html",
+        "path": [
+          "EnRoute Panorama",
+          "İş Akış",
+          "Onay İşlemi",
+          "Satış İrsaliyesi Onay"
+        ],
+        "shared": [
+          "onay"
+        ]
+      }
+    ],
+    "state": "DOĞRULANAMADI"
+  },
+  {
+    "id": "ISA-010",
+    "title": "Bildirimler",
+    "options": [
+      {
+        "id": "PAN-0220",
+        "url": "https://yardim.univera.com.tr/Help/tr-TR/DistButceKapatmaBaslik.html",
+        "path": [
+          "EnRoute Panorama",
+          "Satış ve Pazarlama Kriterleri",
+          "Fon ve Bütçe Yönetimi",
+          "İşlemler",
+          "Distribütör Harcama Bildirim"
+        ],
+        "shared": [
+          "bildirim"
+        ]
+      }
+    ],
+    "state": "DOĞRULANAMADI"
+  },
+  {
+    "id": "SYS-005",
+    "title": "Kullanıcılar",
+    "options": [
+      {
+        "id": "PAN-0625",
+        "url": "https://yardim.univera.com.tr/Help/tr-TR/IsAkisOnayKullanici.html",
+        "path": [
+          "EnRoute Panorama",
+          "İş Akış",
+          "Onay İşlemi",
+          "Kullanıcı"
+        ],
+        "shared": [
+          "kullanici"
+        ]
+      },
+      {
+        "id": "PAN-0760",
+        "url": "https://yardim.univera.com.tr/Help/tr-TR/Kullanici.html",
+        "path": [
+          "EnRoute Panorama",
+          "Sistem Yönetimi",
+          "Yetki İşlemleri",
+          "Kullanıcı"
+        ],
+        "shared": [
+          "kullanici"
+        ]
+      },
+      {
+        "id": "PAN-0622",
+        "url": "https://yardim.univera.com.tr/Help/tr-TR/IsAkisMuafKullaniciGrubuTanimlam.html",
+        "path": [
+          "EnRoute Panorama",
+          "İş Akış",
+          "Tanımlamalar",
+          "İş Akış Muaf Kullanıcı Grubu Tanımlama"
+        ],
+        "shared": [
+          "kullanici"
+        ]
+      }
+    ],
+    "state": "DOĞRULANAMADI"
+  },
+  {
+    "id": "SYS-007",
+    "title": "Yetkiler",
+    "options": [
+      {
+        "id": "PAN-0130",
+        "url": "https://yardim.univera.com.tr/Help/tr-TR/StIskProYetki.html",
+        "path": [
+          "EnRoute Panorama",
+          "Satış Ekibi",
+          "Parametreler",
+          "İskonto Promosyon Yetkileri"
+        ],
+        "shared": [
+          "yetki"
+        ]
+      },
+      {
+        "id": "PAN-0143",
+        "url": "https://yardim.univera.com.tr/Help/tr-TR/FiyatDegistirmeYetki.html",
+        "path": [
+          "EnRoute Panorama",
+          "Satış Ekibi",
+          "Parametreler",
+          "Fiyat Değiştirme Yetki Tanımlama"
+        ],
+        "shared": [
+          "yetki"
+        ]
+      },
+      {
+        "id": "PAN-0777",
+        "url": "https://yardim.univera.com.tr/Help/tr-TR/YetkiParametreSablonTanimWithMen.html",
+        "path": [
+          "EnRoute Panorama",
+          "Sistem Yönetimi",
+          "Genel Parametreler",
+          "Yetki ve Parametre Şablon"
+        ],
+        "shared": [
+          "yetki"
+        ]
+      }
+    ],
+    "state": "DOĞRULANAMADI"
+  },
+  {
+    "id": "MOB-012",
+    "title": "Sipariş",
+    "options": [
+      {
+        "id": "PAN-0239",
+        "url": "https://yardim.univera.com.tr/Help/tr-TR/Siparis2.html",
+        "path": [
+          "EnRoute Panorama",
+          "Satış ve Alış İşlemleri",
+          "Satış İşlemleri",
+          "Sipariş"
+        ],
+        "shared": [
+          "siparis"
+        ]
+      },
+      {
+        "id": "PAN-0262",
+        "url": "https://yardim.univera.com.tr/Help/tr-TR/Siparis1.html",
+        "path": [
+          "EnRoute Panorama",
+          "Satış ve Alış İşlemleri",
+          "Alış İşlemleri",
+          "Sipariş"
+        ],
+        "shared": [
+          "siparis"
+        ]
+      },
+      {
+        "id": "PAN-0164",
+        "url": "https://yardim.univera.com.tr/Help/tr-TR/OneriSiparis.html",
+        "path": [
+          "EnRoute Panorama",
+          "Satış ve Pazarlama Kriterleri",
+          "Satış Kriterleri",
+          "Öneri Sipariş"
+        ],
+        "shared": [
+          "siparis"
+        ]
+      }
+    ],
+    "state": "DOĞRULANAMADI"
+  },
+  {
+    "id": "MOB-013",
+    "title": "Fatura",
+    "options": [
+      {
+        "id": "PAN-0242",
+        "url": "https://yardim.univera.com.tr/Help/tr-TR/Fatura1.html",
+        "path": [
+          "EnRoute Panorama",
+          "Satış ve Alış İşlemleri",
+          "Satış İşlemleri",
+          "Fatura"
+        ],
+        "shared": [
+          "fatura"
+        ]
+      },
+      {
+        "id": "PAN-0265",
+        "url": "https://yardim.univera.com.tr/Help/tr-TR/Fatura2.html",
+        "path": [
+          "EnRoute Panorama",
+          "Satış ve Alış İşlemleri",
+          "Alış İşlemleri",
+          "Fatura"
+        ],
+        "shared": [
+          "fatura"
+        ]
+      },
+      {
+        "id": "PAN-0250",
+        "url": "https://yardim.univera.com.tr/Help/tr-TR/ProformaFatura.html",
+        "path": [
+          "EnRoute Panorama",
+          "Satış ve Alış İşlemleri",
+          "Satış İşlemleri",
+          "Proforma Fatura"
+        ],
+        "shared": [
+          "fatura"
+        ]
+      }
+    ],
+    "state": "DOĞRULANAMADI"
+  },
+  {
+    "id": "MOB-014",
+    "title": "İade",
+    "options": [
+      {
+        "id": "PAN-0278",
+        "url": "https://yardim.univera.com.tr/Help/tr-TR/SiparisIade.html",
+        "path": [
+          "EnRoute Panorama",
+          "Satış ve Alış İşlemleri",
+          "Müşteriden İade İşlemleri",
+          "Sipariş İade"
+        ],
+        "shared": [
+          "iade"
+        ]
+      },
+      {
+        "id": "PAN-0288",
+        "url": "https://yardim.univera.com.tr/Help/tr-TR/DepozitoIade.html",
+        "path": [
+          "EnRoute Panorama",
+          "Satış ve Alış İşlemleri",
+          "Müşteriden İade İşlemleri",
+          "Depozito İade"
+        ],
+        "shared": [
+          "iade"
+        ]
+      },
+      {
+        "id": "PAN-0290",
+        "url": "https://yardim.univera.com.tr/Help/tr-TR/IadeIrsaliyesi.html",
+        "path": [
+          "EnRoute Panorama",
+          "Satış ve Alış İşlemleri",
+          "Satıcıya İade İşlemleri",
+          "İade Irsaliyesi"
+        ],
+        "shared": [
+          "iade"
+        ]
+      }
+    ],
+    "state": "DOĞRULANAMADI"
+  },
+  {
+    "id": "MOB-015",
+    "title": "Tahsilat",
+    "options": [
+      {
+        "id": "PAN-0339",
+        "url": "https://yardim.univera.com.tr/Help/tr-TR/listid1582.html",
+        "path": [
+          "EnRoute Panorama",
+          "Finans İşlemleri",
+          "Tahsilat İşlemleri",
+          "Tahsilat İptal Nedeni"
+        ],
+        "shared": [
+          "tahsilat"
+        ]
+      },
+      {
+        "id": "PAN-0308",
+        "url": "https://yardim.univera.com.tr/Help/tr-TR/FaturaTahsilat.html",
+        "path": [
+          "EnRoute Panorama",
+          "Satış ve Alış İşlemleri",
+          "DBS İşlemleri",
+          "Fatura Tahsilat"
+        ],
+        "shared": [
+          "tahsilat"
+        ]
+      },
+      {
+        "id": "PAN-0790",
+        "url": "https://yardim.univera.com.tr/Help/tr-TR/TahsilatDesigner.html",
+        "path": [
+          "EnRoute Panorama",
+          "Sistem Yönetimi",
+          "Matbu Dizayn",
+          "Tahsilat Dizaynı"
+        ],
+        "shared": [
+          "tahsilat"
+        ]
+      }
+    ],
+    "state": "DOĞRULANAMADI"
+  },
+  {
+    "id": "MOB-016",
+    "title": "Teslimat",
+    "options": [
+      {
+        "id": "PAN-0381",
+        "url": "https://yardim.univera.com.tr/Help/tr-TR/listid1773.html",
+        "path": [
+          "EnRoute Panorama",
+          "Dağıtım ve Stok İşlemleri",
+          "Tanımlamalar",
+          "İhracat Tanımları",
+          "Teslimat Şekli"
+        ],
+        "shared": [
+          "teslimat"
+        ]
+      },
+      {
+        "id": "PAN-0382",
+        "url": "https://yardim.univera.com.tr/Help/tr-TR/listid1774.html",
+        "path": [
+          "EnRoute Panorama",
+          "Dağıtım ve Stok İşlemleri",
+          "Tanımlamalar",
+          "İhracat Tanımları",
+          "Teslimat Yeri"
+        ],
+        "shared": [
+          "teslimat"
+        ]
+      },
+      {
+        "id": "PAN-0109",
+        "url": "https://yardim.univera.com.tr/Help/tr-TR/listid1550.html",
+        "path": [
+          "EnRoute Panorama",
+          "Satış Ekibi",
+          "Tanımlamalar",
+          "Fatura/İrsaliye Teslimat İptal Neden"
+        ],
+        "shared": [
+          "teslimat"
+        ]
+      }
+    ],
+    "state": "DOĞRULANAMADI"
+  },
+  {
+    "id": "MOB-018",
+    "title": "Anket",
+    "options": [
+      {
+        "id": "PAN-0226",
+        "url": "https://yardim.univera.com.tr/Help/tr-TR/Anket.html",
+        "path": [
+          "EnRoute Panorama",
+          "Satış ve Pazarlama Kriterleri",
+          "Anket ve Bulunurluk",
+          "Anket"
+        ],
+        "shared": [
+          "anket"
+        ]
+      },
+      {
+        "id": "PAN-0227",
+        "url": "https://yardim.univera.com.tr/Help/tr-TR/AnketKriter.html",
+        "path": [
+          "EnRoute Panorama",
+          "Satış ve Pazarlama Kriterleri",
+          "Anket ve Bulunurluk",
+          "Anket Uygulama Kriterleri"
+        ],
+        "shared": [
+          "anket"
+        ]
+      },
+      {
+        "id": "PAN-0064",
+        "url": "https://yardim.univera.com.tr/Help/tr-TR/AnketCevaplariSilme.html",
+        "path": [
+          "EnRoute Panorama",
+          "Müşteriler",
+          "İşlemler",
+          "Anket Cevaplarını Silme"
+        ],
+        "shared": [
+          "anket"
+        ]
+      }
+    ],
+    "state": "DOĞRULANAMADI"
+  },
+  {
+    "id": "SYS-017",
+    "title": "Ürün bazlı satış",
+    "options": [
+      {
+        "id": "PAN-0025",
+        "url": "https://yardim.univera.com.tr/Help/tr-TR/SatisYapilamayanUrunler.html",
+        "path": [
+          "EnRoute Panorama",
+          "Ürünler",
+          "Ürün Yönetimi",
+          "Satış Yapılamayan Ürünler"
+        ],
+        "shared": [
+          "sat",
+          "urun"
+        ]
+      }
+    ],
+    "state": "DOĞRULANAMADI"
+  },
+  {
+    "id": "SYS-023",
+    "title": "İskonto ve promosyon",
+    "options": [
+      {
+        "id": "PAN-0152",
+        "url": "https://yardim.univera.com.tr/Help/tr-TR/IskontoPromosyonOnaylama.html",
+        "path": [
+          "EnRoute Panorama",
+          "Satış ve Pazarlama Kriterleri",
+          "İskonto/ Promosyon",
+          "İskonto Promosyon Onaylama"
+        ],
+        "shared": [
+          "iskonto",
+          "promosyon"
+        ]
+      },
+      {
+        "id": "PAN-0155",
+        "url": "https://yardim.univera.com.tr/Help/tr-TR/IIskontoKriter.html",
+        "path": [
+          "EnRoute Panorama",
+          "Satış ve Pazarlama Kriterleri",
+          "İskonto/ Promosyon",
+          "Iskonto/ Promosyon Uygulama Kriterleri"
+        ],
+        "shared": [
+          "iskonto",
+          "promosyon"
+        ]
+      },
+      {
+        "id": "PAN-0161",
+        "url": "https://yardim.univera.com.tr/Help/tr-TR/TopluIskontoPromosyonIptal.html",
+        "path": [
+          "EnRoute Panorama",
+          "Satış ve Pazarlama Kriterleri",
+          "İskonto/ Promosyon",
+          "Toplu İskonto/Promosyon İptali"
+        ],
+        "shared": [
+          "iskonto",
+          "promosyon"
+        ]
+      }
+    ],
+    "state": "DOĞRULANAMADI"
+  },
+  {
+    "id": "SYS-041",
+    "title": "Araç yükleme ve kapanış",
+    "options": [
+      {
+        "id": "PAN-0385",
+        "url": "https://yardim.univera.com.tr/Help/tr-TR/SiparistenAracYukleme.html",
+        "path": [
+          "EnRoute Panorama",
+          "Dağıtım ve Stok İşlemleri",
+          "Dağıtım İşlemleri",
+          "Siparişten Araç Yükleme"
+        ],
+        "shared": [
+          "arac",
+          "yukleme"
+        ]
+      }
+    ],
+    "state": "DOĞRULANAMADI"
+  },
+  {
+    "id": "SYS-044",
+    "title": "Risk ve kredi limitleri",
+    "options": [
+      {
+        "id": "PAN-0309",
+        "url": "https://yardim.univera.com.tr/Help/tr-TR/BayiRiskLimit.html",
+        "path": [
+          "EnRoute Panorama",
+          "Satış ve Alış İşlemleri",
+          "DBS İşlemleri",
+          "Bayi Risk Limit"
+        ],
+        "shared": [
+          "limit",
+          "risk"
+        ]
+      }
+    ],
+    "state": "DOĞRULANAMADI"
+  },
+  {
+    "id": "YRD-013",
+    "title": "Belge eşleştirme",
+    "options": [
+      {
+        "id": "PAN-0678",
+        "url": "https://yardim.univera.com.tr/Help/tr-TR/TopuBirimEslestirme.html",
+        "path": [
+          "EnRoute Panorama",
+          "Entegrasyon",
+          "SmartConnect",
+          "Ticari Paket",
+          "Eşleştirme",
+          "Toplu Birim Eşleştirme"
+        ],
+        "shared": [
+          "eslestirme"
+        ]
+      },
+      {
+        "id": "PAN-0677",
+        "url": "https://yardim.univera.com.tr/Help/tr-TR/TCPIslemTipiBankaFisiEslestirme.html",
+        "path": [
+          "EnRoute Panorama",
+          "Entegrasyon",
+          "SmartConnect",
+          "Ticari Paket",
+          "Eşleştirme",
+          "İşlem Tip- Banka Fişi Eşleştirme"
+        ],
+        "shared": [
+          "eslestirme"
+        ]
+      },
+      {
+        "id": "PAN-0674",
+        "url": "https://yardim.univera.com.tr/Help/tr-TR/TCPTahsilatDekontHesapEslestirme.html",
+        "path": [
+          "EnRoute Panorama",
+          "Entegrasyon",
+          "SmartConnect",
+          "Ticari Paket",
+          "Eşleştirme",
+          "Tahsilat İşlem Tipi - Dekont Hesap Eşleştirme"
+        ],
+        "shared": [
+          "eslestirme"
+        ]
+      }
+    ],
+    "state": "DOĞRULANAMADI"
+  }
+]

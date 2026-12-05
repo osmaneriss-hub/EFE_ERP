@@ -1,0 +1,353 @@
+{
+  "id": "CRM-006",
+  "title": "Yetkili kişiler",
+  "module": "Müşteriler ve cariler",
+  "moduleNo": 3,
+  "folder": "03_MUSTERILER/CRM-006_YETKILI_KISILER",
+  "kind": "sekme",
+  "spec": "8",
+  "menuId": "6.3.1",
+  "references": [
+    {
+      "id": "PAN-0039",
+      "url": "https://yardim.univera.com.tr/Help/tr-TR/Musteri.html",
+      "path": [
+        "EnRoute Panorama",
+        "Müşteriler",
+        "Tanımlamalar",
+        "Müşteri"
+      ],
+      "status": "Şartname bağlantısı",
+      "images": [
+        {
+          "url": "https://yardim.univera.com.tr/Help/tr-TR/lib/NewItem1648.png",
+          "width": 1920,
+          "height": 977,
+          "archived": true
+        },
+        {
+          "url": "https://yardim.univera.com.tr/Help/tr-TR/lib/NewItem1649.png",
+          "width": 1920,
+          "height": 977,
+          "archived": true
+        },
+        {
+          "url": "https://yardim.univera.com.tr/Help/tr-TR/lib/NewItem819.png",
+          "width": 780,
+          "height": 28,
+          "archived": true
+        },
+        {
+          "url": "https://yardim.univera.com.tr/Help/tr-TR/lib/NewItem818.png",
+          "width": 681,
+          "height": 30,
+          "archived": true
+        },
+        {
+          "url": "https://yardim.univera.com.tr/Help/tr-TR/lib/NewItem1650.png",
+          "width": 655,
+          "height": 501,
+          "archived": true
+        },
+        {
+          "url": "https://yardim.univera.com.tr/Help/tr-TR/lib/NewItem1651.png",
+          "width": 610,
+          "height": 54,
+          "archived": true
+        },
+        {
+          "url": "https://yardim.univera.com.tr/Help/tr-TR/lib/NewItem1652.png",
+          "width": 878,
+          "height": 809,
+          "archived": true
+        },
+        {
+          "url": "https://yardim.univera.com.tr/Help/tr-TR/lib/NewItem1653.png",
+          "width": 684,
+          "height": 52,
+          "archived": true
+        },
+        {
+          "url": "https://yardim.univera.com.tr/Help/tr-TR/lib/NewItem1654.png",
+          "width": 905,
+          "height": 795,
+          "archived": true
+        },
+        {
+          "url": "https://yardim.univera.com.tr/Help/tr-TR/lib/NewItem1655.png",
+          "width": 1171,
+          "height": 823,
+          "archived": true
+        },
+        {
+          "url": "https://yardim.univera.com.tr/Help/tr-TR/lib/NewItem1656.png",
+          "width": 874,
+          "height": 671,
+          "archived": true
+        },
+        {
+          "url": "https://yardim.univera.com.tr/Help/tr-TR/lib/NewItem1657.png",
+          "width": 540,
+          "height": 52,
+          "archived": true
+        },
+        {
+          "url": "https://yardim.univera.com.tr/Help/tr-TR/lib/NewItem1658.png",
+          "width": 876,
+          "height": 784,
+          "archived": true
+        },
+        {
+          "url": "https://yardim.univera.com.tr/Help/tr-TR/lib/NewItem1659.png",
+          "width": 694,
+          "height": 514,
+          "archived": true
+        },
+        {
+          "url": "https://yardim.univera.com.tr/Help/tr-TR/lib/NewItem1660.png",
+          "width": 610,
+          "height": 48,
+          "archived": true
+        },
+        {
+          "url": "https://yardim.univera.com.tr/Help/tr-TR/lib/NewItem1661.png",
+          "width": 876,
+          "height": 801,
+          "archived": true
+        },
+        {
+          "url": "https://yardim.univera.com.tr/Help/tr-TR/lib/NewItem1662.png",
+          "width": 606,
+          "height": 46,
+          "archived": true
+        }
+      ]
+    }
+  ],
+  "purpose": "Müşteri tanımlamasının yapıldığı ekrandır. Öncelikle ekrana, sisteme girilmiş olan müşteri listesi gelir.",
+  "panels": [
+    {
+      "name": "Kart bağlamı",
+      "gridX": 1,
+      "gridY": 1,
+      "gridWidth": "1/3",
+      "paddingPx": 8,
+      "columns": 2,
+      "height": "içerik; alan başına 48 px satır",
+      "fields": [
+        {
+          "label": "Müşteri kodu",
+          "designKey": "musteri_kodu",
+          "row": 1,
+          "column": 1,
+          "width": "1/2",
+          "heightPx": 30,
+          "type": "string",
+          "component": "rehber",
+          "required": true,
+          "default": "DOĞRULANAMADI",
+          "editable": true,
+          "permissions": [
+            "görme",
+            "ekleme",
+            "değiştirme"
+          ],
+          "referenceData": "Müşteri kodu",
+          "picker": "Müşteri kodu rehberi",
+          "validation": "Ana veri seçiminde kapsam kontrolü",
+          "calculation": "DOĞRULANAMADI",
+          "schema": "Party.code",
+          "api": "src/lib/catalog-fns.js#saveMasterRecord",
+          "relatedFields": [],
+          "referenceNote": "Müşteriye ait kod bilgisinin girildiği alandır. Önceden sistemde tanımlanmamış bir kod olmalıdır."
+        },
+        {
+          "label": "Unvan",
+          "designKey": "unvan",
+          "row": 1,
+          "column": 2,
+          "width": "1/2",
+          "heightPx": 30,
+          "type": "string",
+          "component": "giriş",
+          "required": true,
+          "default": "DOĞRULANAMADI",
+          "editable": true,
+          "permissions": [
+            "görme",
+            "ekleme",
+            "değiştirme"
+          ],
+          "referenceData": null,
+          "picker": null,
+          "validation": "Şema tipi kontrolü",
+          "calculation": "DOĞRULANAMADI",
+          "schema": "Party.legal_name",
+          "api": "src/lib/catalog-fns.js#saveMasterRecord",
+          "relatedFields": [],
+          "referenceNote": "Müşterinin ünvan bilgisinin girildiği alandır."
+        },
+        {
+          "label": "Durum",
+          "designKey": "durum",
+          "row": 2,
+          "column": 1,
+          "width": "1/2",
+          "heightPx": 30,
+          "type": "text",
+          "component": "giriş",
+          "required": null,
+          "default": "DOĞRULANAMADI",
+          "editable": true,
+          "permissions": [
+            "görme",
+            "ekleme",
+            "değiştirme"
+          ],
+          "referenceData": null,
+          "picker": null,
+          "validation": "DOĞRULANAMADI",
+          "calculation": "DOĞRULANAMADI",
+          "schema": "EKSİK",
+          "api": "EKSİK",
+          "relatedFields": [],
+          "referenceNote": "Müşteriye ait durum bilgisinin girildiği alandır. Aktif, Pasif, İptal değerlerini alabilir."
+        }
+      ]
+    }
+  ],
+  "columns": [
+    {
+      "label": "Ad soyad",
+      "designKey": "ad_soyad",
+      "widthPx": 96,
+      "role": "kimlik",
+      "fixed": true
+    },
+    {
+      "label": "Görev",
+      "designKey": "gorev",
+      "widthPx": 96,
+      "role": "veri",
+      "fixed": false
+    },
+    {
+      "label": "Telefon",
+      "designKey": "telefon",
+      "widthPx": 96,
+      "role": "veri",
+      "fixed": false
+    },
+    {
+      "label": "E-posta",
+      "designKey": "e_posta",
+      "widthPx": 96,
+      "role": "veri",
+      "fixed": false
+    },
+    {
+      "label": "Birincil",
+      "designKey": "birincil",
+      "widthPx": 96,
+      "role": "veri",
+      "fixed": false
+    }
+  ],
+  "actions": [
+    {
+      "label": "Yenile",
+      "designKey": "yenile",
+      "position": 1,
+      "permission": "görme",
+      "statesEnabled": [
+        "Dolu liste",
+        "Boş liste",
+        "Yeni kayıt",
+        "Düzenleme",
+        "Salt okunur",
+        "Onay bekliyor",
+        "Onaylandı",
+        "Reddedildi",
+        "İptal edildi",
+        "Büyük veri"
+      ],
+      "rule": "Listeyi yeniler.",
+      "api": "EKSİK"
+    },
+    {
+      "label": "İzle",
+      "designKey": "izle",
+      "position": 2,
+      "permission": "görme",
+      "statesEnabled": [
+        "Dolu liste",
+        "Salt okunur",
+        "Onaylandı"
+      ],
+      "rule": "Tanım detayını görüntülemek için kullanılır.",
+      "api": "EKSİK"
+    },
+    {
+      "label": "Kapat",
+      "designKey": "kapat",
+      "position": 3,
+      "permission": "görme",
+      "statesEnabled": [
+        "Dolu liste",
+        "Boş liste",
+        "Yeni kayıt",
+        "Düzenleme",
+        "Salt okunur",
+        "Onay bekliyor",
+        "Onaylandı",
+        "Reddedildi",
+        "İptal edildi",
+        "Büyük veri"
+      ],
+      "rule": "Ekranı kapatır.",
+      "api": "EKSİK"
+    }
+  ],
+  "tabs": [],
+  "states": [
+    "Boş liste",
+    "Dolu liste",
+    "Yeni kayıt",
+    "Düzenleme",
+    "Salt okunur",
+    "Onay bekliyor",
+    "Onaylandı",
+    "Reddedildi",
+    "İptal edildi",
+    "Kilitli dönem",
+    "Yetkisiz",
+    "Doğrulama hatası",
+    "Yükleniyor",
+    "Büyük veri"
+  ],
+  "relations": [
+    {
+      "kind": "ana ekran",
+      "id": "CRM-002"
+    }
+  ],
+  "rules": [
+    "Cari referansı, risk bilgileri ve bağlı kayıtlar kullanıcının şirket ve veri kapsamına göre gösterilir."
+  ],
+  "technical": {
+    "route": "/cariler",
+    "routeSource": "src/routes/_authed/cariler.jsx",
+    "entity": "Party",
+    "serverCandidates": [
+      {
+        "file": "src/lib/catalog-fns.js",
+        "name": "listRecords",
+        "method": "GET"
+      }
+    ],
+    "sourceStatus": "Statik kaynak eşleşmesi, işlev kabulü yapılmadı",
+    "referenceStatus": "Şartname bağlantısı",
+    "designStatus": "Tasarım adayı",
+    "acceptance": "NOT_RUN"
+  }
+}

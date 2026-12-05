@@ -1,0 +1,103 @@
+<!doctype html><html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>ORG-005 Distribütörler işlem kartı</title><link rel="stylesheet" href="../../18_ORTAK_BILESENLER/prototip.css"></head><body class="">
+<header class="top" data-svg><strong>EFE ERP</strong><span>Şirket · EFE Örnek Ticaret</span><span>Şube · Merkez</span><span>Distribütör · Örnek Dağıtım</span><span>Dönem · 2026-12</span><input aria-label="Global arama" placeholder="İşlem veya ekran ara"><span>Bildirimler</span><span>Demo kullanıcı</span></header>
+<div class="shell"><nav aria-label="Modüller" data-svg><h2>Modüller</h2><span>Favoriler</span><span>Son kullanılanlar</span>
+<span class="active">Organizasyon</span>
+<span class="">Ürünler</span>
+<span class="">Müşteriler ve cariler</span>
+<span class="">Satış organizasyonu</span>
+<span class="">Satış</span>
+<span class="">Satın alma</span>
+<span class="">Fiyat, iskonto ve kampanya</span>
+<span class="">Stok ve depo</span>
+<span class="">Lojistik ve dağıtım</span>
+<span class="">Finans</span>
+<span class="">Muhasebe</span>
+<span class="">Üretim ve maliyet</span>
+<span class="">Bütçe ve harcama</span>
+<span class="">E-dönüşüm</span>
+<span class="">İş akışı</span>
+<span class="">Raporlama ve sistem</span>
+<span class="">Mobil saha satış</span>
+</nav><main class="main"><div class="workspace" data-svg><span>Distribütörler işlem kartı</span></div><div class="scope"><a href="../../index.html">Tasarım kataloğu</a><span>Organizasyon</span><span>ORG-005</span><span>EFE ERP hedef prototipi</span><select aria-label="Tasarım durumu" class="status-select" id="scenario">
+<option >Boş liste</option>
+<option >Dolu liste</option>
+<option >Yeni kayıt</option>
+<option selected>Düzenleme</option>
+<option >Salt okunur</option>
+<option >Onay bekliyor</option>
+<option >Onaylandı</option>
+<option >Reddedildi</option>
+<option >İptal edildi</option>
+<option >Kilitli dönem</option>
+<option >Yetkisiz</option>
+<option >Doğrulama hatası</option>
+<option >Yükleniyor</option>
+<option >Büyük veri</option>
+</select></div><h1>Distribütörler işlem kartı</h1><div class="toolbar" data-svg>
+<button type="button" data-states="[&quot;Yeni kayıt&quot;, &quot;Düzenleme&quot;]" class="primary">Kaydet</button>
+<button type="button" data-states="[&quot;Yeni kayıt&quot;, &quot;Düzenleme&quot;]" class="">Kaydet ve Yeni</button>
+<button type="button" data-states="[&quot;Yeni kayıt&quot;, &quot;Düzenleme&quot;]" class="">Kaydet ve Kapat</button>
+<button type="button" data-states="[&quot;Dolu liste&quot;]" class="">Kopyala</button>
+<button type="button" data-states="[&quot;Dolu liste&quot;, &quot;Salt okunur&quot;, &quot;Onaylandı&quot;]" class="">İzle</button>
+<button type="button" data-states="[&quot;Dolu liste&quot;, &quot;Salt okunur&quot;, &quot;Onaylandı&quot;]" class="">Yazdır</button>
+<button type="button" data-states="[&quot;Dolu liste&quot;, &quot;Boş liste&quot;, &quot;Yeni kayıt&quot;, &quot;Düzenleme&quot;, &quot;Salt okunur&quot;, &quot;Onay bekliyor&quot;, &quot;Onaylandı&quot;, &quot;Reddedildi&quot;, &quot;İptal edildi&quot;, &quot;Büyük veri&quot;]" class="">Dosya Ekle</button>
+<button type="button" data-states="[&quot;Dolu liste&quot;, &quot;Boş liste&quot;, &quot;Yeni kayıt&quot;, &quot;Düzenleme&quot;, &quot;Salt okunur&quot;, &quot;Onay bekliyor&quot;, &quot;Onaylandı&quot;, &quot;Reddedildi&quot;, &quot;İptal edildi&quot;, &quot;Büyük veri&quot;]" class="">Geçmiş</button>
+<button type="button" data-states="[&quot;Dolu liste&quot;, &quot;Boş liste&quot;, &quot;Yeni kayıt&quot;, &quot;Düzenleme&quot;, &quot;Salt okunur&quot;, &quot;Onay bekliyor&quot;, &quot;Onaylandı&quot;, &quot;Reddedildi&quot;, &quot;İptal edildi&quot;, &quot;Büyük veri&quot;]" class="">Kapat</button>
+</div><div id="message" class="banner" role="status" hidden></div>
+<div class="panels">
+<section class="panel" data-svg><h2>Alan Açıklamaları</h2><div class="fields">
+<label data-svg>Kod<input aria-label="Kod" value="DMO-101" ></label>
+<label data-svg>Distribütör Kodu<select aria-label="Distribütör Kodu"><option>DMO-101</option></select></label>
+<label data-svg>Ünvan<input aria-label="Ünvan" value="Örnek Market" ></label>
+<label data-svg>Ad<input aria-label="Ad" value="Örnek ad" ></label>
+<label data-svg>Uygulama Yeri<input aria-label="Uygulama Yeri" value="Örnek uygulama yeri" ></label>
+<label data-svg>İlgili Kişi<input aria-label="İlgili Kişi" value="Örnek i̇lgili kişi" ></label>
+</div></section>
+<section class="panel" data-svg><h2>Dist Alanı Açıklamaları</h2><div class="fields">
+<label data-svg>Grup<input aria-label="Grup" value="Örnek grup" ></label>
+<label data-svg>Ek Grup<input aria-label="Ek Grup" value="Örnek ek grup" ></label>
+<label data-svg>Seviyeli Grup<input aria-label="Seviyeli Grup" value="Örnek seviyeli grup" ></label>
+<label data-svg>Seviyeli Grup 2<input aria-label="Seviyeli Grup 2" value="Örnek seviyeli grup 2" ></label>
+<label data-svg>Yönetim HY-1<input aria-label="Yönetim HY-1" value="Örnek yönetim hy-1" ></label>
+<label data-svg>Yönetim HY-2<input aria-label="Yönetim HY-2" value="Örnek yönetim hy-2" ></label>
+<label data-svg>Yetki Şablonu<input aria-label="Yetki Şablonu" value="Örnek yetki şablonu" ></label>
+<label data-svg>Üretici Yetkisi<input aria-label="Üretici Yetkisi" value="Örnek üretici yetkisi" ></label>
+<label data-svg>Tedarikçi Müşt.<input aria-label="Tedarikçi Müşt." value="Örnek tedarikçi müşt." ></label>
+<label data-svg>TC Kimlik No<input aria-label="TC Kimlik No" value="Örnek tc kimlik no" ></label>
+<label data-svg>Şipariş Yönlendirme Distribütörleri<select aria-label="Şipariş Yönlendirme Distribütörleri"><option>Örnek şipariş yönlendirme distribütörleri</option></select></label>
+</div></section>
+<section class="panel" data-svg><h2>Ek Bilgiler Alanı Açıklamaları</h2><div class="fields">
+<label data-svg>Adres 1-2<input aria-label="Adres 1-2" value="Örnek adres 1-2" ></label>
+<label data-svg>İl Kod<input aria-label="İl Kod" value="DMO-101" ></label>
+<label data-svg>İlçe Kod<input aria-label="İlçe Kod" value="DMO-101" ></label>
+<label data-svg>Posta Kodu<input aria-label="Posta Kodu" value="DMO-101" ></label>
+<label data-svg>Ülke<input aria-label="Ülke" value="Örnek ülke" ></label>
+<label data-svg>Telefon 1-2-3<input aria-label="Telefon 1-2-3" value="Örnek telefon 1-2-3" ></label>
+<label data-svg>Özel Kod 1<input aria-label="Özel Kod 1" value="DMO-101" ></label>
+<label data-svg>Faks 1-2-3<input aria-label="Faks 1-2-3" value="Örnek faks 1-2-3" ></label>
+<label data-svg>Vergi Dairesi<input aria-label="Vergi Dairesi" value="Örnek vergi dairesi" ></label>
+<label data-svg>Vergi Numarası<input aria-label="Vergi Numarası" value="DMO-101" ></label>
+<label data-svg>Web Adresi<input aria-label="Web Adresi" value="Örnek web adresi" ></label>
+<label data-svg>Mail Adresi 1-2-3<input aria-label="Mail Adresi 1-2-3" value="Örnek mail adresi 1-2-3" ></label>
+<label data-svg>Görev Sonuç Maili<input aria-label="Görev Sonuç Maili" value="Örnek görev sonuç maili" ></label>
+</div></section>
+</div>
+<div class="subnav" data-svg>
+<a href="#table" class="active">Hareketler</a>
+</div>
+<div class="grid" id="table" role="region" tabindex="0" aria-label="Sentetik veri tablosu" data-svg><table><thead><tr>
+<th scope="col">Kod</th>
+<th scope="col">Distribütörler</th>
+<th scope="col">Kapsam</th>
+<th scope="col">Bağlı birim</th>
+<th scope="col">Sorumlu</th>
+<th scope="col">Geçerlilik</th>
+<th scope="col">Durum</th>
+</tr></thead><tbody>
+<tr><td>DMO-101</td><td>Örnek distribütörler 1</td><td>Örnek kapsam 1</td><td>Örnek bağlı birim 1</td><td>Örnek sorumlu 1</td><td>Örnek geçerlilik 1</td><td>Aktif</td></tr>
+<tr><td>DMO-102</td><td>Örnek distribütörler 2</td><td>Örnek kapsam 2</td><td>Örnek bağlı birim 2</td><td>Örnek sorumlu 2</td><td>Örnek geçerlilik 2</td><td>Aktif</td></tr>
+<tr><td>DMO-103</td><td>Örnek distribütörler 3</td><td>Örnek kapsam 3</td><td>Örnek bağlı birim 3</td><td>Örnek sorumlu 3</td><td>Örnek geçerlilik 3</td><td>Aktif</td></tr>
+<tr><td>DMO-104</td><td>Örnek distribütörler 4</td><td>Örnek kapsam 4</td><td>Örnek bağlı birim 4</td><td>Örnek sorumlu 4</td><td>Örnek geçerlilik 4</td><td>Aktif</td></tr>
+<tr><td>DMO-105</td><td>Örnek distribütörler 5</td><td>Örnek kapsam 5</td><td>Örnek bağlı birim 5</td><td>Örnek sorumlu 5</td><td>Örnek geçerlilik 5</td><td>Aktif</td></tr>
+</tbody></table></div>
+</main></div><footer data-svg><span>EFE Örnek Ticaret</span><span>2026-12</span><span>Demo kullanıcı</span><span id="net">Tasarım ön izlemesi</span><span id="records">5 örnek kayıt</span></footer><script src="../../18_ORTAK_BILESENLER/prototip.js"></script></body></html>

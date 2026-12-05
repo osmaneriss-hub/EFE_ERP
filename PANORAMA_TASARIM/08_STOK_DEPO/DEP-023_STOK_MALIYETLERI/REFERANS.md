@@ -1,0 +1,11 @@
+# DEP-023 · Stok maliyetleri
+
+Şartname § 6.8. DOĞRULANAMADI.
+
+Panorama karşılığı DOĞRULANAMADI.
+
+Kaynak açıklaması veya hedef amaç
+
+Stok maliyetleri işlevi için liste çalışma alanı.
+
+[Özgün EFE ERP prototipi](PROTOTIP.html) · [Hedef PNG](EKRAN_TASARIMI.png) · [SVG yerleşim](YERLESIM.svg)

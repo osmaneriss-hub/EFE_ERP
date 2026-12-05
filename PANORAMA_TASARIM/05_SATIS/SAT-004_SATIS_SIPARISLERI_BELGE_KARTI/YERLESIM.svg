@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1440" height="900" viewBox="0 0 1440 900" role="img">
+<title>SAT-004 Satış siparişleri belge kartı</title>
+<desc>Özgün EFE ERP prototipinin tarayıcı yerleşim ölçüleri. Gruplar ve alanlar ayrı düzenlenebilir elemanlardır.</desc>
+<rect width="1440" height="900" fill="#edf1f4"/>
+<g><rect x="0" y="0" width="1440" height="44" rx="3" fill="#ffffff" stroke="#476575"/><text x="5" y="14" fill="#183143" font-family="Arial, sans-serif" font-size="12">top</text></g>
+<g><rect x="0" y="44" width="224" height="828" rx="3" fill="#ffffff" stroke="#476575"/><text x="5" y="58" fill="#183143" font-family="Arial, sans-serif" font-size="12">Modüller</text></g>
+<g><rect x="224" y="44" width="1216" height="35" rx="3" fill="#ffffff" stroke="#476575"/><text x="229" y="58" fill="#183143" font-family="Arial, sans-serif" font-size="12">workspace</text></g>
+<g><rect x="234" y="147" width="1196" height="40" rx="3" fill="#ffffff" stroke="#476575"/><text x="239" y="161" fill="#183143" font-family="Arial, sans-serif" font-size="12">toolbar</text></g>
+<g><rect x="234" y="193" width="393" height="368" rx="3" fill="#ffffff" stroke="#476575"/><text x="239" y="207" fill="#183143" font-family="Arial, sans-serif" font-size="12">Kimlik</text></g>
+<g><rect x="243" y="224" width="375" height="28" rx="3" fill="#f6fbfa" stroke="#b0c2ca"/><text x="248" y="238" fill="#183143" font-family="Arial, sans-serif" font-size="12">Belge kodu</text></g>
+<g><rect x="243" y="254" width="375" height="28" rx="3" fill="#f6fbfa" stroke="#b0c2ca"/><text x="248" y="268" fill="#183143" font-family="Arial, sans-serif" font-size="12">şirket</text></g>
+<g><rect x="243" y="284" width="375" height="28" rx="3" fill="#f6fbfa" stroke="#b0c2ca"/><text x="248" y="298" fill="#183143" font-family="Arial, sans-serif" font-size="12">şube</text></g>
+<g><rect x="243" y="314" width="375" height="28" rx="3" fill="#f6fbfa" stroke="#b0c2ca"/><text x="248" y="328" fill="#183143" font-family="Arial, sans-serif" font-size="12">distribütör</text></g>
+<g><rect x="243" y="344" width="375" height="28" rx="3" fill="#f6fbfa" stroke="#b0c2ca"/><text x="248" y="358" fill="#183143" font-family="Arial, sans-serif" font-size="12">müşteri</text></g>
+<g><rect x="243" y="374" width="375" height="28" rx="3" fill="#f6fbfa" stroke="#b0c2ca"/><text x="248" y="388" fill="#183143" font-family="Arial, sans-serif" font-size="12">satış temsilcisi *</text></g>
+<g><rect x="243" y="404" width="375" height="28" rx="3" fill="#f6fbfa" stroke="#b0c2ca"/><text x="248" y="418" fill="#183143" font-family="Arial, sans-serif" font-size="12">hareket türü</text></g>
+<g><rect x="243" y="434" width="375" height="28" rx="3" fill="#f6fbfa" stroke="#b0c2ca"/><text x="248" y="448" fill="#183143" font-family="Arial, sans-serif" font-size="12">kaynak depo</text></g>
+<g><rect x="243" y="464" width="375" height="28" rx="3" fill="#f6fbfa" stroke="#b0c2ca"/><text x="248" y="478" fill="#183143" font-family="Arial, sans-serif" font-size="12">mağaza</text></g>
+<g><rect x="243" y="494" width="375" height="28" rx="3" fill="#f6fbfa" stroke="#b0c2ca"/><text x="248" y="508" fill="#183143" font-family="Arial, sans-serif" font-size="12">matbu numara</text></g>
+<g><rect x="243" y="524" width="375" height="28" rx="3" fill="#f6fbfa" stroke="#b0c2ca"/><text x="248" y="538" fill="#183143" font-family="Arial, sans-serif" font-size="12">müşteri sipariş numarası</text></g>
+<g><rect x="635" y="193" width="393" height="338" rx="3" fill="#ffffff" stroke="#476575"/><text x="640" y="207" fill="#183143" font-family="Arial, sans-serif" font-size="12">Tarih ve vade</text></g>
+<g><rect x="644" y="224" width="375" height="28" rx="3" fill="#f6fbfa" stroke="#b0c2ca"/><text x="649" y="238" fill="#183143" font-family="Arial, sans-serif" font-size="12">Belge tarihi</text></g>
+<g><rect x="644" y="254" width="375" height="28" rx="3" fill="#f6fbfa" stroke="#b0c2ca"/><text x="649" y="268" fill="#183143" font-family="Arial, sans-serif" font-size="12">işlem saati</text></g>
+<g><rect x="644" y="284" width="375" height="28" rx="3" fill="#f6fbfa" stroke="#b0c2ca"/><text x="649" y="298" fill="#183143" font-family="Arial, sans-serif" font-size="12">vade günü *</text></g>
+<g><rect x="644" y="314" width="375" height="28" rx="3" fill="#f6fbfa" stroke="#b0c2ca"/><text x="649" y="328" fill="#183143" font-family="Arial, sans-serif" font-size="12">vade tarihi</text></g>
+<g><rect x="644" y="344" width="375" height="28" rx="3" fill="#f6fbfa" stroke="#b0c2ca"/><text x="649" y="358" fill="#183143" font-family="Arial, sans-serif" font-size="12">sevk tarihi</text></g>
+<g><rect x="644" y="374" width="375" height="28" rx="3" fill="#f6fbfa" stroke="#b0c2ca"/><text x="649" y="388" fill="#183143" font-family="Arial, sans-serif" font-size="12">açık/kapalı durumu</text></g>
+<g><rect x="644" y="404" width="375" height="28" rx="3" fill="#f6fbfa" stroke="#b0c2ca"/><text x="649" y="418" fill="#183143" font-family="Arial, sans-serif" font-size="12">satış tipi</text></g>
+<g><rect x="644" y="434" width="375" height="28" rx="3" fill="#f6fbfa" stroke="#b0c2ca"/><text x="649" y="448" fill="#183143" font-family="Arial, sans-serif" font-size="12">para birimi</text></g>
+<g><rect x="644" y="464" width="375" height="28" rx="3" fill="#f6fbfa" stroke="#b0c2ca"/><text x="649" y="478" fill="#183143" font-family="Arial, sans-serif" font-size="12">Döviz kuru</text></g>
+<g><rect x="644" y="494" width="375" height="28" rx="3" fill="#f6fbfa" stroke="#b0c2ca"/><text x="649" y="508" fill="#183143" font-family="Arial, sans-serif" font-size="12">Özel kod</text></g>
+<g><rect x="1037" y="193" width="393" height="338" rx="3" fill="#ffffff" stroke="#476575"/><text x="1042" y="207" fill="#183143" font-family="Arial, sans-serif" font-size="12">Ödeme ve sevk</text></g>
+<g><rect x="1046" y="224" width="375" height="28" rx="3" fill="#f6fbfa" stroke="#b0c2ca"/><text x="1051" y="238" fill="#183143" font-family="Arial, sans-serif" font-size="12">Ödeme yöntemi</text></g>
+<g><rect x="1046" y="254" width="375" height="28" rx="3" fill="#f6fbfa" stroke="#b0c2ca"/><text x="1051" y="268" fill="#183143" font-family="Arial, sans-serif" font-size="12">banka</text></g>
+<g><rect x="1046" y="284" width="375" height="28" rx="3" fill="#f6fbfa" stroke="#b0c2ca"/><text x="1051" y="298" fill="#183143" font-family="Arial, sans-serif" font-size="12">banka hesabı</text></g>
+<g><rect x="1046" y="314" width="375" height="28" rx="3" fill="#f6fbfa" stroke="#b0c2ca"/><text x="1051" y="328" fill="#183143" font-family="Arial, sans-serif" font-size="12">POS</text></g>
+<g><rect x="1046" y="344" width="375" height="28" rx="3" fill="#f6fbfa" stroke="#b0c2ca"/><text x="1051" y="358" fill="#183143" font-family="Arial, sans-serif" font-size="12">sevk adresi</text></g>
+<g><rect x="1046" y="374" width="375" height="28" rx="3" fill="#f6fbfa" stroke="#b0c2ca"/><text x="1051" y="388" fill="#183143" font-family="Arial, sans-serif" font-size="12">ödeme planı</text></g>
+<g><rect x="1046" y="404" width="375" height="28" rx="3" fill="#f6fbfa" stroke="#b0c2ca"/><text x="1051" y="418" fill="#183143" font-family="Arial, sans-serif" font-size="12">belge açıklaması</text></g>
+<g><rect x="1046" y="434" width="375" height="28" rx="3" fill="#f6fbfa" stroke="#b0c2ca"/><text x="1051" y="448" fill="#183143" font-family="Arial, sans-serif" font-size="12">dip iskonto alanları</text></g>
+<g><rect x="1046" y="464" width="375" height="28" rx="3" fill="#f6fbfa" stroke="#b0c2ca"/><text x="1051" y="478" fill="#183143" font-family="Arial, sans-serif" font-size="12">Masraf merkezi</text></g>
+<g><rect x="1046" y="494" width="375" height="28" rx="3" fill="#f6fbfa" stroke="#b0c2ca"/><text x="1051" y="508" fill="#183143" font-family="Arial, sans-serif" font-size="12">Proje</text></g>
+<g><rect x="234" y="569" width="1196" height="31" rx="3" fill="#ffffff" stroke="#476575"/><text x="239" y="583" fill="#183143" font-family="Arial, sans-serif" font-size="12">subnav</text></g>
+<g><rect x="234" y="604" width="1196" height="40" rx="3" fill="#ffffff" stroke="#476575"/><text x="239" y="618" fill="#183143" font-family="Arial, sans-serif" font-size="12">toolbar</text></g>
+<g><rect x="234" y="650" width="1196" height="175" rx="3" fill="#ffffff" stroke="#476575"/><text x="239" y="664" fill="#183143" font-family="Arial, sans-serif" font-size="12">Sentetik veri tablosu</text></g>
+<g><rect x="234" y="833" width="1196" height="64" rx="3" fill="#ffffff" stroke="#476575"/><text x="239" y="847" fill="#183143" font-family="Arial, sans-serif" font-size="12">totals</text></g>
+<g><rect x="0" y="872" width="1440" height="28" rx="3" fill="#ffffff" stroke="#476575"/><text x="5" y="886" fill="#183143" font-family="Arial, sans-serif" font-size="12">FOOTER</text></g>
+</svg>

@@ -1,0 +1,21 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "EFE ERP hedef ekran tasarımı",
+  "type": "object",
+  "required": ["id", "title", "module", "kind", "spec", "references", "panels", "columns", "actions", "tabs", "states", "relations", "technical"],
+  "properties": {
+    "id": {"type": "string", "pattern": "^[A-Z]{3}-[0-9]{3}$"},
+    "title": {"type": "string"},
+    "module": {"type": "string"},
+    "kind": {"enum": ["liste", "kart", "belge", "sekme", "rapor", "pencere", "mobil", "işlem"]},
+    "spec": {"type": "string"},
+    "references": {"type": "array"},
+    "panels": {"type": "array"},
+    "columns": {"type": "array"},
+    "actions": {"type": "array"},
+    "tabs": {"type": "array"},
+    "states": {"type": "array"},
+    "relations": {"type": "array"},
+    "technical": {"type": "object"}
+  }
+}

@@ -1,0 +1,62 @@
+* { box-sizing: border-box }
+:root { font: 13px -apple-system,BlinkMacSystemFont,Arial,sans-serif; color:#182838; background:#edf1f4; --line:#cfdae2; --teal:#006760 }
+body { margin:0 }
+button,input,select { font:inherit }
+button { cursor:pointer; white-space:nowrap; height:30px; padding:0 10px; background:white; color:inherit; border:1px solid #a8bac6; border-radius:4px }
+button:disabled { color:#647686; background:#e8edf0; cursor:default }
+button.primary { background:var(--teal); color:white; border-color:var(--teal) }
+.top { height:44px; display:flex; align-items:center; gap:10px; background:#133342; color:white; padding:0 12px; white-space:nowrap }
+.top strong { width:194px; font-size:17px }
+.top input { margin-left:auto; width:180px }
+.shell { display:grid; grid-template-columns:224px minmax(0,1fr); height:calc(100vh - 72px) }
+nav { background:#e3ebef; border-right:1px solid #bacbd4; overflow:auto; padding:8px }
+nav a,nav span { display:block; padding:5px 8px; min-height:28px }
+nav .active { background:#c7e6df; border-left:3px solid var(--teal); font-weight:650 }
+.main { min-width:0; min-height:0; overflow:auto; padding:8px 10px 14px; scrollbar-gutter:stable }
+.workspace { margin:-8px -10px 8px; background:#dbe5eb; padding:5px 9px 0; overflow:auto; white-space:nowrap }
+.workspace span { display:inline-block; padding:6px 10px; background:#f8fafb; border-top:2px solid var(--teal) }
+h1 { font-size:17px; margin:4px 0 6px }
+h2 { font-size:13px; margin:0 0 6px }
+.meta { color:#405767; margin:0 0 6px }
+.toolbar { display:flex; align-items:center; gap:6px; height:40px; overflow:auto; border-bottom:1px solid var(--line); margin-bottom:6px }
+.panels { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:8px; align-items:start }
+.panel { background:white; border:1px solid var(--line); border-radius:4px; padding:8px; min-width:0 }
+.fields { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:6px 8px }
+label { display:grid; gap:3px; min-width:0; color:#324e60 }
+input,select { height:30px; min-width:0; width:100%; border:1px solid #abbec9; border-radius:3px; padding:0 6px; background:white; color:#183143 }
+input[readonly] { background:#f3f6f8 }
+.subnav { display:flex; gap:4px; overflow:auto; margin:8px 0 4px; padding-bottom:3px }
+.subnav a { white-space:nowrap; color:#243e50; text-decoration:none; padding:5px 8px; border-bottom:2px solid transparent }
+.subnav .active { border-color:var(--teal); color:#005551; font-weight:650 }
+.grid { overflow:auto; max-height:245px; border:1px solid var(--line); border-radius:4px; background:white }
+table { width:100%; border-collapse:collapse }
+th,td { white-space:nowrap; min-width:96px; padding:0 7px; height:28px; text-align:left; border-bottom:1px solid #dbe4e9 }
+th { height:32px; position:sticky; top:0; background:#dbe7ed; z-index:1 }
+tr:nth-child(even) td { background:#f0f6f7 }
+.totals { display:flex; gap:8px; flex-wrap:wrap; margin-top:8px }
+.totals span { background:#e0f1ed; padding:5px 8px; border:1px solid #bdd9d1 }
+footer { height:28px; display:flex; align-items:center; gap:18px; padding:0 10px; background:#dbe5eb; border-top:1px solid #b8c9d3; white-space:nowrap; overflow:auto }
+.banner { background:#fff2cf; border:1px solid #e4c271; padding:6px 8px; margin:6px 0 }
+.dialog .main { padding:20px; background:#dfebef }
+.dialog .panel { max-width:1000px }
+.mobile .top { overflow:hidden }
+.mobile .top strong { min-width:110px; width:auto }
+.mobile .shell { display:block }
+.mobile nav,.mobile .workspace { display:none }
+.mobile .main {height:100%}
+.mobile .panels { display:block }
+.mobile .panel { margin-bottom:8px }
+.mobile button,.mobile input,.mobile select { min-height:44px }
+.mobile footer { font-size:12px }
+.document .fields { grid-template-columns:1fr; gap:2px }
+.document .fields label { grid-template-columns:minmax(90px, .7fr) minmax(84px, 1fr); align-items:center; gap:5px }
+.document .fields input, .document .fields select { height:28px }
+.document .grid { max-height:210px }
+.mobile .fields { grid-template-columns:1fr }
+.scope { display:flex; align-items:center; gap:8px; color:#385466; white-space:nowrap; overflow:auto }
+.scope a { color:#006760 }
+.status-select { max-width:155px; margin-left:auto }
+.master .panels { max-height:39vh; overflow:auto; scrollbar-gutter:stable; align-content:start; padding-bottom:4px }
+.master .risk { margin:0 0 8px }
+.document .panels { max-height:43vh; overflow:auto; scrollbar-gutter:stable }
+[aria-invalid="true"] { border-color:#ad2b27; outline:1px solid #ad2b27 }

@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1440" height="900" viewBox="0 0 1440 900" role="img">
+<title>KMP-002 Satış fiyat listeleri işlem kartı</title>
+<desc>Özgün EFE ERP prototipinin tarayıcı yerleşim ölçüleri. Gruplar ve alanlar ayrı düzenlenebilir elemanlardır.</desc>
+<rect width="1440" height="900" fill="#edf1f4"/>
+<g><rect x="0" y="0" width="1440" height="44" rx="3" fill="#ffffff" stroke="#476575"/><text x="5" y="14" fill="#183143" font-family="Arial, sans-serif" font-size="12">top</text></g>
+<g><rect x="0" y="44" width="224" height="828" rx="3" fill="#ffffff" stroke="#476575"/><text x="5" y="58" fill="#183143" font-family="Arial, sans-serif" font-size="12">Modüller</text></g>
+<g><rect x="224" y="44" width="1216" height="35" rx="3" fill="#ffffff" stroke="#476575"/><text x="229" y="58" fill="#183143" font-family="Arial, sans-serif" font-size="12">workspace</text></g>
+<g><rect x="234" y="147" width="1196" height="40" rx="3" fill="#ffffff" stroke="#476575"/><text x="239" y="161" fill="#183143" font-family="Arial, sans-serif" font-size="12">toolbar</text></g>
+<g><rect x="234" y="193" width="393" height="859" rx="3" fill="#ffffff" stroke="#476575"/><text x="239" y="207" fill="#183143" font-family="Arial, sans-serif" font-size="12">Alan  Açıklamaları</text></g>
+<g><rect x="243" y="224" width="184" height="49" rx="3" fill="#f6fbfa" stroke="#b0c2ca"/><text x="248" y="238" fill="#183143" font-family="Arial, sans-serif" font-size="12">Kod *</text></g>
+<g><rect x="435" y="224" width="184" height="49" rx="3" fill="#f6fbfa" stroke="#b0c2ca"/><text x="440" y="238" fill="#183143" font-family="Arial, sans-serif" font-size="12">Durum</text></g>
+<g><rect x="243" y="279" width="184" height="49" rx="3" fill="#f6fbfa" stroke="#b0c2ca"/><text x="248" y="293" fill="#183143" font-family="Arial, sans-serif" font-size="12">Başlangıç Tarihi *</text></g>
+<g><rect x="435" y="279" width="184" height="49" rx="3" fill="#f6fbfa" stroke="#b0c2ca"/><text x="440" y="293" fill="#183143" font-family="Arial, sans-serif" font-size="12">Bitiş Tarihi *</text></g>
+<g><rect x="243" y="334" width="184" height="49" rx="3" fill="#f6fbfa" stroke="#b0c2ca"/><text x="248" y="348" fill="#183143" font-family="Arial, sans-serif" font-size="12">Uygulama Yeri</text></g>
+<g><rect x="435" y="334" width="184" height="49" rx="3" fill="#f6fbfa" stroke="#b0c2ca"/><text x="440" y="348" fill="#183143" font-family="Arial, sans-serif" font-size="12">Distribütör Kriter Tipi</text></g>
+<g><rect x="243" y="389" width="184" height="49" rx="3" fill="#f6fbfa" stroke="#b0c2ca"/><text x="248" y="403" fill="#183143" font-family="Arial, sans-serif" font-size="12">Distribütör Kriteri</text></g>
+<g><rect x="435" y="389" width="184" height="49" rx="3" fill="#f6fbfa" stroke="#b0c2ca"/><text x="440" y="403" fill="#183143" font-family="Arial, sans-serif" font-size="12">Müşteri Kriter Tipi</text></g>
+<g><rect x="243" y="444" width="184" height="49" rx="3" fill="#f6fbfa" stroke="#b0c2ca"/><text x="248" y="458" fill="#183143" font-family="Arial, sans-serif" font-size="12">Müşteri Kriteri</text></g>
+<g><rect x="435" y="444" width="184" height="49" rx="3" fill="#f6fbfa" stroke="#b0c2ca"/><text x="440" y="458" fill="#183143" font-family="Arial, sans-serif" font-size="12">Ek Saha Kriteri</text></g>
+<g><rect x="243" y="499" width="184" height="49" rx="3" fill="#f6fbfa" stroke="#b0c2ca"/><text x="248" y="513" fill="#183143" font-family="Arial, sans-serif" font-size="12">Ürün *</text></g>
+<g><rect x="435" y="499" width="184" height="49" rx="3" fill="#f6fbfa" stroke="#b0c2ca"/><text x="440" y="513" fill="#183143" font-family="Arial, sans-serif" font-size="12">Para Birimi</text></g>
+<g><rect x="243" y="554" width="184" height="49" rx="3" fill="#f6fbfa" stroke="#b0c2ca"/><text x="248" y="568" fill="#183143" font-family="Arial, sans-serif" font-size="12">Yeni Fiyat *</text></g>
+<g><rect x="435" y="554" width="184" height="49" rx="3" fill="#f6fbfa" stroke="#b0c2ca"/><text x="440" y="568" fill="#183143" font-family="Arial, sans-serif" font-size="12">Eski Fiyat</text></g>
+<g><rect x="243" y="609" width="184" height="49" rx="3" fill="#f6fbfa" stroke="#b0c2ca"/><text x="248" y="623" fill="#183143" font-family="Arial, sans-serif" font-size="12">Alış Fiyatı</text></g>
+<g><rect x="435" y="609" width="184" height="49" rx="3" fill="#f6fbfa" stroke="#b0c2ca"/><text x="440" y="623" fill="#183143" font-family="Arial, sans-serif" font-size="12">Bozuk İade</text></g>
+<g><rect x="243" y="664" width="184" height="49" rx="3" fill="#f6fbfa" stroke="#b0c2ca"/><text x="248" y="678" fill="#183143" font-family="Arial, sans-serif" font-size="12">Sağlam İade</text></g>
+<g><rect x="435" y="664" width="184" height="49" rx="3" fill="#f6fbfa" stroke="#b0c2ca"/><text x="440" y="678" fill="#183143" font-family="Arial, sans-serif" font-size="12">Tavsiye Fiyat</text></g>
+<g><rect x="243" y="719" width="184" height="49" rx="3" fill="#f6fbfa" stroke="#b0c2ca"/><text x="248" y="733" fill="#183143" font-family="Arial, sans-serif" font-size="12">ÖTV/ÖİV Tip</text></g>
+<g><rect x="435" y="719" width="184" height="49" rx="3" fill="#f6fbfa" stroke="#b0c2ca"/><text x="440" y="733" fill="#183143" font-family="Arial, sans-serif" font-size="12">ÖTV/ÖİV Değeri</text></g>
+<g><rect x="243" y="774" width="184" height="49" rx="3" fill="#f6fbfa" stroke="#b0c2ca"/><text x="248" y="788" fill="#183143" font-family="Arial, sans-serif" font-size="12">Ödeme Planı</text></g>
+<g><rect x="435" y="774" width="184" height="49" rx="3" fill="#f6fbfa" stroke="#b0c2ca"/><text x="440" y="788" fill="#183143" font-family="Arial, sans-serif" font-size="12">Satış Kdv Oranı</text></g>
+<g><rect x="243" y="829" width="184" height="49" rx="3" fill="#f6fbfa" stroke="#b0c2ca"/><text x="248" y="843" fill="#183143" font-family="Arial, sans-serif" font-size="12">Alış Kdv Oranı</text></g>
+<g><rect x="435" y="829" width="184" height="49" rx="3" fill="#f6fbfa" stroke="#b0c2ca"/><text x="440" y="843" fill="#183143" font-family="Arial, sans-serif" font-size="12">KDV/ÖİV Dahil</text></g>
+<g><rect x="243" y="884" width="184" height="49" rx="3" fill="#f6fbfa" stroke="#b0c2ca"/><text x="248" y="898" fill="#183143" font-family="Arial, sans-serif" font-size="12">Geri Kazanım Değeri</text></g>
+<g><rect x="435" y="884" width="184" height="49" rx="3" fill="#f6fbfa" stroke="#b0c2ca"/><text x="440" y="898" fill="#183143" font-family="Arial, sans-serif" font-size="12">Satış</text></g>
+<g><rect x="0" y="872" width="1440" height="28" rx="3" fill="#ffffff" stroke="#476575"/><text x="5" y="886" fill="#183143" font-family="Arial, sans-serif" font-size="12">FOOTER</text></g>
+</svg>

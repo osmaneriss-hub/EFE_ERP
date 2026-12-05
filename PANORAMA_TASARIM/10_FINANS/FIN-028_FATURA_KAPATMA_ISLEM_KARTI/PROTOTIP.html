@@ -1,0 +1,80 @@
+<!doctype html><html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>FIN-028 Fatura kapatma işlem kartı</title><link rel="stylesheet" href="../../18_ORTAK_BILESENLER/prototip.css"></head><body class="">
+<header class="top" data-svg><strong>EFE ERP</strong><span>Şirket · EFE Örnek Ticaret</span><span>Şube · Merkez</span><span>Distribütör · Örnek Dağıtım</span><span>Dönem · 2026-12</span><input aria-label="Global arama" placeholder="İşlem veya ekran ara"><span>Bildirimler</span><span>Demo kullanıcı</span></header>
+<div class="shell"><nav aria-label="Modüller" data-svg><h2>Modüller</h2><span>Favoriler</span><span>Son kullanılanlar</span>
+<span class="">Organizasyon</span>
+<span class="">Ürünler</span>
+<span class="">Müşteriler ve cariler</span>
+<span class="">Satış organizasyonu</span>
+<span class="">Satış</span>
+<span class="">Satın alma</span>
+<span class="">Fiyat, iskonto ve kampanya</span>
+<span class="">Stok ve depo</span>
+<span class="">Lojistik ve dağıtım</span>
+<span class="active">Finans</span>
+<span class="">Muhasebe</span>
+<span class="">Üretim ve maliyet</span>
+<span class="">Bütçe ve harcama</span>
+<span class="">E-dönüşüm</span>
+<span class="">İş akışı</span>
+<span class="">Raporlama ve sistem</span>
+<span class="">Mobil saha satış</span>
+</nav><main class="main"><div class="workspace" data-svg><span>Fatura kapatma işlem kartı</span></div><div class="scope"><a href="../../index.html">Tasarım kataloğu</a><span>Finans</span><span>FIN-028</span><span>EFE ERP hedef prototipi</span><select aria-label="Tasarım durumu" class="status-select" id="scenario">
+<option >Boş liste</option>
+<option >Dolu liste</option>
+<option >Yeni kayıt</option>
+<option selected>Düzenleme</option>
+<option >Salt okunur</option>
+<option >Onay bekliyor</option>
+<option >Onaylandı</option>
+<option >Reddedildi</option>
+<option >İptal edildi</option>
+<option >Kilitli dönem</option>
+<option >Yetkisiz</option>
+<option >Doğrulama hatası</option>
+<option >Yükleniyor</option>
+<option >Büyük veri</option>
+</select></div><h1>Fatura kapatma işlem kartı</h1><div class="toolbar" data-svg>
+<button type="button" data-states="[&quot;Yeni kayıt&quot;, &quot;Düzenleme&quot;]" class="primary">Kaydet</button>
+<button type="button" data-states="[&quot;Yeni kayıt&quot;, &quot;Düzenleme&quot;]" class="">Kaydet ve Yeni</button>
+<button type="button" data-states="[&quot;Yeni kayıt&quot;, &quot;Düzenleme&quot;]" class="">Kaydet ve Kapat</button>
+<button type="button" data-states="[&quot;Dolu liste&quot;]" class="">Kopyala</button>
+<button type="button" data-states="[&quot;Dolu liste&quot;, &quot;Salt okunur&quot;, &quot;Onaylandı&quot;]" class="">İzle</button>
+<button type="button" data-states="[&quot;Dolu liste&quot;, &quot;Salt okunur&quot;, &quot;Onaylandı&quot;]" class="">Yazdır</button>
+<button type="button" data-states="[&quot;Dolu liste&quot;, &quot;Boş liste&quot;, &quot;Yeni kayıt&quot;, &quot;Düzenleme&quot;, &quot;Salt okunur&quot;, &quot;Onay bekliyor&quot;, &quot;Onaylandı&quot;, &quot;Reddedildi&quot;, &quot;İptal edildi&quot;, &quot;Büyük veri&quot;]" class="">Dosya Ekle</button>
+<button type="button" data-states="[&quot;Dolu liste&quot;, &quot;Boş liste&quot;, &quot;Yeni kayıt&quot;, &quot;Düzenleme&quot;, &quot;Salt okunur&quot;, &quot;Onay bekliyor&quot;, &quot;Onaylandı&quot;, &quot;Reddedildi&quot;, &quot;İptal edildi&quot;, &quot;Büyük veri&quot;]" class="">Geçmiş</button>
+<button type="button" data-states="[&quot;Dolu liste&quot;, &quot;Boş liste&quot;, &quot;Yeni kayıt&quot;, &quot;Düzenleme&quot;, &quot;Salt okunur&quot;, &quot;Onay bekliyor&quot;, &quot;Onaylandı&quot;, &quot;Reddedildi&quot;, &quot;İptal edildi&quot;, &quot;Büyük veri&quot;]" class="">Kapat</button>
+</div><div id="message" class="banner" role="status" hidden></div>
+<div class="panels">
+<section class="panel" data-svg><h2>Eşleştirme</h2><div class="fields">
+<label data-svg>Cari<input aria-label="Cari" value="Örnek cari" ></label>
+<label data-svg>Açık fatura<input aria-label="Açık fatura" value="Örnek açık fatura" ></label>
+<label data-svg>Tahsilat<input aria-label="Tahsilat" value="Örnek tahsilat" ></label>
+<label data-svg>Kapatılan tutar<input aria-label="Kapatılan tutar" value="36,00" ></label>
+<label data-svg>Kalan tutar<input aria-label="Kalan tutar" value="36,00" ></label>
+<label data-svg>Dağıtım yöntemi<input aria-label="Dağıtım yöntemi" value="Örnek dağıtım yöntemi" ></label>
+</div></section>
+</div>
+<div class="subnav" data-svg>
+<a href="#table" class="active">Hareketler</a>
+</div>
+<div class="grid" id="table" role="region" tabindex="0" aria-label="Sentetik veri tablosu" data-svg><table><thead><tr>
+<th scope="col">Vade Tarihi</th>
+<th scope="col">İşlem Tarihi</th>
+<th scope="col">Belge Tür</th>
+<th scope="col">Matbu No</th>
+<th scope="col">Belge Kod</th>
+<th scope="col">Yıl</th>
+<th scope="col">Net Tutar</th>
+<th scope="col">Kalan Tutar</th>
+<th scope="col">Kapatılan Tutar</th>
+<th scope="col">Kapatma Durum</th>
+<th scope="col">Kapatma Tipi</th>
+<th scope="col">ST</th>
+</tr></thead><tbody>
+<tr><td>2027-01-05</td><td>2026-12-06</td><td>DMO-101</td><td>Örnek matbu no 1</td><td>DMO-101</td><td>Örnek yıl 1</td><td>1.425,00</td><td>36,00</td><td>36,00</td><td>Örnek kapatma durum 1</td><td>Örnek kapatma tipi 1</td><td>Örnek st 1</td></tr>
+<tr><td>2027-01-05</td><td>2026-12-07</td><td>DMO-102</td><td>Örnek matbu no 2</td><td>DMO-102</td><td>Örnek yıl 2</td><td>1.425,00</td><td>48,00</td><td>48,00</td><td>Örnek kapatma durum 2</td><td>Örnek kapatma tipi 2</td><td>Örnek st 2</td></tr>
+<tr><td>2027-01-05</td><td>2026-12-08</td><td>DMO-103</td><td>Örnek matbu no 3</td><td>DMO-103</td><td>Örnek yıl 3</td><td>1.425,00</td><td>60,00</td><td>60,00</td><td>Örnek kapatma durum 3</td><td>Örnek kapatma tipi 3</td><td>Örnek st 3</td></tr>
+<tr><td>2027-01-05</td><td>2026-12-09</td><td>DMO-104</td><td>Örnek matbu no 4</td><td>DMO-104</td><td>Örnek yıl 4</td><td>1.425,00</td><td>72,00</td><td>72,00</td><td>Örnek kapatma durum 4</td><td>Örnek kapatma tipi 4</td><td>Örnek st 4</td></tr>
+<tr><td>2027-01-05</td><td>2026-12-10</td><td>DMO-105</td><td>Örnek matbu no 5</td><td>DMO-105</td><td>Örnek yıl 5</td><td>1.425,00</td><td>84,00</td><td>84,00</td><td>Örnek kapatma durum 5</td><td>Örnek kapatma tipi 5</td><td>Örnek st 5</td></tr>
+</tbody></table></div>
+</main></div><footer data-svg><span>EFE Örnek Ticaret</span><span>2026-12</span><span>Demo kullanıcı</span><span id="net">Tasarım ön izlemesi</span><span id="records">5 örnek kayıt</span></footer><script src="../../18_ORTAK_BILESENLER/prototip.js"></script></body></html>

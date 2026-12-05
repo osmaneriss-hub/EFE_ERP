@@ -1,360 +1,284 @@
-# Panorama hedef menü matrisi
+# Panorama menü matrisi
 
-Tarih: 2026-12-06. Kaynak commit: ac19acde20bad120d8cde304e2d712ffd579edc6. Teknik kabul edilmiş uygulama kodu: R93 30e03c4. Tek şartname: PANORAMA_ANA_GELISTIRME_SARTNAMESI.md.
+Kaynak dalı `development/r87-finance-security` · sabit commit `74af63f32fd770225e3213bbb28c665e8417c290` · R93 `30e03c4`. Tasarım dalı `design/panorama-ekran-katalogu`. Tarih 6 Aralık 2026.
 
-Şartname bölüm 6'daki **275 hedef menü satırı / 16 ana grup** eksiksiz ayrıştırıldı. 119 aday eşleme, 156 henüz eşleme yapılmamış. Aday yol mevcut işlevin tamamlandığını göstermez. Resmi yardım ağacı bu listeye ek kapsam getirebilir. Mevcut 60 AppShell bağlantısı aşağıdaki ayrı ekran matrisinde yer alır.
+| Şartname menüsü | EFE hedef işlev | Ekran | Statik aday rota |
+| --- | --- | --- | --- |
+| 6.1.1 | Şirketler | [ORG-001](PANORAMA_TASARIM/01_ORGANIZASYON/ORG-001_SIRKETLER/REFERANS.md) | /yonetim |
+| 6.1.2 | Şubeler | [ORG-002](PANORAMA_TASARIM/01_ORGANIZASYON/ORG-002_SUBELER/REFERANS.md) | EKSİK |
+| 6.1.3 | Distribütörler | [ORG-004](PANORAMA_TASARIM/01_ORGANIZASYON/ORG-004_DISTRIBUTORLER/REFERANS.md) | EKSİK |
+| 6.1.4 | Bayiler | [ORG-006](PANORAMA_TASARIM/01_ORGANIZASYON/ORG-006_BAYILER/REFERANS.md) | /bayi-ayarlari |
+| 6.1.5 | Bölge müdürlükleri | [ORG-007](PANORAMA_TASARIM/01_ORGANIZASYON/ORG-007_BOLGE_MUDURLUKLERI/REFERANS.md) | EKSİK |
+| 6.1.6 | Satış bölgeleri | [ORG-008](PANORAMA_TASARIM/01_ORGANIZASYON/ORG-008_SATIS_BOLGELERI/REFERANS.md) | /tanimlar |
+| 6.1.7 | Satış kanalları | [ORG-009](PANORAMA_TASARIM/01_ORGANIZASYON/ORG-009_SATIS_KANALLARI/REFERANS.md) | EKSİK |
+| 6.1.8 | Organizasyon hiyerarşisi | [ORG-010](PANORAMA_TASARIM/01_ORGANIZASYON/ORG-010_ORGANIZASYON_HIYERARSISI/REFERANS.md) | EKSİK |
+| 6.1.9 | Departmanlar | [ORG-011](PANORAMA_TASARIM/01_ORGANIZASYON/ORG-011_DEPARTMANLAR/REFERANS.md) | /butce-kontrol |
+| 6.1.10 | Masraf merkezleri | [ORG-012](PANORAMA_TASARIM/01_ORGANIZASYON/ORG-012_MASRAF_MERKEZLERI/REFERANS.md) | /butce-kontrol |
+| 6.1.11 | Kâr merkezleri | [ORG-013](PANORAMA_TASARIM/01_ORGANIZASYON/ORG-013_KAR_MERKEZLERI/REFERANS.md) | EKSİK |
+| 6.1.12 | İş yerleri | [ORG-014](PANORAMA_TASARIM/01_ORGANIZASYON/ORG-014_IS_YERLERI/REFERANS.md) | EKSİK |
+| 6.1.13 | Depolar | [ORG-015](PANORAMA_TASARIM/01_ORGANIZASYON/ORG-015_DEPOLAR/REFERANS.md) | /depolar |
+| 6.1.14 | Mağazalar | [ORG-016](PANORAMA_TASARIM/01_ORGANIZASYON/ORG-016_MAGAZALAR/REFERANS.md) | EKSİK |
+| 6.1.15 | Organizasyon parametreleri | [ORG-017](PANORAMA_TASARIM/01_ORGANIZASYON/ORG-017_ORGANIZASYON_PARAMETRELERI/REFERANS.md) | EKSİK |
+| 6.2.1 | Ürün kartları | [URN-001](PANORAMA_TASARIM/02_URUNLER/URN-001_URUN_KARTLARI/REFERANS.md) | /urunler |
+| 6.2.2 | Ürün kategorileri | [URN-021](PANORAMA_TASARIM/02_URUNLER/URN-021_URUN_KATEGORILERI/REFERANS.md) | /tanimlar |
+| 6.2.3 | Alt kategoriler | [URN-022](PANORAMA_TASARIM/02_URUNLER/URN-022_ALT_KATEGORILER/REFERANS.md) | /tanimlar |
+| 6.2.4 | Markalar | [URN-023](PANORAMA_TASARIM/02_URUNLER/URN-023_MARKALAR/REFERANS.md) | /tanimlar |
+| 6.2.5 | Üreticiler | [URN-024](PANORAMA_TASARIM/02_URUNLER/URN-024_URETICILER/REFERANS.md) | EKSİK |
+| 6.2.6 | Ürün grupları | [URN-025](PANORAMA_TASARIM/02_URUNLER/URN-025_URUN_GRUPLARI/REFERANS.md) | /tanimlar |
+| 6.2.7 | Ek ürün grupları | [URN-027](PANORAMA_TASARIM/02_URUNLER/URN-027_EK_URUN_GRUPLARI/REFERANS.md) | EKSİK |
+| 6.2.8 | Dinamik gruplar | [URN-028](PANORAMA_TASARIM/02_URUNLER/URN-028_DINAMIK_GRUPLAR/REFERANS.md) | EKSİK |
+| 6.2.9 | Seviyeli ürün grupları | [URN-029](PANORAMA_TASARIM/02_URUNLER/URN-029_SEVIYELI_URUN_GRUPLARI/REFERANS.md) | EKSİK |
+| 6.2.10 | Birimler | [URN-030](PANORAMA_TASARIM/02_URUNLER/URN-030_BIRIMLER/REFERANS.md) | /urunler |
+| 6.2.11 | Barkodlar | [URN-031](PANORAMA_TASARIM/02_URUNLER/URN-031_BARKODLAR/REFERANS.md) | /urunler |
+| 6.2.12 | Ambalajlar | [URN-032](PANORAMA_TASARIM/02_URUNLER/URN-032_AMBALAJLAR/REFERANS.md) | EKSİK |
+| 6.2.13 | Depozito tanımları | [URN-033](PANORAMA_TASARIM/02_URUNLER/URN-033_DEPOZITO_TANIMLARI/REFERANS.md) | EKSİK |
+| 6.2.14 | Karma koli tanımları | [URN-034](PANORAMA_TASARIM/02_URUNLER/URN-034_KARMA_KOLI_TANIMLARI/REFERANS.md) | EKSİK |
+| 6.2.15 | Paket ürünler | [URN-035](PANORAMA_TASARIM/02_URUNLER/URN-035_PAKET_URUNLER/REFERANS.md) | EKSİK |
+| 6.2.16 | Hizmet ürünleri | [URN-036](PANORAMA_TASARIM/02_URUNLER/URN-036_HIZMET_URUNLERI/REFERANS.md) | EKSİK |
+| 6.2.17 | Demirbaş ürünleri | [URN-037](PANORAMA_TASARIM/02_URUNLER/URN-037_DEMIRBAS_URUNLERI/REFERANS.md) | EKSİK |
+| 6.2.18 | Rakip ürünler | [URN-038](PANORAMA_TASARIM/02_URUNLER/URN-038_RAKIP_URUNLER/REFERANS.md) | EKSİK |
+| 6.2.19 | Ürün özellikleri | [URN-039](PANORAMA_TASARIM/02_URUNLER/URN-039_URUN_OZELLIKLERI/REFERANS.md) | EKSİK |
+| 6.2.20 | Ürün eşdeğerleri | [URN-040](PANORAMA_TASARIM/02_URUNLER/URN-040_URUN_ESDEGERLERI/REFERANS.md) | EKSİK |
+| 6.2.21 | Ürün fiyatları | [URN-041](PANORAMA_TASARIM/02_URUNLER/URN-041_URUN_FIYATLARI/REFERANS.md) | /urunler |
+| 6.2.22 | Ürün hareketleri | [URN-043](PANORAMA_TASARIM/02_URUNLER/URN-043_URUN_HAREKETLERI/REFERANS.md) | /urunler |
+| 6.2.23 | Toplu ürün güncelleme | [URN-044](PANORAMA_TASARIM/02_URUNLER/URN-044_TOPLU_URUN_GUNCELLEME/REFERANS.md) | EKSİK |
+| 6.2.24 | Ürün raporları | [URN-045](PANORAMA_TASARIM/02_URUNLER/URN-045_URUN_RAPORLARI/REFERANS.md) | EKSİK |
+| 6.3.1 | Müşteri kartları | [CRM-001](PANORAMA_TASARIM/03_MUSTERILER/CRM-001_MUSTERI_KARTLARI/REFERANS.md) | /cariler |
+| 6.3.2 | Tedarikçi kartları | [CRM-027](PANORAMA_TASARIM/03_MUSTERILER/CRM-027_TEDARIKCI_KARTLARI/REFERANS.md) | /cariler |
+| 6.3.3 | Potansiyel müşteriler | [CRM-028](PANORAMA_TASARIM/03_MUSTERILER/CRM-028_POTANSIYEL_MUSTERILER/REFERANS.md) | EKSİK |
+| 6.3.4 | Müşteri grupları | [CRM-029](PANORAMA_TASARIM/03_MUSTERILER/CRM-029_MUSTERI_GRUPLARI/REFERANS.md) | /tanimlar |
+| 6.3.5 | Dinamik müşteri grupları | [CRM-030](PANORAMA_TASARIM/03_MUSTERILER/CRM-030_DINAMIK_MUSTERI_GRUPLARI/REFERANS.md) | EKSİK |
+| 6.3.6 | Müşteri segmentleri | [CRM-031](PANORAMA_TASARIM/03_MUSTERILER/CRM-031_MUSTERI_SEGMENTLERI/REFERANS.md) | EKSİK |
+| 6.3.7 | Zincir müşteri tanımları | [CRM-032](PANORAMA_TASARIM/03_MUSTERILER/CRM-032_ZINCIR_MUSTERI_TANIMLARI/REFERANS.md) | EKSİK |
+| 6.3.8 | Müşteri mağazaları | [CRM-033](PANORAMA_TASARIM/03_MUSTERILER/CRM-033_MUSTERI_MAGAZALARI/REFERANS.md) | EKSİK |
+| 6.3.9 | Teslimat adresleri | [CRM-034](PANORAMA_TASARIM/03_MUSTERILER/CRM-034_TESLIMAT_ADRESLERI/REFERANS.md) | EKSİK |
+| 6.3.10 | Müşteri sözleşmeleri | [CRM-035](PANORAMA_TASARIM/03_MUSTERILER/CRM-035_MUSTERI_SOZLESMELERI/REFERANS.md) | EKSİK |
+| 6.3.11 | Ödeme planları | [CRM-036](PANORAMA_TASARIM/03_MUSTERILER/CRM-036_ODEME_PLANLARI/REFERANS.md) | EKSİK |
+| 6.3.12 | Kredi limitleri | [CRM-037](PANORAMA_TASARIM/03_MUSTERILER/CRM-037_KREDI_LIMITLERI/REFERANS.md) | /alacak-risk |
+| 6.3.13 | Risk tanımları | [CRM-038](PANORAMA_TASARIM/03_MUSTERILER/CRM-038_RISK_TANIMLARI/REFERANS.md) | EKSİK |
+| 6.3.14 | Cari hareketler | [CRM-039](PANORAMA_TASARIM/03_MUSTERILER/CRM-039_CARI_HAREKETLER/REFERANS.md) | EKSİK |
+| 6.3.15 | Cari ekstreler | [CRM-040](PANORAMA_TASARIM/03_MUSTERILER/CRM-040_CARI_EKSTRELER/REFERANS.md) | EKSİK |
+| 6.3.16 | Mutabakat | [CRM-041](PANORAMA_TASARIM/03_MUSTERILER/CRM-041_MUTABAKAT/REFERANS.md) | /mutabakat |
+| 6.3.17 | Yaşlandırma | [CRM-042](PANORAMA_TASARIM/03_MUSTERILER/CRM-042_YASLANDIRMA/REFERANS.md) | /alacak-risk |
+| 6.3.18 | Müşteri raporları | [CRM-043](PANORAMA_TASARIM/03_MUSTERILER/CRM-043_MUSTERI_RAPORLARI/REFERANS.md) | EKSİK |
+| 6.4.1 | Satış müdürleri | [ORS-001](PANORAMA_TASARIM/04_SATIS_ORGANIZASYONU/ORS-001_SATIS_MUDURLERI/REFERANS.md) | EKSİK |
+| 6.4.2 | Bölge müdürleri | [ORS-002](PANORAMA_TASARIM/04_SATIS_ORGANIZASYONU/ORS-002_BOLGE_MUDURLERI/REFERANS.md) | EKSİK |
+| 6.4.3 | Süpervizörler | [ORS-003](PANORAMA_TASARIM/04_SATIS_ORGANIZASYONU/ORS-003_SUPERVIZORLER/REFERANS.md) | EKSİK |
+| 6.4.4 | Satış temsilcileri | [ORS-004](PANORAMA_TASARIM/04_SATIS_ORGANIZASYONU/ORS-004_SATIS_TEMSILCILERI/REFERANS.md) | /tanimlar |
+| 6.4.5 | Plasiyerler | [ORS-006](PANORAMA_TASARIM/04_SATIS_ORGANIZASYONU/ORS-006_PLASIYERLER/REFERANS.md) | EKSİK |
+| 6.4.6 | Dağıtıcılar | [ORS-007](PANORAMA_TASARIM/04_SATIS_ORGANIZASYONU/ORS-007_DAGITICILAR/REFERANS.md) | EKSİK |
+| 6.4.7 | Temsilci portföyleri | [ORS-009](PANORAMA_TASARIM/04_SATIS_ORGANIZASYONU/ORS-009_TEMSILCI_PORTFOYLERI/REFERANS.md) | EKSİK |
+| 6.4.8 | Temsilci depoları | [ORS-010](PANORAMA_TASARIM/04_SATIS_ORGANIZASYONU/ORS-010_TEMSILCI_DEPOLARI/REFERANS.md) | EKSİK |
+| 6.4.9 | Rut tanımları | [ORS-011](PANORAMA_TASARIM/04_SATIS_ORGANIZASYONU/ORS-011_RUT_TANIMLARI/REFERANS.md) | EKSİK |
+| 6.4.10 | Rut planları | [ORS-012](PANORAMA_TASARIM/04_SATIS_ORGANIZASYONU/ORS-012_RUT_PLANLARI/REFERANS.md) | EKSİK |
+| 6.4.11 | Ziyaret takvimleri | [ORS-014](PANORAMA_TASARIM/04_SATIS_ORGANIZASYONU/ORS-014_ZIYARET_TAKVIMLERI/REFERANS.md) | /crm |
+| 6.4.12 | Ziyaret gerçekleşmeleri | [ORS-015](PANORAMA_TASARIM/04_SATIS_ORGANIZASYONU/ORS-015_ZIYARET_GERCEKLESMELERI/REFERANS.md) | /crm |
+| 6.4.13 | Satış hedefleri | [ORS-016](PANORAMA_TASARIM/04_SATIS_ORGANIZASYONU/ORS-016_SATIS_HEDEFLERI/REFERANS.md) | /temsilci-performans |
+| 6.4.14 | Prim tanımları | [ORS-017](PANORAMA_TASARIM/04_SATIS_ORGANIZASYONU/ORS-017_PRIM_TANIMLARI/REFERANS.md) | /temsilci-performans |
+| 6.4.15 | Prim hesaplamaları | [ORS-019](PANORAMA_TASARIM/04_SATIS_ORGANIZASYONU/ORS-019_PRIM_HESAPLAMALARI/REFERANS.md) | /temsilci-performans |
+| 6.4.16 | Performans raporları | [ORS-020](PANORAMA_TASARIM/04_SATIS_ORGANIZASYONU/ORS-020_PERFORMANS_RAPORLARI/REFERANS.md) | /temsilci-performans |
+| 6.5.1 | Satış teklifleri | [SAT-001](PANORAMA_TASARIM/05_SATIS/SAT-001_SATIS_TEKLIFLERI/REFERANS.md) | /teklifler |
+| 6.5.2 | Satış siparişleri | [SAT-003](PANORAMA_TASARIM/05_SATIS/SAT-003_SATIS_SIPARISLERI/REFERANS.md) | /siparisler |
+| 6.5.3 | Satış irsaliyeleri | [SAT-005](PANORAMA_TASARIM/05_SATIS/SAT-005_SATIS_IRSALIYELERI/REFERANS.md) | /irsaliye |
+| 6.5.4 | Satış faturaları | [SAT-007](PANORAMA_TASARIM/05_SATIS/SAT-007_SATIS_FATURALARI/REFERANS.md) | /faturalar |
+| 6.5.5 | Satış iadeleri | [SAT-009](PANORAMA_TASARIM/05_SATIS/SAT-009_SATIS_IADELERI/REFERANS.md) | /iadeler |
+| 6.5.6 | Sağlam iadeler | [SAT-011](PANORAMA_TASARIM/05_SATIS/SAT-011_SAGLAM_IADELER/REFERANS.md) | EKSİK |
+| 6.5.7 | Hasarlı ürün iadeleri | [SAT-012](PANORAMA_TASARIM/05_SATIS/SAT-012_HASARLI_URUN_IADELERI/REFERANS.md) | EKSİK |
+| 6.5.8 | İade talepleri | [SAT-013](PANORAMA_TASARIM/05_SATIS/SAT-013_IADE_TALEPLERI/REFERANS.md) | EKSİK |
+| 6.5.9 | Proforma faturalar | [SAT-014](PANORAMA_TASARIM/05_SATIS/SAT-014_PROFORMA_FATURALAR/REFERANS.md) | EKSİK |
+| 6.5.10 | Sipariş karşılama | [SAT-016](PANORAMA_TASARIM/05_SATIS/SAT-016_SIPARIS_KARSILAMA/REFERANS.md) | EKSİK |
+| 6.5.11 | Bekleyen siparişler | [SAT-017](PANORAMA_TASARIM/05_SATIS/SAT-017_BEKLEYEN_SIPARISLER/REFERANS.md) | EKSİK |
+| 6.5.12 | Toplu faturalama | [SAT-018](PANORAMA_TASARIM/05_SATIS/SAT-018_TOPLU_FATURALAMA/REFERANS.md) | EKSİK |
+| 6.5.13 | Belge birleştirme | [SAT-019](PANORAMA_TASARIM/05_SATIS/SAT-019_BELGE_BIRLESTIRME/REFERANS.md) | EKSİK |
+| 6.5.14 | Belge bölme | [SAT-020](PANORAMA_TASARIM/05_SATIS/SAT-020_BELGE_BOLME/REFERANS.md) | EKSİK |
+| 6.5.15 | Belge kapatma | [SAT-021](PANORAMA_TASARIM/05_SATIS/SAT-021_BELGE_KAPATMA/REFERANS.md) | EKSİK |
+| 6.5.16 | Fiyat farkı faturaları | [SAT-022](PANORAMA_TASARIM/05_SATIS/SAT-022_FIYAT_FARKI_FATURALARI/REFERANS.md) | EKSİK |
+| 6.5.17 | Vade farkı işlemleri | [SAT-023](PANORAMA_TASARIM/05_SATIS/SAT-023_VADE_FARKI_ISLEMLERI/REFERANS.md) | EKSİK |
+| 6.5.18 | Satış analizleri | [SAT-024](PANORAMA_TASARIM/05_SATIS/SAT-024_SATIS_ANALIZLERI/REFERANS.md) | /satis-analizi |
+| 6.6.1 | Satın alma talepleri | [ALI-001](PANORAMA_TASARIM/06_SATIN_ALMA/ALI-001_SATIN_ALMA_TALEPLERI/REFERANS.md) | /tedarikci-teklifleri |
+| 6.6.2 | Teklif toplama | [ALI-002](PANORAMA_TASARIM/06_SATIN_ALMA/ALI-002_TEKLIF_TOPLAMA/REFERANS.md) | /tedarikci-teklifleri |
+| 6.6.3 | Tedarikçi teklifleri | [ALI-003](PANORAMA_TASARIM/06_SATIN_ALMA/ALI-003_TEDARIKCI_TEKLIFLERI/REFERANS.md) | /tedarikci-teklifleri |
+| 6.6.4 | Teklif karşılaştırma | [ALI-005](PANORAMA_TASARIM/06_SATIN_ALMA/ALI-005_TEKLIF_KARSILASTIRMA/REFERANS.md) | EKSİK |
+| 6.6.5 | Satın alma siparişleri | [ALI-006](PANORAMA_TASARIM/06_SATIN_ALMA/ALI-006_SATIN_ALMA_SIPARISLERI/REFERANS.md) | /satin-alma |
+| 6.6.6 | Mal kabul | [ALI-008](PANORAMA_TASARIM/06_SATIN_ALMA/ALI-008_MAL_KABUL/REFERANS.md) | /satin-alma |
+| 6.6.7 | Alış irsaliyeleri | [ALI-009](PANORAMA_TASARIM/06_SATIN_ALMA/ALI-009_ALIS_IRSALIYELERI/REFERANS.md) | EKSİK |
+| 6.6.8 | Alış faturaları | [ALI-011](PANORAMA_TASARIM/06_SATIN_ALMA/ALI-011_ALIS_FATURALARI/REFERANS.md) | /satin-alma/faturalar |
+| 6.6.9 | Alış iadeleri | [ALI-013](PANORAMA_TASARIM/06_SATIN_ALMA/ALI-013_ALIS_IADELERI/REFERANS.md) | /satin-alma/iadeler |
+| 6.6.10 | Fiyat farkları | [ALI-015](PANORAMA_TASARIM/06_SATIN_ALMA/ALI-015_FIYAT_FARKLARI/REFERANS.md) | EKSİK |
+| 6.6.11 | Tedarikçi sözleşmeleri | [ALI-016](PANORAMA_TASARIM/06_SATIN_ALMA/ALI-016_TEDARIKCI_SOZLESMELERI/REFERANS.md) | /tedarikci-teklifleri |
+| 6.6.12 | Bekleyen alış siparişleri | [ALI-017](PANORAMA_TASARIM/06_SATIN_ALMA/ALI-017_BEKLEYEN_ALIS_SIPARISLERI/REFERANS.md) | EKSİK |
+| 6.6.13 | Tedarikçi performansı | [ALI-018](PANORAMA_TASARIM/06_SATIN_ALMA/ALI-018_TEDARIKCI_PERFORMANSI/REFERANS.md) | /teslim-performansi |
+| 6.7.1 | Satış fiyat listeleri | [KMP-001](PANORAMA_TASARIM/07_KAMPANYALAR/KMP-001_SATIS_FIYAT_LISTELERI/REFERANS.md) | /urunler |
+| 6.7.2 | Alış fiyat listeleri | [KMP-003](PANORAMA_TASARIM/07_KAMPANYALAR/KMP-003_ALIS_FIYAT_LISTELERI/REFERANS.md) | EKSİK |
+| 6.7.3 | Fiyat kriterleri | [KMP-004](PANORAMA_TASARIM/07_KAMPANYALAR/KMP-004_FIYAT_KRITERLERI/REFERANS.md) | /urunler |
+| 6.7.4 | Fiyat yetkileri | [KMP-005](PANORAMA_TASARIM/07_KAMPANYALAR/KMP-005_FIYAT_YETKILERI/REFERANS.md) | EKSİK |
+| 6.7.5 | Müşteriye özel fiyatlar | [KMP-006](PANORAMA_TASARIM/07_KAMPANYALAR/KMP-006_MUSTERIYE_OZEL_FIYATLAR/REFERANS.md) | /urunler |
+| 6.7.6 | İskonto tanımları | [KMP-007](PANORAMA_TASARIM/07_KAMPANYALAR/KMP-007_ISKONTO_TANIMLARI/REFERANS.md) | EKSİK |
+| 6.7.7 | Promosyon tanımları | [KMP-008](PANORAMA_TASARIM/07_KAMPANYALAR/KMP-008_PROMOSYON_TANIMLARI/REFERANS.md) | EKSİK |
+| 6.7.8 | Kampanyalar | [KMP-009](PANORAMA_TASARIM/07_KAMPANYALAR/KMP-009_KAMPANYALAR/REFERANS.md) | EKSİK |
+| 6.7.9 | Kampanya uygulama kriterleri | [KMP-011](PANORAMA_TASARIM/07_KAMPANYALAR/KMP-011_KAMPANYA_UYGULAMA_KRITERLERI/REFERANS.md) | EKSİK |
+| 6.7.10 | Kampanya öncelikleri | [KMP-012](PANORAMA_TASARIM/07_KAMPANYALAR/KMP-012_KAMPANYA_ONCELIKLERI/REFERANS.md) | EKSİK |
+| 6.7.11 | Kampanya çakışma kuralları | [KMP-013](PANORAMA_TASARIM/07_KAMPANYALAR/KMP-013_KAMPANYA_CAKISMA_KURALLARI/REFERANS.md) | EKSİK |
+| 6.7.12 | Hediye ürünler | [KMP-014](PANORAMA_TASARIM/07_KAMPANYALAR/KMP-014_HEDIYE_URUNLER/REFERANS.md) | EKSİK |
+| 6.7.13 | Satış kotaları | [KMP-015](PANORAMA_TASARIM/07_KAMPANYALAR/KMP-015_SATIS_KOTALARI/REFERANS.md) | EKSİK |
+| 6.7.14 | Satış kısıtlamaları | [KMP-016](PANORAMA_TASARIM/07_KAMPANYALAR/KMP-016_SATIS_KISITLAMALARI/REFERANS.md) | EKSİK |
+| 6.7.15 | Ürün listeleme kriterleri | [KMP-017](PANORAMA_TASARIM/07_KAMPANYALAR/KMP-017_URUN_LISTELEME_KRITERLERI/REFERANS.md) | EKSİK |
+| 6.7.16 | Müşteri ürün portföyü | [KMP-018](PANORAMA_TASARIM/07_KAMPANYALAR/KMP-018_MUSTERI_URUN_PORTFOYU/REFERANS.md) | EKSİK |
+| 6.7.17 | Distribütör destekleri | [KMP-019](PANORAMA_TASARIM/07_KAMPANYALAR/KMP-019_DISTRIBUTOR_DESTEKLERI/REFERANS.md) | EKSİK |
+| 6.7.18 | Ticari harcama bildirimleri | [KMP-020](PANORAMA_TASARIM/07_KAMPANYALAR/KMP-020_TICARI_HARCAMA_BILDIRIMLERI/REFERANS.md) | EKSİK |
+| 6.7.19 | Sadakat programları | [KMP-021](PANORAMA_TASARIM/07_KAMPANYALAR/KMP-021_SADAKAT_PROGRAMLARI/REFERANS.md) | EKSİK |
+| 6.8.1 | Stok durumları | [DEP-001](PANORAMA_TASARIM/08_STOK_DEPO/DEP-001_STOK_DURUMLARI/REFERANS.md) | /stok |
+| 6.8.2 | Depo kartları | [DEP-003](PANORAMA_TASARIM/08_STOK_DEPO/DEP-003_DEPO_KARTLARI/REFERANS.md) | /depolar |
+| 6.8.3 | Raf ve lokasyonlar | [DEP-005](PANORAMA_TASARIM/08_STOK_DEPO/DEP-005_RAF_VE_LOKASYONLAR/REFERANS.md) | /raf-lokasyon |
+| 6.8.4 | Stok girişleri | [DEP-006](PANORAMA_TASARIM/08_STOK_DEPO/DEP-006_STOK_GIRISLERI/REFERANS.md) | /stok |
+| 6.8.5 | Stok çıkışları | [DEP-007](PANORAMA_TASARIM/08_STOK_DEPO/DEP-007_STOK_CIKISLARI/REFERANS.md) | /stok |
+| 6.8.6 | Depo transferleri | [DEP-008](PANORAMA_TASARIM/08_STOK_DEPO/DEP-008_DEPO_TRANSFERLERI/REFERANS.md) | /depo-transfer |
+| 6.8.7 | Raf transferleri | [DEP-010](PANORAMA_TASARIM/08_STOK_DEPO/DEP-010_RAF_TRANSFERLERI/REFERANS.md) | /depo-transfer |
+| 6.8.8 | Stok rezervasyonları | [DEP-011](PANORAMA_TASARIM/08_STOK_DEPO/DEP-011_STOK_REZERVASYONLARI/REFERANS.md) | EKSİK |
+| 6.8.9 | Sayım planları | [DEP-012](PANORAMA_TASARIM/08_STOK_DEPO/DEP-012_SAYIM_PLANLARI/REFERANS.md) | EKSİK |
+| 6.8.10 | Sayım fişleri | [DEP-013](PANORAMA_TASARIM/08_STOK_DEPO/DEP-013_SAYIM_FISLERI/REFERANS.md) | /stok-sayim |
+| 6.8.11 | Sayım farkları | [DEP-014](PANORAMA_TASARIM/08_STOK_DEPO/DEP-014_SAYIM_FARKLARI/REFERANS.md) | /stok-sayim |
+| 6.8.12 | Seri numaraları | [DEP-015](PANORAMA_TASARIM/08_STOK_DEPO/DEP-015_SERI_NUMARALARI/REFERANS.md) | /stok |
+| 6.8.13 | Lot ve parti numaraları | [DEP-016](PANORAMA_TASARIM/08_STOK_DEPO/DEP-016_LOT_VE_PARTI_NUMARALARI/REFERANS.md) | /stok |
+| 6.8.14 | SKT ve raf ömrü | [DEP-017](PANORAMA_TASARIM/08_STOK_DEPO/DEP-017_SKT_VE_RAF_OMRU/REFERANS.md) | /stok |
+| 6.8.15 | Karantina stokları | [DEP-018](PANORAMA_TASARIM/08_STOK_DEPO/DEP-018_KARANTINA_STOKLARI/REFERANS.md) | /stok-planlama |
+| 6.8.16 | Hasarlı stoklar | [DEP-019](PANORAMA_TASARIM/08_STOK_DEPO/DEP-019_HASARLI_STOKLAR/REFERANS.md) | EKSİK |
+| 6.8.17 | İade depoları | [DEP-020](PANORAMA_TASARIM/08_STOK_DEPO/DEP-020_IADE_DEPOLARI/REFERANS.md) | EKSİK |
+| 6.8.18 | Minimum ve maksimum stok | [DEP-021](PANORAMA_TASARIM/08_STOK_DEPO/DEP-021_MINIMUM_VE_MAKSIMUM_STOK/REFERANS.md) | /stok-planlama |
+| 6.8.19 | Stok değerleme | [DEP-022](PANORAMA_TASARIM/08_STOK_DEPO/DEP-022_STOK_DEGERLEME/REFERANS.md) | EKSİK |
+| 6.8.20 | Stok maliyetleri | [DEP-023](PANORAMA_TASARIM/08_STOK_DEPO/DEP-023_STOK_MALIYETLERI/REFERANS.md) | EKSİK |
+| 6.8.21 | Stok hareketleri | [DEP-024](PANORAMA_TASARIM/08_STOK_DEPO/DEP-024_STOK_HAREKETLERI/REFERANS.md) | /stok |
+| 6.8.22 | Stok yaşlandırma | [DEP-025](PANORAMA_TASARIM/08_STOK_DEPO/DEP-025_STOK_YASLANDIRMA/REFERANS.md) | /stok-planlama |
+| 6.9.1 | Araç kartları | [LOJ-001](PANORAMA_TASARIM/09_LOJISTIK/LOJ-001_ARAC_KARTLARI/REFERANS.md) | EKSİK |
+| 6.9.2 | Şoförler | [LOJ-003](PANORAMA_TASARIM/09_LOJISTIK/LOJ-003_SOFORLER/REFERANS.md) | EKSİK |
+| 6.9.3 | Dağıtıcılar | [LOJ-004](PANORAMA_TASARIM/09_LOJISTIK/LOJ-004_DAGITICILAR/REFERANS.md) | EKSİK |
+| 6.9.4 | Araç stokları | [LOJ-006](PANORAMA_TASARIM/09_LOJISTIK/LOJ-006_ARAC_STOKLARI/REFERANS.md) | EKSİK |
+| 6.9.5 | Sevkiyat planlama | [LOJ-007](PANORAMA_TASARIM/09_LOJISTIK/LOJ-007_SEVKIYAT_PLANLAMA/REFERANS.md) | EKSİK |
+| 6.9.6 | Siparişten yükleme | [LOJ-008](PANORAMA_TASARIM/09_LOJISTIK/LOJ-008_SIPARISTEN_YUKLEME/REFERANS.md) | EKSİK |
+| 6.9.7 | Araç yükleme | [LOJ-009](PANORAMA_TASARIM/09_LOJISTIK/LOJ-009_ARAC_YUKLEME/REFERANS.md) | EKSİK |
+| 6.9.8 | Yükleme listeleri | [LOJ-011](PANORAMA_TASARIM/09_LOJISTIK/LOJ-011_YUKLEME_LISTELERI/REFERANS.md) | EKSİK |
+| 6.9.9 | Dağıtım rotaları | [LOJ-012](PANORAMA_TASARIM/09_LOJISTIK/LOJ-012_DAGITIM_ROTALARI/REFERANS.md) | EKSİK |
+| 6.9.10 | Teslimat işlemleri | [LOJ-013](PANORAMA_TASARIM/09_LOJISTIK/LOJ-013_TESLIMAT_ISLEMLERI/REFERANS.md) | EKSİK |
+| 6.9.11 | Teslim edilemeyen siparişler | [LOJ-015](PANORAMA_TASARIM/09_LOJISTIK/LOJ-015_TESLIM_EDILEMEYEN_SIPARISLER/REFERANS.md) | EKSİK |
+| 6.9.12 | Eksik teslimatlar | [LOJ-016](PANORAMA_TASARIM/09_LOJISTIK/LOJ-016_EKSIK_TESLIMATLAR/REFERANS.md) | EKSİK |
+| 6.9.13 | Araçtan ürün iadesi | [LOJ-017](PANORAMA_TASARIM/09_LOJISTIK/LOJ-017_ARACTAN_URUN_IADESI/REFERANS.md) | EKSİK |
+| 6.9.14 | Araç dönüş işlemleri | [LOJ-018](PANORAMA_TASARIM/09_LOJISTIK/LOJ-018_ARAC_DONUS_ISLEMLERI/REFERANS.md) | EKSİK |
+| 6.9.15 | Araç sayımı | [LOJ-020](PANORAMA_TASARIM/09_LOJISTIK/LOJ-020_ARAC_SAYIMI/REFERANS.md) | EKSİK |
+| 6.9.16 | Araç hesap kapatma | [LOJ-021](PANORAMA_TASARIM/09_LOJISTIK/LOJ-021_ARAC_HESAP_KAPATMA/REFERANS.md) | EKSİK |
+| 6.9.17 | Depozito dönüşleri | [LOJ-022](PANORAMA_TASARIM/09_LOJISTIK/LOJ-022_DEPOZITO_DONUSLERI/REFERANS.md) | EKSİK |
+| 6.9.18 | Dağıtım performansı | [LOJ-023](PANORAMA_TASARIM/09_LOJISTIK/LOJ-023_DAGITIM_PERFORMANSI/REFERANS.md) | /teslim-performansi |
+| 6.10.1 | Kasa kartları | [FIN-001](PANORAMA_TASARIM/10_FINANS/FIN-001_KASA_KARTLARI/REFERANS.md) | /kasa |
+| 6.10.2 | Kasa hareketleri | [FIN-003](PANORAMA_TASARIM/10_FINANS/FIN-003_KASA_HAREKETLERI/REFERANS.md) | /kasa |
+| 6.10.3 | Banka kartları | [FIN-004](PANORAMA_TASARIM/10_FINANS/FIN-004_BANKA_KARTLARI/REFERANS.md) | EKSİK |
+| 6.10.4 | Banka hesapları | [FIN-006](PANORAMA_TASARIM/10_FINANS/FIN-006_BANKA_HESAPLARI/REFERANS.md) | /kasa |
+| 6.10.5 | Banka hareketleri | [FIN-007](PANORAMA_TASARIM/10_FINANS/FIN-007_BANKA_HAREKETLERI/REFERANS.md) | /kasa |
+| 6.10.6 | Tahsilat fişleri | [FIN-008](PANORAMA_TASARIM/10_FINANS/FIN-008_TAHSILAT_FISLERI/REFERANS.md) | /tahsilatlar |
+| 6.10.7 | Ödeme fişleri | [FIN-010](PANORAMA_TASARIM/10_FINANS/FIN-010_ODEME_FISLERI/REFERANS.md) | EKSİK |
+| 6.10.8 | Havale ve EFT | [FIN-012](PANORAMA_TASARIM/10_FINANS/FIN-012_HAVALE_VE_EFT/REFERANS.md) | EKSİK |
+| 6.10.9 | POS işlemleri | [FIN-013](PANORAMA_TASARIM/10_FINANS/FIN-013_POS_ISLEMLERI/REFERANS.md) | /pos |
+| 6.10.10 | Kredi kartları | [FIN-014](PANORAMA_TASARIM/10_FINANS/FIN-014_KREDI_KARTLARI/REFERANS.md) | EKSİK |
+| 6.10.11 | Ticari kartlar | [FIN-015](PANORAMA_TASARIM/10_FINANS/FIN-015_TICARI_KARTLAR/REFERANS.md) | EKSİK |
+| 6.10.12 | DBS işlemleri | [FIN-017](PANORAMA_TASARIM/10_FINANS/FIN-017_DBS_ISLEMLERI/REFERANS.md) | EKSİK |
+| 6.10.13 | Alınan çekler | [FIN-018](PANORAMA_TASARIM/10_FINANS/FIN-018_ALINAN_CEKLER/REFERANS.md) | /cek-senet |
+| 6.10.14 | Verilen çekler | [FIN-019](PANORAMA_TASARIM/10_FINANS/FIN-019_VERILEN_CEKLER/REFERANS.md) | /cek-senet |
+| 6.10.15 | Alınan senetler | [FIN-020](PANORAMA_TASARIM/10_FINANS/FIN-020_ALINAN_SENETLER/REFERANS.md) | /cek-senet |
+| 6.10.16 | Verilen senetler | [FIN-021](PANORAMA_TASARIM/10_FINANS/FIN-021_VERILEN_SENETLER/REFERANS.md) | /cek-senet |
+| 6.10.17 | Cari virman | [FIN-022](PANORAMA_TASARIM/10_FINANS/FIN-022_CARI_VIRMAN/REFERANS.md) | EKSİK |
+| 6.10.18 | Kasa virman | [FIN-023](PANORAMA_TASARIM/10_FINANS/FIN-023_KASA_VIRMAN/REFERANS.md) | /kasa |
+| 6.10.19 | Banka virman | [FIN-024](PANORAMA_TASARIM/10_FINANS/FIN-024_BANKA_VIRMAN/REFERANS.md) | /kasa |
+| 6.10.20 | Kur farkları | [FIN-025](PANORAMA_TASARIM/10_FINANS/FIN-025_KUR_FARKLARI/REFERANS.md) | /doviz |
+| 6.10.21 | Ödeme planları | [FIN-026](PANORAMA_TASARIM/10_FINANS/FIN-026_ODEME_PLANLARI/REFERANS.md) | EKSİK |
+| 6.10.22 | Fatura kapatma | [FIN-027](PANORAMA_TASARIM/10_FINANS/FIN-027_FATURA_KAPATMA/REFERANS.md) | EKSİK |
+| 6.10.23 | Finansal risk | [FIN-029](PANORAMA_TASARIM/10_FINANS/FIN-029_FINANSAL_RISK/REFERANS.md) | /alacak-risk |
+| 6.10.24 | Nakit akışı | [FIN-031](PANORAMA_TASARIM/10_FINANS/FIN-031_NAKIT_AKISI/REFERANS.md) | /nakit-planlama |
+| 6.10.25 | Banka mutabakatı | [FIN-032](PANORAMA_TASARIM/10_FINANS/FIN-032_BANKA_MUTABAKATI/REFERANS.md) | /mutabakat |
+| 6.11.1 | Hesap planı | [MUH-001](PANORAMA_TASARIM/11_MUHASEBE/MUH-001_HESAP_PLANI/REFERANS.md) | /muhasebe/hesap-plani |
+| 6.11.2 | Muhasebe fişleri | [MUH-002](PANORAMA_TASARIM/11_MUHASEBE/MUH-002_MUHASEBE_FISLERI/REFERANS.md) | /muhasebe/yevmiye |
+| 6.11.3 | Mahsup fişleri | [MUH-004](PANORAMA_TASARIM/11_MUHASEBE/MUH-004_MAHSUP_FISLERI/REFERANS.md) | EKSİK |
+| 6.11.4 | Tahsil fişleri | [MUH-005](PANORAMA_TASARIM/11_MUHASEBE/MUH-005_TAHSIL_FISLERI/REFERANS.md) | EKSİK |
+| 6.11.5 | Tediye fişleri | [MUH-006](PANORAMA_TASARIM/11_MUHASEBE/MUH-006_TEDIYE_FISLERI/REFERANS.md) | EKSİK |
+| 6.11.6 | Açılış fişleri | [MUH-007](PANORAMA_TASARIM/11_MUHASEBE/MUH-007_ACILIS_FISLERI/REFERANS.md) | EKSİK |
+| 6.11.7 | Kapanış fişleri | [MUH-008](PANORAMA_TASARIM/11_MUHASEBE/MUH-008_KAPANIS_FISLERI/REFERANS.md) | EKSİK |
+| 6.11.8 | Otomatik muhasebe bağlantıları | [MUH-009](PANORAMA_TASARIM/11_MUHASEBE/MUH-009_OTOMATIK_MUHASEBE_BAGLANTILARI/REFERANS.md) | EKSİK |
+| 6.11.9 | Mizan | [MUH-010](PANORAMA_TASARIM/11_MUHASEBE/MUH-010_MIZAN/REFERANS.md) | /muhasebe |
+| 6.11.10 | Muavin defter | [MUH-011](PANORAMA_TASARIM/11_MUHASEBE/MUH-011_MUAVIN_DEFTER/REFERANS.md) | /muhasebe/muavin |
+| 6.11.11 | Yevmiye defteri | [MUH-012](PANORAMA_TASARIM/11_MUHASEBE/MUH-012_YEVMIYE_DEFTERI/REFERANS.md) | /muhasebe/yevmiye |
+| 6.11.12 | Büyük defter | [MUH-013](PANORAMA_TASARIM/11_MUHASEBE/MUH-013_BUYUK_DEFTER/REFERANS.md) | EKSİK |
+| 6.11.13 | Bilanço | [MUH-014](PANORAMA_TASARIM/11_MUHASEBE/MUH-014_BILANCO/REFERANS.md) | EKSİK |
+| 6.11.14 | Gelir tablosu | [MUH-015](PANORAMA_TASARIM/11_MUHASEBE/MUH-015_GELIR_TABLOSU/REFERANS.md) | EKSİK |
+| 6.11.15 | Masraf merkezi raporları | [MUH-016](PANORAMA_TASARIM/11_MUHASEBE/MUH-016_MASRAF_MERKEZI_RAPORLARI/REFERANS.md) | EKSİK |
+| 6.11.16 | Dönem işlemleri | [MUH-017](PANORAMA_TASARIM/11_MUHASEBE/MUH-017_DONEM_ISLEMLERI/REFERANS.md) | /yonetim |
+| 6.11.17 | Ay sonu işlemleri | [MUH-018](PANORAMA_TASARIM/11_MUHASEBE/MUH-018_AY_SONU_ISLEMLERI/REFERANS.md) | EKSİK |
+| 6.11.18 | Yıl sonu işlemleri | [MUH-020](PANORAMA_TASARIM/11_MUHASEBE/MUH-020_YIL_SONU_ISLEMLERI/REFERANS.md) | EKSİK |
+| 6.11.19 | Amortisman | [MUH-021](PANORAMA_TASARIM/11_MUHASEBE/MUH-021_AMORTISMAN/REFERANS.md) | /amortisman-cetveli |
+| 6.11.20 | Vergi raporları | [MUH-022](PANORAMA_TASARIM/11_MUHASEBE/MUH-022_VERGI_RAPORLARI/REFERANS.md) | /raporlar |
+| 6.11.21 | E-defter altyapısı | [MUH-023](PANORAMA_TASARIM/11_MUHASEBE/MUH-023_E_DEFTER_ALTYAPISI/REFERANS.md) | EKSİK |
+| 6.12.1 | Ürün reçeteleri | [URT-001](PANORAMA_TASARIM/12_URETIM/URT-001_URUN_RECETELERI/REFERANS.md) | /uretim |
+| 6.12.2 | Reçete revizyonları | [URT-002](PANORAMA_TASARIM/12_URETIM/URT-002_RECETE_REVIZYONLARI/REFERANS.md) | EKSİK |
+| 6.12.3 | Operasyonlar | [URT-003](PANORAMA_TASARIM/12_URETIM/URT-003_OPERASYONLAR/REFERANS.md) | EKSİK |
+| 6.12.4 | İş merkezleri | [URT-004](PANORAMA_TASARIM/12_URETIM/URT-004_IS_MERKEZLERI/REFERANS.md) | /kapasite |
+| 6.12.5 | İş emirleri | [URT-005](PANORAMA_TASARIM/12_URETIM/URT-005_IS_EMIRLERI/REFERANS.md) | /uretim |
+| 6.12.6 | Üretim planlama | [URT-006](PANORAMA_TASARIM/12_URETIM/URT-006_URETIM_PLANLAMA/REFERANS.md) | /uretim |
+| 6.12.7 | Malzeme ihtiyaç planlama | [URT-007](PANORAMA_TASARIM/12_URETIM/URT-007_MALZEME_IHTIYAC_PLANLAMA/REFERANS.md) | /uretim |
+| 6.12.8 | Hammadde sarfı | [URT-008](PANORAMA_TASARIM/12_URETIM/URT-008_HAMMADDE_SARFI/REFERANS.md) | /uretim |
+| 6.12.9 | Mamul girişleri | [URT-009](PANORAMA_TASARIM/12_URETIM/URT-009_MAMUL_GIRISLERI/REFERANS.md) | /uretim |
+| 6.12.10 | Yarı mamuller | [URT-010](PANORAMA_TASARIM/12_URETIM/URT-010_YARI_MAMULLER/REFERANS.md) | EKSİK |
+| 6.12.11 | Fire ve hurda | [URT-011](PANORAMA_TASARIM/12_URETIM/URT-011_FIRE_VE_HURDA/REFERANS.md) | EKSİK |
+| 6.12.12 | Kalite kontrol | [URT-012](PANORAMA_TASARIM/12_URETIM/URT-012_KALITE_KONTROL/REFERANS.md) | /uretim |
+| 6.12.13 | Üretim gerçekleşmeleri | [URT-013](PANORAMA_TASARIM/12_URETIM/URT-013_URETIM_GERCEKLESMELERI/REFERANS.md) | EKSİK |
+| 6.12.14 | Fiili maliyet | [URT-014](PANORAMA_TASARIM/12_URETIM/URT-014_FIILI_MALIYET/REFERANS.md) | /uretim-maliyet |
+| 6.12.15 | Standart maliyet | [URT-015](PANORAMA_TASARIM/12_URETIM/URT-015_STANDART_MALIYET/REFERANS.md) | EKSİK |
+| 6.12.16 | Maliyet farkları | [URT-016](PANORAMA_TASARIM/12_URETIM/URT-016_MALIYET_FARKLARI/REFERANS.md) | EKSİK |
+| 6.12.17 | Genel üretim giderleri | [URT-017](PANORAMA_TASARIM/12_URETIM/URT-017_GENEL_URETIM_GIDERLERI/REFERANS.md) | EKSİK |
+| 6.13.1 | Yıllık bütçeler | [BTC-001](PANORAMA_TASARIM/13_BUTCE/BTC-001_YILLIK_BUTCELER/REFERANS.md) | /butce-kontrol |
+| 6.13.2 | Aylık bütçeler | [BTC-002](PANORAMA_TASARIM/13_BUTCE/BTC-002_AYLIK_BUTCELER/REFERANS.md) | /butce-kontrol |
+| 6.13.3 | Departman bütçeleri | [BTC-003](PANORAMA_TASARIM/13_BUTCE/BTC-003_DEPARTMAN_BUTCELERI/REFERANS.md) | /butce-kontrol |
+| 6.13.4 | Masraf merkezi bütçeleri | [BTC-004](PANORAMA_TASARIM/13_BUTCE/BTC-004_MASRAF_MERKEZI_BUTCELERI/REFERANS.md) | /butce-kontrol |
+| 6.13.5 | Harcama talepleri | [BTC-005](PANORAMA_TASARIM/13_BUTCE/BTC-005_HARCAMA_TALEPLERI/REFERANS.md) | /giderler |
+| 6.13.6 | Bütçe rezervasyonları | [BTC-006](PANORAMA_TASARIM/13_BUTCE/BTC-006_BUTCE_REZERVASYONLARI/REFERANS.md) | /butce-kontrol |
+| 6.13.7 | Bütçe revizyonları | [BTC-007](PANORAMA_TASARIM/13_BUTCE/BTC-007_BUTCE_REVIZYONLARI/REFERANS.md) | /butce-kontrol |
+| 6.13.8 | Harcama onayları | [BTC-008](PANORAMA_TASARIM/13_BUTCE/BTC-008_HARCAMA_ONAYLARI/REFERANS.md) | /giderler |
+| 6.13.9 | Gerçekleşen giderler | [BTC-009](PANORAMA_TASARIM/13_BUTCE/BTC-009_GERCEKLESEN_GIDERLER/REFERANS.md) | /butce-kontrol |
+| 6.13.10 | Bütçe sapmaları | [BTC-010](PANORAMA_TASARIM/13_BUTCE/BTC-010_BUTCE_SAPMALARI/REFERANS.md) | /butce-kontrol |
+| 6.13.11 | Satış kampanya bütçeleri | [BTC-011](PANORAMA_TASARIM/13_BUTCE/BTC-011_SATIS_KAMPANYA_BUTCELERI/REFERANS.md) | EKSİK |
+| 6.13.12 | Distribütör harcamaları | [BTC-012](PANORAMA_TASARIM/13_BUTCE/BTC-012_DISTRIBUTOR_HARCAMALARI/REFERANS.md) | EKSİK |
+| 6.14.1 | E-fatura | [EDO-001](PANORAMA_TASARIM/14_E_DONUSUM/EDO-001_E_FATURA/REFERANS.md) | /e-donusum |
+| 6.14.2 | E-arşiv | [EDO-002](PANORAMA_TASARIM/14_E_DONUSUM/EDO-002_E_ARSIV/REFERANS.md) | /e-donusum |
+| 6.14.3 | E-irsaliye | [EDO-003](PANORAMA_TASARIM/14_E_DONUSUM/EDO-003_E_IRSALIYE/REFERANS.md) | /e-donusum |
+| 6.14.4 | Gelen belgeler | [EDO-004](PANORAMA_TASARIM/14_E_DONUSUM/EDO-004_GELEN_BELGELER/REFERANS.md) | EKSİK |
+| 6.14.5 | Giden belgeler | [EDO-005](PANORAMA_TASARIM/14_E_DONUSUM/EDO-005_GIDEN_BELGELER/REFERANS.md) | EKSİK |
+| 6.14.6 | Belge durum sorgulama | [EDO-006](PANORAMA_TASARIM/14_E_DONUSUM/EDO-006_BELGE_DURUM_SORGULAMA/REFERANS.md) | EKSİK |
+| 6.14.7 | Kabul ve ret işlemleri | [EDO-007](PANORAMA_TASARIM/14_E_DONUSUM/EDO-007_KABUL_VE_RET_ISLEMLERI/REFERANS.md) | EKSİK |
+| 6.14.8 | XML görüntüleme | [EDO-008](PANORAMA_TASARIM/14_E_DONUSUM/EDO-008_XML_GORUNTULEME/REFERANS.md) | /e-donusum |
+| 6.14.9 | Belge eşleştirme | [EDO-009](PANORAMA_TASARIM/14_E_DONUSUM/EDO-009_BELGE_ESLESTIRME/REFERANS.md) | EKSİK |
+| 6.14.10 | Entegratör ayarları | [EDO-010](PANORAMA_TASARIM/14_E_DONUSUM/EDO-010_ENTEGRATOR_AYARLARI/REFERANS.md) | /e-donusum/ayarlar |
+| 6.14.11 | Gönderim hata kayıtları | [EDO-011](PANORAMA_TASARIM/14_E_DONUSUM/EDO-011_GONDERIM_HATA_KAYITLARI/REFERANS.md) | EKSİK |
+| 6.14.12 | Tekrar gönderim yönetimi | [EDO-012](PANORAMA_TASARIM/14_E_DONUSUM/EDO-012_TEKRAR_GONDERIM_YONETIMI/REFERANS.md) | EKSİK |
+| 6.15.1 | Onay tanımları | [ISA-001](PANORAMA_TASARIM/15_IS_AKISI/ISA-001_ONAY_TANIMLARI/REFERANS.md) | EKSİK |
+| 6.15.2 | Onay seviyeleri | [ISA-002](PANORAMA_TASARIM/15_IS_AKISI/ISA-002_ONAY_SEVIYELERI/REFERANS.md) | EKSİK |
+| 6.15.3 | Onay bekleyenler | [ISA-003](PANORAMA_TASARIM/15_IS_AKISI/ISA-003_ONAY_BEKLEYENLER/REFERANS.md) | EKSİK |
+| 6.15.4 | Onaylananlar | [ISA-004](PANORAMA_TASARIM/15_IS_AKISI/ISA-004_ONAYLANANLAR/REFERANS.md) | EKSİK |
+| 6.15.5 | Reddedilenler | [ISA-005](PANORAMA_TASARIM/15_IS_AKISI/ISA-005_REDDEDILENLER/REFERANS.md) | EKSİK |
+| 6.15.6 | Vekâlet | [ISA-006](PANORAMA_TASARIM/15_IS_AKISI/ISA-006_VEKALET/REFERANS.md) | EKSİK |
+| 6.15.7 | Yetki devri | [ISA-007](PANORAMA_TASARIM/15_IS_AKISI/ISA-007_YETKI_DEVRI/REFERANS.md) | EKSİK |
+| 6.15.8 | Revizyon talepleri | [ISA-008](PANORAMA_TASARIM/15_IS_AKISI/ISA-008_REVIZYON_TALEPLERI/REFERANS.md) | EKSİK |
+| 6.15.9 | İşlem tarihçesi | [ISA-009](PANORAMA_TASARIM/15_IS_AKISI/ISA-009_ISLEM_TARIHCESI/REFERANS.md) | EKSİK |
+| 6.15.10 | Bildirimler | [ISA-010](PANORAMA_TASARIM/15_IS_AKISI/ISA-010_BILDIRIMLER/REFERANS.md) | EKSİK |
+| 6.16.1 | Merkezi rapor kütüphanesi | [SYS-001](PANORAMA_TASARIM/16_RAPORLAMA_SISTEM/SYS-001_MERKEZI_RAPOR_KUTUPHANESI/REFERANS.md) | EKSİK |
+| 6.16.2 | Kullanıcıya özel raporlar | [SYS-002](PANORAMA_TASARIM/16_RAPORLAMA_SISTEM/SYS-002_KULLANICIYA_OZEL_RAPORLAR/REFERANS.md) | EKSİK |
+| 6.16.3 | Kaydedilen rapor filtreleri | [SYS-003](PANORAMA_TASARIM/16_RAPORLAMA_SISTEM/SYS-003_KAYDEDILEN_RAPOR_FILTRELERI/REFERANS.md) | EKSİK |
+| 6.16.4 | Yönetim panelleri | [SYS-004](PANORAMA_TASARIM/16_RAPORLAMA_SISTEM/SYS-004_YONETIM_PANELLERI/REFERANS.md) | EKSİK |
+| 6.16.5 | Kullanıcılar | [SYS-005](PANORAMA_TASARIM/16_RAPORLAMA_SISTEM/SYS-005_KULLANICILAR/REFERANS.md) | /kullanicilar |
+| 6.16.6 | Roller | [SYS-006](PANORAMA_TASARIM/16_RAPORLAMA_SISTEM/SYS-006_ROLLER/REFERANS.md) | /kullanicilar |
+| 6.16.7 | Yetkiler | [SYS-007](PANORAMA_TASARIM/16_RAPORLAMA_SISTEM/SYS-007_YETKILER/REFERANS.md) | /kullanicilar |
+| 6.16.8 | Sistem parametreleri | [SYS-008](PANORAMA_TASARIM/16_RAPORLAMA_SISTEM/SYS-008_SISTEM_PARAMETRELERI/REFERANS.md) | EKSİK |
+| 6.16.9 | Belge numaralandırma | [SYS-009](PANORAMA_TASARIM/16_RAPORLAMA_SISTEM/SYS-009_BELGE_NUMARALANDIRMA/REFERANS.md) | EKSİK |
+| 6.16.10 | Dinamik alan tanımları | [SYS-010](PANORAMA_TASARIM/16_RAPORLAMA_SISTEM/SYS-010_DINAMIK_ALAN_TANIMLARI/REFERANS.md) | EKSİK |
+| 6.16.11 | Entegrasyon ayarları | [SYS-011](PANORAMA_TASARIM/16_RAPORLAMA_SISTEM/SYS-011_ENTEGRASYON_AYARLARI/REFERANS.md) | EKSİK |
+| 6.16.12 | Veri aktarım şablonları | [SYS-012](PANORAMA_TASARIM/16_RAPORLAMA_SISTEM/SYS-012_VERI_AKTARIM_SABLONLARI/REFERANS.md) | EKSİK |
+| 6.16.13 | Denetim kayıtları | [SYS-013](PANORAMA_TASARIM/16_RAPORLAMA_SISTEM/SYS-013_DENETIM_KAYITLARI/REFERANS.md) | /denetim |
+| 6.16.14 | Sistem hata kayıtları | [SYS-014](PANORAMA_TASARIM/16_RAPORLAMA_SISTEM/SYS-014_SISTEM_HATA_KAYITLARI/REFERANS.md) | EKSİK |
+| 6.16.15 | Yedekleme ve geri yükleme | [SYS-015](PANORAMA_TASARIM/16_RAPORLAMA_SISTEM/SYS-015_YEDEKLEME_VE_GERI_YUKLEME/REFERANS.md) | /yonetim |
 
-## 6.1 Organizasyon yönetimi
 
-| ID | Şartname menüsü | EFE aday yolu | Kabul durumu | Not |
-|---|---|---|---|---|
-| 6.1.1 | Şirketler | /yonetim | DOĞRULANAMADI | Aday eşleme; işlev kapsamı ayrıca incelenecek |
-| 6.1.2 | Şubeler | — | DOĞRULANAMADI | Karşılık taraması açık |
-| 6.1.3 | Distribütörler | — | DOĞRULANAMADI | Karşılık taraması açık |
-| 6.1.4 | Bayiler | /bayi-ayarlari | DOĞRULANAMADI | Aday eşleme; işlev kapsamı ayrıca incelenecek |
-| 6.1.5 | Bölge müdürlükleri | — | DOĞRULANAMADI | Karşılık taraması açık |
-| 6.1.6 | Satış bölgeleri | /tanimlar | DOĞRULANAMADI | Aday eşleme; işlev kapsamı ayrıca incelenecek |
-| 6.1.7 | Satış kanalları | — | DOĞRULANAMADI | Karşılık taraması açık |
-| 6.1.8 | Organizasyon hiyerarşisi | — | DOĞRULANAMADI | Karşılık taraması açık |
-| 6.1.9 | Departmanlar | /butce-kontrol | DOĞRULANAMADI | Aday eşleme; işlev kapsamı ayrıca incelenecek |
-| 6.1.10 | Masraf merkezleri | /butce-kontrol | DOĞRULANAMADI | Aday eşleme; işlev kapsamı ayrıca incelenecek |
-| 6.1.11 | Kâr merkezleri | — | DOĞRULANAMADI | Karşılık taraması açık |
-| 6.1.12 | İş yerleri | — | DOĞRULANAMADI | Karşılık taraması açık |
-| 6.1.13 | Depolar | /depolar | DOĞRULANAMADI | Aday eşleme; işlev kapsamı ayrıca incelenecek |
-| 6.1.14 | Mağazalar | — | DOĞRULANAMADI | Karşılık taraması açık |
-| 6.1.15 | Organizasyon parametreleri | — | DOĞRULANAMADI | Karşılık taraması açık |
-
-## 6.2 Ürünler
-
-| ID | Şartname menüsü | EFE aday yolu | Kabul durumu | Not |
-|---|---|---|---|---|
-| 6.2.1 | Ürün kartları | /urunler | DOĞRULANAMADI | Aday eşleme; işlev kapsamı ayrıca incelenecek |
-| 6.2.2 | Ürün kategorileri | /tanimlar | DOĞRULANAMADI | Aday eşleme; işlev kapsamı ayrıca incelenecek |
-| 6.2.3 | Alt kategoriler | /tanimlar | DOĞRULANAMADI | Aday eşleme; işlev kapsamı ayrıca incelenecek |
-| 6.2.4 | Markalar | /tanimlar | DOĞRULANAMADI | Aday eşleme; işlev kapsamı ayrıca incelenecek |
-| 6.2.5 | Üreticiler | — | DOĞRULANAMADI | Karşılık taraması açık |
-| 6.2.6 | Ürün grupları | /tanimlar | DOĞRULANAMADI | Aday eşleme; işlev kapsamı ayrıca incelenecek |
-| 6.2.7 | Ek ürün grupları | — | DOĞRULANAMADI | Karşılık taraması açık |
-| 6.2.8 | Dinamik gruplar | — | DOĞRULANAMADI | Karşılık taraması açık |
-| 6.2.9 | Seviyeli ürün grupları | — | DOĞRULANAMADI | Karşılık taraması açık |
-| 6.2.10 | Birimler | /urunler | DOĞRULANAMADI | Aday eşleme; işlev kapsamı ayrıca incelenecek |
-| 6.2.11 | Barkodlar | /urunler | DOĞRULANAMADI | Aday eşleme; işlev kapsamı ayrıca incelenecek |
-| 6.2.12 | Ambalajlar | — | DOĞRULANAMADI | Karşılık taraması açık |
-| 6.2.13 | Depozito tanımları | — | DOĞRULANAMADI | Karşılık taraması açık |
-| 6.2.14 | Karma koli tanımları | — | DOĞRULANAMADI | Karşılık taraması açık |
-| 6.2.15 | Paket ürünler | — | DOĞRULANAMADI | Karşılık taraması açık |
-| 6.2.16 | Hizmet ürünleri | — | DOĞRULANAMADI | Karşılık taraması açık |
-| 6.2.17 | Demirbaş ürünleri | — | DOĞRULANAMADI | Karşılık taraması açık |
-| 6.2.18 | Rakip ürünler | — | DOĞRULANAMADI | Karşılık taraması açık |
-| 6.2.19 | Ürün özellikleri | — | DOĞRULANAMADI | Karşılık taraması açık |
-| 6.2.20 | Ürün eşdeğerleri | — | DOĞRULANAMADI | Karşılık taraması açık |
-| 6.2.21 | Ürün fiyatları | /urunler | DOĞRULANAMADI | Aday eşleme; işlev kapsamı ayrıca incelenecek |
-| 6.2.22 | Ürün hareketleri | /urunler | DOĞRULANAMADI | Aday eşleme; işlev kapsamı ayrıca incelenecek |
-| 6.2.23 | Toplu ürün güncelleme | — | DOĞRULANAMADI | Karşılık taraması açık |
-| 6.2.24 | Ürün raporları | — | DOĞRULANAMADI | Karşılık taraması açık |
-
-## 6.3 Müşteriler ve cariler
-
-| ID | Şartname menüsü | EFE aday yolu | Kabul durumu | Not |
-|---|---|---|---|---|
-| 6.3.1 | Müşteri kartları | /cariler | DOĞRULANAMADI | Aday eşleme; işlev kapsamı ayrıca incelenecek |
-| 6.3.2 | Tedarikçi kartları | /cariler | DOĞRULANAMADI | Aday eşleme; işlev kapsamı ayrıca incelenecek |
-| 6.3.3 | Potansiyel müşteriler | — | DOĞRULANAMADI | Karşılık taraması açık |
-| 6.3.4 | Müşteri grupları | /tanimlar | DOĞRULANAMADI | Aday eşleme; işlev kapsamı ayrıca incelenecek |
-| 6.3.5 | Dinamik müşteri grupları | — | DOĞRULANAMADI | Karşılık taraması açık |
-| 6.3.6 | Müşteri segmentleri | — | DOĞRULANAMADI | Karşılık taraması açık |
-| 6.3.7 | Zincir müşteri tanımları | — | DOĞRULANAMADI | Karşılık taraması açık |
-| 6.3.8 | Müşteri mağazaları | — | DOĞRULANAMADI | Karşılık taraması açık |
-| 6.3.9 | Teslimat adresleri | — | DOĞRULANAMADI | Karşılık taraması açık |
-| 6.3.10 | Müşteri sözleşmeleri | — | DOĞRULANAMADI | Karşılık taraması açık |
-| 6.3.11 | Ödeme planları | — | DOĞRULANAMADI | Karşılık taraması açık |
-| 6.3.12 | Kredi limitleri | /alacak-risk | DOĞRULANAMADI | Aday eşleme; işlev kapsamı ayrıca incelenecek |
-| 6.3.13 | Risk tanımları | — | DOĞRULANAMADI | Karşılık taraması açık |
-| 6.3.14 | Cari hareketler | /cariler/$partyId | DOĞRULANAMADI | Aday eşleme; işlev kapsamı ayrıca incelenecek |
-| 6.3.15 | Cari ekstreler | /cariler/$partyId | DOĞRULANAMADI | Aday eşleme; işlev kapsamı ayrıca incelenecek |
-| 6.3.16 | Mutabakat | /mutabakat | DOĞRULANAMADI | Aday eşleme; işlev kapsamı ayrıca incelenecek |
-| 6.3.17 | Yaşlandırma | /alacak-risk | DOĞRULANAMADI | Aday eşleme; işlev kapsamı ayrıca incelenecek |
-| 6.3.18 | Müşteri raporları | — | DOĞRULANAMADI | Karşılık taraması açık |
-
-## 6.4 Satış organizasyonu
-
-| ID | Şartname menüsü | EFE aday yolu | Kabul durumu | Not |
-|---|---|---|---|---|
-| 6.4.1 | Satış müdürleri | — | DOĞRULANAMADI | Karşılık taraması açık |
-| 6.4.2 | Bölge müdürleri | — | DOĞRULANAMADI | Karşılık taraması açık |
-| 6.4.3 | Süpervizörler | — | DOĞRULANAMADI | Karşılık taraması açık |
-| 6.4.4 | Satış temsilcileri | /tanimlar | DOĞRULANAMADI | Aday eşleme; işlev kapsamı ayrıca incelenecek |
-| 6.4.5 | Plasiyerler | — | DOĞRULANAMADI | Karşılık taraması açık |
-| 6.4.6 | Dağıtıcılar | — | DOĞRULANAMADI | Karşılık taraması açık |
-| 6.4.7 | Temsilci portföyleri | — | DOĞRULANAMADI | Karşılık taraması açık |
-| 6.4.8 | Temsilci depoları | — | DOĞRULANAMADI | Karşılık taraması açık |
-| 6.4.9 | Rut tanımları | — | DOĞRULANAMADI | Karşılık taraması açık |
-| 6.4.10 | Rut planları | — | DOĞRULANAMADI | Karşılık taraması açık |
-| 6.4.11 | Ziyaret takvimleri | /crm | DOĞRULANAMADI | Aday eşleme; işlev kapsamı ayrıca incelenecek |
-| 6.4.12 | Ziyaret gerçekleşmeleri | /crm | DOĞRULANAMADI | Aday eşleme; işlev kapsamı ayrıca incelenecek |
-| 6.4.13 | Satış hedefleri | /temsilci-performans | DOĞRULANAMADI | Aday eşleme; işlev kapsamı ayrıca incelenecek |
-| 6.4.14 | Prim tanımları | /temsilci-performans | DOĞRULANAMADI | Aday eşleme; işlev kapsamı ayrıca incelenecek |
-| 6.4.15 | Prim hesaplamaları | /temsilci-performans | DOĞRULANAMADI | Aday eşleme; işlev kapsamı ayrıca incelenecek |
-| 6.4.16 | Performans raporları | /temsilci-performans | DOĞRULANAMADI | Aday eşleme; işlev kapsamı ayrıca incelenecek |
-
-## 6.5 Satış işlemleri
-
-| ID | Şartname menüsü | EFE aday yolu | Kabul durumu | Not |
-|---|---|---|---|---|
-| 6.5.1 | Satış teklifleri | /teklifler | DOĞRULANAMADI | Aday eşleme; işlev kapsamı ayrıca incelenecek |
-| 6.5.2 | Satış siparişleri | /siparisler | DOĞRULANAMADI | Aday eşleme; işlev kapsamı ayrıca incelenecek |
-| 6.5.3 | Satış irsaliyeleri | /irsaliye | DOĞRULANAMADI | Aday eşleme; işlev kapsamı ayrıca incelenecek |
-| 6.5.4 | Satış faturaları | /faturalar | DOĞRULANAMADI | Aday eşleme; işlev kapsamı ayrıca incelenecek |
-| 6.5.5 | Satış iadeleri | /iadeler | DOĞRULANAMADI | Aday eşleme; işlev kapsamı ayrıca incelenecek |
-| 6.5.6 | Sağlam iadeler | — | DOĞRULANAMADI | Karşılık taraması açık |
-| 6.5.7 | Hasarlı ürün iadeleri | — | DOĞRULANAMADI | Karşılık taraması açık |
-| 6.5.8 | İade talepleri | — | DOĞRULANAMADI | Karşılık taraması açık |
-| 6.5.9 | Proforma faturalar | — | DOĞRULANAMADI | Karşılık taraması açık |
-| 6.5.10 | Sipariş karşılama | — | DOĞRULANAMADI | Karşılık taraması açık |
-| 6.5.11 | Bekleyen siparişler | — | DOĞRULANAMADI | Karşılık taraması açık |
-| 6.5.12 | Toplu faturalama | — | DOĞRULANAMADI | Karşılık taraması açık |
-| 6.5.13 | Belge birleştirme | — | DOĞRULANAMADI | Karşılık taraması açık |
-| 6.5.14 | Belge bölme | — | DOĞRULANAMADI | Karşılık taraması açık |
-| 6.5.15 | Belge kapatma | — | DOĞRULANAMADI | Karşılık taraması açık |
-| 6.5.16 | Fiyat farkı faturaları | — | DOĞRULANAMADI | Karşılık taraması açık |
-| 6.5.17 | Vade farkı işlemleri | — | DOĞRULANAMADI | Karşılık taraması açık |
-| 6.5.18 | Satış analizleri | /satis-analizi | DOĞRULANAMADI | Aday eşleme; işlev kapsamı ayrıca incelenecek |
-
-## 6.6 Satın alma işlemleri
-
-| ID | Şartname menüsü | EFE aday yolu | Kabul durumu | Not |
-|---|---|---|---|---|
-| 6.6.1 | Satın alma talepleri | /tedarikci-teklifleri | DOĞRULANAMADI | Aday eşleme; işlev kapsamı ayrıca incelenecek |
-| 6.6.2 | Teklif toplama | /tedarikci-teklifleri | DOĞRULANAMADI | Aday eşleme; işlev kapsamı ayrıca incelenecek |
-| 6.6.3 | Tedarikçi teklifleri | /tedarikci-teklifleri | DOĞRULANAMADI | Aday eşleme; işlev kapsamı ayrıca incelenecek |
-| 6.6.4 | Teklif karşılaştırma | — | DOĞRULANAMADI | Karşılık taraması açık |
-| 6.6.5 | Satın alma siparişleri | /satin-alma | DOĞRULANAMADI | Aday eşleme; işlev kapsamı ayrıca incelenecek |
-| 6.6.6 | Mal kabul | /satin-alma | DOĞRULANAMADI | Aday eşleme; işlev kapsamı ayrıca incelenecek |
-| 6.6.7 | Alış irsaliyeleri | — | DOĞRULANAMADI | Karşılık taraması açık |
-| 6.6.8 | Alış faturaları | /satin-alma/faturalar | DOĞRULANAMADI | Aday eşleme; işlev kapsamı ayrıca incelenecek |
-| 6.6.9 | Alış iadeleri | /satin-alma/iadeler | DOĞRULANAMADI | Aday eşleme; işlev kapsamı ayrıca incelenecek |
-| 6.6.10 | Fiyat farkları | — | DOĞRULANAMADI | Karşılık taraması açık |
-| 6.6.11 | Tedarikçi sözleşmeleri | /tedarikci-teklifleri | DOĞRULANAMADI | Aday eşleme; işlev kapsamı ayrıca incelenecek |
-| 6.6.12 | Bekleyen alış siparişleri | — | DOĞRULANAMADI | Karşılık taraması açık |
-| 6.6.13 | Tedarikçi performansı | /teslim-performansi | DOĞRULANAMADI | Aday eşleme; işlev kapsamı ayrıca incelenecek |
-
-## 6.7 Satış ve pazarlama kriterleri
-
-| ID | Şartname menüsü | EFE aday yolu | Kabul durumu | Not |
-|---|---|---|---|---|
-| 6.7.1 | Satış fiyat listeleri | /urunler | DOĞRULANAMADI | Aday eşleme; işlev kapsamı ayrıca incelenecek |
-| 6.7.2 | Alış fiyat listeleri | — | DOĞRULANAMADI | Karşılık taraması açık |
-| 6.7.3 | Fiyat kriterleri | /urunler | DOĞRULANAMADI | Aday eşleme; işlev kapsamı ayrıca incelenecek |
-| 6.7.4 | Fiyat yetkileri | — | DOĞRULANAMADI | Karşılık taraması açık |
-| 6.7.5 | Müşteriye özel fiyatlar | /urunler | DOĞRULANAMADI | Aday eşleme; işlev kapsamı ayrıca incelenecek |
-| 6.7.6 | İskonto tanımları | — | DOĞRULANAMADI | Karşılık taraması açık |
-| 6.7.7 | Promosyon tanımları | — | DOĞRULANAMADI | Karşılık taraması açık |
-| 6.7.8 | Kampanyalar | — | DOĞRULANAMADI | Karşılık taraması açık |
-| 6.7.9 | Kampanya uygulama kriterleri | — | DOĞRULANAMADI | Karşılık taraması açık |
-| 6.7.10 | Kampanya öncelikleri | — | DOĞRULANAMADI | Karşılık taraması açık |
-| 6.7.11 | Kampanya çakışma kuralları | — | DOĞRULANAMADI | Karşılık taraması açık |
-| 6.7.12 | Hediye ürünler | — | DOĞRULANAMADI | Karşılık taraması açık |
-| 6.7.13 | Satış kotaları | — | DOĞRULANAMADI | Karşılık taraması açık |
-| 6.7.14 | Satış kısıtlamaları | — | DOĞRULANAMADI | Karşılık taraması açık |
-| 6.7.15 | Ürün listeleme kriterleri | — | DOĞRULANAMADI | Karşılık taraması açık |
-| 6.7.16 | Müşteri ürün portföyü | — | DOĞRULANAMADI | Karşılık taraması açık |
-| 6.7.17 | Distribütör destekleri | — | DOĞRULANAMADI | Karşılık taraması açık |
-| 6.7.18 | Ticari harcama bildirimleri | — | DOĞRULANAMADI | Karşılık taraması açık |
-| 6.7.19 | Sadakat programları | — | DOĞRULANAMADI | Karşılık taraması açık |
-
-## 6.8 Stok ve depo
-
-| ID | Şartname menüsü | EFE aday yolu | Kabul durumu | Not |
-|---|---|---|---|---|
-| 6.8.1 | Stok durumları | /stok | DOĞRULANAMADI | Aday eşleme; işlev kapsamı ayrıca incelenecek |
-| 6.8.2 | Depo kartları | /depolar | DOĞRULANAMADI | Aday eşleme; işlev kapsamı ayrıca incelenecek |
-| 6.8.3 | Raf ve lokasyonlar | /raf-lokasyon | DOĞRULANAMADI | Aday eşleme; işlev kapsamı ayrıca incelenecek |
-| 6.8.4 | Stok girişleri | /stok | DOĞRULANAMADI | Aday eşleme; işlev kapsamı ayrıca incelenecek |
-| 6.8.5 | Stok çıkışları | /stok | DOĞRULANAMADI | Aday eşleme; işlev kapsamı ayrıca incelenecek |
-| 6.8.6 | Depo transferleri | /depo-transfer | DOĞRULANAMADI | Aday eşleme; işlev kapsamı ayrıca incelenecek |
-| 6.8.7 | Raf transferleri | /depo-transfer | DOĞRULANAMADI | Aday eşleme; işlev kapsamı ayrıca incelenecek |
-| 6.8.8 | Stok rezervasyonları | — | DOĞRULANAMADI | Karşılık taraması açık |
-| 6.8.9 | Sayım planları | — | DOĞRULANAMADI | Karşılık taraması açık |
-| 6.8.10 | Sayım fişleri | /stok-sayim | DOĞRULANAMADI | Aday eşleme; işlev kapsamı ayrıca incelenecek |
-| 6.8.11 | Sayım farkları | /stok-sayim | DOĞRULANAMADI | Aday eşleme; işlev kapsamı ayrıca incelenecek |
-| 6.8.12 | Seri numaraları | /stok | DOĞRULANAMADI | Aday eşleme; işlev kapsamı ayrıca incelenecek |
-| 6.8.13 | Lot ve parti numaraları | /stok | DOĞRULANAMADI | Aday eşleme; işlev kapsamı ayrıca incelenecek |
-| 6.8.14 | SKT ve raf ömrü | /stok | DOĞRULANAMADI | Aday eşleme; işlev kapsamı ayrıca incelenecek |
-| 6.8.15 | Karantina stokları | /stok-planlama | DOĞRULANAMADI | Aday eşleme; işlev kapsamı ayrıca incelenecek |
-| 6.8.16 | Hasarlı stoklar | — | DOĞRULANAMADI | Karşılık taraması açık |
-| 6.8.17 | İade depoları | — | DOĞRULANAMADI | Karşılık taraması açık |
-| 6.8.18 | Minimum ve maksimum stok | /stok-planlama | DOĞRULANAMADI | Aday eşleme; işlev kapsamı ayrıca incelenecek |
-| 6.8.19 | Stok değerleme | — | DOĞRULANAMADI | Karşılık taraması açık |
-| 6.8.20 | Stok maliyetleri | — | DOĞRULANAMADI | Karşılık taraması açık |
-| 6.8.21 | Stok hareketleri | /stok | DOĞRULANAMADI | Aday eşleme; işlev kapsamı ayrıca incelenecek |
-| 6.8.22 | Stok yaşlandırma | /stok-planlama | DOĞRULANAMADI | Aday eşleme; işlev kapsamı ayrıca incelenecek |
-
-## 6.9 Lojistik ve dağıtım
-
-| ID | Şartname menüsü | EFE aday yolu | Kabul durumu | Not |
-|---|---|---|---|---|
-| 6.9.1 | Araç kartları | — | DOĞRULANAMADI | Karşılık taraması açık |
-| 6.9.2 | Şoförler | — | DOĞRULANAMADI | Karşılık taraması açık |
-| 6.9.3 | Dağıtıcılar | — | DOĞRULANAMADI | Karşılık taraması açık |
-| 6.9.4 | Araç stokları | — | DOĞRULANAMADI | Karşılık taraması açık |
-| 6.9.5 | Sevkiyat planlama | — | DOĞRULANAMADI | Karşılık taraması açık |
-| 6.9.6 | Siparişten yükleme | — | DOĞRULANAMADI | Karşılık taraması açık |
-| 6.9.7 | Araç yükleme | — | DOĞRULANAMADI | Karşılık taraması açık |
-| 6.9.8 | Yükleme listeleri | — | DOĞRULANAMADI | Karşılık taraması açık |
-| 6.9.9 | Dağıtım rotaları | — | DOĞRULANAMADI | Karşılık taraması açık |
-| 6.9.10 | Teslimat işlemleri | — | DOĞRULANAMADI | Karşılık taraması açık |
-| 6.9.11 | Teslim edilemeyen siparişler | — | DOĞRULANAMADI | Karşılık taraması açık |
-| 6.9.12 | Eksik teslimatlar | — | DOĞRULANAMADI | Karşılık taraması açık |
-| 6.9.13 | Araçtan ürün iadesi | — | DOĞRULANAMADI | Karşılık taraması açık |
-| 6.9.14 | Araç dönüş işlemleri | — | DOĞRULANAMADI | Karşılık taraması açık |
-| 6.9.15 | Araç sayımı | — | DOĞRULANAMADI | Karşılık taraması açık |
-| 6.9.16 | Araç hesap kapatma | — | DOĞRULANAMADI | Karşılık taraması açık |
-| 6.9.17 | Depozito dönüşleri | — | DOĞRULANAMADI | Karşılık taraması açık |
-| 6.9.18 | Dağıtım performansı | /teslim-performansi | DOĞRULANAMADI | Aday eşleme; işlev kapsamı ayrıca incelenecek |
-
-## 6.10 Finans
-
-| ID | Şartname menüsü | EFE aday yolu | Kabul durumu | Not |
-|---|---|---|---|---|
-| 6.10.1 | Kasa kartları | /kasa | DOĞRULANAMADI | Aday eşleme; işlev kapsamı ayrıca incelenecek |
-| 6.10.2 | Kasa hareketleri | /kasa | DOĞRULANAMADI | Aday eşleme; işlev kapsamı ayrıca incelenecek |
-| 6.10.3 | Banka kartları | — | DOĞRULANAMADI | Karşılık taraması açık |
-| 6.10.4 | Banka hesapları | /kasa | DOĞRULANAMADI | Aday eşleme; işlev kapsamı ayrıca incelenecek |
-| 6.10.5 | Banka hareketleri | /kasa | DOĞRULANAMADI | Aday eşleme; işlev kapsamı ayrıca incelenecek |
-| 6.10.6 | Tahsilat fişleri | /tahsilatlar | DOĞRULANAMADI | Aday eşleme; işlev kapsamı ayrıca incelenecek |
-| 6.10.7 | Ödeme fişleri | — | DOĞRULANAMADI | Karşılık taraması açık |
-| 6.10.8 | Havale ve EFT | — | DOĞRULANAMADI | Karşılık taraması açık |
-| 6.10.9 | POS işlemleri | /pos | DOĞRULANAMADI | Aday eşleme; işlev kapsamı ayrıca incelenecek |
-| 6.10.10 | Kredi kartları | — | DOĞRULANAMADI | Karşılık taraması açık |
-| 6.10.11 | Ticari kartlar | — | DOĞRULANAMADI | Karşılık taraması açık |
-| 6.10.12 | DBS işlemleri | — | DOĞRULANAMADI | Karşılık taraması açık |
-| 6.10.13 | Alınan çekler | /cek-senet | DOĞRULANAMADI | Aday eşleme; işlev kapsamı ayrıca incelenecek |
-| 6.10.14 | Verilen çekler | /cek-senet | DOĞRULANAMADI | Aday eşleme; işlev kapsamı ayrıca incelenecek |
-| 6.10.15 | Alınan senetler | /cek-senet | DOĞRULANAMADI | Aday eşleme; işlev kapsamı ayrıca incelenecek |
-| 6.10.16 | Verilen senetler | /cek-senet | DOĞRULANAMADI | Aday eşleme; işlev kapsamı ayrıca incelenecek |
-| 6.10.17 | Cari virman | — | DOĞRULANAMADI | Karşılık taraması açık |
-| 6.10.18 | Kasa virman | /kasa | DOĞRULANAMADI | Aday eşleme; işlev kapsamı ayrıca incelenecek |
-| 6.10.19 | Banka virman | /kasa | DOĞRULANAMADI | Aday eşleme; işlev kapsamı ayrıca incelenecek |
-| 6.10.20 | Kur farkları | /doviz | DOĞRULANAMADI | Aday eşleme; işlev kapsamı ayrıca incelenecek |
-| 6.10.21 | Ödeme planları | — | DOĞRULANAMADI | Karşılık taraması açık |
-| 6.10.22 | Fatura kapatma | — | DOĞRULANAMADI | Karşılık taraması açık |
-| 6.10.23 | Finansal risk | /alacak-risk | DOĞRULANAMADI | Aday eşleme; işlev kapsamı ayrıca incelenecek |
-| 6.10.24 | Nakit akışı | /nakit-planlama | DOĞRULANAMADI | Aday eşleme; işlev kapsamı ayrıca incelenecek |
-| 6.10.25 | Banka mutabakatı | /mutabakat | DOĞRULANAMADI | Aday eşleme; işlev kapsamı ayrıca incelenecek |
-
-## 6.11 Muhasebe
-
-| ID | Şartname menüsü | EFE aday yolu | Kabul durumu | Not |
-|---|---|---|---|---|
-| 6.11.1 | Hesap planı | /muhasebe/hesap-plani | DOĞRULANAMADI | Aday eşleme; işlev kapsamı ayrıca incelenecek |
-| 6.11.2 | Muhasebe fişleri | /muhasebe/yevmiye | DOĞRULANAMADI | Aday eşleme; işlev kapsamı ayrıca incelenecek |
-| 6.11.3 | Mahsup fişleri | — | DOĞRULANAMADI | Karşılık taraması açık |
-| 6.11.4 | Tahsil fişleri | — | DOĞRULANAMADI | Karşılık taraması açık |
-| 6.11.5 | Tediye fişleri | — | DOĞRULANAMADI | Karşılık taraması açık |
-| 6.11.6 | Açılış fişleri | — | DOĞRULANAMADI | Karşılık taraması açık |
-| 6.11.7 | Kapanış fişleri | — | DOĞRULANAMADI | Karşılık taraması açık |
-| 6.11.8 | Otomatik muhasebe bağlantıları | — | DOĞRULANAMADI | Karşılık taraması açık |
-| 6.11.9 | Mizan | /muhasebe | DOĞRULANAMADI | Aday eşleme; işlev kapsamı ayrıca incelenecek |
-| 6.11.10 | Muavin defter | /muhasebe/muavin | DOĞRULANAMADI | Aday eşleme; işlev kapsamı ayrıca incelenecek |
-| 6.11.11 | Yevmiye defteri | /muhasebe/yevmiye | DOĞRULANAMADI | Aday eşleme; işlev kapsamı ayrıca incelenecek |
-| 6.11.12 | Büyük defter | — | DOĞRULANAMADI | Karşılık taraması açık |
-| 6.11.13 | Bilanço | — | DOĞRULANAMADI | Karşılık taraması açık |
-| 6.11.14 | Gelir tablosu | — | DOĞRULANAMADI | Karşılık taraması açık |
-| 6.11.15 | Masraf merkezi raporları | — | DOĞRULANAMADI | Karşılık taraması açık |
-| 6.11.16 | Dönem işlemleri | /yonetim | DOĞRULANAMADI | Aday eşleme; işlev kapsamı ayrıca incelenecek |
-| 6.11.17 | Ay sonu işlemleri | — | DOĞRULANAMADI | Karşılık taraması açık |
-| 6.11.18 | Yıl sonu işlemleri | — | DOĞRULANAMADI | Karşılık taraması açık |
-| 6.11.19 | Amortisman | /amortisman-cetveli | DOĞRULANAMADI | Aday eşleme; işlev kapsamı ayrıca incelenecek |
-| 6.11.20 | Vergi raporları | /raporlar | DOĞRULANAMADI | Aday eşleme; işlev kapsamı ayrıca incelenecek |
-| 6.11.21 | E-defter altyapısı | — | DOĞRULANAMADI | Karşılık taraması açık |
-
-## 6.12 Üretim ve maliyet
-
-| ID | Şartname menüsü | EFE aday yolu | Kabul durumu | Not |
-|---|---|---|---|---|
-| 6.12.1 | Ürün reçeteleri | /uretim | DOĞRULANAMADI | Aday eşleme; işlev kapsamı ayrıca incelenecek |
-| 6.12.2 | Reçete revizyonları | — | DOĞRULANAMADI | Karşılık taraması açık |
-| 6.12.3 | Operasyonlar | — | DOĞRULANAMADI | Karşılık taraması açık |
-| 6.12.4 | İş merkezleri | /kapasite | DOĞRULANAMADI | Aday eşleme; işlev kapsamı ayrıca incelenecek |
-| 6.12.5 | İş emirleri | /uretim | DOĞRULANAMADI | Aday eşleme; işlev kapsamı ayrıca incelenecek |
-| 6.12.6 | Üretim planlama | /uretim | DOĞRULANAMADI | Aday eşleme; işlev kapsamı ayrıca incelenecek |
-| 6.12.7 | Malzeme ihtiyaç planlama | /uretim | DOĞRULANAMADI | Aday eşleme; işlev kapsamı ayrıca incelenecek |
-| 6.12.8 | Hammadde sarfı | /uretim | DOĞRULANAMADI | Aday eşleme; işlev kapsamı ayrıca incelenecek |
-| 6.12.9 | Mamul girişleri | /uretim | DOĞRULANAMADI | Aday eşleme; işlev kapsamı ayrıca incelenecek |
-| 6.12.10 | Yarı mamuller | — | DOĞRULANAMADI | Karşılık taraması açık |
-| 6.12.11 | Fire ve hurda | — | DOĞRULANAMADI | Karşılık taraması açık |
-| 6.12.12 | Kalite kontrol | /uretim | DOĞRULANAMADI | Aday eşleme; işlev kapsamı ayrıca incelenecek |
-| 6.12.13 | Üretim gerçekleşmeleri | — | DOĞRULANAMADI | Karşılık taraması açık |
-| 6.12.14 | Fiili maliyet | /uretim-maliyet | DOĞRULANAMADI | Aday eşleme; işlev kapsamı ayrıca incelenecek |
-| 6.12.15 | Standart maliyet | — | DOĞRULANAMADI | Karşılık taraması açık |
-| 6.12.16 | Maliyet farkları | — | DOĞRULANAMADI | Karşılık taraması açık |
-| 6.12.17 | Genel üretim giderleri | — | DOĞRULANAMADI | Karşılık taraması açık |
-
-## 6.13 Bütçe ve harcama
-
-| ID | Şartname menüsü | EFE aday yolu | Kabul durumu | Not |
-|---|---|---|---|---|
-| 6.13.1 | Yıllık bütçeler | /butce-kontrol | DOĞRULANAMADI | Aday eşleme; işlev kapsamı ayrıca incelenecek |
-| 6.13.2 | Aylık bütçeler | /butce-kontrol | DOĞRULANAMADI | Aday eşleme; işlev kapsamı ayrıca incelenecek |
-| 6.13.3 | Departman bütçeleri | /butce-kontrol | DOĞRULANAMADI | Aday eşleme; işlev kapsamı ayrıca incelenecek |
-| 6.13.4 | Masraf merkezi bütçeleri | /butce-kontrol | DOĞRULANAMADI | Aday eşleme; işlev kapsamı ayrıca incelenecek |
-| 6.13.5 | Harcama talepleri | /giderler | DOĞRULANAMADI | Aday eşleme; işlev kapsamı ayrıca incelenecek |
-| 6.13.6 | Bütçe rezervasyonları | /butce-kontrol | DOĞRULANAMADI | Aday eşleme; işlev kapsamı ayrıca incelenecek |
-| 6.13.7 | Bütçe revizyonları | /butce-kontrol | DOĞRULANAMADI | Aday eşleme; işlev kapsamı ayrıca incelenecek |
-| 6.13.8 | Harcama onayları | /giderler | DOĞRULANAMADI | Aday eşleme; işlev kapsamı ayrıca incelenecek |
-| 6.13.9 | Gerçekleşen giderler | /butce-kontrol | DOĞRULANAMADI | Aday eşleme; işlev kapsamı ayrıca incelenecek |
-| 6.13.10 | Bütçe sapmaları | /butce-kontrol | DOĞRULANAMADI | Aday eşleme; işlev kapsamı ayrıca incelenecek |
-| 6.13.11 | Satış kampanya bütçeleri | — | DOĞRULANAMADI | Karşılık taraması açık |
-| 6.13.12 | Distribütör harcamaları | — | DOĞRULANAMADI | Karşılık taraması açık |
-
-## 6.14 E-dönüşüm
-
-| ID | Şartname menüsü | EFE aday yolu | Kabul durumu | Not |
-|---|---|---|---|---|
-| 6.14.1 | E-fatura | /e-donusum | DOĞRULANAMADI | Aday eşleme; işlev kapsamı ayrıca incelenecek |
-| 6.14.2 | E-arşiv | /e-donusum | DOĞRULANAMADI | Aday eşleme; işlev kapsamı ayrıca incelenecek |
-| 6.14.3 | E-irsaliye | /e-donusum | DOĞRULANAMADI | Aday eşleme; işlev kapsamı ayrıca incelenecek |
-| 6.14.4 | Gelen belgeler | — | DOĞRULANAMADI | Karşılık taraması açık |
-| 6.14.5 | Giden belgeler | — | DOĞRULANAMADI | Karşılık taraması açık |
-| 6.14.6 | Belge durum sorgulama | — | DOĞRULANAMADI | Karşılık taraması açık |
-| 6.14.7 | Kabul ve ret işlemleri | — | DOĞRULANAMADI | Karşılık taraması açık |
-| 6.14.8 | XML görüntüleme | /e-donusum | DOĞRULANAMADI | Aday eşleme; işlev kapsamı ayrıca incelenecek |
-| 6.14.9 | Belge eşleştirme | — | DOĞRULANAMADI | Karşılık taraması açık |
-| 6.14.10 | Entegratör ayarları | /e-donusum/ayarlar | DOĞRULANAMADI | Aday eşleme; işlev kapsamı ayrıca incelenecek |
-| 6.14.11 | Gönderim hata kayıtları | — | DOĞRULANAMADI | Karşılık taraması açık |
-| 6.14.12 | Tekrar gönderim yönetimi | — | DOĞRULANAMADI | Karşılık taraması açık |
-
-## 6.15 İş akışı
-
-| ID | Şartname menüsü | EFE aday yolu | Kabul durumu | Not |
-|---|---|---|---|---|
-| 6.15.1 | Onay tanımları | — | DOĞRULANAMADI | Karşılık taraması açık |
-| 6.15.2 | Onay seviyeleri | — | DOĞRULANAMADI | Karşılık taraması açık |
-| 6.15.3 | Onay bekleyenler | — | DOĞRULANAMADI | Karşılık taraması açık |
-| 6.15.4 | Onaylananlar | — | DOĞRULANAMADI | Karşılık taraması açık |
-| 6.15.5 | Reddedilenler | — | DOĞRULANAMADI | Karşılık taraması açık |
-| 6.15.6 | Vekâlet | — | DOĞRULANAMADI | Karşılık taraması açık |
-| 6.15.7 | Yetki devri | — | DOĞRULANAMADI | Karşılık taraması açık |
-| 6.15.8 | Revizyon talepleri | — | DOĞRULANAMADI | Karşılık taraması açık |
-| 6.15.9 | İşlem tarihçesi | — | DOĞRULANAMADI | Karşılık taraması açık |
-| 6.15.10 | Bildirimler | — | DOĞRULANAMADI | Karşılık taraması açık |
-
-## 6.16 Raporlama ve sistem
-
-| ID | Şartname menüsü | EFE aday yolu | Kabul durumu | Not |
-|---|---|---|---|---|
-| 6.16.1 | Merkezi rapor kütüphanesi | — | DOĞRULANAMADI | Karşılık taraması açık |
-| 6.16.2 | Kullanıcıya özel raporlar | — | DOĞRULANAMADI | Karşılık taraması açık |
-| 6.16.3 | Kaydedilen rapor filtreleri | — | DOĞRULANAMADI | Karşılık taraması açık |
-| 6.16.4 | Yönetim panelleri | / | DOĞRULANAMADI | Aday eşleme; işlev kapsamı ayrıca incelenecek |
-| 6.16.5 | Kullanıcılar | /kullanicilar | DOĞRULANAMADI | Aday eşleme; işlev kapsamı ayrıca incelenecek |
-| 6.16.6 | Roller | /kullanicilar | DOĞRULANAMADI | Aday eşleme; işlev kapsamı ayrıca incelenecek |
-| 6.16.7 | Yetkiler | /kullanicilar | DOĞRULANAMADI | Aday eşleme; işlev kapsamı ayrıca incelenecek |
-| 6.16.8 | Sistem parametreleri | — | DOĞRULANAMADI | Karşılık taraması açık |
-| 6.16.9 | Belge numaralandırma | — | DOĞRULANAMADI | Karşılık taraması açık |
-| 6.16.10 | Dinamik alan tanımları | — | DOĞRULANAMADI | Karşılık taraması açık |
-| 6.16.11 | Entegrasyon ayarları | — | DOĞRULANAMADI | Karşılık taraması açık |
-| 6.16.12 | Veri aktarım şablonları | — | DOĞRULANAMADI | Karşılık taraması açık |
-| 6.16.13 | Denetim kayıtları | /denetim | DOĞRULANAMADI | Aday eşleme; işlev kapsamı ayrıca incelenecek |
-| 6.16.14 | Sistem hata kayıtları | — | DOĞRULANAMADI | Karşılık taraması açık |
-| 6.16.15 | Yedekleme ve geri yükleme | /yonetim | DOĞRULANAMADI | Aday eşleme; işlev kapsamı ayrıca incelenecek |
+[Başlangıç sürümü](https://github.com/osmaneriss-hub/EFE_ERP/blob/74af63f32fd770225e3213bbb28c665e8417c290/PANORAMA_MENU_MATRISI.md)

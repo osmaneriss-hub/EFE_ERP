@@ -1,0 +1,150 @@
+<!doctype html><html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>SAT-015 Proforma faturalar belge kartı</title><link rel="stylesheet" href="../../18_ORTAK_BILESENLER/prototip.css"></head><body class="document">
+<header class="top" data-svg><strong>EFE ERP</strong><span>Şirket · EFE Örnek Ticaret</span><span>Şube · Merkez</span><span>Distribütör · Örnek Dağıtım</span><span>Dönem · 2026-12</span><input aria-label="Global arama" placeholder="İşlem veya ekran ara"><span>Bildirimler</span><span>Demo kullanıcı</span></header>
+<div class="shell"><nav aria-label="Modüller" data-svg><h2>Modüller</h2><span>Favoriler</span><span>Son kullanılanlar</span>
+<span class="">Organizasyon</span>
+<span class="">Ürünler</span>
+<span class="">Müşteriler ve cariler</span>
+<span class="">Satış organizasyonu</span>
+<span class="active">Satış</span>
+<span class="">Satın alma</span>
+<span class="">Fiyat, iskonto ve kampanya</span>
+<span class="">Stok ve depo</span>
+<span class="">Lojistik ve dağıtım</span>
+<span class="">Finans</span>
+<span class="">Muhasebe</span>
+<span class="">Üretim ve maliyet</span>
+<span class="">Bütçe ve harcama</span>
+<span class="">E-dönüşüm</span>
+<span class="">İş akışı</span>
+<span class="">Raporlama ve sistem</span>
+<span class="">Mobil saha satış</span>
+</nav><main class="main"><div class="workspace" data-svg><span>Proforma faturalar belge kartı</span></div><div class="scope"><a href="../../index.html">Tasarım kataloğu</a><span>Satış</span><span>SAT-015</span><span>EFE ERP hedef prototipi</span><select aria-label="Tasarım durumu" class="status-select" id="scenario">
+<option >Boş liste</option>
+<option >Dolu liste</option>
+<option >Yeni kayıt</option>
+<option selected>Düzenleme</option>
+<option >Salt okunur</option>
+<option >Onay bekliyor</option>
+<option >Onaylandı</option>
+<option >Reddedildi</option>
+<option >İptal edildi</option>
+<option >Kilitli dönem</option>
+<option >Yetkisiz</option>
+<option >Doğrulama hatası</option>
+<option >Yükleniyor</option>
+<option >Büyük veri</option>
+<option >Normal satış</option>
+<option >Kısmi sevk</option>
+<option >Kısmi tahsilat</option>
+<option >İade</option>
+<option >Promosyon</option>
+</select></div><h1>Proforma faturalar belge kartı</h1><div class="toolbar" data-svg>
+<button type="button" data-states="[&quot;Yeni kayıt&quot;, &quot;Düzenleme&quot;]" class="primary">Kaydet</button>
+<button type="button" data-states="[&quot;Dolu liste&quot;, &quot;Boş liste&quot;, &quot;Yeni kayıt&quot;, &quot;Düzenleme&quot;, &quot;Salt okunur&quot;, &quot;Onay bekliyor&quot;, &quot;Onaylandı&quot;, &quot;Reddedildi&quot;, &quot;İptal edildi&quot;, &quot;Büyük veri&quot;]" class="">Hesapla</button>
+<button type="button" data-states="[&quot;Dolu liste&quot;, &quot;Boş liste&quot;, &quot;Yeni kayıt&quot;, &quot;Düzenleme&quot;, &quot;Salt okunur&quot;, &quot;Onay bekliyor&quot;, &quot;Onaylandı&quot;, &quot;Reddedildi&quot;, &quot;İptal edildi&quot;, &quot;Büyük veri&quot;]" class="">İskonto/Promosyon</button>
+<button type="button" data-states="[&quot;Dolu liste&quot;, &quot;Boş liste&quot;, &quot;Yeni kayıt&quot;, &quot;Düzenleme&quot;, &quot;Salt okunur&quot;, &quot;Onay bekliyor&quot;, &quot;Onaylandı&quot;, &quot;Reddedildi&quot;, &quot;İptal edildi&quot;, &quot;Büyük veri&quot;]" class="">Cari Bakiye</button>
+<button type="button" data-states="[&quot;Dolu liste&quot;, &quot;Boş liste&quot;, &quot;Yeni kayıt&quot;, &quot;Düzenleme&quot;, &quot;Salt okunur&quot;, &quot;Onay bekliyor&quot;, &quot;Onaylandı&quot;, &quot;Reddedildi&quot;, &quot;İptal edildi&quot;, &quot;Büyük veri&quot;]" class="">Ödeme Planı</button>
+<button type="button" data-states="[&quot;Dolu liste&quot;, &quot;Boş liste&quot;, &quot;Yeni kayıt&quot;, &quot;Düzenleme&quot;, &quot;Salt okunur&quot;, &quot;Onay bekliyor&quot;, &quot;Onaylandı&quot;, &quot;Reddedildi&quot;, &quot;İptal edildi&quot;, &quot;Büyük veri&quot;]" class="">Yükleme</button>
+<button type="button" data-states="[&quot;Dolu liste&quot;, &quot;Boş liste&quot;, &quot;Yeni kayıt&quot;, &quot;Düzenleme&quot;, &quot;Salt okunur&quot;, &quot;Onay bekliyor&quot;, &quot;Onaylandı&quot;, &quot;Reddedildi&quot;, &quot;İptal edildi&quot;, &quot;Büyük veri&quot;]" class="">Tahsilat</button>
+<button type="button" data-states="[&quot;Dolu liste&quot;, &quot;Boş liste&quot;, &quot;Yeni kayıt&quot;, &quot;Düzenleme&quot;, &quot;Salt okunur&quot;, &quot;Onay bekliyor&quot;, &quot;Onaylandı&quot;, &quot;Reddedildi&quot;, &quot;İptal edildi&quot;, &quot;Büyük veri&quot;]" class="">Dosya Ekle</button>
+<button type="button" data-states="[&quot;Dolu liste&quot;, &quot;Boş liste&quot;, &quot;Yeni kayıt&quot;, &quot;Düzenleme&quot;, &quot;Salt okunur&quot;, &quot;Onay bekliyor&quot;, &quot;Onaylandı&quot;, &quot;Reddedildi&quot;, &quot;İptal edildi&quot;, &quot;Büyük veri&quot;]" class="">Belge Birleştir</button>
+<button type="button" data-states="[&quot;Dolu liste&quot;, &quot;Salt okunur&quot;, &quot;Onaylandı&quot;]" class="">Yazdır</button>
+<button type="button" data-states="[&quot;Dolu liste&quot;, &quot;Boş liste&quot;, &quot;Yeni kayıt&quot;, &quot;Düzenleme&quot;, &quot;Salt okunur&quot;, &quot;Onay bekliyor&quot;, &quot;Onaylandı&quot;, &quot;Reddedildi&quot;, &quot;İptal edildi&quot;, &quot;Büyük veri&quot;]" class="">Ön İzle</button>
+<button type="button" data-states="[&quot;Dolu liste&quot;, &quot;Boş liste&quot;, &quot;Yeni kayıt&quot;, &quot;Düzenleme&quot;, &quot;Salt okunur&quot;, &quot;Onay bekliyor&quot;, &quot;Onaylandı&quot;, &quot;Reddedildi&quot;, &quot;İptal edildi&quot;, &quot;Büyük veri&quot;]" class="">Onay</button>
+<button type="button" data-states="[&quot;Dolu liste&quot;, &quot;Boş liste&quot;, &quot;Yeni kayıt&quot;, &quot;Düzenleme&quot;, &quot;Salt okunur&quot;, &quot;Onay bekliyor&quot;, &quot;Onaylandı&quot;, &quot;Reddedildi&quot;, &quot;İptal edildi&quot;, &quot;Büyük veri&quot;]" class="">İlişkili Belgeler</button>
+<button type="button" data-states="[&quot;Dolu liste&quot;, &quot;Boş liste&quot;, &quot;Yeni kayıt&quot;, &quot;Düzenleme&quot;, &quot;Salt okunur&quot;, &quot;Onay bekliyor&quot;, &quot;Onaylandı&quot;, &quot;Reddedildi&quot;, &quot;İptal edildi&quot;, &quot;Büyük veri&quot;]" class="">Kapat</button>
+</div><div id="message" class="banner" role="status" hidden></div>
+<div class="panels">
+<section class="panel" data-svg><h2>Kimlik</h2><div class="fields">
+<label data-svg>Belge kodu<input aria-label="Belge kodu" value="DMO-101" ></label>
+<label data-svg>şirket<input aria-label="şirket" value="EFE Örnek Ticaret" ></label>
+<label data-svg>şube<select aria-label="şube"><option>Merkez</option></select></label>
+<label data-svg>distribütör<select aria-label="distribütör"><option>Örnek Dağıtım</option></select></label>
+<label data-svg>müşteri<select aria-label="müşteri"><option>Örnek Market</option></select></label>
+<label data-svg>satış temsilcisi *<select aria-label="satış temsilcisi"><option>Deniz Kaya</option></select></label>
+<label data-svg>hareket türü<input aria-label="hareket türü" value="Örnek hareket türü" ></label>
+<label data-svg>kaynak depo<select aria-label="kaynak depo"><option>Merkez depo</option></select></label>
+<label data-svg>mağaza<input aria-label="mağaza" value="Örnek mağaza" ></label>
+<label data-svg>matbu numara<input aria-label="matbu numara" value="DMO-101" ></label>
+<label data-svg>müşteri sipariş numarası<select aria-label="müşteri sipariş numarası"><option>DMO-101</option></select></label>
+</div></section>
+<section class="panel" data-svg><h2>Tarih ve vade</h2><div class="fields">
+<label data-svg>Belge tarihi<input aria-label="Belge tarihi" type="date" value="2026-12-06"></label>
+<label data-svg>işlem saati<input aria-label="işlem saati" value="09:30" ></label>
+<label data-svg>vade günü<input aria-label="vade günü" value="30" ></label>
+<label data-svg>vade tarihi<input aria-label="vade tarihi" type="date" value="2027-01-05"></label>
+<label data-svg>sevk tarihi<input aria-label="sevk tarihi" type="date" value="2026-12-07"></label>
+<label data-svg>açık/kapalı durumu<input aria-label="açık/kapalı durumu" value="Örnek açık/kapalı durumu" ></label>
+<label data-svg>satış tipi<input aria-label="satış tipi" value="Örnek satış tipi" ></label>
+<label data-svg>para birimi<select aria-label="para birimi"><option>TRY</option></select></label>
+<label data-svg>Döviz kuru<input aria-label="Döviz kuru" value="1,0000" ></label>
+<label data-svg>Özel kod<input aria-label="Özel kod" value="DMO-101" ></label>
+</div></section>
+<section class="panel" data-svg><h2>Ödeme ve sevk</h2><div class="fields">
+<label data-svg>Ödeme yöntemi<input aria-label="Ödeme yöntemi" value="Vadeli" ></label>
+<label data-svg>banka<input aria-label="banka" value="Örnek banka" ></label>
+<label data-svg>banka hesabı<input aria-label="banka hesabı" value="Örnek banka hesabı" ></label>
+<label data-svg>POS<input aria-label="POS" value="Örnek pos" ></label>
+<label data-svg>sevk adresi<input aria-label="sevk adresi" value="Örnek sevk adresi" ></label>
+<label data-svg>ödeme planı<input aria-label="ödeme planı" value="30 gün" ></label>
+<label data-svg>belge açıklaması<input aria-label="belge açıklaması" value="DMO-101" ></label>
+<label data-svg>dip iskonto alanları<input aria-label="dip iskonto alanları" value="0,00" ></label>
+<label data-svg>Masraf merkezi<select aria-label="Masraf merkezi"><option>Örnek masraf merkezi</option></select></label>
+<label data-svg>Proje<input aria-label="Proje" value="Örnek proje" ></label>
+</div></section>
+</div>
+<div class="subnav" data-svg>
+<a href="#table" class="active">Ürün satırları</a>
+<a href="#table" class="">Lojistik</a>
+<a href="#table" class="">İlişkili belgeler</a>
+<a href="#table" class="">Mali toplamlar</a>
+<a href="#table" class="">Onay</a>
+</div>
+<div class="toolbar" data-svg><button type="button">Yeni satır</button><button type="button">düzenle</button><button type="button">sil</button><button type="button">ürün rehberi</button><button type="button">hızlı giriş</button><button type="button">toplu kod girişi</button><button type="button">barkod girişi</button><button type="button">stok sorgulama</button><button type="button">iskonto/promosyon</button><button type="button">seri/lot seçimi</button><button type="button">iade ürünü seçimi</button></div>
+<div class="grid" id="table" role="region" tabindex="0" aria-label="Sentetik veri tablosu" data-svg><table><thead><tr>
+<th scope="col">Sıra</th>
+<th scope="col">Ürün kodu</th>
+<th scope="col">Ürün adı</th>
+<th scope="col">Barkod</th>
+<th scope="col">Depo</th>
+<th scope="col">Mevcut stok</th>
+<th scope="col">Rezerve stok</th>
+<th scope="col">Kullanılabilir stok</th>
+<th scope="col">Miktar</th>
+<th scope="col">Birim</th>
+<th scope="col">Ana birim miktarı</th>
+<th scope="col">Birim fiyat</th>
+<th scope="col">Döviz</th>
+<th scope="col">Kayıt türü</th>
+<th scope="col">Brüt tutar</th>
+<th scope="col">İskonto 1</th>
+<th scope="col">İskonto 2</th>
+<th scope="col">İskonto 3</th>
+<th scope="col">İskonto 4</th>
+<th scope="col">İskonto 5</th>
+<th scope="col">İskonto 6</th>
+<th scope="col">İskonto 7</th>
+<th scope="col">İskonto 8</th>
+<th scope="col">Kampanya kodu</th>
+<th scope="col">İskonto tutarı</th>
+<th scope="col">Net tutar</th>
+<th scope="col">KDV oranı</th>
+<th scope="col">KDV tutarı</th>
+<th scope="col">ÖTV/ÖİV</th>
+<th scope="col">Tevkifat</th>
+<th scope="col">Komisyon</th>
+<th scope="col">Genel tutar</th>
+<th scope="col">Seri/lot</th>
+<th scope="col">SKT</th>
+<th scope="col">Teslimat tarihi</th>
+<th scope="col">Açıklama</th>
+</tr></thead><tbody>
+<tr><td>1</td><td>UR-012</td><td>Demo Çay 500 g</td><td>2000000000015</td><td>Merkez depo</td><td>248</td><td>36</td><td>212</td><td>12</td><td>Adet</td><td>36,00</td><td>125,00</td><td>TRY</td><td>Örnek kayıt türü 1</td><td>1.500,00</td><td>5,00</td><td>0,00</td><td>0,00</td><td>0,00</td><td>0,00</td><td>0,00</td><td>0,00</td><td>0,00</td><td>DMO-101</td><td>75,00</td><td>1.425,00</td><td>20</td><td>285,00</td><td>0,00</td><td>0,00</td><td>0,00</td><td>1.710,00</td><td>DMO-101</td><td>2027-09-30</td><td>2026-12-06</td><td>Sentetik örnek</td></tr>
+<tr><td>2</td><td>UR-013</td><td>Demo Kahve 250 g</td><td>2000000000015</td><td>Merkez depo</td><td>248</td><td>36</td><td>212</td><td>12</td><td>Paket</td><td>48,00</td><td>125,00</td><td>TRY</td><td>Örnek kayıt türü 2</td><td>1.500,00</td><td>5,00</td><td>0,00</td><td>0,00</td><td>0,00</td><td>0,00</td><td>0,00</td><td>0,00</td><td>0,00</td><td>DMO-102</td><td>75,00</td><td>1.425,00</td><td>20</td><td>285,00</td><td>0,00</td><td>0,00</td><td>0,00</td><td>1.710,00</td><td>DMO-102</td><td>2027-09-30</td><td>2026-12-07</td><td>Sentetik örnek</td></tr>
+<tr><td>3</td><td>UR-014</td><td>Demo Bisküvi</td><td>2000000000015</td><td>Merkez depo</td><td>248</td><td>36</td><td>212</td><td>12</td><td>Koli</td><td>60,00</td><td>125,00</td><td>TRY</td><td>Örnek kayıt türü 3</td><td>1.500,00</td><td>5,00</td><td>0,00</td><td>0,00</td><td>0,00</td><td>0,00</td><td>0,00</td><td>0,00</td><td>0,00</td><td>DMO-103</td><td>75,00</td><td>1.425,00</td><td>20</td><td>285,00</td><td>0,00</td><td>0,00</td><td>0,00</td><td>1.710,00</td><td>DMO-103</td><td>2027-09-30</td><td>2026-12-08</td><td>Sentetik örnek</td></tr>
+<tr><td>4</td><td>UR-015</td><td>Demo Süt 1 L</td><td>2000000000015</td><td>Merkez depo</td><td>248</td><td>36</td><td>212</td><td>12</td><td>Palet</td><td>72,00</td><td>125,00</td><td>TRY</td><td>Örnek kayıt türü 4</td><td>1.500,00</td><td>5,00</td><td>0,00</td><td>0,00</td><td>0,00</td><td>0,00</td><td>0,00</td><td>0,00</td><td>0,00</td><td>DMO-104</td><td>75,00</td><td>1.425,00</td><td>20</td><td>285,00</td><td>0,00</td><td>0,00</td><td>0,00</td><td>1.710,00</td><td>DMO-104</td><td>2027-09-30</td><td>2026-12-09</td><td>Sentetik örnek</td></tr>
+<tr><td>5</td><td>UR-016</td><td>Demo Şeker 1 kg</td><td>2000000000015</td><td>Merkez depo</td><td>248</td><td>36</td><td>212</td><td>12</td><td>Set</td><td>84,00</td><td>125,00</td><td>TRY</td><td>Örnek kayıt türü 5</td><td>1.500,00</td><td>5,00</td><td>0,00</td><td>0,00</td><td>0,00</td><td>0,00</td><td>0,00</td><td>0,00</td><td>0,00</td><td>DMO-105</td><td>75,00</td><td>1.425,00</td><td>20</td><td>285,00</td><td>0,00</td><td>0,00</td><td>0,00</td><td>1.710,00</td><td>DMO-105</td><td>2027-09-30</td><td>2026-12-10</td><td>Sentetik örnek</td></tr>
+</tbody></table></div>
+<div class="totals" data-svg><span>Brüt toplam <strong>7.500,00</strong></span><span>Satır iskontoları <strong>375,00</strong></span><span>Belge altı iskontoları <strong>0,00</strong></span><span>Kampanya indirimleri <strong>0,00</strong></span><span>Matrah <strong>7.125,00</strong></span><span>ÖTV/ÖİV <strong>0,00</strong></span><span>KDV <strong>1.425,00</strong></span><span>Tevkifat <strong>0,00</strong></span><span>Komisyon <strong>0,00</strong></span><span>Yuvarlama farkı <strong>0,00</strong></span><span>Genel toplam <strong>8.550,00</strong></span><span>Tahsil edilen <strong>0,00</strong></span><span>Kalan borç <strong>8.550,00</strong></span></div>
+<div class="totals" data-svg><span>Belge durumu · Taslak</span><span>Onay · Bekliyor</span><span>Kaynak · EFE ERP</span><span>Yükleme · DMO-101</span><span>Araç · Demo araç</span></div>
+</main></div><footer data-svg><span>EFE Örnek Ticaret</span><span>2026-12</span><span>Demo kullanıcı</span><span id="net">Tasarım ön izlemesi</span><span id="records">5 örnek kayıt</span></footer><script src="../../18_ORTAK_BILESENLER/prototip.js"></script></body></html>

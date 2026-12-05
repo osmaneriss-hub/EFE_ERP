@@ -1,0 +1,2005 @@
+{
+  "kind": "STATIC_SOURCE_INVENTORY",
+  "limitation": "Statik sayım; çalışır ekran, fiziksel SQLite şeması veya kabul kanıtı değildir.",
+  "counts": {
+    "menu": 60,
+    "entities": 71,
+    "schemas": 49,
+    "migrations": 43,
+    "serverModules": 18,
+    "serverFunctions": 251,
+    "routeFiles": 65
+  },
+  "menu": [
+    {
+      "path": "/",
+      "label": "Çalışma alanı"
+    },
+    {
+      "path": "/raporlar",
+      "label": "Finansal raporlar"
+    },
+    {
+      "path": "/satis-analizi",
+      "label": "Satış analizi"
+    },
+    {
+      "path": "/temsilci-performans",
+      "label": "Temsilci hedef ve prim"
+    },
+    {
+      "path": "/alacak-risk",
+      "label": "Alacak ve risk merkezi"
+    },
+    {
+      "path": "/mutabakat",
+      "label": "Banka mutabakatı"
+    },
+    {
+      "path": "/denetim",
+      "label": "Denetim kaydı"
+    },
+    {
+      "path": "/uretim",
+      "label": "Üretim"
+    },
+    {
+      "path": "/uretim-maliyet",
+      "label": "Üretim maliyet merkezi"
+    },
+    {
+      "path": "/kapasite",
+      "label": "İş merkezi kapasitesi"
+    },
+    {
+      "path": "/crm",
+      "label": "Satış fırsatları"
+    },
+    {
+      "path": "/projeler",
+      "label": "Projeler ve hakediş"
+    },
+    {
+      "path": "/bayi",
+      "label": "Bayi portalı"
+    },
+    {
+      "path": "/bayi-ayarlari",
+      "label": "Bayi ayarları"
+    },
+    {
+      "path": "/pos",
+      "label": "Tezgâh siparişi"
+    },
+    {
+      "path": "/calisma-alani",
+      "label": "Çalışma alanı tasarımı"
+    },
+    {
+      "path": "/ik",
+      "label": "İnsan kaynakları"
+    },
+    {
+      "path": "/pazaryeri",
+      "label": "Pazaryeri aktarımı"
+    },
+    {
+      "path": "/yonetim",
+      "label": "Yönetim"
+    },
+    {
+      "path": "/kullanicilar",
+      "label": "Kullanıcı ve rol yönetimi"
+    },
+    {
+      "path": "/profil",
+      "label": "Profil ve MFA"
+    },
+    {
+      "path": "/cariler",
+      "label": "Cariler"
+    },
+    {
+      "path": "/urunler",
+      "label": "Ürünler"
+    },
+    {
+      "path": "/tanimlar",
+      "label": "Ana veri tanımları"
+    },
+    {
+      "path": "/stok",
+      "label": "Stok"
+    },
+    {
+      "path": "/stok-planlama",
+      "label": "Stok ve ikmal planlama"
+    },
+    {
+      "path": "/depo-barkod",
+      "label": "Depo barkod sorgusu"
+    },
+    {
+      "path": "/stok-sayim",
+      "label": "Stok sayım ve fark onayı"
+    },
+    {
+      "path": "/depolar",
+      "label": "Depolar"
+    },
+    {
+      "path": "/raf-lokasyon",
+      "label": "Depo rafları"
+    },
+    {
+      "path": "/toplama",
+      "label": "Toplama ve paketleme"
+    },
+    {
+      "path": "/depo-transfer",
+      "label": "Lot transferleri"
+    },
+    {
+      "path": "/teklifler",
+      "label": "Teklifler"
+    },
+    {
+      "path": "/siparisler",
+      "label": "Siparişler"
+    },
+    {
+      "path": "/irsaliye",
+      "label": "İrsaliyeler"
+    },
+    {
+      "path": "/faturalar",
+      "label": "Faturalar"
+    },
+    {
+      "path": "/iadeler",
+      "label": "Satış iadeleri"
+    },
+    {
+      "path": "/tahsilatlar",
+      "label": "Tahsilatlar"
+    },
+    {
+      "path": "/satin-alma",
+      "label": "Alış siparişleri"
+    },
+    {
+      "path": "/tedarik-merkezi",
+      "label": "Tedarik ve borç merkezi"
+    },
+    {
+      "path": "/teslim-performansi",
+      "label": "Teslim performansı"
+    },
+    {
+      "path": "/tedarikci-teklifleri",
+      "label": "Tedarikçi teklifleri"
+    },
+    {
+      "path": "/satin-alma/faturalar",
+      "label": "Alış faturaları"
+    },
+    {
+      "path": "/satin-alma/iadeler",
+      "label": "Alış iadeleri"
+    },
+    {
+      "path": "/butce-kontrol",
+      "label": "Bütçe ve mali kontrol"
+    },
+    {
+      "path": "/nakit-planlama",
+      "label": "Nakit akış planlama"
+    },
+    {
+      "path": "/kasa",
+      "label": "Kasa & Banka"
+    },
+    {
+      "path": "/doviz",
+      "label": "Döviz hareketleri"
+    },
+    {
+      "path": "/giderler",
+      "label": "Giderler"
+    },
+    {
+      "path": "/cek-senet",
+      "label": "Çek & Senet"
+    },
+    {
+      "path": "/sabit-kiymet",
+      "label": "Sabit kıymetler"
+    },
+    {
+      "path": "/amortisman-cetveli",
+      "label": "Amortisman cetveli"
+    },
+    {
+      "path": "/muhasebe",
+      "label": "Mizan"
+    },
+    {
+      "path": "/muhasebe/yevmiye",
+      "label": "Yevmiye"
+    },
+    {
+      "path": "/muhasebe/hesap-plani",
+      "label": "Hesap planı"
+    },
+    {
+      "path": "/muhasebe/muavin",
+      "label": "Muavin"
+    },
+    {
+      "path": "/muhasebe/doviz-degerleme",
+      "label": "Döviz değerleme"
+    },
+    {
+      "path": "/muhasebe/kdv-kapanisi",
+      "label": "KDV kapanışı"
+    },
+    {
+      "path": "/e-donusum",
+      "label": "e-Belgeler"
+    },
+    {
+      "path": "/e-donusum/ayarlar",
+      "label": "e-Dönüşüm ayarları"
+    }
+  ],
+  "entities": [
+    "Account",
+    "CashAccount",
+    "CashMovement",
+    "Cheque",
+    "Collection",
+    "DeliveryNote",
+    "EDocument",
+    "ETransformSettings",
+    "Expense",
+    "FixedAsset",
+    "JournalEntry",
+    "Party",
+    "Product",
+    "PurchaseInvoice",
+    "PurchaseOrder",
+    "PurchaseContract",
+    "Quote",
+    "SalesInvoice",
+    "SalesOrder",
+    "SalesReturn",
+    "StockMovement",
+    "StockHold",
+    "StockDisposal",
+    "QualityLotSplit",
+    "PosSession",
+    "PosSale",
+    "Warehouse",
+    "BankStatementLine",
+    "BillOfMaterials",
+    "WorkOrder",
+    "WarehouseTransfer",
+    "LotRepack",
+    "WarehouseLocation",
+    "Opportunity",
+    "CustomerVisit",
+    "CustomerTask",
+    "Project",
+    "ProjectProgress",
+    "DealerPrice",
+    "Personnel",
+    "Attendance",
+    "OvertimeRequest",
+    "Absence",
+    "PayrollDraft",
+    "MarketplaceOrder",
+    "PickBatch",
+    "WorkCenter",
+    "CapacityDay",
+    "CapacityDowntime",
+    "WorkSchedule",
+    "PurchaseReturn",
+    "ForeignMovement",
+    "ForeignValuationBatch",
+    "VatClose",
+    "AssetSchedule",
+    "CatalogDefinition",
+    "ProductUnit",
+    "ProductBarcode",
+    "ProductPrice",
+    "RepresentativePlan",
+    "StockCount",
+    "SupplierRFQ",
+    "PurchaseRequest",
+    "Department",
+    "CostCenter",
+    "BudgetRevision",
+    "JournalCostCenter",
+    "BudgetPeriodEvent",
+    "ExpenseBudgetPolicy",
+    "PurchaseBudgetPolicy",
+    "ProductionCostAllocation"
+  ],
+  "schemas": [
+    "schemas/Absence.jsonc",
+    "schemas/Account.jsonc",
+    "schemas/AssetSchedule.jsonc",
+    "schemas/Attendance.jsonc",
+    "schemas/BankStatementLine.jsonc",
+    "schemas/BillOfMaterials.jsonc",
+    "schemas/CashAccount.jsonc",
+    "schemas/CashMovement.jsonc",
+    "schemas/CatalogDefinition.jsonc",
+    "schemas/Cheque.jsonc",
+    "schemas/Collection.jsonc",
+    "schemas/DealerPrice.jsonc",
+    "schemas/DeliveryNote.jsonc",
+    "schemas/EDocument.jsonc",
+    "schemas/ETransformSettings.jsonc",
+    "schemas/Expense.jsonc",
+    "schemas/FixedAsset.jsonc",
+    "schemas/ForeignMovement.jsonc",
+    "schemas/ForeignValuationBatch.jsonc",
+    "schemas/JournalEntry.jsonc",
+    "schemas/MarketplaceOrder.jsonc",
+    "schemas/Opportunity.jsonc",
+    "schemas/Party.jsonc",
+    "schemas/PayrollDraft.jsonc",
+    "schemas/Personnel.jsonc",
+    "schemas/PickBatch.jsonc",
+    "schemas/Product.jsonc",
+    "schemas/ProductBarcode.jsonc",
+    "schemas/ProductPrice.jsonc",
+    "schemas/ProductUnit.jsonc",
+    "schemas/Project.jsonc",
+    "schemas/ProjectProgress.jsonc",
+    "schemas/PurchaseInvoice.jsonc",
+    "schemas/PurchaseOrder.jsonc",
+    "schemas/PurchaseReturn.jsonc",
+    "schemas/Quote.jsonc",
+    "schemas/RepresentativePlan.jsonc",
+    "schemas/SalesInvoice.jsonc",
+    "schemas/SalesOrder.jsonc",
+    "schemas/SalesReturn.jsonc",
+    "schemas/StockCount.jsonc",
+    "schemas/StockMovement.jsonc",
+    "schemas/SupplierRFQ.jsonc",
+    "schemas/User.jsonc",
+    "schemas/VatClose.jsonc",
+    "schemas/Warehouse.jsonc",
+    "schemas/WarehouseLocation.jsonc",
+    "schemas/WarehouseTransfer.jsonc",
+    "schemas/WorkOrder.jsonc"
+  ],
+  "migrations": [
+    "migrations/001_initial.sql",
+    "migrations/002_roles.sql",
+    "migrations/003_controls.sql",
+    "migrations/004_operations.sql",
+    "migrations/005_commercial.sql",
+    "migrations/006_workspaces.sql",
+    "migrations/007_locations.sql",
+    "migrations/008_workforce_market.sql",
+    "migrations/009_pick_batch.sql",
+    "migrations/010_capacity_accounts.sql",
+    "migrations/011_split_shipments.sql",
+    "migrations/012_trade_adjustments.sql",
+    "migrations/013_purchase_refund.sql",
+    "migrations/014_sales_return_correction.sql",
+    "migrations/015_fx_accounting.sql",
+    "migrations/016_foreign_valuation_batch.sql",
+    "migrations/017_project_billing.sql",
+    "migrations/018_mfa_recovery.sql",
+    "migrations/019_vat_close.sql",
+    "migrations/020_vat_reopen.sql",
+    "migrations/021_asset_schedule.sql",
+    "migrations/022_multi_shift.sql",
+    "migrations/023_catalog_definitions.sql",
+    "migrations/024_product_trade.sql",
+    "migrations/025_representative_plan.sql",
+    "migrations/026_stock_count.sql",
+    "migrations/027_budget_control.sql",
+    "migrations/028_budget_period.sql",
+    "migrations/029_stock_serial.sql",
+    "migrations/030_expense_budget.sql",
+    "migrations/031_partial_production_cost.sql",
+    "migrations/032_purchase_invoice_receipt_batch.sql",
+    "migrations/033_purchase_budget_policy.sql",
+    "migrations/034_overtime_request.sql",
+    "migrations/035_purchase_grid_recent.sql",
+    "migrations/036_stock_hold.sql",
+    "migrations/037_authorized_hold_transfer.sql",
+    "migrations/038_payroll_draft_review.sql",
+    "migrations/039_stock_disposal.sql",
+    "migrations/040_audit_company_pagination.sql",
+    "migrations/041_quality_lot_split.sql",
+    "migrations/042_pos_session.sql",
+    "migrations/043_edoc_lookup.sql"
+  ],
+  "functions": [
+    {
+      "file": "src/lib/accounts-admin-fns.js",
+      "name": "getAdminAccounts",
+      "method": "GET"
+    },
+    {
+      "file": "src/lib/accounts-admin-fns.js",
+      "name": "updateAdminAccount",
+      "method": "POST"
+    },
+    {
+      "file": "src/lib/budget-fns.js",
+      "name": "explainBudgetWithAi",
+      "method": "POST"
+    },
+    {
+      "file": "src/lib/budget-fns.js",
+      "name": "getBudgetReport",
+      "method": "GET"
+    },
+    {
+      "file": "src/lib/budget-fns.js",
+      "name": "changeExpenseBudgetPolicy",
+      "method": "POST"
+    },
+    {
+      "file": "src/lib/budget-fns.js",
+      "name": "changePurchaseBudgetPolicy",
+      "method": "POST"
+    },
+    {
+      "file": "src/lib/budget-fns.js",
+      "name": "getWorkforceDimensions",
+      "method": "GET"
+    },
+    {
+      "file": "src/lib/budget-fns.js",
+      "name": "createBudgetDimension",
+      "method": "POST"
+    },
+    {
+      "file": "src/lib/budget-fns.js",
+      "name": "proposeBudget",
+      "method": "POST"
+    },
+    {
+      "file": "src/lib/budget-fns.js",
+      "name": "decideBudget",
+      "method": "POST"
+    },
+    {
+      "file": "src/lib/budget-fns.js",
+      "name": "assignBudgetLine",
+      "method": "POST"
+    },
+    {
+      "file": "src/lib/budget-fns.js",
+      "name": "getAnnualBudgetReport",
+      "method": "GET"
+    },
+    {
+      "file": "src/lib/budget-fns.js",
+      "name": "changeBudgetPeriod",
+      "method": "POST"
+    },
+    {
+      "file": "src/lib/budget-fns.js",
+      "name": "getRevenueBudget",
+      "method": "GET"
+    },
+    {
+      "file": "src/lib/budget-fns.js",
+      "name": "proposeRevenueBudget",
+      "method": "POST"
+    },
+    {
+      "file": "src/lib/budget-fns.js",
+      "name": "getCashBudget",
+      "method": "GET"
+    },
+    {
+      "file": "src/lib/budget-fns.js",
+      "name": "proposeCashBudget",
+      "method": "POST"
+    },
+    {
+      "file": "src/lib/capacity-fns.js",
+      "name": "getCapacity",
+      "method": "GET"
+    },
+    {
+      "file": "src/lib/capacity-fns.js",
+      "name": "capacityOrderPicker",
+      "method": "GET"
+    },
+    {
+      "file": "src/lib/capacity-fns.js",
+      "name": "createCenter",
+      "method": "POST"
+    },
+    {
+      "file": "src/lib/capacity-fns.js",
+      "name": "saveShift",
+      "method": "POST"
+    },
+    {
+      "file": "src/lib/capacity-fns.js",
+      "name": "assignWorkSlot",
+      "method": "POST"
+    },
+    {
+      "file": "src/lib/capacity-fns.js",
+      "name": "createDowntime",
+      "method": "POST"
+    },
+    {
+      "file": "src/lib/capacity-fns.js",
+      "name": "voidDowntime",
+      "method": "POST"
+    },
+    {
+      "file": "src/lib/catalog-fns.js",
+      "name": "listRecords",
+      "method": "GET"
+    },
+    {
+      "file": "src/lib/catalog-fns.js",
+      "name": "collectionInvoicePage",
+      "method": "GET"
+    },
+    {
+      "file": "src/lib/catalog-fns.js",
+      "name": "listPurchaseGrid",
+      "method": "GET"
+    },
+    {
+      "file": "src/lib/catalog-fns.js",
+      "name": "listCategoryDefinitions",
+      "method": "GET"
+    },
+    {
+      "file": "src/lib/catalog-fns.js",
+      "name": "saveMasterRecord",
+      "method": "POST"
+    },
+    {
+      "file": "src/lib/catalog-fns.js",
+      "name": "getInventoryHealth",
+      "method": "GET"
+    },
+    {
+      "file": "src/lib/catalog-fns.js",
+      "name": "salesPicker",
+      "method": "GET"
+    },
+    {
+      "file": "src/lib/catalog-fns.js",
+      "name": "purchasePicker",
+      "method": "GET"
+    },
+    {
+      "file": "src/lib/catalog-fns.js",
+      "name": "ledgerAccountPicker",
+      "method": "GET"
+    },
+    {
+      "file": "src/lib/catalog-fns.js",
+      "name": "listDefinitionOptions",
+      "method": "GET"
+    },
+    {
+      "file": "src/lib/commercial-fns.js",
+      "name": "opportunities",
+      "method": "GET"
+    },
+    {
+      "file": "src/lib/commercial-fns.js",
+      "name": "addOpportunity",
+      "method": "POST"
+    },
+    {
+      "file": "src/lib/commercial-fns.js",
+      "name": "changeOpportunity",
+      "method": "POST"
+    },
+    {
+      "file": "src/lib/commercial-fns.js",
+      "name": "customerVisits",
+      "method": "GET"
+    },
+    {
+      "file": "src/lib/commercial-fns.js",
+      "name": "addCustomerVisit",
+      "method": "POST"
+    },
+    {
+      "file": "src/lib/commercial-fns.js",
+      "name": "changeCustomerVisit",
+      "method": "POST"
+    },
+    {
+      "file": "src/lib/commercial-fns.js",
+      "name": "customerTasks",
+      "method": "GET"
+    },
+    {
+      "file": "src/lib/commercial-fns.js",
+      "name": "addCustomerTask",
+      "method": "POST"
+    },
+    {
+      "file": "src/lib/commercial-fns.js",
+      "name": "changeCustomerTask",
+      "method": "POST"
+    },
+    {
+      "file": "src/lib/commercial-fns.js",
+      "name": "projects",
+      "method": "GET"
+    },
+    {
+      "file": "src/lib/commercial-fns.js",
+      "name": "progressRows",
+      "method": "GET"
+    },
+    {
+      "file": "src/lib/commercial-fns.js",
+      "name": "addProject",
+      "method": "POST"
+    },
+    {
+      "file": "src/lib/commercial-fns.js",
+      "name": "addProgress",
+      "method": "POST"
+    },
+    {
+      "file": "src/lib/commercial-fns.js",
+      "name": "approveProgress",
+      "method": "POST"
+    },
+    {
+      "file": "src/lib/commercial-fns.js",
+      "name": "billProgress",
+      "method": "POST"
+    },
+    {
+      "file": "src/lib/commercial-fns.js",
+      "name": "posProducts",
+      "method": "GET"
+    },
+    {
+      "file": "src/lib/commercial-fns.js",
+      "name": "dealerProducts",
+      "method": "GET"
+    },
+    {
+      "file": "src/lib/commercial-fns.js",
+      "name": "dealerHome",
+      "method": "GET"
+    },
+    {
+      "file": "src/lib/commercial-fns.js",
+      "name": "dealerOrderHistory",
+      "method": "GET"
+    },
+    {
+      "file": "src/lib/commercial-fns.js",
+      "name": "dealerDocuments",
+      "method": "GET"
+    },
+    {
+      "file": "src/lib/commercial-fns.js",
+      "name": "submitDealerOrder",
+      "method": "POST"
+    },
+    {
+      "file": "src/lib/commercial-fns.js",
+      "name": "dealerUsers",
+      "method": "GET"
+    },
+    {
+      "file": "src/lib/commercial-fns.js",
+      "name": "configureDealer",
+      "method": "POST"
+    },
+    {
+      "file": "src/lib/commercial-fns.js",
+      "name": "saveDealerPrice",
+      "method": "POST"
+    },
+    {
+      "file": "src/lib/commercial-fns.js",
+      "name": "submitPosOrder",
+      "method": "POST"
+    },
+    {
+      "file": "src/lib/commercial-fns.js",
+      "name": "getPosSessionDesk",
+      "method": "GET"
+    },
+    {
+      "file": "src/lib/commercial-fns.js",
+      "name": "startPosSession",
+      "method": "POST"
+    },
+    {
+      "file": "src/lib/commercial-fns.js",
+      "name": "postPosCheckout",
+      "method": "POST"
+    },
+    {
+      "file": "src/lib/commercial-fns.js",
+      "name": "postPosRefund",
+      "method": "POST"
+    },
+    {
+      "file": "src/lib/commercial-fns.js",
+      "name": "finishPosSession",
+      "method": "POST"
+    },
+    {
+      "file": "src/lib/commercial-fns.js",
+      "name": "getPosChannelTotals",
+      "method": "GET"
+    },
+    {
+      "file": "src/lib/governance-fns.js",
+      "name": "prepareProductionExpenseAccounts",
+      "method": "POST"
+    },
+    {
+      "file": "src/lib/governance-fns.js",
+      "name": "saveProductionAllocation",
+      "method": "POST"
+    },
+    {
+      "file": "src/lib/governance-fns.js",
+      "name": "stageProductionMaterials",
+      "method": "POST"
+    },
+    {
+      "file": "src/lib/governance-fns.js",
+      "name": "reverseProductionMaterial",
+      "method": "POST"
+    },
+    {
+      "file": "src/lib/governance-fns.js",
+      "name": "reverseProductionBatch",
+      "method": "POST"
+    },
+    {
+      "file": "src/lib/governance-fns.js",
+      "name": "postProductionCarry",
+      "method": "POST"
+    },
+    {
+      "file": "src/lib/governance-fns.js",
+      "name": "withdrawProductionAllocation",
+      "method": "POST"
+    },
+    {
+      "file": "src/lib/governance-fns.js",
+      "name": "getFinanceReports",
+      "method": "GET"
+    },
+    {
+      "file": "src/lib/governance-fns.js",
+      "name": "getVatMonth",
+      "method": "GET"
+    },
+    {
+      "file": "src/lib/governance-fns.js",
+      "name": "postVatClose",
+      "method": "POST"
+    },
+    {
+      "file": "src/lib/governance-fns.js",
+      "name": "reopenVatClose",
+      "method": "POST"
+    },
+    {
+      "file": "src/lib/governance-fns.js",
+      "name": "getCashLedgerReconciliation",
+      "method": "GET"
+    },
+    {
+      "file": "src/lib/governance-fns.js",
+      "name": "getBankPeriodReconciliation",
+      "method": "POST"
+    },
+    {
+      "file": "src/lib/governance-fns.js",
+      "name": "addBankLine",
+      "method": "POST"
+    },
+    {
+      "file": "src/lib/governance-fns.js",
+      "name": "matchBankLine",
+      "method": "POST"
+    },
+    {
+      "file": "src/lib/governance-fns.js",
+      "name": "matchBankReference",
+      "method": "POST"
+    },
+    {
+      "file": "src/lib/governance-fns.js",
+      "name": "matchBankAccount",
+      "method": "POST"
+    },
+    {
+      "file": "src/lib/governance-fns.js",
+      "name": "getAuditLog",
+      "method": "GET"
+    },
+    {
+      "file": "src/lib/governance-fns.js",
+      "name": "localAiHealth",
+      "method": "GET"
+    },
+    {
+      "file": "src/lib/governance-fns.js",
+      "name": "testLocalAi",
+      "method": "POST"
+    },
+    {
+      "file": "src/lib/governance-fns.js",
+      "name": "getCompanyAdministration",
+      "method": "GET"
+    },
+    {
+      "file": "src/lib/governance-fns.js",
+      "name": "closePeriod",
+      "method": "POST"
+    },
+    {
+      "file": "src/lib/governance-fns.js",
+      "name": "importBankFile",
+      "method": "POST"
+    },
+    {
+      "file": "src/lib/governance-fns.js",
+      "name": "getSalesAnalysis",
+      "method": "GET"
+    },
+    {
+      "file": "src/lib/governance-fns.js",
+      "name": "getReceivablesOverview",
+      "method": "GET"
+    },
+    {
+      "file": "src/lib/governance-fns.js",
+      "name": "getProcurementOverview",
+      "method": "GET"
+    },
+    {
+      "file": "src/lib/governance-fns.js",
+      "name": "getStockHolds",
+      "method": "GET"
+    },
+    {
+      "file": "src/lib/governance-fns.js",
+      "name": "addStockHold",
+      "method": "POST"
+    },
+    {
+      "file": "src/lib/governance-fns.js",
+      "name": "moveHeldStock",
+      "method": "POST"
+    },
+    {
+      "file": "src/lib/governance-fns.js",
+      "name": "clearStockHold",
+      "method": "POST"
+    },
+    {
+      "file": "src/lib/governance-fns.js",
+      "name": "listStockDisposals",
+      "method": "GET"
+    },
+    {
+      "file": "src/lib/governance-fns.js",
+      "name": "addStockDisposal",
+      "method": "POST"
+    },
+    {
+      "file": "src/lib/governance-fns.js",
+      "name": "reviewStockDisposal",
+      "method": "POST"
+    },
+    {
+      "file": "src/lib/governance-fns.js",
+      "name": "cancelStockDisposal",
+      "method": "POST"
+    },
+    {
+      "file": "src/lib/governance-fns.js",
+      "name": "listPostedStockDisposals",
+      "method": "GET"
+    },
+    {
+      "file": "src/lib/governance-fns.js",
+      "name": "correctStockDisposal",
+      "method": "POST"
+    },
+    {
+      "file": "src/lib/governance-fns.js",
+      "name": "listQualitySplits",
+      "method": "GET"
+    },
+    {
+      "file": "src/lib/governance-fns.js",
+      "name": "addQualitySplit",
+      "method": "POST"
+    },
+    {
+      "file": "src/lib/governance-fns.js",
+      "name": "reviewQualitySplit",
+      "method": "POST"
+    },
+    {
+      "file": "src/lib/governance-fns.js",
+      "name": "cancelQualitySplit",
+      "method": "POST"
+    },
+    {
+      "file": "src/lib/governance-fns.js",
+      "name": "getLotRecall",
+      "method": "GET"
+    },
+    {
+      "file": "src/lib/governance-fns.js",
+      "name": "explainStockWithAi",
+      "method": "POST"
+    },
+    {
+      "file": "src/lib/governance-fns.js",
+      "name": "getStockAge",
+      "method": "GET"
+    },
+    {
+      "file": "src/lib/governance-fns.js",
+      "name": "getReplenishmentOverview",
+      "method": "GET"
+    },
+    {
+      "file": "src/lib/governance-fns.js",
+      "name": "getDeliveryPerformance",
+      "method": "GET"
+    },
+    {
+      "file": "src/lib/governance-fns.js",
+      "name": "getProductionCosts",
+      "method": "GET"
+    },
+    {
+      "file": "src/lib/governance-fns.js",
+      "name": "getCashPlan",
+      "method": "GET"
+    },
+    {
+      "file": "src/lib/governance-fns.js",
+      "name": "getProductionCostScenario",
+      "method": "GET"
+    },
+    {
+      "file": "src/lib/marketplace-fns.js",
+      "name": "marketplaceHistory",
+      "method": "GET"
+    },
+    {
+      "file": "src/lib/marketplace-fns.js",
+      "name": "marketplaceCustomerPicker",
+      "method": "GET"
+    },
+    {
+      "file": "src/lib/marketplace-fns.js",
+      "name": "marketplaceImport",
+      "method": "POST"
+    },
+    {
+      "file": "src/lib/operations-fns.js",
+      "name": "transferLot",
+      "method": "POST"
+    },
+    {
+      "file": "src/lib/operations-fns.js",
+      "name": "transferHistory",
+      "method": "GET"
+    },
+    {
+      "file": "src/lib/operations-fns.js",
+      "name": "saveBom",
+      "method": "POST"
+    },
+    {
+      "file": "src/lib/operations-fns.js",
+      "name": "productionResources",
+      "method": "GET"
+    },
+    {
+      "file": "src/lib/operations-fns.js",
+      "name": "releaseWork",
+      "method": "POST"
+    },
+    {
+      "file": "src/lib/operations-fns.js",
+      "name": "productionJobs",
+      "method": "GET"
+    },
+    {
+      "file": "src/lib/operations-fns.js",
+      "name": "changeWork",
+      "method": "POST"
+    },
+    {
+      "file": "src/lib/operations-fns.js",
+      "name": "postProductionBatch",
+      "method": "POST"
+    },
+    {
+      "file": "src/lib/operations-fns.js",
+      "name": "recordBatchRework",
+      "method": "POST"
+    },
+    {
+      "file": "src/lib/operations-fns.js",
+      "name": "reviewQuality",
+      "method": "POST"
+    },
+    {
+      "file": "src/lib/operations-fns.js",
+      "name": "getMaterialPlan",
+      "method": "GET"
+    },
+    {
+      "file": "src/lib/operations-fns.js",
+      "name": "saveLocation",
+      "method": "POST"
+    },
+    {
+      "file": "src/lib/operations-fns.js",
+      "name": "previewRequirements",
+      "method": "GET"
+    },
+    {
+      "file": "src/lib/operations-fns.js",
+      "name": "getDatedMaterialPlan",
+      "method": "GET"
+    },
+    {
+      "file": "src/lib/operations-fns.js",
+      "name": "recordLotRepack",
+      "method": "POST"
+    },
+    {
+      "file": "src/lib/operations-fns.js",
+      "name": "lotRepackHistory",
+      "method": "GET"
+    },
+    {
+      "file": "src/lib/operations-fns.js",
+      "name": "recordSerialRegroup",
+      "method": "POST"
+    },
+    {
+      "file": "src/lib/picking-fns.js",
+      "name": "pickingData",
+      "method": "GET"
+    },
+    {
+      "file": "src/lib/picking-fns.js",
+      "name": "startPick",
+      "method": "POST"
+    },
+    {
+      "file": "src/lib/picking-fns.js",
+      "name": "scanPick",
+      "method": "POST"
+    },
+    {
+      "file": "src/lib/picking-fns.js",
+      "name": "closePick",
+      "method": "POST"
+    },
+    {
+      "file": "src/lib/product-trade-fns.js",
+      "name": "getProductTrade",
+      "method": "GET"
+    },
+    {
+      "file": "src/lib/product-trade-fns.js",
+      "name": "putProductTrade",
+      "method": "POST"
+    },
+    {
+      "file": "src/lib/product-trade-fns.js",
+      "name": "quoteProductPrice",
+      "method": "GET"
+    },
+    {
+      "file": "src/lib/representative-fns.js",
+      "name": "getRepresentativePerformance",
+      "method": "GET"
+    },
+    {
+      "file": "src/lib/representative-fns.js",
+      "name": "putRepresentativePlan",
+      "method": "POST"
+    },
+    {
+      "file": "src/lib/server-fns.js",
+      "name": "getSalesPricePreview",
+      "method": "GET"
+    },
+    {
+      "file": "src/lib/server-fns.js",
+      "name": "createOrder",
+      "method": "POST"
+    },
+    {
+      "file": "src/lib/server-fns.js",
+      "name": "orderAction",
+      "method": "POST"
+    },
+    {
+      "file": "src/lib/server-fns.js",
+      "name": "cancelInvoice",
+      "method": "POST"
+    },
+    {
+      "file": "src/lib/server-fns.js",
+      "name": "createCollection",
+      "method": "POST"
+    },
+    {
+      "file": "src/lib/server-fns.js",
+      "name": "postStock",
+      "method": "POST"
+    },
+    {
+      "file": "src/lib/server-fns.js",
+      "name": "getStockSerialHistory",
+      "method": "GET"
+    },
+    {
+      "file": "src/lib/server-fns.js",
+      "name": "getStockLots",
+      "method": "GET"
+    },
+    {
+      "file": "src/lib/server-fns.js",
+      "name": "getDashboard",
+      "method": "GET"
+    },
+    {
+      "file": "src/lib/server-fns.js",
+      "name": "seedDefaults",
+      "method": "POST"
+    },
+    {
+      "file": "src/lib/server-fns.js",
+      "name": "getAccounts",
+      "method": "GET"
+    },
+    {
+      "file": "src/lib/server-fns.js",
+      "name": "getMizan",
+      "method": "GET"
+    },
+    {
+      "file": "src/lib/server-fns.js",
+      "name": "getLedger",
+      "method": "GET"
+    },
+    {
+      "file": "src/lib/server-fns.js",
+      "name": "createJournalEntry",
+      "method": "POST"
+    },
+    {
+      "file": "src/lib/server-fns.js",
+      "name": "syncAccounting",
+      "method": "POST"
+    },
+    {
+      "file": "src/lib/server-fns.js",
+      "name": "getCash",
+      "method": "GET"
+    },
+    {
+      "file": "src/lib/server-fns.js",
+      "name": "listCashMovements",
+      "method": "GET"
+    },
+    {
+      "file": "src/lib/server-fns.js",
+      "name": "createCashAccount",
+      "method": "POST"
+    },
+    {
+      "file": "src/lib/server-fns.js",
+      "name": "refundAccounts",
+      "method": "GET"
+    },
+    {
+      "file": "src/lib/server-fns.js",
+      "name": "settleInvoiceCurrency",
+      "method": "POST"
+    },
+    {
+      "file": "src/lib/server-fns.js",
+      "name": "valueForeignInvoice",
+      "method": "POST"
+    },
+    {
+      "file": "src/lib/server-fns.js",
+      "name": "valueForeignBatch",
+      "method": "POST"
+    },
+    {
+      "file": "src/lib/server-fns.js",
+      "name": "postForeignCash",
+      "method": "POST"
+    },
+    {
+      "file": "src/lib/server-fns.js",
+      "name": "postCash",
+      "method": "POST"
+    },
+    {
+      "file": "src/lib/server-fns.js",
+      "name": "transferCashAccounts",
+      "method": "POST"
+    },
+    {
+      "file": "src/lib/server-fns.js",
+      "name": "reverseCashAccountsTransfer",
+      "method": "POST"
+    },
+    {
+      "file": "src/lib/server-fns.js",
+      "name": "createCheque",
+      "method": "POST"
+    },
+    {
+      "file": "src/lib/server-fns.js",
+      "name": "chequeAction",
+      "method": "POST"
+    },
+    {
+      "file": "src/lib/server-fns.js",
+      "name": "getPurchaseBudgetCenters",
+      "method": "GET"
+    },
+    {
+      "file": "src/lib/server-fns.js",
+      "name": "purchaseContracts",
+      "method": "GET"
+    },
+    {
+      "file": "src/lib/server-fns.js",
+      "name": "addPurchaseContract",
+      "method": "POST"
+    },
+    {
+      "file": "src/lib/server-fns.js",
+      "name": "confirmPurchaseContract",
+      "method": "POST"
+    },
+    {
+      "file": "src/lib/server-fns.js",
+      "name": "pausePurchaseContract",
+      "method": "POST"
+    },
+    {
+      "file": "src/lib/server-fns.js",
+      "name": "changePurchaseContractStatus",
+      "method": "POST"
+    },
+    {
+      "file": "src/lib/server-fns.js",
+      "name": "createContractPurchaseOrder",
+      "method": "POST"
+    },
+    {
+      "file": "src/lib/server-fns.js",
+      "name": "proposeContractPrices",
+      "method": "POST"
+    },
+    {
+      "file": "src/lib/server-fns.js",
+      "name": "reviewContractPrices",
+      "method": "POST"
+    },
+    {
+      "file": "src/lib/server-fns.js",
+      "name": "createPurchaseOrder",
+      "method": "POST"
+    },
+    {
+      "file": "src/lib/server-fns.js",
+      "name": "assignPurchaseBudget",
+      "method": "POST"
+    },
+    {
+      "file": "src/lib/server-fns.js",
+      "name": "purchaseAction",
+      "method": "POST"
+    },
+    {
+      "file": "src/lib/server-fns.js",
+      "name": "receivePurchasePart",
+      "method": "POST"
+    },
+    {
+      "file": "src/lib/server-fns.js",
+      "name": "returnPurchaseInvoice",
+      "method": "POST"
+    },
+    {
+      "file": "src/lib/server-fns.js",
+      "name": "settlePurchaseReturn",
+      "method": "POST"
+    },
+    {
+      "file": "src/lib/server-fns.js",
+      "name": "payPurchaseInvoice",
+      "method": "POST"
+    },
+    {
+      "file": "src/lib/server-fns.js",
+      "name": "createQuote",
+      "method": "POST"
+    },
+    {
+      "file": "src/lib/server-fns.js",
+      "name": "quoteAction",
+      "method": "POST"
+    },
+    {
+      "file": "src/lib/server-fns.js",
+      "name": "deliverOrder",
+      "method": "POST"
+    },
+    {
+      "file": "src/lib/server-fns.js",
+      "name": "invoiceDispatch",
+      "method": "POST"
+    },
+    {
+      "file": "src/lib/server-fns.js",
+      "name": "returnInvoices",
+      "method": "GET"
+    },
+    {
+      "file": "src/lib/server-fns.js",
+      "name": "createReturn",
+      "method": "POST"
+    },
+    {
+      "file": "src/lib/server-fns.js",
+      "name": "correctSalesReturn",
+      "method": "POST"
+    },
+    {
+      "file": "src/lib/server-fns.js",
+      "name": "matchLegacyReturn",
+      "method": "POST"
+    },
+    {
+      "file": "src/lib/server-fns.js",
+      "name": "createExpense",
+      "method": "POST"
+    },
+    {
+      "file": "src/lib/server-fns.js",
+      "name": "decideExpense",
+      "method": "POST"
+    },
+    {
+      "file": "src/lib/server-fns.js",
+      "name": "cancelExpense",
+      "method": "POST"
+    },
+    {
+      "file": "src/lib/server-fns.js",
+      "name": "reversePostedExpense",
+      "method": "POST"
+    },
+    {
+      "file": "src/lib/server-fns.js",
+      "name": "postApprovedExpense",
+      "method": "POST"
+    },
+    {
+      "file": "src/lib/server-fns.js",
+      "name": "createEDoc",
+      "method": "POST"
+    },
+    {
+      "file": "src/lib/server-fns.js",
+      "name": "listEDocPage",
+      "method": "GET"
+    },
+    {
+      "file": "src/lib/server-fns.js",
+      "name": "readEDocXml",
+      "method": "GET"
+    },
+    {
+      "file": "src/lib/server-fns.js",
+      "name": "queuePendingEDocs",
+      "method": "POST"
+    },
+    {
+      "file": "src/lib/server-fns.js",
+      "name": "sendEDoc",
+      "method": "POST"
+    },
+    {
+      "file": "src/lib/server-fns.js",
+      "name": "markEDoc",
+      "method": "POST"
+    },
+    {
+      "file": "src/lib/server-fns.js",
+      "name": "cancelEDoc",
+      "method": "POST"
+    },
+    {
+      "file": "src/lib/server-fns.js",
+      "name": "saveETransformSettings",
+      "method": "POST"
+    },
+    {
+      "file": "src/lib/server-fns.js",
+      "name": "createAssetSchedule",
+      "method": "POST"
+    },
+    {
+      "file": "src/lib/server-fns.js",
+      "name": "classifyPassenger",
+      "method": "POST"
+    },
+    {
+      "file": "src/lib/server-fns.js",
+      "name": "getPassengerTaxReport",
+      "method": "GET"
+    },
+    {
+      "file": "src/lib/server-fns.js",
+      "name": "createFixedAsset",
+      "method": "POST"
+    },
+    {
+      "file": "src/lib/server-fns.js",
+      "name": "depreciateAsset",
+      "method": "POST"
+    },
+    {
+      "file": "src/lib/server-fns.js",
+      "name": "disposeAsset",
+      "method": "POST"
+    },
+    {
+      "file": "src/lib/server-fns.js",
+      "name": "getPartyStatement",
+      "method": "GET"
+    },
+    {
+      "file": "src/lib/session-fns.js",
+      "name": "getSession",
+      "method": "GET"
+    },
+    {
+      "file": "src/lib/session-fns.js",
+      "name": "signIn",
+      "method": "POST"
+    },
+    {
+      "file": "src/lib/session-fns.js",
+      "name": "signOut",
+      "method": "POST"
+    },
+    {
+      "file": "src/lib/session-fns.js",
+      "name": "editMfa",
+      "method": "POST"
+    },
+    {
+      "file": "src/lib/session-fns.js",
+      "name": "selectRole",
+      "method": "POST"
+    },
+    {
+      "file": "src/lib/session-fns.js",
+      "name": "saveDensity",
+      "method": "POST"
+    },
+    {
+      "file": "src/lib/stock-count-fns.js",
+      "name": "getStockCounts",
+      "method": "GET"
+    },
+    {
+      "file": "src/lib/stock-count-fns.js",
+      "name": "openStockCount",
+      "method": "POST"
+    },
+    {
+      "file": "src/lib/stock-count-fns.js",
+      "name": "recordStockCount",
+      "method": "POST"
+    },
+    {
+      "file": "src/lib/stock-count-fns.js",
+      "name": "changeStockCount",
+      "method": "POST"
+    },
+    {
+      "file": "src/lib/supplier-rfq-fns.js",
+      "name": "getRFQs",
+      "method": "GET"
+    },
+    {
+      "file": "src/lib/supplier-rfq-fns.js",
+      "name": "createRFQ",
+      "method": "POST"
+    },
+    {
+      "file": "src/lib/supplier-rfq-fns.js",
+      "name": "createPurchaseRequest",
+      "method": "POST"
+    },
+    {
+      "file": "src/lib/supplier-rfq-fns.js",
+      "name": "decidePurchaseRequest",
+      "method": "POST"
+    },
+    {
+      "file": "src/lib/supplier-rfq-fns.js",
+      "name": "cancelPurchaseRequest",
+      "method": "POST"
+    },
+    {
+      "file": "src/lib/supplier-rfq-fns.js",
+      "name": "convertPurchaseRequest",
+      "method": "POST"
+    },
+    {
+      "file": "src/lib/supplier-rfq-fns.js",
+      "name": "createReplenishmentRFQ",
+      "method": "POST"
+    },
+    {
+      "file": "src/lib/supplier-rfq-fns.js",
+      "name": "recordRFQBid",
+      "method": "POST"
+    },
+    {
+      "file": "src/lib/supplier-rfq-fns.js",
+      "name": "resolveRFQ",
+      "method": "POST"
+    },
+    {
+      "file": "src/lib/warehouse-scan-fns.js",
+      "name": "scanWarehouseBarcode",
+      "method": "GET"
+    },
+    {
+      "file": "src/lib/warehouse-scan-fns.js",
+      "name": "getBarcodeDestinations",
+      "method": "GET"
+    },
+    {
+      "file": "src/lib/warehouse-scan-fns.js",
+      "name": "postBarcodeTransfer",
+      "method": "POST"
+    },
+    {
+      "file": "src/lib/workforce-fns.js",
+      "name": "workforceRows",
+      "method": "GET"
+    },
+    {
+      "file": "src/lib/workforce-fns.js",
+      "name": "savePersonnel",
+      "method": "POST"
+    },
+    {
+      "file": "src/lib/workforce-fns.js",
+      "name": "savePersonnelCenter",
+      "method": "POST"
+    },
+    {
+      "file": "src/lib/workforce-fns.js",
+      "name": "saveAttendance",
+      "method": "POST"
+    },
+    {
+      "file": "src/lib/workforce-fns.js",
+      "name": "saveOvertime",
+      "method": "POST"
+    },
+    {
+      "file": "src/lib/workforce-fns.js",
+      "name": "reviewOvertime",
+      "method": "POST"
+    },
+    {
+      "file": "src/lib/workforce-fns.js",
+      "name": "saveAbsence",
+      "method": "POST"
+    },
+    {
+      "file": "src/lib/workforce-fns.js",
+      "name": "reviewAbsence",
+      "method": "POST"
+    },
+    {
+      "file": "src/lib/workforce-fns.js",
+      "name": "savePayroll",
+      "method": "POST"
+    },
+    {
+      "file": "src/lib/workforce-fns.js",
+      "name": "getMonthlyWorkforce",
+      "method": "GET"
+    },
+    {
+      "file": "src/lib/workforce-fns.js",
+      "name": "reviewPayroll",
+      "method": "POST"
+    },
+    {
+      "file": "src/lib/workspace-fns.js",
+      "name": "getWorkspace",
+      "method": "GET"
+    },
+    {
+      "file": "src/lib/workspace-fns.js",
+      "name": "getWorkspaceVersions",
+      "method": "GET"
+    },
+    {
+      "file": "src/lib/workspace-fns.js",
+      "name": "addWorkspaceVersion",
+      "method": "POST"
+    },
+    {
+      "file": "src/lib/workspace-fns.js",
+      "name": "activateWorkspace",
+      "method": "POST"
+    }
+  ],
+  "routes": [
+    {
+      "file": "src/routes/__root.jsx",
+      "declaredPath": null
+    },
+    {
+      "file": "src/routes/_authed.jsx",
+      "declaredPath": "/_authed"
+    },
+    {
+      "file": "src/routes/_authed/alacak-risk.jsx",
+      "declaredPath": "/_authed/alacak-risk"
+    },
+    {
+      "file": "src/routes/_authed/amortisman-cetveli.jsx",
+      "declaredPath": "/_authed/amortisman-cetveli"
+    },
+    {
+      "file": "src/routes/_authed/bayi-ayarlari.jsx",
+      "declaredPath": "/_authed/bayi-ayarlari"
+    },
+    {
+      "file": "src/routes/_authed/bayi.jsx",
+      "declaredPath": "/_authed/bayi"
+    },
+    {
+      "file": "src/routes/_authed/butce-kontrol.jsx",
+      "declaredPath": "/_authed/butce-kontrol"
+    },
+    {
+      "file": "src/routes/_authed/calisma-alani.jsx",
+      "declaredPath": "/_authed/calisma-alani"
+    },
+    {
+      "file": "src/routes/_authed/cariler.jsx",
+      "declaredPath": "/_authed/cariler"
+    },
+    {
+      "file": "src/routes/_authed/cariler_.$partyId.jsx",
+      "declaredPath": "/_authed/cariler_/$partyId"
+    },
+    {
+      "file": "src/routes/_authed/cek-senet.jsx",
+      "declaredPath": "/_authed/cek-senet"
+    },
+    {
+      "file": "src/routes/_authed/crm.jsx",
+      "declaredPath": "/_authed/crm"
+    },
+    {
+      "file": "src/routes/_authed/denetim.jsx",
+      "declaredPath": "/_authed/denetim"
+    },
+    {
+      "file": "src/routes/_authed/depo-barkod.jsx",
+      "declaredPath": "/_authed/depo-barkod"
+    },
+    {
+      "file": "src/routes/_authed/depo-transfer.jsx",
+      "declaredPath": "/_authed/depo-transfer"
+    },
+    {
+      "file": "src/routes/_authed/depolar.jsx",
+      "declaredPath": "/_authed/depolar"
+    },
+    {
+      "file": "src/routes/_authed/doviz.jsx",
+      "declaredPath": "/_authed/doviz"
+    },
+    {
+      "file": "src/routes/_authed/e-donusum.ayarlar.jsx",
+      "declaredPath": "/_authed/e-donusum/ayarlar"
+    },
+    {
+      "file": "src/routes/_authed/e-donusum.index.jsx",
+      "declaredPath": "/_authed/e-donusum/"
+    },
+    {
+      "file": "src/routes/_authed/faturalar.jsx",
+      "declaredPath": "/_authed/faturalar"
+    },
+    {
+      "file": "src/routes/_authed/giderler.jsx",
+      "declaredPath": "/_authed/giderler"
+    },
+    {
+      "file": "src/routes/_authed/iadeler.jsx",
+      "declaredPath": "/_authed/iadeler"
+    },
+    {
+      "file": "src/routes/_authed/ik.jsx",
+      "declaredPath": "/_authed/ik"
+    },
+    {
+      "file": "src/routes/_authed/index.jsx",
+      "declaredPath": "/_authed/"
+    },
+    {
+      "file": "src/routes/_authed/irsaliye.jsx",
+      "declaredPath": "/_authed/irsaliye"
+    },
+    {
+      "file": "src/routes/_authed/kapasite.jsx",
+      "declaredPath": "/_authed/kapasite"
+    },
+    {
+      "file": "src/routes/_authed/kasa.jsx",
+      "declaredPath": "/_authed/kasa"
+    },
+    {
+      "file": "src/routes/_authed/kullanicilar.jsx",
+      "declaredPath": "/_authed/kullanicilar"
+    },
+    {
+      "file": "src/routes/_authed/muhasebe.doviz-degerleme.jsx",
+      "declaredPath": "/_authed/muhasebe/doviz-degerleme"
+    },
+    {
+      "file": "src/routes/_authed/muhasebe.hesap-plani.jsx",
+      "declaredPath": "/_authed/muhasebe/hesap-plani"
+    },
+    {
+      "file": "src/routes/_authed/muhasebe.index.jsx",
+      "declaredPath": "/_authed/muhasebe/"
+    },
+    {
+      "file": "src/routes/_authed/muhasebe.kdv-kapanisi.jsx",
+      "declaredPath": "/_authed/muhasebe/kdv-kapanisi"
+    },
+    {
+      "file": "src/routes/_authed/muhasebe.muavin.jsx",
+      "declaredPath": "/_authed/muhasebe/muavin"
+    },
+    {
+      "file": "src/routes/_authed/muhasebe.yevmiye.jsx",
+      "declaredPath": "/_authed/muhasebe/yevmiye"
+    },
+    {
+      "file": "src/routes/_authed/mutabakat.jsx",
+      "declaredPath": "/_authed/mutabakat"
+    },
+    {
+      "file": "src/routes/_authed/nakit-planlama.jsx",
+      "declaredPath": "/_authed/nakit-planlama"
+    },
+    {
+      "file": "src/routes/_authed/pazaryeri.jsx",
+      "declaredPath": "/_authed/pazaryeri"
+    },
+    {
+      "file": "src/routes/_authed/pos.jsx",
+      "declaredPath": "/_authed/pos"
+    },
+    {
+      "file": "src/routes/_authed/profil.jsx",
+      "declaredPath": "/_authed/profil"
+    },
+    {
+      "file": "src/routes/_authed/projeler.jsx",
+      "declaredPath": "/_authed/projeler"
+    },
+    {
+      "file": "src/routes/_authed/raf-lokasyon.jsx",
+      "declaredPath": "/_authed/raf-lokasyon"
+    },
+    {
+      "file": "src/routes/_authed/raporlar.jsx",
+      "declaredPath": "/_authed/raporlar"
+    },
+    {
+      "file": "src/routes/_authed/sabit-kiymet.jsx",
+      "declaredPath": "/_authed/sabit-kiymet"
+    },
+    {
+      "file": "src/routes/_authed/satin-alma.faturalar.jsx",
+      "declaredPath": "/_authed/satin-alma/faturalar"
+    },
+    {
+      "file": "src/routes/_authed/satin-alma.iadeler.jsx",
+      "declaredPath": "/_authed/satin-alma/iadeler"
+    },
+    {
+      "file": "src/routes/_authed/satin-alma.index.jsx",
+      "declaredPath": "/_authed/satin-alma/"
+    },
+    {
+      "file": "src/routes/_authed/satis-analizi.jsx",
+      "declaredPath": "/_authed/satis-analizi"
+    },
+    {
+      "file": "src/routes/_authed/siparisler.jsx",
+      "declaredPath": "/_authed/siparisler"
+    },
+    {
+      "file": "src/routes/_authed/stok-planlama.jsx",
+      "declaredPath": "/_authed/stok-planlama"
+    },
+    {
+      "file": "src/routes/_authed/stok-sayim.jsx",
+      "declaredPath": "/_authed/stok-sayim"
+    },
+    {
+      "file": "src/routes/_authed/stok.jsx",
+      "declaredPath": "/_authed/stok"
+    },
+    {
+      "file": "src/routes/_authed/tahsilatlar.jsx",
+      "declaredPath": "/_authed/tahsilatlar"
+    },
+    {
+      "file": "src/routes/_authed/tanimlar.jsx",
+      "declaredPath": "/_authed/tanimlar"
+    },
+    {
+      "file": "src/routes/_authed/tedarik-merkezi.jsx",
+      "declaredPath": "/_authed/tedarik-merkezi"
+    },
+    {
+      "file": "src/routes/_authed/tedarikci-teklifleri.jsx",
+      "declaredPath": "/_authed/tedarikci-teklifleri"
+    },
+    {
+      "file": "src/routes/_authed/teklifler.jsx",
+      "declaredPath": "/_authed/teklifler"
+    },
+    {
+      "file": "src/routes/_authed/temsilci-performans.jsx",
+      "declaredPath": "/_authed/temsilci-performans"
+    },
+    {
+      "file": "src/routes/_authed/teslim-performansi.jsx",
+      "declaredPath": "/_authed/teslim-performansi"
+    },
+    {
+      "file": "src/routes/_authed/toplama.jsx",
+      "declaredPath": "/_authed/toplama"
+    },
+    {
+      "file": "src/routes/_authed/uretim-maliyet.jsx",
+      "declaredPath": "/_authed/uretim-maliyet"
+    },
+    {
+      "file": "src/routes/_authed/uretim.jsx",
+      "declaredPath": "/_authed/uretim"
+    },
+    {
+      "file": "src/routes/_authed/urunler.jsx",
+      "declaredPath": "/_authed/urunler"
+    },
+    {
+      "file": "src/routes/_authed/yonetim.jsx",
+      "declaredPath": "/_authed/yonetim"
+    },
+    {
+      "file": "src/routes/api.purchase-export.js",
+      "declaredPath": "/api/purchase-export"
+    },
+    {
+      "file": "src/routes/login.jsx",
+      "declaredPath": "/login"
+    }
+  ],
+  "sqlCreateTableCandidates": [
+    {
+      "file": "migrations/001_initial.sql",
+      "name": "companies"
+    },
+    {
+      "file": "migrations/001_initial.sql",
+      "name": "users"
+    },
+    {
+      "file": "migrations/001_initial.sql",
+      "name": "sessions"
+    },
+    {
+      "file": "migrations/001_initial.sql",
+      "name": "login_attempts"
+    },
+    {
+      "file": "migrations/001_initial.sql",
+      "name": "records"
+    },
+    {
+      "file": "migrations/001_initial.sql",
+      "name": "audit_log"
+    },
+    {
+      "file": "migrations/001_initial.sql",
+      "name": "idempotency_keys"
+    },
+    {
+      "file": "migrations/002_roles.sql",
+      "name": "user_roles"
+    },
+    {
+      "file": "migrations/002_roles.sql",
+      "name": "session_roles"
+    },
+    {
+      "file": "migrations/002_roles.sql",
+      "name": "user_preferences"
+    },
+    {
+      "file": "migrations/003_controls.sql",
+      "name": "closed_periods"
+    },
+    {
+      "file": "migrations/005_commercial.sql",
+      "name": "dealer_accounts"
+    },
+    {
+      "file": "migrations/006_workspaces.sql",
+      "name": "workspace_versions"
+    },
+    {
+      "file": "migrations/006_workspaces.sql",
+      "name": "workspace_publications"
+    },
+    {
+      "file": "migrations/018_mfa_recovery.sql",
+      "name": "mfa_recovery_codes"
+    }
+  ]
+}

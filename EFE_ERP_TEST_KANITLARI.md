@@ -1,31 +1,7 @@
-# Test kanıtları
+# EFE ERP test kanıtları
 
-Tarih: 2026-12-06. Kaynak commit: ac19acde20bad120d8cde304e2d712ffd579edc6. Teknik kabul edilmiş uygulama kodu: R93 30e03c4. Tek şartname: PANORAMA_ANA_GELISTIRME_SARTNAMESI.md.
+Kaynak dalı `development/r87-finance-security` · sabit commit `74af63f32fd770225e3213bbb28c665e8417c290` · R93 `30e03c4`. Tasarım dalı `design/panorama-ekran-katalogu`. Tarih 6 Aralık 2026.
 
-R93 kod commit 30e03c4764c8a14b9121553314c44c59a42bd8fb: kullanıcı iki Mac terminal kabul çıktısı gönderdi; her ikisinde 188/188 yerel, 0 fail, 0 skip, lint/build/HTTP 1/1 PASS. Kanıt dizinleri R93_KABUL_20261206_002848 ve R93_KABUL_20261206_003355, acceptance.log ve R93_DEVIR.md. Ham dosyalar bu depoya yüklenmedi. Chrome NOT_RUN. R93 teknik kabul Panorama eşdeğerliği kanıtı değildir.
+[Tasarım kabul raporu](PANORAMA_TASARIM/EFE_ERP_TASARIM_KABUL_RAPORU.md) · [Chrome ölçümleri](PANORAMA_TASARIM/21_KABUL_KANITLARI/tarayici-kontrolleri.json). Çalışan ERP işlev testleri NOT_RUN.
 
-Yeni Panorama aşaması: uygulama kodu/migration değişmedi; yeni statik envanter aracı NOT_RUN. Tüm §22 kabul kontrolleri, 3 çözünürlük ve performans NOT_RUN.
-
-| API kaynak modülü | Statik createServerFn sayısı |
-|---|---:|
-| accounts-admin-fns.js | 2 |
-| budget-fns.js | 15 |
-| capacity-fns.js | 7 |
-| catalog-fns.js | 10 |
-| commercial-fns.js | 31 |
-| governance-fns.js | 48 |
-| marketplace-fns.js | 3 |
-| operations-fns.js | 17 |
-| picking-fns.js | 4 |
-| product-trade-fns.js | 3 |
-| representative-fns.js | 2 |
-| server-fns.js | 72 |
-| session-fns.js | 6 |
-| stock-count-fns.js | 4 |
-| supplier-rfq-fns.js | 9 |
-| warehouse-scan-fns.js | 3 |
-| workforce-fns.js | 11 |
-| workspace-fns.js | 4 |
-| Toplam | 251 |
-
-Bu sayı 18 modüldeki kaynak deklarasyonlarını içerir, bağımsız REST rota dosyaları hariç; yetki ve çalışır API kabul sayısı değildir.
+[Başlangıç sürümü](https://github.com/osmaneriss-hub/EFE_ERP/blob/74af63f32fd770225e3213bbb28c665e8417c290/EFE_ERP_TEST_KANITLARI.md)
