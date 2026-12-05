@@ -1,0 +1,72 @@
+import { permits } from "./permissions.js";
+import { relatedTargets } from "./related-records.js";
+import { salesGridScope, salesGridFields } from "./sales-grid.js";
+
+const dateFields={SalesOrder:"order_date",DeliveryNote:"delivery_date",SalesInvoice:"invoice_date",SalesReturn:"return_date",Collection:"collection_date",PurchaseOrder:"order_date",PurchaseInvoice:"invoice_date",StockMovement:"movement_date",CashMovement:"movement_date",JournalEntry:"entry_date"};
+const summaries={SalesReturn:["doc_no","party_name","status","total_gross","return_date"],PurchaseOrder:["doc_no","party_name","status","total_gross","order_date"],PurchaseInvoice:["doc_no","party_name","status","total_gross","invoice_date"],StockMovement:["doc_no","product_name","movement_date","warehouse_name","lot_no","serial_no","qty","movement_type"],CashMovement:["doc_no","movement_date","account_name","direction","amount","ref_no"],JournalEntry:["doc_no","entry_date","status","total_debit","total_credit","description"]};
+const pick=(row,keys)=>Object.fromEntries(keys.filter(key=>Object.hasOwn(row,key)).map(key=>[key,row[key]]));
+const extract=key=>`json_extract(data,'$.${key}')`;
+const member=(array,key)=>`EXISTS(SELECT 1 FROM json_each(records.data,'$.${array}') AS member WHERE json_extract(member.value,'$.${key}')=?)`;
+const arrayMember=array=>`EXISTS(SELECT 1 FROM json_each(records.data,'$.${array}') AS member WHERE member.value=?)`;
+
+function sourceRecord(db,user,entity,id){
+  const found=db.prepare("SELECT data FROM records WHERE company_id=? AND entity=? AND id=?").get(user.company_id,entity,id);
+  if(!found)throw new Error("Kayıt bulunamadı.");
+  const row=JSON.parse(found.data);
+  if(entity==="SalesOrder"&&!permits(user,"orders:read")&&row.created_by_user_id!==user.id)throw new Error("Kayıt bulunamadı.");
+  if((entity==="Party"||entity==="Product")&&!permits(user,"system:admin","ledger:read","cash:read","purchase:read")&&row.is_active!==true)throw new Error("Kayıt bulunamadı.");
+  return row;
+}
+function relation(entity,id,row,target){
+  if(entity==="Party")return [extract("party_id")+"=?",[id]];
+  if(entity==="Product")return target==="StockMovement"?[extract("product_id")+"=?",[id]]:[member("lines","product_id"),[id]];
+  if(entity==="SalesOrder")return [extract("order_id")+"=?",[id]];
+  if(entity==="DeliveryNote"&&target==="SalesOrder")return ["id=?",[row.order_id??null]];
+  if(entity==="DeliveryNote"&&target==="SalesInvoice")return [`(${extract("delivery_note_id")}=? OR ${arrayMember("delivery_note_ids")})`,[id,id]];
+  if(entity==="SalesInvoice"&&target==="SalesOrder")return ["id=?",[row.order_id??null]];
+  if(entity==="SalesInvoice"&&target==="DeliveryNote"){
+    const ids=[...new Set([row.delivery_note_id,...(Array.isArray(row.delivery_note_ids)?row.delivery_note_ids:[])].filter(x=>typeof x==="string"&&x))];
+    return ["id IN (SELECT value FROM json_each(?))",[JSON.stringify(ids)]];
+  }
+  if(entity==="SalesInvoice"&&target==="Collection")return [member("allocations","invoice_id"),[id]];
+  if(entity==="SalesInvoice"&&target==="SalesReturn")return [extract("invoice_id")+"=?",[id]];
+  if(entity==="SalesInvoice"&&target==="JournalEntry")return [`${extract("source")}='sales_invoice' AND ${extract("source_id")}=?`,[id]];
+  if(entity==="Collection"&&target==="SalesInvoice"){
+    const ids=[...new Set((Array.isArray(row.allocations)?row.allocations:[]).map(x=>x.invoice_id).filter(x=>typeof x==="string"&&x))];
+    return ["id IN (SELECT value FROM json_each(?))",[JSON.stringify(ids)]];
+  }
+  if(entity==="Collection"&&(target==="CashMovement"||target==="JournalEntry"))return [`${extract("source")}='collection' AND ${extract("source_id")}=?`,[id]];
+  throw new Error("Belge ilişkisi desteklenmiyor.");
+}
+function safeRelated(target,row,scope){
+  const fields=scope?Object.keys(scope.fields):summaries[target];
+  const result=pick(row,["id",...fields]);
+  if(scope&&!scope.masked){
+    if(Array.isArray(row.lines)){
+      result.lines=row.lines.map(line=>{
+        const item=pick(line,["product_name","qty","delivered_qty","unit_price","discount_rate","vat_rate","line_net","line_vat","line_gross"]);
+        if(target==="DeliveryNote"&&Array.isArray(line.lots))item.lots=line.lots.map(l=>pick(l,["lot_no","expiry_date","qty"]));
+        return item;
+      });
+    }
+    if(target==="Collection"&&Array.isArray(row.allocations))result.allocations=row.allocations.map(a=>pick(a,["invoice_no","amount"]));
+  }
+  return result;
+}
+export function relatedRecordPage(db,user,{entity,id,target,offset=0,limit=50}){
+  if(!relatedTargets(user,entity).includes(target))throw new Error("Bu ilişki için erişim yetkiniz yok.");
+  if(!Number.isSafeInteger(offset)||offset<0||!Number.isInteger(limit)||limit<1||limit>100)throw new Error("Sayfalama geçersiz.");
+  const anchor=sourceRecord(db,user,entity,id);
+  const [condition,bindings]=relation(entity,id,anchor,target);
+  const scope=Object.hasOwn(salesGridFields,target)?salesGridScope(user,target):null;
+  const where=["company_id=?","entity=?",condition];
+  const params=[user.company_id,target,...bindings];
+  if(scope?.own){where.push(extract("created_by_user_id")+"=?");params.push(user.id);}
+  const clause=where.join(" AND ");
+  const total=db.prepare("SELECT count(*) AS total FROM records WHERE "+clause).get(...params).total;
+  const start=Math.min(offset,Math.max(0,Math.ceil(total/limit)-1)*limit);
+  const date=dateFields[target];
+  const rows=db.prepare(`SELECT id,data FROM records WHERE ${clause} ORDER BY ${extract(date)} DESC,created_date DESC,id ASC LIMIT ? OFFSET ?`).all(...params,limit,start)
+    .map(r=>safeRelated(target,{...JSON.parse(r.data),id:r.id},scope));
+  return {rows,total,offset:start};
+}

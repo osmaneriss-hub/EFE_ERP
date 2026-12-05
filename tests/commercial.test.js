@@ -4334,3 +4334,37 @@ test("Panorama satış listesi: tüm sayfalar, rol maskesi, şirket ve CSV kapsa
     assert.equal(output.split("\r\n").length,56);assert.equal(closed,1);assert(!output.includes("GRID-ADMIN"));
   },sales);
 });
+
+
+test("Panorama ilişkili kayıtlar: gerçek ID, kısmi sevk, tahsilat, şirket ve rol sınırı",async t=>{
+  const {admin,party,product,user,write,read}=await setup(t);
+  const sales=await user("a","sales","relations-sales@a.test");
+  const outsider=await user("b","admin","relations-other@b.test");
+  const {relatedRecordPage}=await import("../src/lib/related-records.server.js");
+  const {order,second,notes,invoice,collection}=await write(async sr=>{
+    const order=await sr.entities.SalesOrder.create({doc_no:"REL-ORDER",party_id:party.id,created_by_user_id:sales.id,lines:[{product_id:product.id,qty:5,unit_cost:7}]});
+    const second=await sr.entities.SalesOrder.create({doc_no:"REL-OTHER",party_id:party.id,created_by_user_id:admin.id,lines:[]});
+    const notes=[];
+    for(let i=0;i<2;i++)notes.push(await sr.entities.DeliveryNote.create({doc_no:"REL-D-"+i,order_id:order.id,party_id:party.id,lines:[{product_id:product.id,qty:i+1}]}));
+    const invoice=await sr.entities.SalesInvoice.create({doc_no:"REL-I",party_id:party.id,order_id:order.id,delivery_note_id:notes[0].id,delivery_note_ids:notes.map(n=>n.id),billing_party:{tax_number:"private"},lines:[{product_id:product.id,qty:3,unit_cost:7}]});
+    const collection=await sr.entities.Collection.create({doc_no:"REL-C",party_id:party.id,allocations:[{invoice_id:invoice.id,invoice_no:invoice.doc_no,amount:12}]});
+    await sr.entities.JournalEntry.create({doc_no:"REL-J",source:"collection",source_id:collection.id});
+    await sr.entities.CashMovement.create({doc_no:"REL-CASH",source:"collection",source_id:collection.id});
+    return {order,second,notes,invoice,collection};
+  });
+  await write(sr=>sr.entities.DeliveryNote.create({doc_no:"REL-FOREIGN",order_id:order.id,party_id:party.id}),outsider);
+  const page=(entity,id,target,actor=admin,offset=0)=>read((_,db)=>relatedRecordPage(db,actor,{entity,id,target,offset,limit:1}),actor);
+  assert.equal((await page("SalesOrder",order.id,"DeliveryNote")).total,2);
+  assert.equal((await page("SalesOrder",order.id,"DeliveryNote",admin,1)).rows.length,1);
+  assert.equal((await page("DeliveryNote",notes[1].id,"SalesInvoice")).rows[0].id,invoice.id);
+  const linked=(await page("SalesInvoice",invoice.id,"Collection")).rows[0];
+  assert.equal(linked.id,collection.id);assert.equal(linked.allocations[0].amount,12);
+  assert.equal((await page("Collection",collection.id,"JournalEntry")).total,1);
+  assert.equal((await page("Collection",collection.id,"CashMovement")).total,1);
+  assert.equal((await page("Product",product.id,"SalesInvoice")).rows[0].id,invoice.id);
+  const owned=await page("Party",party.id,"SalesOrder",sales);assert.equal(owned.total,1);assert.equal(owned.rows[0].id,order.id);assert(!("lines" in owned.rows[0]));
+  assert.equal((await page("SalesOrder",second.id,"SalesInvoice")).total,0);
+  await assert.rejects(page("Party",party.id,"SalesInvoice",sales),/yetkiniz/);
+  await assert.rejects(page("Party",party.id,"SalesOrder",outsider),/bulunamadı/);
+  const invoiceRow=(await page("Collection",collection.id,"SalesInvoice")).rows[0];assert(!("billing_party" in invoiceRow));assert(!("unit_cost" in invoiceRow.lines[0]));
+});
