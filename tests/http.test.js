@@ -109,9 +109,9 @@ test("Üretim derlemesi: HTTP oturum, yetki, tekrar, izolasyon ve kaynak denetim
   assert.equal((await rpc("transferCashAccounts",{data:transferInput,cookie:dealer})).status,403);
   assert.equal((await rpc("transferCashAccounts",{data:transferInput,cookie:r87Accounting})).status,403);
   t.diagnostic("R88 kasa virmanı yazma yetkisi kontrolü.");
-  const reverseInput={original_reference:"R90-NO",reference:"R90-HTTP",movement_date:"2020-01-01",description:"Yetki kontrolü"};
+  const r90ReverseInput={original_reference:"R90-NO",reference:"R90-HTTP",movement_date:"2020-01-01",description:"Yetki kontrolü"};
   for(const [cookie,status] of [[undefined,401],[dealer,403],[r87Accounting,403]]){
-    assert.equal((await rpc("reverseCashAccountsTransfer",{data:reverseInput,cookie})).status,status);
+    assert.equal((await rpc("reverseCashAccountsTransfer",{data:r90ReverseInput,cookie})).status,status);
   }
   const r89Finance=await login("finance@a.test");
   for(const [cookie,status] of [[undefined,401],[dealer,403],[r87Accounting,403],[r89Finance,403],[admin,200]]){

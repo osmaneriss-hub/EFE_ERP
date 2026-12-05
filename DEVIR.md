@@ -1,5 +1,10 @@
 # EFE ERP geliştirme devri
 
+## R93 düzeltme adayı — R92 kabul sonucu
+
+Mac üzerindeki R92 izole kabulü (6 Aralık 2026, R92_KABUL_20261206_002427): yerel FAIL, lint FAIL, build PASS, HTTP FAIL. HTTP dosyasında reverseInput aynı kapsamda iki kez tanımlanmış; R90 değişkeni r90ReverseInput olarak ayrıldı. Eski üretim ters kayıt testleri korunur. Yerel ve lint hatalarının tam ayrıntısı mevcut terminal özetinde yok; R93 tekrar kabulü henüz yapılmadı. R86 ana dal ve Mac canlı kaynak korunuyor. F PARTIAL; SQLite 043. DURUM_DEVIR_R93.md.
+
+
 ## R90–R92 toplu finans adayı
 
 - R90 c71f9c1: gerçekleşmiş virman geri dönüşü, asıl fiş korunur, tek yeni ters fiş; tarih/bakiye/yetki/dönem/tekrar kontrolü.
