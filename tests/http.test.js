@@ -25,6 +25,7 @@ test("Üretim derlemesi: HTTP oturum, yetki, tekrar, izolasyon ve kaynak denetim
   const beta=await addUser({email:"admin@b.test",password,companyId:"beta",companyName:"B",fullName:"Admin B",role:"admin"},path);
   await addUser({email:"finance@a.test",password,companyId:"alpha",companyName:"A",fullName:"Finans",role:"finance"},path);
   await addUser({email:"exec@a.test",password,companyId:"alpha",companyName:"A",fullName:"Yönetim",role:"executive"},path);
+  await addUser({email:"r87-accounting@a.test",password,companyId:"alpha",companyName:"A",fullName:"Muhasebe R87",role:"accounting"},path);
   const port=Number(process.env.EFE_TEST_PORT || 18766);
   const host="http://127.0.0.1:"+port;
   const app=spawn(process.execPath,[".output/server/index.mjs"],{env:{...process.env,HOST:"127.0.0.1",PORT:String(port),EFE_DB_PATH:path,EFE_ORIGIN:host},stdio:["ignore","pipe","pipe"]});
@@ -81,6 +82,25 @@ test("Üretim derlemesi: HTTP oturum, yetki, tekrar, izolasyon ve kaynak denetim
     base_revision:0,reason:"Yetki testi"
   }})).status,403);
   t.diagnostic("R85 nakit bütçesi HTTP oturum ve rol kontrolü.");
+  const r87Accounting=await login("r87-accounting@a.test");
+  const r87Read=async(name,data,cookie)=>{
+    const response=await rpc(name,{method:"GET",data,cookie});
+    assert.equal(response.status,200);
+    return fromCrossJSON(await response.json(),{refs:new Map()}).result;
+  };
+  const r87Monthly=await r87Read("getCashBudget","2020-01",r87Accounting);
+  assert.equal(r87Monthly.actualsVisible,false);
+  assert.equal(r87Monthly.net.cash_actual_in,null);
+  assert.equal(r87Monthly.net.cash_variance_net,null);
+  assert.equal(r87Monthly.issues,null);
+  assert.equal(r87Monthly.excluded,null);
+  const r87Annual=await r87Read("getAnnualBudgetReport","2020",r87Accounting);
+  assert.equal(r87Annual.cashActualsVisible,false);
+  assert.equal(r87Annual.cashTotals.cash_actual_net,null);
+  assert(r87Annual.rows.every(row=>row.cash_actual_in===null&&row.cash_actual_out===null));
+  assert.equal(r87Annual.cashExcluded,null);
+  assert.equal((await r87Read("getCashBudget","2020-01",admin)).actualsVisible,true);
+  t.diagnostic("R87 muhasebe rolü: nakit gerçekleşmeleri sunucuda kısıtlanır; bütçe hedefleri korunur.");
 
   assert.equal((await rpc("getDashboard",{method:"GET",cookie:sales})).status,403);
   assert.equal((await rpc("opportunities",{method:"GET",cookie:dealer})).status,403);

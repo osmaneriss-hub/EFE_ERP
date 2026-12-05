@@ -341,8 +341,8 @@ function AnnualBudget({ year, user }) {
     {q.data&&<p className="text-xs text-muted-foreground">
       Nakit hedefi onaylı aylar: giriş {q.data.cashCoverage.cash_target_in}/12,
       çıkış {q.data.cashCoverage.cash_target_out}/12.
-      Gerçekleşme tarihi: {q.data.cashAsOf}.
-      Dışlanan hareket: {q.data.cashExcluded}.
+      {q.data.cashActualsVisible?<>Gerçekleşme tarihi: {q.data.cashAsOf}.
+      Dışlanan hareket: {q.data.cashExcluded}.</>:<>Nakit gerçekleşmeleri için kasa okuma yetkisi gerekir.</>}
       Yıllık nakit sapması tam yıl ve onaylı kapsam olmadan gösterilmez.
     </p>}
     {q.data?.cashIssues>0&&<p role="alert" className="text-destructive">
@@ -462,8 +462,8 @@ function CashBudget({month,user,refresh}){
       Aktif TL kasa/banka hesaplarındaki kayıtlı brüt giriş ve çıkışlar.
       İç transferler brüt tutarlara dahil olabilir.
       Banka ekstresi mutabakatı veya tahakkuk raporu değildir.
-      Gerçekleşme tarihi: {report.asOf}.
-      Dışlanan yıllık hareket: {report.excluded}.
+      {report.actualsVisible?<>Gerçekleşme tarihi: {report.asOf}.
+      Dışlanan yıllık hareket: {report.excluded}.</>:<>Nakit gerçekleşmeleri için kasa okuma yetkisi gerekir.</>}
     </p>
 
     {report.issues>0&&<p role="alert" className="text-destructive">

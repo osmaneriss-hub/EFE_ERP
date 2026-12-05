@@ -4064,6 +4064,23 @@ test("R86 TL nakit gerçekleşmesi, kuruş mutabakatı ve bütçe sapmaları",as
   const annual=await read(store=>b.annualBudgetReport(store,"2020"));
   assert.equal(annual.rows[1].cash_actual_net,350.20);
   assert.equal(annual.cashTotals.cash_actual_net,350.20);
+  const restricted=await read(store=>b.cashBudgetReport(store,month,undefined,false));
+  assert.equal(restricted.actualsVisible,false);
+  assert.equal(restricted.net.cash_target_in,1000);
+  assert.equal(restricted.net.cash_target_out,600);
+  assert.equal(restricted.net.cash_actual_in,null);
+  assert.equal(restricted.net.cash_actual_out,null);
+  assert.equal(restricted.net.cash_variance_net,null);
+  assert.equal(restricted.issues,null);
+  assert.equal(restricted.excluded,null);
+  const restrictedYear=await read(store=>b.annualBudgetReport(store,"2020",false));
+  assert.equal(restrictedYear.cashActualsVisible,false);
+  assert.equal(restrictedYear.rows[1].cash_target_in,1000);
+  assert.equal(restrictedYear.rows[1].cash_actual_in,null);
+  assert.equal(restrictedYear.cashTotals.cash_actual_net,null);
+  assert.equal(restrictedYear.cashCoverage.cash_actual_in,0);
+  assert.equal(restrictedYear.cashIssues,null);
+  assert.equal(restrictedYear.cashExcluded,null);
 });
 
 test("R86 geçersiz nakit bütçesi girdisi ve tutarsız hareket reddi",async t=>{

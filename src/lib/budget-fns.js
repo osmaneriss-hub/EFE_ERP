@@ -1,6 +1,7 @@
 import { createServerFn } from "@tanstack/react-start";
 import { z } from "zod";
 import { permissionRead, permissionWrite } from "./auth-middleware.js";
+import { permits } from "./permissions.js";
 import { setExpenseBudgetPolicy, setPurchaseBudgetPolicy, revenueBudgetReport, submitRevenueBudget, annualBudgetReport, budgetDimensions, budgetReport, classifyBudgetLine, reviewBudget, saveBudgetDimension, setBudgetPeriod, submitBudget } from "./budget.server.js";
 
 const month = z.string().regex(/^20\d{2}-(0[1-9]|1[0-2])$/);
@@ -52,7 +53,7 @@ export const assignBudgetLine = createServerFn({ method: "POST" }).middleware([p
   .handler(({ data, context }) => classifyBudgetLine(context.store, data));
 
 export const getAnnualBudgetReport = createServerFn({ method: "GET" }).middleware([permissionRead("budget:read")])
-  .validator(z.string().regex(/^20\d{2}$/)).handler(({ data, context }) => annualBudgetReport(context.store, data));
+  .validator(z.string().regex(/^20\d{2}$/)).handler(({ data, context }) => annualBudgetReport(context.store, data, permits(context.user,"cash:read")));
 
 export const changeBudgetPeriod = createServerFn({ method: "POST" }).middleware([permissionWrite("budget:approve")])
   .validator(z.object({ month, locked: z.boolean(), base_version: z.number().int().nonnegative(), reason }))
@@ -69,7 +70,7 @@ export const getCashBudget=createServerFn({method:"GET"})
   .middleware([permissionRead("budget:read")])
   .validator(month)
   .handler(async({data,context})=>
-    (await import("./budget.server.js")).cashBudgetReport(context.store,data));
+    (await import("./budget.server.js")).cashBudgetReport(context.store,data,undefined,permits(context.user,"cash:read")));
 
 export const proposeCashBudget=createServerFn({method:"POST"})
   .middleware([permissionWrite("budget:write")])

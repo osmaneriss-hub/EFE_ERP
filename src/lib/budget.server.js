@@ -321,7 +321,7 @@ function summarizeBudget({ dimensions, accounts, revisions, journals, assignment
 }
 
 // One bounded year, one read of each source; reuse the monthly aggregation rules.
-export async function annualBudgetReport(store, year) {
+export async function annualBudgetReport(store, year, includeCashActuals = true) {
   if (!/^20\d{2}$/.test(year)) throw new Error("Geçersiz bütçe yılı.");
   const [dimensions, accounts, revisions, journals, assignments, events, requests, purchases, revenueAccounts] = await Promise.all([
     budgetDimensions(store), expenseAccounts(store),
@@ -353,7 +353,7 @@ export async function annualBudgetReport(store, year) {
       pending_revisions: monthRevisions.filter(row => row.status === "pending").length };
   });
   const values=prefix=>Object.fromEntries(keys.filter(key=>key.startsWith("revenue_")===prefix).map(key=>[key,fmt(totals[key])]));
-  const cash=await cashBudgetAnnual(store,year);
+  const cash=await cashBudgetAnnual(store,year,undefined,includeCashActuals);
   const cashByMonth=new Map(cash.rows.map(row=>[row.month,row]));
   return {
     year,
@@ -364,7 +364,8 @@ export async function annualBudgetReport(store, year) {
     cashCoverage:cash.coverage,
     cashIssues:cash.issues,
     cashExcluded:cash.excluded,
-    cashAsOf:cash.asOf
+    cashAsOf:cash.asOf,
+    cashActualsVisible:cash.actualsVisible
   };
 }
 
@@ -464,7 +465,7 @@ const cashToday=()=>new Intl.DateTimeFormat("sv-SE",{
   month:"2-digit",day:"2-digit"
 }).format(new Date());
 
-export async function cashBudgetAnnual(store,year,asOf=cashToday()){
+export async function cashBudgetAnnual(store,year,asOf=cashToday(),includeActuals=true){
   if(!/^20\d{2}$/.test(year)||!cashDate(asOf))
     throw new Error("Geçersiz nakit bütçesi dönemi.");
 
@@ -472,9 +473,9 @@ export async function cashBudgetAnnual(store,year,asOf=cashToday()){
     store.entities.BudgetRevision.filter({
       center_id:cashScope,month:{$regex:"^"+year+"-"}
     }),
-    store.entities.CashAccount.filter(),
-    store.entities.CashMovement.filter(),
-    store.entities.ForeignMovement.filter()
+    includeActuals?store.entities.CashAccount.filter():[],
+    includeActuals?store.entities.CashMovement.filter():[],
+    includeActuals?store.entities.ForeignMovement.filter():[]
   ]);
 
   const foreignIds=new Set(foreign.map(row=>row.account_id));
@@ -541,7 +542,7 @@ export async function cashBudgetAnnual(store,year,asOf=cashToday()){
     const month=year+"-"+String(index+1).padStart(2,"0");
     const incoming=target(month,"cash_in");
     const outgoing=target(month,"cash_out");
-    const available=issues===0&&month<=asOf.slice(0,7);
+    const available=includeActuals&&issues===0&&month<=asOf.slice(0,7);
     const bucket=actual.get(month);
     const actualIn=available?bucket?.cash_in??0n:null;
     const actualOut=available?bucket?.cash_out??0n:null;
@@ -579,16 +580,17 @@ export async function cashBudgetAnnual(store,year,asOf=cashToday()){
   }));
 
   return {
-    year,asOf,rows,totals,coverage,issues,excluded
+    year,asOf,rows,totals,coverage,issues:includeActuals?issues:null,
+    excluded:includeActuals?excluded:null,actualsVisible:includeActuals
   };
 }
 
-export async function cashBudgetReport(store,month,asOf=cashToday()){
+export async function cashBudgetReport(store,month,asOf=cashToday(),includeActuals=true){
   if(!/^20\d{2}-(0[1-9]|1[0-2])$/.test(month))
     throw new Error("Geçersiz nakit bütçesi ayı.");
 
   const [annual,revisions,period]=await Promise.all([
-    cashBudgetAnnual(store,month.slice(0,4),asOf),
+    cashBudgetAnnual(store,month.slice(0,4),asOf,includeActuals),
     store.entities.BudgetRevision.filter({month,center_id:cashScope}),
     periodControl(store,month)
   ]);
@@ -612,7 +614,7 @@ export async function cashBudgetReport(store,month,asOf=cashToday()){
 
   return {
     month,asOf,rows,revisions,period,
-    issues:annual.issues,excluded:annual.excluded,
+    issues:annual.issues,excluded:annual.excluded,actualsVisible:annual.actualsVisible,
     net:result
   };
 }
