@@ -29,6 +29,8 @@ export async function financialReports(sr, { from, to }) {
 export async function addStatementLine(sr, data) {
   const account = await sr.entities.CashAccount.get(data.account_id);
   if (account.kind !== "bank" || account.is_active === false) throw new Error("Etkin banka hesabı seçilmelidir.");
+  const duplicate=await sr.entities.BankStatementLine.filter({account_id:data.account_id,external_key:data.external_key},{limit:1});
+  if(duplicate.length)throw new Error("Ekstre referansı daha önce kaydedilmiş.");
   return sr.entities.BankStatementLine.create({ ...data, account_name:account.name });
 }
 export async function reconcileStatementLine(sr, { id, movement_id }) {

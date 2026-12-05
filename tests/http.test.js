@@ -118,6 +118,11 @@ test("Üretim derlemesi: HTTP oturum, yetki, tekrar, izolasyon ve kaynak denetim
     assert.equal((await rpc("getCashLedgerReconciliation",{method:"GET",cookie})).status,status);
   }
   t.diagnostic("R89 mizan farkı için kasa ve muhasebe okuma yetkisi birlikte gerekir.");
+  const bankPeriodInput={account_id:"00000000-0000-4000-8000-000000000000",from:"2020-01-01",to:"2020-01-31",
+    reference:"R91-HTTP",opening:0,closing:0,expected_count:0};
+  for(const [cookie,status] of [[undefined,401],[dealer,403],[r87Accounting,403]]){
+    assert.equal((await rpc("getBankPeriodReconciliation",{data:bankPeriodInput,cookie})).status,status);
+  }
 
   assert.equal((await rpc("getDashboard",{method:"GET",cookie:sales})).status,403);
   assert.equal((await rpc("opportunities",{method:"GET",cookie:dealer})).status,403);

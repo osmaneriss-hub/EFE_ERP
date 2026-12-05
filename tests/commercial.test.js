@@ -4234,3 +4234,35 @@ test("R90 gerçek virman geri dönüşü asıl kaydı korur, tek ters fiş ve ne
   await write(sr=>sr.entities.CashMovement.update(moves[0].id,{reversal_of:"missing"}));
   assert.equal((await read(sr=>cashBudgetReport(sr,month))).net.cash_actual_in,null);
 });
+
+
+test("R91 banka dönem bakiyesi, satır sayısı, tam bağlantı ve kapanış farkı",async t=>{
+  const {write,read,bank,user}=await setup(t);
+  const {bankPeriodReconciliation}=await import("../src/lib/bank-period.server.js");
+  const {recordManualCash}=await import("../src/lib/cash.server.js");
+  const {addStatementLine,reconcileStatementLine}=await import("../src/lib/reports.server.js");
+  const {istanbulToday,addDays}=await import("../src/lib/stock.server.js");
+  const date=istanbulToday(),before=addDays(date,-1);
+  await write(sr=>recordManualCash(sr,{account_id:bank.id,direction:"in",amount:80,
+    movement_date:before,counter_code:"120",description:"R91 önceki gün"}));
+  const movement=await write(sr=>recordManualCash(sr,{account_id:bank.id,direction:"in",amount:20.15,
+    movement_date:date,counter_code:"120",description:"R91 günlük hareket"}));
+  const line={account_id:bank.id,date,direction:"in",amount:20.15,external_key:"R91-LINE",currency:"TRY"};
+  const statement=await write(sr=>addStatementLine(sr,line));
+  await assert.rejects(write(sr=>addStatementLine(sr,line)),/daha önce/);
+  await write(sr=>reconcileStatementLine(sr,{id:statement.id,movement_id:movement.id}));
+  const input={account_id:bank.id,from:date,to:date,reference:"R91-BELGE",opening:80,closing:100.15,expected_count:1};
+  const result=await read(sr=>bankPeriodReconciliation(sr,input));
+  assert.equal(result.numericallyEqual,true);
+  assert.deepEqual([result.cashOpening,result.cashClosing,result.statementDifference,result.closingDifference],[80,100.15,0,0]);
+  const difference=await read(sr=>bankPeriodReconciliation(sr,{...input,closing:101.15,expected_count:2}));
+  assert.equal(difference.numericallyEqual,false);
+  assert.equal(difference.closingDifference,-1);
+  assert.ok(difference.issues.some(r=>r.kind.includes("satır sayısı")));
+  const other=await user("b","admin","r91-other@b.test");
+  await assert.rejects(read(sr=>bankPeriodReconciliation(sr,input),other),/bulunamadı/);
+  await write(sr=>sr.entities.BankStatementLine.update(statement.id,{date:before}));
+  const broken=await read(sr=>bankPeriodReconciliation(sr,input));
+  assert.equal(broken.numericallyEqual,false);
+  assert.equal(broken.matched,0);
+});

@@ -77,6 +77,17 @@ export const getCashLedgerReconciliation=createServerFn({method:"GET"})
     return (await import("./cash-reconcile.server.js")).cashLedgerReconciliation(context.store);
   });
 
+export const getBankPeriodReconciliation=createServerFn({method:"POST"})
+  .middleware([permissionRead("cash:read")])
+  .validator(z.object({account_id:z.uuid(),from:z.iso.date(),to:z.iso.date(),
+    reference:z.string().trim().min(2).max(100),opening:z.number(),closing:z.number(),
+    expected_count:z.number().int().nonnegative()}))
+  .handler(async({data,context})=>{
+    const {requireSameOrigin}=await import("./auth-http.server.js");
+    requireSameOrigin();
+    return (await import("./bank-period.server.js")).bankPeriodReconciliation(context.store,data);
+  });
+
 export const addBankLine = createServerFn({ method:"POST" }).middleware([permissionWrite("cash:write")])
   .validator(z.object({ account_id:z.uuid(), external_key:z.string().trim().min(1).max(80),
     date:z.iso.date(), direction:z.enum(["in","out"]), currency:z.enum(["TRY","USD","EUR","GBP"]).optional(), amount:z.number().min(0.01).max(1e9), description:z.string().max(200).optional(),

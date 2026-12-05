@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { useParams } from "@tanstack/react-router";
-import { useQuery, useQueryClient } from "@tanstack/react-query";
+import { useQuery, useQueryClient, useMutation } from "@tanstack/react-query";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
@@ -15,7 +15,7 @@ import { formatTRY } from "@/lib/format";
 import {gridCsv} from "@/lib/grid-tools";
 import TradePicker from "@/components/TradePicker";
 import { getLedger, getMizan, getPartyStatement, listEDocPage, queuePendingEDocs } from "@/lib/server-fns";
-import { addBankLine, getFinanceReports, matchBankLine, matchBankReference, matchBankAccount, importBankFile, getCashLedgerReconciliation } from "@/lib/governance-fns";
+import { addBankLine, getFinanceReports, matchBankLine, matchBankReference, matchBankAccount, importBankFile, getCashLedgerReconciliation, getBankPeriodReconciliation } from "@/lib/governance-fns";
 
 export function ResultTable({ columns, rows }) {
   return <Table>
@@ -181,7 +181,7 @@ export function BankReconciliation() {
     {name:"currency",label:"Para birimi",type:"select",options:select({TRY:"TRY",USD:"USD",EUR:"EUR",GBP:"GBP"}),required:false},
     {name:"amount",label:"Tutar",type:"number",required:true},{name:"description",label:"Açıklama"},
   ],run:(_,data)=>addBankLine({data}), permission:"cash:write"};
-  return <><RecordScreen title="Banka mutabakatı" entity="BankStatementLine" columns={columns} actions={actions} create={create} readonly={!write} writePermission="cash:write" />{write&&<BankImport/>}{permits(user,"cash:read")&&permits(user,"ledger:read")&&<CashLedgerPanel key={user.id} user={user}/>}</>;
+  return <><RecordScreen title="Banka mutabakatı" entity="BankStatementLine" columns={columns} actions={actions} create={create} readonly={!write} writePermission="cash:write" />{write&&<BankImport/>}{permits(user,"cash:read")&&<BankPeriodPanel key={user.id+"-period"}/>}{permits(user,"cash:read")&&permits(user,"ledger:read")&&<CashLedgerPanel key={user.id} user={user}/>}</>;
 }
 
 
@@ -227,6 +227,58 @@ function CashLedgerPanel({user}){
       <div className="flex justify-between items-center"><strong>Banka ekstre bağlantı denetimi</strong>
         <Button size="sm" variant="outline" onClick={()=>download(bank,report.bankRows,"efe-ekstre-baglanti.csv")}>CSV aktar</Button></div>
       {table(bank,report.bankRows)}
+    </>}
+  </section>;
+}
+
+
+function BankPeriodPanel(){
+  const [account,setAccount]=useState("");
+  const today=new Date().toLocaleDateString("sv-SE",{timeZone:"Europe/Istanbul"});
+  const mutation=useMutation({mutationFn:data=>getBankPeriodReconciliation({data})});
+  const report=mutation.data;
+  function submit(e){
+    e.preventDefault();
+    const data=Object.fromEntries(new FormData(e.currentTarget));
+    mutation.mutate({...data,account_id:account,opening:Number(String(data.opening).replace(",",".")),
+      closing:Number(String(data.closing).replace(",",".")),expected_count:Number(data.expected_count)});
+  }
+  const amounts=[["statementOpening","Ekstre açılış"],["statementNet","Ekstre net hareket"],["calculatedClosing","Hesaplanan ekstre kapanış"],
+    ["statementClosing","Girilen ekstre kapanış"],["cashOpening","ERP açılış"],["cashNet","ERP net hareket"],["cashClosing","ERP kapanış"],
+    ["openingDifference","Açılış farkı"],["statementDifference","Ekstre kendi iç farkı"],["closingDifference","ERP - ekstre kapanış farkı"]];
+  function download(){
+    const rows=amounts.map(([key,label])=>({label,value:report[key]}));
+    const csv=gridCsv([{key:"label",label:"Ölçü"},{key:"value",label:"TL"}],rows);
+    const url=URL.createObjectURL(new Blob(["\uFEFF"+csv],{type:"text/csv;charset=utf-8"}));
+    const a=document.createElement("a");a.href=url;a.download="efe-banka-donem-fark.csv";a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);
+  }
+  return <section className="border rounded p-2 grid gap-2 text-sm">
+    <strong>Banka dönem bakiyesi karşılaştırması · TL</strong>
+    <p className="text-xs text-muted-foreground">Ekstre belgesindeki açılış, kapanış ve satır sayısını girin. Bu bir salt okunur sayısal karşılaştırmadır; belge doğruluğu, kayıtlı ERP açılışının tarihi ve banka tarafından onaylanmış mutabakat anlamına gelmez.</p>
+    <form onSubmit={submit} className="flex flex-wrap gap-2 items-end">
+      <div><label htmlFor="bank-period-account" className="text-xs">Banka hesabı</label>
+        <ReferenceSelect id="bank-period-account" name="account_id" value={account} onChange={setAccount}
+          field={{entity:"CashAccount",label:"Banka hesabı",required:true,accept:r=>r.kind==="bank"&&r.is_active}}/></div>
+      <label className="grid gap-1 text-xs">Başlangıç<Input name="from" type="date" defaultValue={today.slice(0,8)+"01"} max={today} required className="h-8"/></label>
+      <label className="grid gap-1 text-xs">Bitiş<Input name="to" type="date" defaultValue={today} max={today} required className="h-8"/></label>
+      <label className="grid gap-1 text-xs">Ekstre belge ref.<Input name="reference" required minLength={2} maxLength={100} className="h-8 w-36"/></label>
+      {["opening","closing"].map((key,i)=><label key={key} className="grid gap-1 text-xs">{i?"Ekstre kapanış TL":"Ekstre açılış TL"}
+        <Input name={key} inputMode="decimal" pattern="-?[0-9]{1,12}([.,][0-9]{1,2})?" required className="h-8 w-32"/></label>)}
+      <label className="grid gap-1 text-xs">Belgedeki satır sayısı<Input name="expected_count" type="number" min={0} step={1} required className="h-8 w-24"/></label>
+      <Button size="sm" disabled={!account||mutation.isPending}>{mutation.isPending?"Hesaplanıyor…":"Karşılaştır"}</Button>
+    </form>
+    {mutation.error&&<p role="alert" className="text-destructive">{mutation.error.message}</p>}
+    {report&&<>
+      <p className="font-medium">{report.account} · {report.reference} · {report.from} – {report.to}</p>
+      <p>Ekstre {report.statementCount}/{report.expected_count} satır · ERP {report.movementCount} hareket · Tam eşleşme {report.matched}</p>
+      <p role="status" className={report.numericallyEqual?"font-medium":"font-medium text-destructive"}>{report.numericallyEqual?"Girilen kapsam sayısal olarak eşit; belge doğrulaması yapılmadı.":"Fark veya kayıt sorunu var; inceleme gerekli."}</p>
+      <div className="overflow-auto"><table className="w-full text-xs whitespace-nowrap"><tbody>
+        {amounts.map(([key,label])=><tr key={key} className="border-t"><th scope="row" className="text-left p-1">{label}</th><td className="p-1 text-right tabular-nums">{formatTRY(report[key])}</td></tr>)}
+      </tbody></table></div>
+      <Button size="sm" variant="outline" className="justify-self-start" onClick={download}>Tutar karşılaştırmasını CSV aktar</Button>
+      {!!report.issues.length&&<div className="overflow-auto max-h-80"><table className="w-full text-xs"><thead><tr><th className="text-left">Kontrol</th><th className="text-left">Referans</th></tr></thead><tbody>
+        {report.issues.map((row,i)=><tr key={i} className="border-t"><td className="p-1">{row.kind}</td><td className="p-1">{row.reference}</td></tr>)}
+      </tbody></table></div>}
     </>}
   </section>;
 }
