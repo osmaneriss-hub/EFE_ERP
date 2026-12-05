@@ -34,3 +34,8 @@
 - Bağımsız onaylı satın alma talebi yalnız bir kez RFQ oluşturur. RFQ ve sipariş kaynak talebini saklar. Eski doğrudan RFQ akışı korunur.
 - Tekliften sözleşmeye geçen siparişte kaynak teklifin satırları korunur. Onaylanan fiyat revizyonu yeni siparişlere uygulanır. Eski siparişin fiyat sürümünü değiştirme.
 - Yeniden işlemeyi güncel kalite bildirimine ve atanmış operatöre bağla. Kurtarılan miktarı ret miktarıyla sınırla. Bağımsız son karardan önce ek stok veya fiş oluşturma.
+
+
+## Kalıcı ana geliştirme şartnamesi — 6 Aralık 2026
+
+Her EFE ERP geliştirme ve kabul işleminden önce [PANORAMA_ANA_GELISTIRME_SARTNAMESI.md](PANORAMA_ANA_GELISTIRME_SARTNAMESI.md) dosyasının tamamını oku ve uygula. Kullanıcının 25 bölümlük talimatı ana kapsam ve kabul standardıdır. Önce mevcut işlevleri ve resmi referansları karşılaştır; mevcut daha gelişmiş işlevleri koru. Şartnamede istenen 11 Markdown belgesini gerçek envanter, ilerleme ve test kanıtlarıyla tut. Yeni çalışmaların kabulü için test sonucu uydurma. Eski kurallar çelişmediği sürece geçerlidir. R93 doğrulanmış kod tabanıdır; ana dal ve canlı veri açık kullanıcı onayı olmadan değiştirilmez. Ara kurulum yok; toplu geliştirme ve izole kabul. Bu doküman kaydı yeni işlev teslimi değildir.
