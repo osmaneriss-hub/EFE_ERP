@@ -75,7 +75,8 @@ export function monthlyCashBridge(plan, annualReports = []) {
       cash_target_in:budget?.cash_target_in??null,
       cash_target_out:budget?.cash_target_out??null,
       cash_actual_in:budget?.cash_actual_in??null,
-      cash_actual_out:budget?.cash_actual_out??null
+      cash_actual_out:budget?.cash_actual_out??null,
+      cash_transfer_volume:budget?.cash_transfer_volume??null
     };
   });
 }

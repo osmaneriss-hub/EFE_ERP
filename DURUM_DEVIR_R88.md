@@ -5,7 +5,8 @@
 - Doğrulanmış virman bütçe dış akışından ayrılır; bozuk bağlantı gerçekleşmeyi bloke eder.
 - Ekstrede tekil hareket eşleştirmesi.
 - İki yeni regresyon senaryosu. Yerel/HTTP/lint/build/Chrome: NOT_RUN.
-- Kasa ekranı, rapor görünümü ve HTTP kabul senaryoları sonraki committe.
+- Kasa ekranı, aylık/yıllık bütçe, nakit planlama, CSV ve HTTP yetki senaryoları bağlandı; henüz çalıştırılmadı.
+- Nakit planlama CSV BOM kaçış hatası düzeltildi.
 - Eski manuel, dövizli ve aynı muhasebe kodlu virmanlar, ters kayıt, tam mizan mutabakatı açık.
 - SQLite 043. F PARTIAL. 57/32/10/15 değişmedi.
 - Canlı geçiş yok.

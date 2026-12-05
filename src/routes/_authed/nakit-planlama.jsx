@@ -42,7 +42,8 @@ const bridgeColumns=[
   ['cash_target_in','Onaylı nakit giriş hedefi TL'],
   ['cash_target_out','Onaylı nakit çıkış hedefi TL'],
   ['cash_actual_in','Aylık kayıtlı nakit giriş TL'],
-  ['cash_actual_out','Aylık kayıtlı nakit çıkış TL']
+  ['cash_actual_out','Aylık kayıtlı nakit çıkış TL'],
+  ['cash_transfer_volume','Doğrulanmış iç virman TL']
 ].map(([key,label])=>({key,label}));
 
 function CashBudgetBridge({plan,user}){
@@ -74,7 +75,7 @@ function CashBudgetBridge({plan,user}){
 
   function exportCsv(){
     const url=URL.createObjectURL(new Blob([
-      '\\uFEFF'+gridCsv(bridgeColumns,rows)
+      '\uFEFF'+gridCsv(bridgeColumns,rows)
     ],{type:'text/csv;charset=utf-8'}));
     const a=document.createElement('a');
     a.href=url;
@@ -99,7 +100,7 @@ function CashBudgetBridge({plan,user}){
     <p className="text-xs text-muted-foreground">
       Nakit sütunları seçilen plan aralığının projeksiyonudur.
       Gelir ve gider sütunları takvim ayının muhasebe bütçesidir.
-      Günlük projeksiyon ile aylık onaylı nakit hedefleri ve kayıtlı brüt hareketler ayrı sütunlardadır.
+      Günlük projeksiyon, onaylı aylık nakit hedefleri, dış akış ve doğrulanmış iç virmanlar ayrı sütunlardadır. Eski manuel virmanlar otomatik ayrıştırılmaz.
       Kısmi aylar tarih sütunlarında belirtilir.
     </p>
     <div className="overflow-auto">

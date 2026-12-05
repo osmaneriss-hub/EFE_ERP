@@ -316,6 +316,7 @@ function AnnualBudget({ year, user }) {
     {key:"cash_actual_in",label:"Kayıtlı nakit giriş",decimal:true},
     {key:"cash_actual_out",label:"Kayıtlı nakit çıkış",decimal:true},
     {key:"cash_actual_net",label:"Net nakit akışı",decimal:true},
+    {key:"cash_transfer_volume",label:"Doğrulanmış iç virman TL",decimal:true},
     {key:"cash_variance_in",label:"Giriş sapması",decimal:true},
     {key:"cash_variance_out",label:"Çıkış sapması",decimal:true},
     {key:"cash_variance_net",label:"Net nakit sapması",decimal:true},
@@ -440,7 +441,7 @@ function CashBudget({month,user,refresh}){
 
   function download(){
     const url=URL.createObjectURL(new Blob([
-      "\uFEFF"+gridCsv(columns,report.rows)
+      "\uFEFF"+gridCsv(columns,[...report.rows,{name:"Doğrulanmış iç virman hacmi",target:null,actual:report.net.cash_transfer_volume,variance:null}])
     ],{type:"text/csv;charset=utf-8"}));
     const a=document.createElement("a");
     a.href=url;
@@ -459,8 +460,8 @@ function CashBudget({month,user,refresh}){
     </header>
 
     <p className="text-xs text-muted-foreground">
-      Aktif TL kasa/banka hesaplarındaki kayıtlı brüt giriş ve çıkışlar.
-      İç transferler brüt tutarlara dahil olabilir.
+      Aktif TL kasa/banka hesaplarındaki giriş ve çıkışlar; doğrulanmış yeni virmanlar hariçtir.
+      Eski manuel virmanlar otomatik ayrıştırılmaz.
       Banka ekstresi mutabakatı veya tahakkuk raporu değildir.
       {report.actualsVisible?<>Gerçekleşme tarihi: {report.asOf}.
       Dışlanan yıllık hareket: {report.excluded}.</>:<>Nakit gerçekleşmeleri için kasa okuma yetkisi gerekir.</>}
@@ -491,6 +492,7 @@ function CashBudget({month,user,refresh}){
         </tfoot>
       </table>
     </div>
+    {report.actualsVisible&&<p className="text-xs">Doğrulanmış iç virman hacmi: {number(report.net.cash_transfer_volume)} TL</p>}
 
     {permits(user,"budget:write")&&!report.period.locked&&
       report.rows.map(row=><ActionForm key={`${row.code}:${row.latest}`}

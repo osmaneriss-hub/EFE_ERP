@@ -101,6 +101,14 @@ test("Üretim derlemesi: HTTP oturum, yetki, tekrar, izolasyon ve kaynak denetim
   assert.equal(r87Annual.cashExcluded,null);
   assert.equal((await r87Read("getCashBudget","2020-01",admin)).actualsVisible,true);
   t.diagnostic("R87 muhasebe rolü: nakit gerçekleşmeleri sunucuda kısıtlanır; bütçe hedefleri korunur.");
+  assert.equal(r87Monthly.net.cash_transfer_volume,null);
+  assert.equal(r87Annual.cashTotals.cash_transfer_volume,null);
+  const transferInput={from_id:"unauthorized-from",to_id:"unauthorized-to",movement_date:"2020-01-01",
+    amount:10,reference:"R88-HTTP",description:"Yetki kontrolü"};
+  assert.equal((await rpc("transferCashAccounts",{data:transferInput})).status,401);
+  assert.equal((await rpc("transferCashAccounts",{data:transferInput,cookie:dealer})).status,403);
+  assert.equal((await rpc("transferCashAccounts",{data:transferInput,cookie:r87Accounting})).status,403);
+  t.diagnostic("R88 kasa virmanı yazma yetkisi kontrolü.");
 
   assert.equal((await rpc("getDashboard",{method:"GET",cookie:sales})).status,403);
   assert.equal((await rpc("opportunities",{method:"GET",cookie:dealer})).status,403);
