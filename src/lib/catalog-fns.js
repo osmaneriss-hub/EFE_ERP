@@ -31,7 +31,7 @@ const masterEntities = {
   }),
   Product: z.object({
     code, name, unit: z.enum(["adet", "kg", "lt", "koli", "paket"]).default("adet"),
-    category_id:optionalRef, subcategory_id:optionalRef, product_group_id:optionalRef, brand_id:optionalRef, responsible_id:optionalRef,
+    category_id:optionalRef, subcategory_id:optionalRef, product_group_id:optionalRef, brand_id:optionalRef, responsible_id:optionalRef, representative_id:optionalRef,
     barcode:z.string().trim().max(64).optional(), manufacturer_code:smallText, description:smallText,
     purchase_price: balance.default(0), selling_price: balance.default(0),
     vat_rate: z.number().min(0).max(100).default(20),

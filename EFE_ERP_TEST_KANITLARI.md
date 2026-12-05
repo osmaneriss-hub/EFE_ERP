@@ -29,3 +29,7 @@ Yeni Panorama aşaması: uygulama kodu/migration değişmedi; yeni statik envant
 | Toplam | 251 |
 
 Bu sayı 18 modüldeki kaynak deklarasyonlarını içerir, bağımsız REST rota dosyaları hariç; yetki ve çalışır API kabul sayısı değildir.
+
+## İlk toplu görev — statik inceleme ve URN-002 aday değişikliği
+
+Yeni aday: tests/commercial.test.js içine ürün temsilcisi kayıt, zenginleştirme, yanlış tür, şirket dışı referans, pasifleştirme engeli, temizleme testi eklendi. Testler çalıştırılmadı (NOT_RUN): yeni regresyon, lint, build, HTTP, Chrome, rol, şirket izolasyonu, gerçek kayıt, kısmi işlem, mükerrer işlem ve mali mutabakat. R93 geçmiş kabulü yeni adayın kabulü değildir. Yerel çalışma ortamı sağlanmadığından yeni PASS yok.

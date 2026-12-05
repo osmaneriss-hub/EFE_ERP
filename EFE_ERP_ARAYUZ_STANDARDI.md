@@ -50,3 +50,7 @@ Yoğunluk okunabilirliği bozmayacak. Kullanıcının yazı büyütme ve rahat g
 ## Mevcut kaynak kontrolü
 
 AppShell w-56 / w-14, h-11, RecordScreen h-8 tablo satırı, mevcut kullanıcı yoğunluk ayarı. CSS sınıfı hedefi ekran görüntüsü kabulü değildir. Ortak ekran başlığı, filtre, tablo, rehber, araç çubuğu, sekme, çoklu işlem ve belge altyapısı gerçek işlevle geliştirilmelidir. 1366×768 / 1440×900 / 1920×1080: NOT_RUN. Görsel varlık kopyalanmayacak.
+
+## İlk toplu görev — statik inceleme ve URN-002 aday değişikliği
+
+Mevcut ortak RecordScreen/EntityFormDialog ve ProductTrade korunuyor. URN-002 sınıflandırma paneline mevcut definition rehberi ile ürün temsilcisi ekleniyor; listeye temsilci adı kolonu ekleniyor. Tasarım hedefi 3 çözünürlük, 18 ürün ve 24 cari sekme; gerçek görsel kabul NOT_RUN. Sahte düğme veya prototip çalışma kanıtı yok.

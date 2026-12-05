@@ -121,3 +121,7 @@ Mevcut 71 companyStore mantıksal kayıt türü, 49 şema tanımı, 43 migration
 - migrations/041_quality_lot_split.sql
 - migrations/042_pos_session.sql
 - migrations/043_edoc_lookup.sql
+
+## İlk toplu görev — statik inceleme ve URN-002 aday değişikliği
+
+Aday değişiklik: Product JSON kaydına isteğe bağlı representative_id; schemas/Product.jsonc, catalog-fns Product Zod ve masterLinks uyumlu. records.data JSON saklama yapısı ve şirket kapsamlı denetim kullanılıyor. SQLite migration eklenmedi, mevcut şema 043 hedefi değişmedi; eski kayıtlar alan yokluğunda korunur. Migration/çalıştırma kabulü NOT_RUN.

@@ -96,3 +96,7 @@ Kapsam: R93 aktif catalog-fns.js masterEntities Zod yazma sözleşmesi, record-s
 | P02 | — | E-fatura müşteri ayarı | EKSİK |
 
 Birim çevrimi/barkod/fiyat ayrı ProductUnit/ProductBarcode/ProductPrice kayıtlarıyla desteklenir; beşten fazla birim, ek alanlar ve belge bağlantısı için kabul açık. P03–P51 tam alan, sekme, varsayılan ve kolon envanteri DOĞRULANAMADI.
+
+## İlk toplu görev — statik inceleme ve URN-002 aday değişikliği
+
+URN-002 kaynak eşlemesi: kategori→Product.category_id, alt kategori→subcategory_id, ana ürün grubu→product_group_id, marka→brand_id, ürün sorumlusu→responsible_id, durum→is_active, ana birim→unit, seri takibi→serial_required, raf ömrü→shelf_life_days, min/emniyet/azami stok→min_stock/safety_stock/max_stock; saveMasterRecord ile tanımlı. ProductUnit/ProductBarcode/ProductPrice ayrı ticari kayıtları mevcut. Ürün temsilcisi→Product.representative_id aday kodu: isteğe bağlı UUID veya boş değer, CatalogDefinition representative bağlantısı, temsilci adı listeye zenginleştirme ile gelir. CRM-002 Party.representative_id, region_id, party_group_id, credit_limit, payment_term_days, tax_number, tax_office, billing_address, phone, email mevcut. Tam alan bazlı karşılaştırma açık.

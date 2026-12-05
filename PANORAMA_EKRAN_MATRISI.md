@@ -146,3 +146,7 @@ Her satır için şartname §22'nin 20 kontrolü ayrı kabul gerektirir. Chrome 
 - src/routes/_authed/yonetim.jsx
 - src/routes/api.purchase-export.js
 - src/routes/login.jsx
+
+## İlk toplu görev — statik inceleme ve URN-002 aday değişikliği
+
+URN-002: KISMİ; ProductTrade mevcut birim/barkod/fiyat/hareket sekmeleri, kart grupları ve ortak RecordScreen korunuyor; ürün temsilcisi aday kodu eklendi. CRM-002: KISMİ; Party ana verisi ve ekstre rotası mevcut, 24 hedef sekme tam bağlanmadı. SAT-003/004: KISMİ; OrderForm, onay ve kısmi sevk eylemleri mevcut. SAT-005/006: KISMİ; DeliveryNote listesi ve irsaliye faturalama eylemi mevcut. SAT-007/008: KISMİ; SalesInvoice listesi, döviz tahsilatı/değerleme, iptal/e-belge mevcut. FIN-008/009: KISMİ; Collection liste, ManualCollection ve FIFO/manuel dağıtım kodu mevcut. Alt ekran ve uçtan uca kabuller DOĞRULANAMADI.

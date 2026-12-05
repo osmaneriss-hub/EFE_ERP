@@ -15,3 +15,7 @@ Tarih: 2026-12-06. Kaynak commit: ac19acde20bad120d8cde304e2d712ffd579edc6. Tekn
 - Tüm hedef menü satırlarını gerçek ekran + API + veri + yetki + test ile eşleştir; 20 kabul kontrolünü ayrı sakla.
 - Ortak ekran, ana veri ve organizasyon kapsamı tasarımını sonuçlandırmadan uygulama kodu değişikliği yapılmaz. Önce analiz kapısı, sonra toplu gerçek geliştirme/migration/kabul.
 - R93 işlevleri geriye götürülmez; tamamlanma yüzdesi hesaplanmadı. EFE'de daha gelişmiş olan işlevler ancak karşılaştırmalı kanıtla işaretlenir.
+
+## İlk toplu görev — statik inceleme ve URN-002 aday değişikliği
+
+Kesin doğrulanan ilk açık: URN-002 ürün temsilcisi Product master formu/Zod/masterLinks/şema içinde yoktu; aday düzeltme eklendi. Kategori, alt kategori, marka, sorumlu, seri ve stok eşiği alanları ile birim/barkod/fiyat/hareket sekmelerinin varlığı statik kaynakta görüldü; tasarımda EKSİK işaretlenmiş olması yokluk kanıtı değil. RecordScreen 94–130: satın alma grid dışında sayfalı kayıtlar üzerinde istemci filtresi ve görünür satır CSV aktarımı var; ilk altı ailede tam filtreli dışa aktarım ve sunucu sorgusu açık. Diğer alan, buton, sekme ve API eşleşmeleri DOĞRULANAMADI. Tam kapanış yok.

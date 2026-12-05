@@ -1,7 +1,7 @@
 import { fmt, scaled } from "./money.server.js";
 import { stockLotsRaw } from "./stock.server.js";
 
-export const masterLinks={Product:{category_id:'category',subcategory_id:'subcategory',product_group_id:'product_group',brand_id:'brand',responsible_id:'responsible'},Party:{representative_id:'representative',region_id:'region',party_group_id:'party_group'}};
+export const masterLinks={Product:{category_id:'category',subcategory_id:'subcategory',product_group_id:'product_group',brand_id:'brand',responsible_id:'responsible',representative_id:'representative'},Party:{representative_id:'representative',region_id:'region',party_group_id:'party_group'}};
 const categoryParents = { subcategory: "category", product_group: "subcategory" };
 export async function categoryDefinitions(store) {
   return store.entities.CatalogDefinition.filter({ kind: { $in: ["category", "subcategory", "product_group"] } }, { sort: "code" });

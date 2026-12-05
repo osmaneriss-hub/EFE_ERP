@@ -358,3 +358,7 @@ Tarih: 2026-12-06. Kaynak commit: ac19acde20bad120d8cde304e2d712ffd579edc6. Tekn
 | 6.16.13 | Denetim kayıtları | /denetim | DOĞRULANAMADI | Aday eşleme; işlev kapsamı ayrıca incelenecek |
 | 6.16.14 | Sistem hata kayıtları | — | DOĞRULANAMADI | Karşılık taraması açık |
 | 6.16.15 | Yedekleme ve geri yükleme | /yonetim | DOĞRULANAMADI | Aday eşleme; işlev kapsamı ayrıca incelenecek |
+
+## İlk toplu görev — statik inceleme ve URN-002 aday değişikliği
+
+Altı rota kaynakta var: /urunler, /cariler, /siparisler, /irsaliye, /faturalar, /tahsilatlar. Hepsi RecordScreen kullanıyor; /urunler ProductTrade detay bileşeni, /cariler/$partyId PartyStatement mevcut. Menü ve tüm roller için tarayıcı kabulü NOT_RUN.

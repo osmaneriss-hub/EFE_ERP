@@ -41,6 +41,9 @@
     "responsible_id": {
       "type": "string"
     },
+    "representative_id": {
+      "type": "string"
+    },
     "barcode": {
       "type": "string"
     },

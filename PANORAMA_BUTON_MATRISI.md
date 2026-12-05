@@ -17,3 +17,7 @@ Kaynak: RecordScreen.jsx ve AppShell.jsx, şartname §3–5. P05 rut onayı, P06
 | Kaydet ve Yeni, Kaydet ve Kapat, kopyala, yazdır, PDF, dosya, geçmiş, onay ve diğer §4–5 eylemleri | ekran bazında inceleme | DOĞRULANAMADI |
 
 Hiçbir göstermelik buton eklenmedi.
+
+## İlk toplu görev — statik inceleme ve URN-002 aday değişikliği
+
+URN-002 yeni/düzenle→saveMasterRecord; ProductTrade yeni tanım/düzenle→putProductTrade, fiyat simülasyonu→quoteProductPrice. SAT-003 onay/ret/iptal→orderAction, kısmi/kalan sevk→deliverOrder; SAT-005 irsaliyeyi faturala→invoiceDispatch; SAT-007 iptal→cancelInvoice; FIN-009 tahsilat→createCollection. Ekran eylem/rol ve durum kombinasyonlarının tamamı incelenmedi; UI kabulü NOT_RUN.

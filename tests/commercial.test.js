@@ -4272,3 +4272,22 @@ test("R91 banka dönem bakiyesi, satır sayısı, tam bağlantı ve kapanış fa
   assert.equal(broken.numericallyEqual,false);
   assert.equal(broken.matched,0);
 });
+
+test('URN-002 ürün temsilcisi: kayıt, tür, şirket kapsamı ve pasifleştirme',async t=>{
+  const {product,write,read,user}=await setup(t);
+  const {saveDefinition,saveCatalogMaster,enrichMasterRows}=await import('../src/lib/master-data.server.js');
+  const def=(sr,kind,code)=>saveDefinition(sr,{kind,code,name:code,parent_id:'',is_active:true});
+  const rep=await write(sr=>def(sr,'representative','URNREP'));
+  const brand=await write(sr=>def(sr,'brand','URNBRAND'));
+  await write(sr=>saveCatalogMaster(sr,'Product',{representative_id:rep.id},product.id));
+  const [row]=await read(async sr=>enrichMasterRows(sr,'Product',[await sr.entities.Product.get(product.id)]));
+  assert.equal(row.representative_id,rep.id);
+  assert.equal(row.representative_name,'URNREP');
+  await assert.rejects(write(sr=>saveCatalogMaster(sr,'Product',{representative_id:brand.id},product.id)),/Tanım türü/);
+  const foreign=await user('b','admin','urn-rep@b.test');
+  await assert.rejects(write(sr=>saveCatalogMaster(sr,'Product',{code:'URN-F',name:'Sentetik ürün',representative_id:rep.id},undefined),foreign),/bulunamadı/);
+  await assert.rejects(write(sr=>saveDefinition(sr,{...rep,is_active:false},rep.id)),/pasifleştirilemez/);
+  await write(sr=>saveCatalogMaster(sr,'Product',{representative_id:''},product.id));
+  assert.equal((await read(sr=>sr.entities.Product.get(product.id))).representative_id,'');
+  await write(sr=>saveDefinition(sr,{...rep,is_active:false},rep.id));
+});

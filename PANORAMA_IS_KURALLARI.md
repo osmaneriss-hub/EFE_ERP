@@ -14,3 +14,7 @@ Tarih: 2026-12-06. Kaynak commit: ac19acde20bad120d8cde304e2d712ffd579edc6. Tekn
 | §20 kasa ve muhasebe | R93 iki Mac kabulü; TL virman, ters kayıt ve ekstre zinciri | KISMİ |
 
 Şartnameye göre fiili ödeme kanıtı olmadan tahsilat oluşturulmaz; referansta açık/kapalı seçimine bağlı otomatik tahsilat anlatılsa da daha güvenli EFE kuralı korunur. Mevzuat ve harici servis kuralları ayrıca doğrulanacaktır. Tam sayfa ve görsel incelemesi açık.
+
+## İlk toplu görev — statik inceleme ve URN-002 aday değişikliği
+
+URN-002 temsilci referansı mevcut CatalogDefinition representative türünde, şirket kapsamlı get ile doğrulanır; etkin üründe pasif tanım kullanılamaz; etkin kartta kullanılan temsilcinin pasifleştirilmesi engellenir; boş değer eski kartlarla uyumludur. Aday regresyon testi yazıldı, NOT_RUN. Stok eşikleri, seri birimi, barkod tekilliği ve kategori hiyerarşisi korunuyor. SAT-004/006/008 ve FIN-009 zincirinde mevcut createOrderImpl/deliverOrderImpl/invoiceDelivery/createCollectionImpl korunuyor. FIFO ve manuel tahsilat, tek fatura seçimi ve bakiye kontrolü kaynakta mevcut. Mali uçtan uca kabul NOT_RUN.
