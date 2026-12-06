@@ -1,3 +1,4 @@
+import {verifyDraftPrice} from "./deposit-draft-trade.js";
 import {draftLineAmounts,draftTotals} from "./deposit-draft-amounts.js";
 import {isDepositProduct} from "./product-types.js";
 
@@ -13,7 +14,7 @@ export function draftDueDate(date,days){
  if(!validDate(result))throw Error("Vade tarihi geçersiz.");
  return result;
 }
-export async function saveDepositReturnDraft(store,user,input,{preview=false}={}){
+export async function saveDepositReturnDraft(store,user,input,{preview=false,pricePreview}={}){
  authorize(user);
  const c=store.entities.DepositReturnDraft;
  const old=input.id?await c.get(input.id):null;
@@ -32,8 +33,9 @@ export async function saveDepositReturnDraft(store,user,input,{preview=false}={}
   if(typeof row.qty!=="number"||!Number.isFinite(row.qty)||row.qty<=0||row.qty>1000000||!Number.isSafeInteger(Math.round(row.qty*1000))||Math.round(row.qty*1000)/1000!==row.qty)throw Error("Miktar en fazla üç ondalık basamaklı olmalı.");
   const unit=row.unit_id?await store.entities.ProductUnit.get(row.unit_id):null;
   const amounts=draftLineAmounts(row,p,unit);
+  const priceMeta=row.price_rule_id?await verifyDraftPrice(store,row,party.id,input.return_date,pricePreview??(await import("./product-trade.server.js")).salesPricePreview):{};
   if(!["DI","DS",""] .includes(row.record_type))throw Error("Kayıt tipi geçersiz.");
-  lines.push({product_id:p.id,product_code:p.code,product_name:p.name,...amounts,record_type:row.record_type,description:text(row.description??"",240),special_code:text(row.special_code??"",80),serial_required:!!p.serial_required});
+  lines.push({product_id:p.id,product_code:p.code,product_name:p.name,...amounts,...priceMeta,record_type:row.record_type,description:text(row.description??"",240),special_code:text(row.special_code??"",80),serial_required:!!p.serial_required});
  }
  const data={party_id:party.id,party_name:party.legal_name,warehouse_id:warehouse.id,warehouse_name:warehouse.name,representative_id:rep.id,representative_name:rep.name,movement_type,return_date:input.return_date,payment_term_days:input.payment_term_days,due_date,payment_type:input.payment_type,matbu_no,special_code,description,lines,totals:draftTotals(lines),status:"draft",revision:(old?.revision??0)+1};
  if(preview)return data;
