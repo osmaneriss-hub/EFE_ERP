@@ -257,13 +257,13 @@ test("customer and representative product reports preserve source assignment and
   lines:[{invoice_line_index:0,product_id:p.id,product_name:p.name,qty:.5,line_net:15,line_vat:3,line_gross:18,line_cost_total:7.5}],total_net:15,total_vat:3,total_gross:18}));
  const c={...criteria,report_from:"2026-12-01",report_to:"2026-12-02"};
  await read(db=>{
-  const partyRows=readMasterGrid(db,a,{...c,entity:"ProductPartyPerformanceReport"});assert.equal(partyRows.total,1);
+  const partyRows=readMasterGrid(db,a,{...c,entity:"ProductPartyPerformanceReport",sortKey:"party_code"});assert.equal(partyRows.total,1);
   const pr=partyRows.rows[0];assert.equal(pr.party_code,"M2");assert.equal(pr.product_code,"PX");assert.equal(pr.net_sales_net,45);assert.equal(pr.gross_profit,22.5);assert.equal(pr.representative_history_count,2);assert.equal(pr.missing_source_count,1);
-  const repRows=readMasterGrid(db,a,{...c,entity:"ProductRepresentativePerformanceReport"});assert.equal(repRows.total,2);
+  const repRows=readMasterGrid(db,a,{...c,entity:"ProductRepresentativePerformanceReport",sortKey:"representative_name"});assert.equal(repRows.total,2);
   const old=repRows.rows.find(x=>x.representative_id==="rep-old");assert.equal(old.representative_name,"Eski Temsilci");assert.equal(old.net_sales_net,60);assert.equal(old.customer_count,1);
   const legacy=repRows.rows.find(x=>x.representative_id==="__legacy__");assert.equal(legacy.net_sales_net,-15);assert.equal(legacy.representative_status,"Kaynak fatura yok");
-  const exported=masterExportBatches(db,a,{...c,entity:"ProductRepresentativePerformanceReport",filters:[{field:"representative_name",operator:"eq",value:"Eski Temsilci"}]})(2048);
+  const exported=masterExportBatches(db,a,{...c,entity:"ProductRepresentativePerformanceReport",sortKey:"representative_name",filters:[{field:"representative_name",operator:"eq",value:"Eski Temsilci"}]})(2048);
   assert.equal(exported.length,1);assert.equal(exported[0].net_sales_net,60);
-  assert.throws(()=>readMasterGrid(db,{...a,role:"sales"},{...c,entity:"ProductRepresentativePerformanceReport"}),/yetkisi/);
+  assert.throws(()=>readMasterGrid(db,{...a,role:"sales"},{...c,entity:"ProductRepresentativePerformanceReport",sortKey:"representative_name"}),/yetkisi/);
  });
 });
