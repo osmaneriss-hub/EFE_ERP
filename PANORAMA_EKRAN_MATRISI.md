@@ -519,3 +519,9 @@ Mevcut kısmi ekran ilerledi. Önceki 38/88 paket, 50/446 genel kısmi; kesin 0.
 Kod: `523dbd0a731da344a52bca5eb87820c5342a701b`; taban: `f35120e1c53b6ff147c7e3d837625747f9340546`.
 
 Mevcut kısmi ekran geliştirildi. Önceki sayım 38/88 paket, 50/446 genel, kesin 0; yeni sayım yapılmadı.
+
+## Panorama Paket 01 — aşama 42 (6 Aralık 2026)
+
+Kod: `b5e5730fb0c99e3bbe4c234d895db1ef80e323a6`; taban: `ac562051ca67d43863d1b70b26e93f088a50f076`.
+
+Bağımsız depozito iade taslak başlığı: seçili müşterinin sevkiyat adresi ve ödeme varsayılanı, KISMİ. Tam mali belge ve gerçek görsel kabul açık.

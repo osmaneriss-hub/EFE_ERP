@@ -347,3 +347,9 @@ DepozitoIade.html 06.12.2026 yeniden açıldı: çift yönlü vade ve İade Depo
 Kod: `523dbd0a731da344a52bca5eb87820c5342a701b`; taban: `f35120e1c53b6ff147c7e3d837625747f9340546`.
 
 DepozitoIade.html yeniden açıldı: Hızlı Giriş, Toplu Kod Girişi ve Cari Bakiye doğrulandı. Ağırlıklı barkod ve gerçek hızlı seçim ekranı kapsamı açık.
+
+## Panorama Paket 01 — aşama 42 (6 Aralık 2026)
+
+Kod: `b5e5730fb0c99e3bbe4c234d895db1ef80e323a6`; taban: `ac562051ca67d43863d1b70b26e93f088a50f076`.
+
+Resmi Depozito İade kılavuzu (https://yardim.univera.com.tr/Help/tr-TR/DepozitoIade.html, 06.12.2026): başlık sevkiyat adresi müşteri seçimine bağlı; ödeme tipi müşteri tanımından gelir ve değiştirilebilir. EFE kaynak adayı; görsel karşılaştırma NOT_RUN.

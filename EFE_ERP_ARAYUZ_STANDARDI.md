@@ -320,3 +320,9 @@ Mevcut kompakt taslak ekranı; tarih alanı ve toplu ürün ekleme aracı, uyar�
 Kod: `523dbd0a731da344a52bca5eb87820c5342a701b`; taban: `f35120e1c53b6ff147c7e3d837625747f9340546`.
 
 Kompakt çok satırlı kod giriş ve ön izleme/hata paneli; mevcut cari ekstre yeniden kullanılır. Gerçek ekran/çözünürlük NOT_RUN.
+
+## Panorama Paket 01 — aşama 42 (6 Aralık 2026)
+
+Kod: `b5e5730fb0c99e3bbe4c234d895db1ef80e323a6`; taban: `ac562051ca67d43863d1b70b26e93f088a50f076`.
+
+Mevcut kompakt başlıkta müşteri kapsamlı sevkiyat adresi seçimi; iptal edilmiş belgede kayıtlı adres metni. Gerçek ekran ve üç çözünürlük NOT_RUN.

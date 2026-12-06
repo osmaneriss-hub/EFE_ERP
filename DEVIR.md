@@ -193,3 +193,9 @@ A40: 7 dosya, 19/19 hedefli, SHA 14/14, aday 053. Vade ve iade depo ürünleri. 
 Kod: `523dbd0a731da344a52bca5eb87820c5342a701b`; taban: `f35120e1c53b6ff147c7e3d837625747f9340546`.
 
 A41: 5 dosya, 23/23 hedefli, SHA 16/16, aday 053; kesinti sonrası gerçek tekrar. 11 zorunlu MD + paket/liste/devir/kanıt. Tam kabul açık; ara kurulum yok.
+
+## Panorama Paket 01 — aşama 42 (6 Aralık 2026)
+
+Kod: `b5e5730fb0c99e3bbe4c234d895db1ef80e323a6`; taban: `ac562051ca67d43863d1b70b26e93f088a50f076`.
+
+A42 kaynak adayı: sevkiyat adresi ve uyumlu ödeme varsayılanı; 3/3 hedefli fixture testi, SHA 2/2. Aday 053; main/canlı korunur. Tam kabul/görsel NOT_RUN. Ara kurulum yok. EFE_ERP_DURUM_DEVIR.md ve audit/evidence/PANORAMA_ASAMA_42_TEST.md.

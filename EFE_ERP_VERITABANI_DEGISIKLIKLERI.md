@@ -387,3 +387,9 @@ Yeni migration ve şema değişikliği yok; aday 053, canlı son bilinen 043. Es
 Kod: `523dbd0a731da344a52bca5eb87820c5342a701b`; taban: `f35120e1c53b6ff147c7e3d837625747f9340546`.
 
 Yeni migration ve şema değişikliği yok; aday 053, son bilinen canlı 043.
+
+## Panorama Paket 01 — aşama 42 (6 Aralık 2026)
+
+Kod: `b5e5730fb0c99e3bbe4c234d895db1ef80e323a6`; taban: `ac562051ca67d43863d1b70b26e93f088a50f076`.
+
+DepositReturnDraft JSON şemasına isteğe bağlı iki string alan; mevcut records yapısı, aday SQLite 053, yeni migration yok. Eski taslaklar için geriye dönük zorunlu alan yok. Tam store doğrulaması NOT_RUN.

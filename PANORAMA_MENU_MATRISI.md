@@ -624,3 +624,9 @@ Mevcut /depozito-iade taslak ekranına iki işlev; yeni menü yok.
 Kod: `523dbd0a731da344a52bca5eb87820c5342a701b`; taban: `f35120e1c53b6ff147c7e3d837625747f9340546`.
 
 Mevcut /depozito-iade taslağında hızlı/toplu giriş ve cari ekstre bağlantısı. Yeni rota yok.
+
+## Panorama Paket 01 — aşama 42 (6 Aralık 2026)
+
+Kod: `b5e5730fb0c99e3bbe4c234d895db1ef80e323a6`; taban: `ac562051ca67d43863d1b70b26e93f088a50f076`.
+
+Mevcut /depozito-iade rotası korunur; yeni menü eklenmedi.

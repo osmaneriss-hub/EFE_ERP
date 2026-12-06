@@ -362,3 +362,9 @@ Vade tarihi düzenlenebilir; vade günü/tarih dönüşümü ortak modül. İade
 Kod: `523dbd0a731da344a52bca5eb87820c5342a701b`; taban: `f35120e1c53b6ff147c7e3d837625747f9340546`.
 
 Geçici çözümleme alanları: kod/barkod metni, TAB miktar, satır hata numarası, ürün ve birim kimliği, katsayı, temel miktar. Kalıcı veri modeli değişmedi.
+
+## Panorama Paket 01 — aşama 42 (6 Aralık 2026)
+
+Kod: `b5e5730fb0c99e3bbe4c234d895db1ef80e323a6`; taban: `ac562051ca67d43863d1b70b26e93f088a50f076`.
+
+delivery_address_id ve sunucuda oluşturulan delivery_address_text; aktif müşterinin aktif, delivery tipli adresi. Ödeme tipi müşteri kartındaki card/bank_transfer ile uyumlu olduğunda varsayılan; uyumsuz/boş durumda seçim gerekir.

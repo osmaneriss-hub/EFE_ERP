@@ -258,3 +258,9 @@ Bağımsız depozito taslağında çift yönlü vade ve iade deposundan ürün e
 Kod: `523dbd0a731da344a52bca5eb87820c5342a701b`; taban: `f35120e1c53b6ff147c7e3d837625747f9340546`.
 
 Depozito taslağında hızlı kod-barkod ve cari ekstre; 23/23 hedefli test. Kesin kabul yok.
+
+## Panorama Paket 01 — aşama 42 (6 Aralık 2026)
+
+Kod: `b5e5730fb0c99e3bbe4c234d895db1ef80e323a6`; taban: `ac562051ca67d43863d1b70b26e93f088a50f076`.
+
+Mevcut depozito iade taslak işlevi ilerletildi; yeni benzersiz ekran yok. Paket 38/88 kısmi; kesin kabul 0.

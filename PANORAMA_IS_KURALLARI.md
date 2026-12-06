@@ -280,3 +280,9 @@ Etkin returns depo, aynı şirket store ve yönetici; aktif depozito ürünleri,
 Kod: `523dbd0a731da344a52bca5eb87820c5342a701b`; taban: `f35120e1c53b6ff147c7e3d837625747f9340546`.
 
 Yönetici, aynı şirket, kesin metin eşleşmesi, aktif depozito ürünü ve aktif bağlı birim. Çakışma ve geçersiz satırda tüm grup reddi; 200 satır/32000 karakter sınırı. Tekrarlar ayrı satır. Mali/stock yazma yok.
+
+## Panorama Paket 01 — aşama 42 (6 Aralık 2026)
+
+Kod: `b5e5730fb0c99e3bbe4c234d895db1ef80e323a6`; taban: `ac562051ca67d43863d1b70b26e93f088a50f076`.
+
+Tek işaretli varsayılan adres otomatik gelir; birden fazla varsayılanda seçim gerekir. Müşteri değişiminde önceki adres temizlenir. Sunucu adres kapsamını doğrular; eski taslakta boş adres geçerli. Cash açık hesaba otomatik çevrilmez. Ödeme politikası yalnız öneri seçimini etkiler; kesin ödeme kontrolü ve hareket tipi parametresi açık.

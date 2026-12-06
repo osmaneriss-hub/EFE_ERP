@@ -274,3 +274,9 @@ Kod: `691fbfad25def895bdc47aa7521b81239d080da8`; taban: `00db297d306e8f7388b3076
 Kod: `523dbd0a731da344a52bca5eb87820c5342a701b`; taban: `f35120e1c53b6ff147c7e3d837625747f9340546`.
 
 5 kaynak/test/paket dosyası. A41 kesinti sonrası aday doğrulandı; hızlı/toplu kod-barkod çözümleme, birim korunması ve cari ekstre bağlantısı. 23/23 hedefli (4 yeni gerçek minimal SQLite, 19 önceki), SHA 16/16. Aday 053, önceki 38/88 paket, 50/446 genel, kesin 0. Karar: tek hatada tüm grup reddi, ayrı tekrar satırları, 200 satır/32000 karakter, ağırlıklı barkod yok. Cari ekstre mevcut bileşenle kaynak düzeyinde; gerçek UI/API/ekstre/derleme/tam migration/görsel ve mali entegrasyon NOT_RUN. Ana şartname A41'de üç parçada açıldı. Main/canlı korunur, ara kurulum yok. Devam: bağımsız iade başlığının sevk adresi, ödeme varsayılanları ve doğrulanmış hareket tipi altyapısı. [Kanıt](audit/evidence/PANORAMA_ASAMA_41_TEST.md).
+
+## Panorama Paket 01 — aşama 42 (6 Aralık 2026)
+
+Kod: `b5e5730fb0c99e3bbe4c234d895db1ef80e323a6`; taban: `ac562051ca67d43863d1b70b26e93f088a50f076`.
+
+7 kaynak/test/paket dosyası. Müşteri sevkiyat adresi ve uyumlu ödeme varsayılanı kaynak adayı, 3/3 fixture test ve 2/2 SHA. Ana şartname 25 bölüm iki parçada açıldı. Aday 053; 38/88 paket, 50/446 genel kısmi, kesin 0. Main SHA 6bfaf4d1eb5ef7ba97c6dcf5f39ebfc8644301ce doğrulandı; canlı/ara kurulum yok. SONRAKI_SOHBET_TALIMATI.md bu dalda 404; AGENTS ve mevcut devir esas alındı. Tam store/API/React/derleme/lint/Chrome ve görsel NOT_RUN. Devam: hareket tipi ve banka/hesap altyapısının mevcut sistemle doğrulanması; mali kayıt üretme yok. [Kanıt](audit/evidence/PANORAMA_ASAMA_42_TEST.md).
