@@ -326,3 +326,9 @@ DepositStockLink: cari, emanet hareketi, stok hareketi, fatura, ayrı bileşen s
 Kod: `51a49532a88061b945f6b0f9b6141283ce4e1125`; taban: `89425e7fdb62d38585fc463da666478624e0f283`.
 
 DepositStockLink: return_id ve source_issue_link_id opsiyonel. DepositStockLinkCancellation: link_id, party_id, custody_id, reason, request_id, cancelled_date, actor_id. Tarihsel link korunur.
+
+## Panorama Paket 01 — aşama 36 (6 Aralık 2026)
+
+Kod: `4055da9688f5858c7ad95223cac576ef9a2ebd9e`; taban: `e84db0ac861fd7c4695009dc4eae773e38184753`.
+
+Product.product_type opsiyonel 17 seçim; boş/bilinmeyen korunur. Depozito rehberi id, kod, ad, temel birim, tür, seri takibi, aktiflik. Fiyat/maliyet projeksiyonu yok. DI/DS satır türü ayrımı açık.

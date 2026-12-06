@@ -620,3 +620,9 @@ Kod: `c64679ce8d02df37d9be38133f383c50c96ae3a2`; taban: `9ced096dcf2219f89a0f9d2
 Kod: `51a49532a88061b945f6b0f9b6141283ce4e1125`; taban: `89425e7fdb62d38585fc463da666478624e0f283`.
 
 3/3 gerçek hedefli test, 3/3 SHA. [Kanıt](audit/evidence/PANORAMA_ASAMA_35_TEST.md). Test edilen iki iş kuralı ve minimal migration; API, companyStore, önceki 10 regresyon, derleme/Chrome NOT_RUN.
+
+## Panorama Paket 01 — aşama 36 (6 Aralık 2026)
+
+Kod: `4055da9688f5858c7ad95223cac576ef9a2ebd9e`; taban: `e84db0ac861fd7c4695009dc4eae773e38184753`.
+
+4/4 gerçek hedefli test, SHA 3/3. [Kanıt](audit/evidence/PANORAMA_ASAMA_36_TEST.md). Önceki regresyon, gerçek master store, HTTP/JSX/Chrome/build/lint NOT_RUN.

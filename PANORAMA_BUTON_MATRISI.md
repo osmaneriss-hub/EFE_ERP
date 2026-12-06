@@ -247,3 +247,9 @@ Stok kanıtı, aday tablo, Bağla, gerekçeli Kaydet, Kapat/Vazgeç; ters emanet
 Kod: `51a49532a88061b945f6b0f9b6141283ce4e1125`; taban: `89425e7fdb62d38585fc463da666478624e0f283`.
 
 Geri alma stok kanıtı, gerekçeli bağlantı iptali ve iptal geçmişi; eski ters kayıt API export eksikliği giderildi. Gerçek UI NOT_RUN.
+
+## Panorama Paket 01 — aşama 36 (6 Aralık 2026)
+
+Kod: `4055da9688f5858c7ad95223cac576ef9a2ebd9e`; taban: `e84db0ac861fd7c4695009dc4eae773e38184753`.
+
+Ürün kartında mevcut Yeni/Düzenle/Kaydet ve tür filtresi; depozito rehberi API kod/ad ve barkod sorgusu, sayfalama. Bağımsız iade ekranı henüz bağlı değil. UI NOT_RUN.

@@ -284,3 +284,9 @@ Kompakt depo/raf/lot ve belge satırı kanıt tablosu, açık gerekçeli seçim,
 Kod: `51a49532a88061b945f6b0f9b6141283ce4e1125`; taban: `89425e7fdb62d38585fc463da666478624e0f283`.
 
 Mevcut kompakt stok kanıtı tablosuna geri alma ve iptal geçmişi/işlem gerekçesi eklendi. Üç çözünürlük ve gerçek görseller NOT_RUN.
+
+## Panorama Paket 01 — aşama 36 (6 Aralık 2026)
+
+Kod: `4055da9688f5858c7ad95223cac576ef9a2ebd9e`; taban: `e84db0ac861fd7c4695009dc4eae773e38184753`.
+
+Mevcut ürün kartı sınıflandırma grubu ve kompakt listeye Ürün tipi kolonu. Mevcut ortak bileşenler korunur. Gerçek tarayıcı ve üç çözünürlük NOT_RUN.

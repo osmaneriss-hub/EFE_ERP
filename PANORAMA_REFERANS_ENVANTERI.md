@@ -311,3 +311,9 @@ Mevcut resmi DepozitoIade.html referansı ve §8, §13, §19–22. Bu tur yeni r
 Kod: `51a49532a88061b945f6b0f9b6141283ce4e1125`; taban: `89425e7fdb62d38585fc463da666478624e0f283`.
 
 Mevcut resmi DepozitoIade.html referansı korunur; §8, §13, §19–22. Yeni resmi görsel karşılaştırması yok. Fiziksel stok bağlantısı iptali, gerçek depozito iade faturası değildir.
+
+## Panorama Paket 01 — aşama 36 (6 Aralık 2026)
+
+Kod: `4055da9688f5858c7ad95223cac576ef9a2ebd9e`; taban: `e84db0ac861fd7c4695009dc4eae773e38184753`.
+
+Urun.html ve DepozitoIade.html 06.12.2026 yeniden incelendi. Ürün 12 tür; şartname §7 ek türleriyle 17 seçim. Bağımsız depozito iade belgesi kaynak sipariş/irsaliyeye bağlı değil; yalnız depozito ürünleri ve DI/DS satır kodları. DI/DS ayrı anlamları doğrulanamadı. Emanet takibi gerçek iade faturası yerine sayılmaz.

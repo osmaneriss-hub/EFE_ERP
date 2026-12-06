@@ -351,3 +351,9 @@ Kod: `c64679ce8d02df37d9be38133f383c50c96ae3a2`; taban: `9ced096dcf2219f89a0f9d2
 Kod: `51a49532a88061b945f6b0f9b6141283ce4e1125`; taban: `89425e7fdb62d38585fc463da666478624e0f283`.
 
 052_deposit_stock_link_cancel.sql iki eski unique indeks yerine aktif tekillik triggerı ve tarihsel indeksler; ayrı iptal entity'si, unique link/request, değişmezlik ve bağımlılık triggerları. Minimal SQLite PASS; gerçek 051/001–052 zinciri NOT_RUN. Aday 052, canlı son bilinen 043.
+
+## Panorama Paket 01 — aşama 36 (6 Aralık 2026)
+
+Kod: `4055da9688f5858c7ad95223cac576ef9a2ebd9e`; taban: `e84db0ac861fd7c4695009dc4eae773e38184753`.
+
+Product JSON modeline opsiyonel product_type. Yeni SQL migration yok; aday 052, son bilinen canlı 043. Eski veriler yeniden sınıflandırılmadı. Gerçek store kabulü NOT_RUN.

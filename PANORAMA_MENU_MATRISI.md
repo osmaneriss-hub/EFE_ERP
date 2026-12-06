@@ -588,3 +588,9 @@ Mevcut /cariler Depozito / ambalaj takibi hareket geçmişine Stok kanıtı pane
 Kod: `51a49532a88061b945f6b0f9b6141283ce4e1125`; taban: `89425e7fdb62d38585fc463da666478624e0f283`.
 
 Mevcut /cariler Depozito / ambalaj takibi > Stok kanıtı paneline geri alma ve bağlantı iptali adaylandı. Yeni menü/rota yok.
+
+## Panorama Paket 01 — aşama 36 (6 Aralık 2026)
+
+Kod: `4055da9688f5858c7ad95223cac576ef9a2ebd9e`; taban: `e84db0ac861fd7c4695009dc4eae773e38184753`.
+
+Mevcut Ürün kartları menüsünde tür alanı ve filtre. Depozito İade ayrı menü/rota henüz yok; yalnız sunucu ürün rehberi eklendi.

@@ -345,3 +345,9 @@ Kod: `c64679ce8d02df37d9be38133f383c50c96ae3a2`; taban: `9ced096dcf2219f89a0f9d2
 Kod: `51a49532a88061b945f6b0f9b6141283ce4e1125`; taban: `89425e7fdb62d38585fc463da666478624e0f283`.
 
 3/3 hedefli test (2 saf iş kuralı, 1 minimal gerçek SQLite), SHA 3/3. Önceki testler ve gerçek store entegrasyonu yeniden çalıştırılmadı. Tam migration, mali ve görsel kabul açık.
+
+## Panorama Paket 01 — aşama 36 (6 Aralık 2026)
+
+Kod: `4055da9688f5858c7ad95223cac576ef9a2ebd9e`; taban: `e84db0ac861fd7c4695009dc4eae773e38184753`.
+
+4/4 gerçek hedefli test (1 birim, 3 SQLite), SHA 3/3. Açık: kart kaydı, grid/UI/API, belgeye bağlanan rehber, barkod birim çözümlemesi, bağımsız iade başlık/satır/hesaplama/stock/muhasebe/iptal, tam ekran kabulü.

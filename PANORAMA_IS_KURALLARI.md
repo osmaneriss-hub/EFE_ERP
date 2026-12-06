@@ -244,3 +244,9 @@ Yalnız yönetici; kesin tekil belge no + mevcut fatura kimliği + aynı cari/ş
 Kod: `51a49532a88061b945f6b0f9b6141283ce4e1125`; taban: `89425e7fdb62d38585fc463da666478624e0f283`.
 
 Yönetici/şirket store. Geri alma aynı kesin iade, tam miktar, kaynak çıkış linki ve satırla sınırlı. Aktif çift tekil, ayrı iptal ile tekrar eşleştirme mümkün; bağlı aktif geri alma iptal edilmeden çıkış bağı iptal edilemez. İptal stok/mali hareketi ve emanet miktarını değiştirmez. Seri, irsaliye, çoklu lot, sonraki kaynak iptali mutabakatı açık.
+
+## Panorama Paket 01 — aşama 36 (6 Aralık 2026)
+
+Kod: `4055da9688f5858c7ad95223cac576ef9a2ebd9e`; taban: `e84db0ac861fd7c4695009dc4eae773e38184753`.
+
+Tür sınıflandırması otomatik stok/mali işlem oluşturmaz. Eski türü tahminle doldurma yok. Rehber yalnız yönetici ve aynı şirket, açıkça Depozito ve etkin ürün. Aktif alternatif barkodlar dahil, pasif/başka şirket dışlanır. DI/DS anlamları tahmin edilmez. Bağımsız iade belge kuralları açık.

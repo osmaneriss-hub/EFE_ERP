@@ -604,3 +604,9 @@ Aşama 34 mevcut kısmi hedefi ilerletti, yeni benzersiz ekran sayılmadı: 50/4
 Kod: `51a49532a88061b945f6b0f9b6141283ce4e1125`; taban: `89425e7fdb62d38585fc463da666478624e0f283`.
 
 Yeni benzersiz hedef sayılmadı: 50/446 genel, 38/88 paket kısmi, kesin 0.
+
+## Panorama Paket 01 — aşama 36 (6 Aralık 2026)
+
+Kod: `4055da9688f5858c7ad95223cac576ef9a2ebd9e`; taban: `e84db0ac861fd7c4695009dc4eae773e38184753`.
+
+Yeni benzersiz hedef sayılmadı; 50/446 genel ve 38/88 paket kısmi, kesin 0. Depozito iade ekranı bağımsız olarak açık.

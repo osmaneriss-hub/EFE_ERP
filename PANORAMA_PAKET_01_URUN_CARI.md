@@ -222,3 +222,9 @@ Mevcut cari emanet tesliminde stok bağlantısı adaylandı; 10/10 gerçek SQLit
 Kod: `51a49532a88061b945f6b0f9b6141283ce4e1125`; taban: `89425e7fdb62d38585fc463da666478624e0f283`.
 
 Cari emanet stok geri alma ve denetimli eşleştirme iptali adaylandı; 3/3 hedefli test, gerçek entegrasyon ve ekran açık. 38/88 kısmi.
+
+## Panorama Paket 01 — aşama 36 (6 Aralık 2026)
+
+Kod: `4055da9688f5858c7ad95223cac576ef9a2ebd9e`; taban: `e84db0ac861fd7c4695009dc4eae773e38184753`.
+
+Ürün tipi sınıflandırması ve depozito ürün rehberi adaylandı; 4/4 hedefli test. Mevcut 38/88 kısmi, kesin 0. Bağımsız depozito iade belgesi ve gerçek ekran kabulü açık.
