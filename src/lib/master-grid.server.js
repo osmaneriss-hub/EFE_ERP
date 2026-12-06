@@ -10,7 +10,7 @@ function query(db,user,criteria){
  const quote=key=>'"'+key+'"';
  const projection=Object.keys(fields).map(key=>{
   const link=definitionNames[entity]?.[key];
-  const value=link?`(SELECT json_extract(d.data,'$.name') FROM records d WHERE d.company_id=r.company_id AND d.entity='CatalogDefinition' AND d.id=json_extract(r.data,'$.${link}'))`:`json_extract(r.data,'$.${key}')`;
+  const value=entity==="Product"&&key==="distributor_name"?`(SELECT json_extract(d.data,'$.name') FROM records d WHERE d.company_id=r.company_id AND d.entity='OrganizationUnit' AND json_extract(d.data,'$.kind')='distributor' AND d.id=json_extract(r.data,'$.distributor_id'))`:link?`(SELECT json_extract(d.data,'$.name') FROM records d WHERE d.company_id=r.company_id AND d.entity='CatalogDefinition' AND d.id=json_extract(r.data,'$.${link}'))`:`json_extract(r.data,'$.${key}')`;
   return value+" AS "+quote(key);
  });
  const base=`SELECT r.id,r.created_date,r.updated_date,${projection.join(",")}${admin?",r.data AS raw":""} FROM records r WHERE r.company_id=? AND r.entity=?${activeOnly?" AND json_extract(r.data,'$.is_active')=1":""}`;

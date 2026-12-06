@@ -1,3 +1,4 @@
+import {productIdentityPatch} from "./product-identity.js";
 import {validateProductType} from "./product-types.js";
 import { fmt, scaled } from "./money.server.js";
 import {validateCustomerPreferences,validateCollectionPolicy} from "./customer-preferences.js";
@@ -82,7 +83,9 @@ export async function saveCatalogMaster(store,entity,data,id){
     const duplicate=(await collection.filter({barcode:merged.barcode})).some(r=>r.id!==id);
     if(duplicate) throw new Error('Barkod başka üründe kullanılıyor.');
   }
-  const record=entity==='Product'?{...data,...normalizePhysical(data,old),...(data.selling_price!==undefined?{sale_price:data.selling_price}:{})}:data;
+  const identity=entity==="Product"?await productIdentityPatch(store,data,old):{};
+  if(entity==="Product"&&!Object.hasOwn(data,"distributor_id")&&old.distributor_id&&merged.is_active!==false){const d=await store.entities.OrganizationUnit.get(old.distributor_id);if(d.kind!=="distributor"||!d.is_active)throw Error("Etkin distribütör gerekli.");}
+  const record=entity==='Product'?{...data,...identity,...normalizePhysical(data,old),...(data.selling_price!==undefined?{sale_price:data.selling_price}:{})}:data;
   if (record.safety_stock === "") record.safety_stock = 0;
   if (record.max_stock === "") record.max_stock = null;
   return id?collection.update(id,record):collection.create(record);

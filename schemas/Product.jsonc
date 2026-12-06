@@ -148,6 +148,45 @@
         "Rakip Ürün",
         null
       ]
+    },
+    "tracking_no": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "distributor_id": {
+      "type": "string"
+    },
+    "gtip": {
+      "type": "string",
+      "pattern": "^(?:[0-9]{12})?$"
+    },
+    "application_area": {
+      "type": "string",
+      "enum": [
+        "",
+        "panorama",
+        "quest",
+        "both",
+        "individual",
+        "all",
+        "stockbar"
+      ]
+    },
+    "oem_code": {
+      "type": "string",
+      "maxLength": 80
+    },
+    "external_code": {
+      "type": "string",
+      "maxLength": 80
+    },
+    "center_code": {
+      "type": "string",
+      "maxLength": 80
+    },
+    "special_code": {
+      "type": "string",
+      "maxLength": 80
     }
   },
   "required": [

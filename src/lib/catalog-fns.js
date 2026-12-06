@@ -1,3 +1,4 @@
+import {applicationAreas} from "./product-identity.js";
 import {productTypes} from "./product-types.js";
 import {masterGridFields} from "./master-grid.js";
 import {readMasterGrid} from "./master-grid.server.js";
@@ -42,6 +43,7 @@ const masterEntities = {
     code, name, short_name: z.string().trim().max(80).optional(), unit: z.enum(["adet", "kg", "lt", "koli", "paket"]).default("adet"),
     category_id:optionalRef, subcategory_id:optionalRef, product_group_id:optionalRef, brand_id:optionalRef, manufacturer_id:optionalRef,extra_product_group_id:optionalRef, responsible_id:optionalRef, representative_id:optionalRef,
     barcode:z.string().trim().max(64).optional(), manufacturer_code:smallText, description:smallText,
+    ...Object.fromEntries(["oem_code","external_code","center_code","special_code"].map(k=>[k,z.string().trim().max(80).optional()])),application_area:z.union([z.enum(Object.keys(applicationAreas)),z.literal("")]).optional(),gtip:z.union([z.string().regex(/^\d{12}$/),z.literal("")]).optional(),distributor_id:optionalRef,
     ...Object.fromEntries(["width_mm","length_mm","height_mm","gross_weight_g","net_weight_g","content_ml"].map(key=>[key,z.union([z.number().int().min(0).max(1e9),z.literal(""),z.null()]).optional()])),
     packaging_type:z.string().trim().max(80).optional(),
     product_type:z.union([z.enum(productTypes),z.literal("")]).nullish(),

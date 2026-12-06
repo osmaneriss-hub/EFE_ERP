@@ -21,6 +21,7 @@ export async function saveOrganization(store,user,input){
   bank=await store.entities.CatalogDefinition.get(input.bank_id);
   if(bank.kind!=="bank_definition"||(input.is_active&&!bank.is_active))throw Error("Geçerli banka gerekli.");
  }else if(input.bank_id)throw Error("Banka yalnız banka şubesine atanabilir.");
+ if(old?.kind==="distributor"&&old.is_active&&!input.is_active&&(await store.entities.Product.filter({distributor_id:old.id})).some(r=>r.is_active!==false))throw Error("Etkin ürünler bağlı.");
  if(old?.is_active&&!input.is_active&&(await c.filter({parent_id:old.id,is_active:true})).length)throw Error("Etkin alt organizasyonlar var.");
  if(old?.kind==="bank_branch"&&old.bank_id!==input.bank_id)throw Error("Banka şubesinin bankası değiştirilemez; yeni kart açın.");
  if((await c.filter({kind:input.kind})).some(r=>r.id!==input.id&&fold(r.code)===fold(code)&&(input.kind!=="bank_branch"||r.bank_id===bank.id)))throw Error("Bu kod zaten tanımlı.");

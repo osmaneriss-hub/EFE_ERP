@@ -50,7 +50,7 @@ function Cell({ column, row }) {
   return typeof value === "boolean" ? (value ? "Evet" : "Hayır") : String(value);
 }
 
-export function RecordScreen({ title, entity, columns: allColumns, create, actions = [], custom: Custom, read, pageReader, readonly = false, writePermission, organizationKind, detailComponent: DetailComponent }) {
+export function RecordScreen({ title, entity, columns: allColumns, create, actions = [], custom: Custom, read, pageReader, readonly = false, writePermission, organizationKind, detailPanels, detailComponent: DetailComponent }) {
   const [page, setPage] = useState(0);
   const [search, setSearch] = useState("");
   const [sort,setSort]=useState({key:"",descending:false});
@@ -252,6 +252,7 @@ export function RecordScreen({ title, entity, columns: allColumns, create, actio
     {!loading&&!query.error&&!visible.length&&<p className="text-sm text-muted-foreground">Kayıt bulunamadı.</p>}
     {detail&&<div className="rounded border"><div className="flex items-center justify-between bg-secondary px-3 py-1"><strong className="text-sm">Seçili kayıt · {detail.code??detail.doc_no??detail.name??"Detay"}</strong><Button size="sm" variant="ghost" onClick={()=>setSelected(null)}>Kapat</Button></div><dl className="grid gap-x-4 gap-y-1 p-3 sm:grid-cols-2 xl:grid-cols-3 text-xs">{columns.map(c=><div key={c.key} className="flex justify-between gap-2 border-b py-1"><dt className="text-muted-foreground">{c.label}</dt><dd><Cell column={c} row={detail}/></dd></div>)}</dl></div>}
     {detail&&["Party","Product"].includes(entity)&&<CardWorkspace key={JSON.stringify([user.company_id,user.id,user.role,entity,detail.id])} panels={[
+      ...(detailPanels&&permits(user,"system:admin")?detailPanels(detail):[]),
       ...(DetailComponent&&permits(user,"system:admin")?[{id:"trade",label:"Birim / fiyat / stok / ürün ilişkileri",content:<DetailComponent row={detail}/>}]:[]),
       ...(entity==="Party"&&permits(user,"system:admin")?[{id:"directory",label:"Adresler / kişiler",content:<CustomerDirectory row={detail}/>},{id:"prices",label:"Özel fiyatlar",content:<CustomerPrices row={detail}/>}]:[]),
       ...relatedTargets(user,entity).map(target=>({id:"related-"+target,label:entity==="Product"&&target==="PurchaseInvoice"?"Alış geçmişi":entity==="Product"&&target==="SalesInvoice"?"Satış geçmişi":relationLabels[target],content:<RelatedRecords entity={entity} row={detail} fixedTarget={target}/>})),

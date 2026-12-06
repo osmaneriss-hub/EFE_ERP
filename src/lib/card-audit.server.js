@@ -1,11 +1,12 @@
-const linked={OrganizationUnit:[],Product:["ProductUnit","ProductBarcode","ProductPrice","ProductAlternative","ProductSupplier","BillOfMaterials"],Party:["PartyAddress","PartyContact","ProductPrice","ProductSupplier","RepresentativePlan"]};
+const linked={OrganizationUnit:[],Product:["ProductUnit","ProductBarcode","ProductPrice","ProductAlternative","ProductSupplier","ProductComposition","BillOfMaterials"],Party:["PartyAddress","PartyContact","ProductPrice","ProductSupplier","RepresentativePlan"]};
 const fields={
  OrganizationUnit:["kind","tracking_no","code","name","legal_name","parent_id","bank_id","city","district","country","special_code","is_active","revision","application_area","group_code","extra_group_code","level_group1","level_group2","management_hierarchy1","management_hierarchy2","task_mail_result"],
- Product:["master_change_batch_id","code","name","short_name","unit","category_id","subcategory_id","product_group_id","brand_id","manufacturer_id","extra_product_group_id","responsible_id","representative_id","barcode","manufacturer_code","description","purchase_price","selling_price","vat_rate","serial_required","min_stock","safety_stock","max_stock","shelf_life_days","is_active","width_mm","length_mm","height_mm","gross_weight_g","net_weight_g","content_ml","packaging_type"],
+ Product:["tracking_no","distributor_id","oem_code","external_code","center_code","special_code","application_area","gtip","master_change_batch_id","code","name","short_name","unit","category_id","subcategory_id","product_group_id","brand_id","manufacturer_id","extra_product_group_id","responsible_id","representative_id","barcode","manufacturer_code","description","purchase_price","selling_price","vat_rate","serial_required","min_stock","safety_stock","max_stock","shelf_life_days","is_active","width_mm","length_mm","height_mm","gross_weight_g","net_weight_g","content_ml","packaging_type"],
  ProductUnit:["product_id","unit","factor","is_active","width_mm","length_mm","height_mm","gross_weight_g","net_weight_g","content_ml","packaging_type"],
  ProductBarcode:["product_id","barcode","unit_id","is_active"],
  ProductPrice:["product_id","name","party_id","unit_id","currency","valid_from","valid_to","min_qty","unit_price","discount_rate","is_active"],
  ProductAlternative:["product_id","alternative_id","is_active","note"],
+ ProductComposition:["product_id","component_id","kind","qty","is_active"],
  ProductSupplier:["product_id","party_id","supplier_code","unit","lead_days","is_active"],
  BillOfMaterials:["product_id","revision","output_qty","lines"],
  Party:["master_change_batch_id","code","legal_name","short_name","party_type","is_active","payment_term_days","credit_limit","default_currency","default_payment_method","allow_tl_cash","allow_tl_bank_transfer","allow_tl_card","default_discount_rate","party_group_id","segment_id","chain_id","representative_id","region_id"],
@@ -48,8 +49,9 @@ export function cardAuditPage(db,company,{entity,record_id,before,action="all"})
   const matches=[extract("before_json",key)+"=?",extract("after_json",key)+"=?"];
   const args=[company,entity,record_id,...related,record_id,record_id];
   if(entity==="Product"){
-    matches.push("(a.entity='ProductAlternative' AND ("+extract("before_json","alternative_id")+"=? OR "+extract("after_json","alternative_id")+"=?))");
+    matches.push("(a.entity IN ('ProductAlternative','ProductComposition') AND ("+extract("before_json","alternative_id")+"=? OR "+extract("after_json","alternative_id")+"=?))");
     args.push(record_id,record_id);
+    matches.push("(a.entity='ProductComposition' AND ("+extract("before_json","component_id")+"=? OR "+extract("after_json","component_id")+"=?))");args.push(record_id,record_id);
   }
   const clauses=["a.company_id=?","((a.entity=? AND a.record_id=?) OR (a.entity IN ("+related.map(()=>"?").join(",")+") AND ("+matches.join(" OR ")+")))"];
   if(before!==undefined){clauses.push("a.id < CAST(? AS INTEGER)");args.push(before);}
