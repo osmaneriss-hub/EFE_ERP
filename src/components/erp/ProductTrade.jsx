@@ -1,4 +1,6 @@
 import {useState} from 'react';
+import {useAuth} from '@/lib/AuthContext';
+import ProductInventoryPanel from './ProductInventoryPanel';
 import {useQuery,useQueryClient} from '@tanstack/react-query';
 import {Button} from '@/components/ui/button';
 import EntityFormDialog from '@/components/EntityFormDialog';
@@ -12,7 +14,9 @@ export default function ProductTrade({row}){
   const [tab,setTab]=useState('unit'),[edit,setEdit]=useState(null),[result,setResult]=useState(null);
   const [offset,setOffset]=useState(0);
   const cache=useQueryClient();
-  const query=useQuery({queryKey:['product-trade',row.id,offset],queryFn:()=>getProductTrade({data:{product_id:row.id,offset}}),placeholderData:(previous,query)=>query?.queryKey[1]===row.id?previous:undefined});
+  const {user}=useAuth();
+  const scope=['product-trade',user?.company_id,user?.id,user?.role,row.id];
+  const query=useQuery({queryKey:[...scope,offset],queryFn:()=>getProductTrade({data:{product_id:row.id,offset}}),enabled:Boolean(user)});
   if(query.isPending)return <p className="p-2 text-xs">Ticari kart yükleniyor…</p>;
   if(query.error)return <p role="alert" className="p-2 text-destructive">{query.error.message}</p>;
   const {product,units,barcodes,prices,parties,movements,movementCount,movementOffset,movementSize,movementBalance}=query.data;
@@ -38,10 +42,11 @@ export default function ProductTrade({row}){
       <span>Hareket bakiyesi: {format(movementBalance)} {product.unit}</span>
     </nav>}
     {result&&<div className="grid gap-1 border-t bg-secondary/40 p-2"><div className="flex items-center justify-between"><strong>Fiyat simülasyonu sonucu</strong><Button size="sm" variant="ghost" onClick={()=>setResult(null)}>Kapat</Button></div><span>Temel miktar: {format(result.base_qty)} {product.unit}</span>{result.price?<div className="grid gap-1 sm:grid-cols-3"><span>Liste: {result.price.name}</span><span>Fiyat: {format(result.price.unit_price)} {result.price.currency}</span><span>İskonto: %{format(result.price.discount_rate)}</span><span>Matrah: {format(result.price.net)}</span><span>KDV: {format(result.price.vat)}</span><strong>Toplam: {format(result.price.gross)} {result.price.currency}</strong></div>:<span>Uygun etkin fiyat bulunamadı.</span>}</div>}
+    <ProductInventoryPanel key={JSON.stringify(scope)} productId={product.id}/>
     <p className="border-t px-2 py-1.5 text-muted-foreground">Fiyat simülasyonu bilgilendirme amaçlıdır. Sipariş, fatura, stok ve muhasebe kayıtlarına otomatik uygulanmaz.</p>
     {edit&&<EntityFormDialog open onOpenChange={v=>{if(!v)setEdit(null);}} title={edit.kind==='preview'?'Fiyat simülasyonu':labels[edit.kind]} fields={fields[edit.kind]} initial={edit.row??defaults[edit.kind]} submitLabel={edit.kind==='preview'?'Hesapla':'Kaydet'} onSubmit={async data=>{
       if(edit.kind==='preview'){setResult(await quoteProductPrice({data:{product_id:product.id,...data}}));return;}
-      await putProductTrade({data:{product_id:product.id,id:edit.row?.id,kind:edit.kind,data}});setResult(null);await cache.invalidateQueries({queryKey:['product-trade',product.id]});
+      await putProductTrade({data:{product_id:product.id,id:edit.row?.id,kind:edit.kind,data}});setResult(null);await cache.invalidateQueries({queryKey:scope});
     }}/>}
   </div>;
 }

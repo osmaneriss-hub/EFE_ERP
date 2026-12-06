@@ -13,3 +13,9 @@ export const putProductTrade=createServerFn({method:'POST'}).middleware([adminWr
   z.object({...base,kind:z.literal('unit'),data:unit}),z.object({...base,kind:z.literal('barcode'),data:barcode}),z.object({...base,kind:z.literal('price'),data:price})
 ])).handler(({data,context})=>saveProductTrade(context.store,data.kind,data.product_id,data.data,data.id));
 export const quoteProductPrice=createServerFn({method:'GET'}).middleware([permissionRead('system:admin')]).validator(z.object({product_id:id,unit_id:ref,party_id:ref,currency,date:z.iso.date(),qty:z.number()})).handler(({data,context})=>previewProductPrice(context.store,data.product_id,data));
+
+export const getProductInventoryView=createServerFn({method:"GET"}).middleware([permissionRead("system:admin")]).validator(z.object({product_id:id})).handler(async({data,context})=>(await import("./product-inventory-view.server.js")).productInventoryView(context.store,data.product_id));
+export const getProductTracePage=createServerFn({method:"GET"}).middleware([permissionRead("system:admin")]).validator(z.object({product_id:id,mode:z.enum(["trace","cost"]),search:z.string().max(150).default(""),offset:z.number().int().nonnegative().max(Number.MAX_SAFE_INTEGER).default(0)})).handler(async({data,context})=>{
+  await context.store.entities.Product.get(data.product_id);
+  return (await import("./product-inventory-view.server.js")).productTracePage(context.db,context.user.company_id,data);
+});
