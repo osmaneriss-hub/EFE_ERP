@@ -354,3 +354,8 @@ B05 T03 20 kaynak/test/model/paket dosyası, 9 tanım türü + dinamik grup, ba�
 ## B05 — gerçek teknik kabul sonucu (7 Aralık 2026)
 
 Kaynak 9b11b386e07522824443d9bfbc2c67d189a99738, GitHub Actions run 47708028924/job 146266955981: https://github.com/osmaneriss-hub/EFE_ERP/actions/runs/47708028924 . Gerçek job logu doğrulandı: 334/334 yerel test PASS, 0 FAIL, 0 SKIP. Üç yeni ürün tanımı testi 285–287 PASS. Lint PASS, üretim derlemesi PASS, mevcut HTTP regresyon kabulü 1/1 PASS. Yeni ekrana özel HTTP/tarayıcı senaryosu yok; gerçek ekran ve Panorama karşılaştırması NOT_RUN. Önceki 60/446 genel, 38/88 ürün/cari kısmi sayımı korunur; kesin 0. Ana dal ve canlı veri korunur.
+
+
+## O01 — otomatik geliştirme protokolü (7 Aralık 2026)
+
+Taban `7d8b2c2cd732467215aa354fc37c52595d8ba689`. OTOMATIK_GELISTIRME.md eklendi; sıradaki T04, mevcut CI ve tek yazıcı/ana dal koruma protokolü. Uygulama/migration değişmedi; yeni test NOT_RUN, eski B05 kanıtı değişmedi. Otomatik görev aktivasyonu ve ilk çalışma ayrı doğrulanacak. Kesin ekran kabulü ve mevcut sayımlar değişmedi.
