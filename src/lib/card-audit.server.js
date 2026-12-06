@@ -1,5 +1,6 @@
-const linked={Product:["ProductUnit","ProductBarcode","ProductPrice","ProductAlternative","ProductSupplier","BillOfMaterials"],Party:["PartyAddress","PartyContact","ProductPrice","ProductSupplier","RepresentativePlan"]};
+const linked={OrganizationUnit:[],Product:["ProductUnit","ProductBarcode","ProductPrice","ProductAlternative","ProductSupplier","BillOfMaterials"],Party:["PartyAddress","PartyContact","ProductPrice","ProductSupplier","RepresentativePlan"]};
 const fields={
+ OrganizationUnit:["kind","tracking_no","code","name","legal_name","parent_id","bank_id","city","district","country","special_code","is_active","revision","application_area","group_code","extra_group_code","level_group1","level_group2","management_hierarchy1","management_hierarchy2","task_mail_result"],
  Product:["master_change_batch_id","code","name","short_name","unit","category_id","subcategory_id","product_group_id","brand_id","manufacturer_id","extra_product_group_id","responsible_id","representative_id","barcode","manufacturer_code","description","purchase_price","selling_price","vat_rate","serial_required","min_stock","safety_stock","max_stock","shelf_life_days","is_active","width_mm","length_mm","height_mm","gross_weight_g","net_weight_g","content_ml","packaging_type"],
  ProductUnit:["product_id","unit","factor","is_active","width_mm","length_mm","height_mm","gross_weight_g","net_weight_g","content_ml","packaging_type"],
  ProductBarcode:["product_id","barcode","unit_id","is_active"],
@@ -13,6 +14,7 @@ const fields={
  RepresentativePlan:["party_id","representative_id","valid_from","valid_to","is_active"],
 };
 const privateFields={
+ OrganizationUnit:["contact_name","address","address2","postal_code","phone","phone2","phone3","fax","fax2","fax3","email","email2","email3","website","tax_office","tax_number","description"],
  Party:["tax_number","tax_office","billing_address","shipping_address","phone","email","contact_name","contact_person","tckn","vkn"],
  PartyAddress:["address","neighborhood","postal_code"],
  PartyContact:["full_name","phone","email"],

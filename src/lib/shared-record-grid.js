@@ -1,8 +1,10 @@
+import {orgGridFields} from "./organization-model.js";
 // Shared server list profiles. Every field is an explicit, screen-reviewed allowlist.
 const text=keys=>Object.fromEntries(keys.split(" ").map(key=>[key,"text"]));
 const number=keys=>Object.fromEntries(keys.split(" ").map(key=>[key,"number"]));
 const docs={...text("doc_no party_name status currency"),...number("total_gross foreign_gross")};
 export const sharedRecordGridFields={
+ OrganizationUnit:orgGridFields,
  Warehouse:{...text("code name kind"),is_active:"boolean"},
  Quote:{...docs},
  SalesReturn:{...docs,invoice_no:"text"},

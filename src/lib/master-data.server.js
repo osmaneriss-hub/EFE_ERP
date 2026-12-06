@@ -18,6 +18,7 @@ export async function saveDefinition(store,data,id){
     const code=data.code.trim().toLocaleLowerCase("tr");
     if((await c.filter({kind:"bank_definition"})).some(r=>r.id!==id&&r.code.trim().toLocaleLowerCase("tr")===code))throw Error("Banka kodu zaten tanımlı.");
     if(old?.is_active&&!data.is_active&&(await store.entities.CashAccount.filter({bank_id:id,is_active:true})).length)throw Error("Etkin banka/POS hesapları bağlı; önce bağlantıları değiştirin.");
+    if(old?.is_active&&!data.is_active&&(await store.entities.OrganizationUnit.filter({kind:"bank_branch",bank_id:id,is_active:true})).length)throw Error("Etkin banka şubeleri bağlı.");
   }
   const parentKind = Object.hasOwn(categoryParents, data.kind) ? categoryParents[data.kind] : null;
   if (parentKind) {

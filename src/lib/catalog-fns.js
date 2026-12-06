@@ -23,7 +23,7 @@ const financialEntities = [
   "Account", "CashAccount", "CashMovement", "Cheque", "Collection", "DeliveryNote",
   "EDocument", "ETransformSettings", "Expense", "FixedAsset", "AssetSchedule", "JournalEntry",
   "PurchaseInvoice", "PurchaseReturn", "ForeignMovement", "ForeignValuationBatch", "PurchaseOrder", "Quote", "SalesInvoice", "SalesReturn",
-  "CostCenter", "StockMovement", "Warehouse", "BankStatementLine", "WarehouseLocation", "Project", "CatalogDefinition",
+  "CostCenter", "StockMovement", "Warehouse", "BankStatementLine", "WarehouseLocation", "Project", "CatalogDefinition", "OrganizationUnit",
 ];
 const masterEntities = {
   Party: z.object({
@@ -166,14 +166,14 @@ export const ledgerAccountPicker=createServerFn({method:"GET"}).middleware([perm
   .handler(async({context:{db,user},data})=>(await import("./trade-picker.server.js")).tradePickerPage(db,user.company_id,false,data));
 
 export const listDefinitionOptions=createServerFn({method:"GET"}).middleware([permissionRead("system:admin")])
-  .validator(z.object({kind:z.enum(["category","subcategory","product_group","brand","responsible","representative","region","party_group","manufacturer","extra_product_group","segment","chain"]),
+  .validator(z.object({kind:z.enum(["category","subcategory","product_group","brand","responsible","representative","region","party_group","manufacturer","extra_product_group","segment","chain","bank_definition"]),
     parent:z.uuid().optional(),selected:z.uuid().optional(),offset:z.number().int().nonnegative(),search:z.string().max(150)}))
   .handler(async({data,context:{db,user}})=>(await import("./master-data.server.js")).definitionOptions(db,user.company_id,data));
 
 export const listSalesGrid=createServerFn({method:"GET"})
   .middleware([requireUser])
   .validator(z.object({
-    entity:z.enum(Object.keys(salesGridFields)),filters:z.array(z.object({field:z.string().max(60),operator:z.enum(["eq","contains","gte","lte"]),value:z.string().trim().min(1).max(150)})).max(5).optional(),search:z.string().max(200).default(""),
+    entity:z.enum(Object.keys(salesGridFields)),organization_kind:z.string().max(40).optional(),filters:z.array(z.object({field:z.string().max(60),operator:z.enum(["eq","contains","gte","lte"]),value:z.string().trim().min(1).max(150)})).max(5).optional(),search:z.string().max(200).default(""),
     filterKey:z.string().max(40).default(""),filterValue:z.string().max(200).default(""),
     sortKey:z.string().max(40).default(""),descending:z.boolean().default(false),
     limit:z.number().int().min(1).max(500).default(50),

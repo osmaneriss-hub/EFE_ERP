@@ -22,7 +22,7 @@ export function permits(user, ...permissions) {
 }
 
 export const routePermissions = {
-  "/tanimlar":"system:admin", "/cariler":"catalog:read", "/urunler":["catalog:read","products:read"], "/stok":"warehouse:read", "/depo-barkod":"warehouse:read", "/stok-sayim":"inventory:count:read", "/stok-planlama":"inventory:plan:read",
+  "/organizasyon":"system:admin", "/tanimlar":"system:admin", "/cariler":"catalog:read", "/urunler":["catalog:read","products:read"], "/stok":"warehouse:read", "/depo-barkod":"warehouse:read", "/stok-sayim":"inventory:count:read", "/stok-planlama":"inventory:plan:read",
   "/depolar":"warehouse:read", "/siparisler":["orders:read","orders:own"], "/teklifler":"quotes:read",
   "/irsaliye":"dispatch:read", "/faturalar":"invoices:read", "/iadeler":"invoices:read", "/depozito-iade":"system:admin",
   "/tahsilatlar":"collections:read", "/satin-alma":"purchase:read", "/tedarik-merkezi":"purchase:read", "/teslim-performansi":"purchase:read", "/tedarikci-teklifleri":"purchase:read", "/satin-alma/faturalar":"purchase:read", "/satin-alma/iadeler":"purchase:read",
@@ -39,7 +39,7 @@ export const routePermissions = {
 };
 
 export const recordPermissions = {
-  CatalogDefinition:"system:admin", Party:"catalog:read", Product:["catalog:read","products:read"],
+  OrganizationUnit:"system:admin", CatalogDefinition:"system:admin", Party:"catalog:read", Product:["catalog:read","products:read"],
   Warehouse:"warehouse:read", StockMovement:"warehouse:read", DeliveryNote:"dispatch:read",
   SalesOrder:["orders:read","orders:own"], Quote:"quotes:read",
   SalesInvoice:"invoices:read", SalesReturn:"invoices:read", Collection:"collections:read",

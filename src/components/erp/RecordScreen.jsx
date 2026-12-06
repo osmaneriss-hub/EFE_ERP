@@ -50,7 +50,7 @@ function Cell({ column, row }) {
   return typeof value === "boolean" ? (value ? "Evet" : "Hayır") : String(value);
 }
 
-export function RecordScreen({ title, entity, columns: allColumns, create, actions = [], custom: Custom, read, pageReader, readonly = false, writePermission, detailComponent: DetailComponent }) {
+export function RecordScreen({ title, entity, columns: allColumns, create, actions = [], custom: Custom, read, pageReader, readonly = false, writePermission, organizationKind, detailComponent: DetailComponent }) {
   const [page, setPage] = useState(0);
   const [search, setSearch] = useState("");
   const [sort,setSort]=useState({key:"",descending:false});
@@ -123,7 +123,7 @@ export function RecordScreen({ title, entity, columns: allColumns, create, actio
     return () => clearTimeout(timer);
   }, [serverGrid, search, filterValue]);
   const waitingForText = serverGrid && (search !== delayedText.search || filterValue !== delayedText.filterValue);
-  const criteria = { entity, ...delayedText, filterKey, sortKey: sort.key, descending: sort.descending, ...(masterFields?{filters:advancedFilters}:{}) };
+  const criteria = { entity, ...(organizationKind?{organization_kind:organizationKind}:{}), ...delayedText, filterKey, sortKey: sort.key, descending: sort.descending, ...(masterFields?{filters:advancedFilters}:{}) };
   const grid = useQuery({
     queryKey: ["purchase-grid", user?.company_id, user?.id, user?.role, criteria, page, size],
     queryFn: () => (pageReader??(masterGrid?listMasterGrid:salesGrid?listSalesGrid:listPurchaseGrid))({ data: { ...criteria, offset: page * size, limit: size } }),

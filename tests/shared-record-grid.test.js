@@ -17,7 +17,7 @@ function dbFixture(){
  return db;
 }
 test("nine shared profiles are explicit and existing role scope remains enforced",()=>{
- assert.equal(Object.keys(sharedRecordGridFields).length,9);
+ assert.equal(Object.keys(sharedRecordGridFields).length,10);
  for(const entity of Object.keys(sharedRecordGridFields))assert.deepEqual(salesGridScope(user,entity).fields,sharedRecordGridFields[entity]);
  assert.throws(()=>salesGridScope({...user,role:"sales"},"JournalEntry"),/yetkiniz/);
  assert.throws(()=>salesGridScope({...user,role:"warehouse"},"Account"),/yetkiniz/);

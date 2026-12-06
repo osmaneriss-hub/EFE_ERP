@@ -1,0 +1,149 @@
+{
+  "name": "OrganizationUnit",
+  "type": "object",
+  "properties": {
+    "kind": {
+      "enum": [
+        "branch",
+        "distributor",
+        "regional_directorate",
+        "sales_channel",
+        "profit_center",
+        "workplace",
+        "store",
+        "bank_branch"
+      ]
+    },
+    "tracking_no": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "revision": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "is_active": {
+      "type": "boolean"
+    },
+    "code": {
+      "type": "string"
+    },
+    "name": {
+      "type": "string"
+    },
+    "legal_name": {
+      "type": "string"
+    },
+    "parent_id": {
+      "type": "string"
+    },
+    "parent_name": {
+      "type": "string"
+    },
+    "bank_id": {
+      "type": "string"
+    },
+    "bank_name": {
+      "type": "string"
+    },
+    "contact_name": {
+      "type": "string"
+    },
+    "address": {
+      "type": "string"
+    },
+    "address2": {
+      "type": "string"
+    },
+    "city": {
+      "type": "string"
+    },
+    "district": {
+      "type": "string"
+    },
+    "postal_code": {
+      "type": "string"
+    },
+    "country": {
+      "type": "string"
+    },
+    "phone": {
+      "type": "string"
+    },
+    "phone2": {
+      "type": "string"
+    },
+    "phone3": {
+      "type": "string"
+    },
+    "fax": {
+      "type": "string"
+    },
+    "fax2": {
+      "type": "string"
+    },
+    "fax3": {
+      "type": "string"
+    },
+    "email": {
+      "type": "string"
+    },
+    "email2": {
+      "type": "string"
+    },
+    "email3": {
+      "type": "string"
+    },
+    "website": {
+      "type": "string"
+    },
+    "tax_office": {
+      "type": "string"
+    },
+    "tax_number": {
+      "type": "string"
+    },
+    "special_code": {
+      "type": "string"
+    },
+    "description": {
+      "type": "string"
+    },
+    "application_area": {
+      "type": "string"
+    },
+    "group_code": {
+      "type": "string"
+    },
+    "extra_group_code": {
+      "type": "string"
+    },
+    "level_group1": {
+      "type": "string"
+    },
+    "level_group2": {
+      "type": "string"
+    },
+    "management_hierarchy1": {
+      "type": "string"
+    },
+    "management_hierarchy2": {
+      "type": "string"
+    },
+    "task_mail_result": {
+      "type": "string"
+    },
+    "reason": {
+      "type": "string"
+    }
+  },
+  "required": [
+    "kind",
+    "tracking_no",
+    "code",
+    "name",
+    "is_active",
+    "revision",
+    "reason"
+  ]
+}

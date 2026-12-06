@@ -11,7 +11,7 @@ import { purchaseCsvStream, salesCsvStream, masterCsvStream, reservePurchaseExpo
 
 const input = z.object({
   entity:z.enum([...Object.keys(purchaseGridFields),...Object.keys(salesGridFields),...Object.keys(masterGridFields)]), search:z.string().max(200),filterKey:z.string().max(40),
-  filterValue:z.string().max(200),sortKey:z.string().max(40),descending:z.boolean(),
+  organization_kind:z.string().max(40).optional(),filterValue:z.string().max(200),sortKey:z.string().max(40),descending:z.boolean(),
   filters:z.array(z.object({field:z.string().max(60),operator:z.enum(["eq","contains","gte","lte"]),value:z.string().trim().min(1).max(150)})).max(5).optional(),
   columns:z.array(z.object({key:z.string().max(40),label:z.string().max(100)})).min(1).max(32),
 });
@@ -50,6 +50,7 @@ export const Route = createFileRoute("/api/purchase-export")({
         return new Response("Erişim yetkisi gerekli.",{status:user?403:401,headers});
       }
       const {columns,...criteria}=input.parse(await readPayload(request));
+      if(criteria.organization_kind&&criteria.entity!=="OrganizationUnit")throw Error("Organizasyon kapsamı geçersiz.");
       const purchase=Object.hasOwn(purchaseGridFields,criteria.entity);
       const master=Object.hasOwn(masterGridFields,criteria.entity);
       if ((purchase&&!permits(user,"purchase:read"))||(!purchase&&!permits(user,...[recordPermissions[criteria.entity]].flat()))) {

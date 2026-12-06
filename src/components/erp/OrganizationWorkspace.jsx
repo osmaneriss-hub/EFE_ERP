@@ -1,0 +1,31 @@
+import {useState} from "react";
+import {Link} from "@tanstack/react-router";
+import {useQuery} from "@tanstack/react-query";
+import {useAuth} from "@/lib/AuthContext";
+import {RecordScreen} from "./RecordScreen";
+import CardAuditPanel from "./CardAuditPanel";
+import {orgKinds,orgParents} from "@/lib/organization-model";
+import {getOrganizationTree,putOrganization} from "@/lib/organization-fns";
+const c=(key,label)=>({key,label});
+const field=(name,label,group="Kimlik",extra={})=>({name,label,group,type:"text",required:false,clearable:true,...extra});
+const active={name:"is_active",label:"Durum",group:"İşlem",type:"boolean",options:[{value:"true",label:"Etkin"},{value:"false",label:"Pasif"}]};
+const contacts=[["contact_name","İlgili kişi"],["address","Adres 1"],["address2","Adres 2"],["city","İl"],["district","İlçe"],["postal_code","Posta kodu"],["country","Ülke"],["phone","Telefon"],["fax","Faks"]].map(([k,l])=>field(k,l,"İletişim"));
+const distFields=[["application_area","Uygulama yeri"],["group_code","Grup"],["extra_group_code","Ek grup"],["level_group1","Seviyeli grup 1"],["level_group2","Seviyeli grup 2"],["management_hierarchy1","Yönetim HY-1"],["management_hierarchy2","Yönetim HY-2"]].map(([k,l])=>field(k,l,"Distribütör sınıflandırması"));
+const moreContacts=[["phone2","Telefon 2"],["phone3","Telefon 3"],["fax2","Faks 2"],["fax3","Faks 3"],["email","E-posta 1"],["email2","E-posta 2"],["email3","E-posta 3"],["website","Web adresi"],["tax_office","Vergi dairesi"],["tax_number","Vergi numarası"]].map(([k,l])=>field(k,l,"Ek bilgiler"));
+function cardFields(kind){
+ return [field("code","Kod","Kimlik",{required:true}),field("name","Ad","Kimlik",{required:true}),field("legal_name","Unvan"),...(orgParents[kind].length?[field("parent_id","Üst organizasyon","Kimlik",{type:"select",entity:"OrganizationUnit",accept:r=>orgParents[kind].includes(r.kind)})]:[]),...(kind==="bank_branch"?[field("bank_id","Banka","Kimlik",{type:"select",definitionKind:"bank_definition",required:true})]:[]),...(kind==="distributor"?distFields:[]),...contacts,...(kind==="distributor"?[...moreContacts,field("task_mail_result","Görev sonuç e-postası tercihi","Ek bilgiler",{type:"select",options:[{value:"success",label:"Başarılı"},{value:"failure",label:"Başarısız"},{value:"all",label:"Tümü"}]})]:[]),field("special_code","Özel kod","Ek bilgiler"),field("description","Açıklama","Ek bilgiler",{type:"textarea",wide:true}),active,field("reason","Gerekçe","İşlem",{required:true,wide:true})];
+}
+const baseColumns=[c("tracking_no","Takip no"),c("code","Kod"),c("name","Ad"),c("legal_name","Unvan"),c("city","İl"),c("district","İlçe"),c("country","Ülke"),c("special_code","Özel kod"),c("is_active","Etkin"),c("revision","Revizyon")];
+function Details({row}){return <CardAuditPanel entity="OrganizationUnit" recordId={row.id}/>;}
+function Tree(){
+ const {user}=useAuth(),[trail,setTrail]=useState([]),[offset,setOffset]=useState(0);
+ const parent=trail.at(-1),criteria={parent_id:parent?.id??"",offset};
+ const q=useQuery({queryKey:["org-tree",user?.company_id,user?.id,user?.role,criteria],queryFn:()=>getOrganizationTree({data:criteria})});
+ return <section className="grid gap-2 text-xs"><div className="flex gap-2 flex-wrap"><button className="border rounded px-2 py-1" onClick={()=>{setTrail([]);setOffset(0);}}>Şirket kökü</button>{trail.map((r,i)=><button className="border rounded px-2 py-1" key={r.id} onClick={()=>{setTrail(trail.slice(0,i+1));setOffset(0);}}>{r.code} · {r.name}</button>)}</div>{q.error&&<p role="alert">{q.error.message}</p>}{q.isPending&&<p>Yükleniyor…</p>}<table className="w-full text-left"><thead className="bg-muted"><tr>{["Tür","Kod","Ad","Durum","Alt birimler"].map(l=><th className="p-1" key={l}>{l}</th>)}</tr></thead><tbody>{q.data?.rows.map(r=><tr key={r.id} className="border-b"><td>{orgKinds[r.kind]}</td><td>{r.code}</td><td>{r.name}</td><td>{r.is_active?"Etkin":"Pasif"}</td><td><button className="border rounded px-2 py-1" onClick={()=>{setTrail([...trail,r]);setOffset(0);}}>Aç</button></td></tr>)}</tbody></table>{q.data&&!q.data.rows.length&&<p>Alt organizasyon yok.</p>}<div className="flex gap-2 items-center"><button className="border rounded px-2 py-1" disabled={!q.data?.offset} onClick={()=>setOffset(Math.max(0,offset-50))}>Önceki</button><span>{q.data?.total??0} kayıt</span><button className="border rounded px-2 py-1" disabled={!q.data||q.data.offset+50>=q.data.total} onClick={()=>setOffset(q.data.offset+50)}>Sonraki</button></div></section>;
+}
+export function OrganizationWorkspace(){
+ const {user}=useAuth(),[tab,setTab]=useState("branch");
+ if(user?.role!=="admin")return <p role="alert">Erişim yetkisi gerekli.</p>;
+ const fields=cardFields(tab),run=(row,data)=>putOrganization({data:{...data,kind:tab,...(row?{id:row.id,revision:row.revision}:{})}});
+ return <section className="grid gap-2"><header className="border-b pb-1"><h1 className="font-semibold">Organizasyon yönetimi</h1><p className="text-xs text-muted-foreground">Şirket içi tanımlar · ayrı şirket erişim yetkisi oluşturmaz · banka şubeleri ayrı kayıt türüdür.</p></header><nav className="flex flex-wrap gap-1">{[...Object.entries(orgKinds),["tree","Organizasyon hiyerarşisi"]].map(([k,l])=><button type="button" key={k} aria-pressed={tab===k} className={"h-8 border rounded px-2 text-xs "+(tab===k?"bg-primary text-primary-foreground":"bg-card")} onClick={()=>setTab(k)}>{l}</button>)}</nav><div className="flex gap-2 flex-wrap text-xs"><Link className="underline" to="/yonetim">Şirket ve yönetim</Link><Link className="underline" to="/bayi-ayarlari">Bayiler</Link><Link className="underline" to="/tanimlar">Satış bölgeleri</Link><Link className="underline" to="/butce-kontrol">Departman / masraf merkezi</Link><Link className="underline" to="/depolar">Depolar</Link></div>{tab==="tree"?<Tree/>:<RecordScreen key={JSON.stringify([user.company_id,user.id,tab])} title={orgKinds[tab]} entity="OrganizationUnit" organizationKind={tab} columns={[...baseColumns,...(tab==="bank_branch"?[c("bank_name","Banka")]:orgParents[tab].length?[c("parent_name","Üst organizasyon")]:[])]} create={{label:"Yeni kart",fields,run}} actions={[{label:"Düzenle",fields,run,initial:r=>({...r,reason:""})}]} detailComponent={Details}/>}</section>;
+}

@@ -1,3 +1,4 @@
+import {orgKinds} from "./organization-model.js";
 import {validateGroupFilters} from "./catalog-groups.js";
 import {booleanGridText} from "./shared-record-grid.js";
 import { purchaseGridFields } from "./purchase-grid.js";
@@ -33,6 +34,7 @@ function recordQuery(db,company,criteria,fields,restriction,bindings=[]) {
   const includes = column => `instr(efe_grid_text(${column}), ?) > 0`;
   const where = ["company_id = ?", "entity = ?", restriction];
   const params = [company, entity,...bindings];
+  if(criteria.organization_kind){if(entity!=="OrganizationUnit"||!Object.hasOwn(orgKinds,criteria.organization_kind))throw Error("Organizasyon kapsamı geçersiz.");where.push(json("kind")+"=?");params.push(criteria.organization_kind);}
   const term = normalize(search.trim());
   if (term) {
     const columns = Object.keys(fields).flatMap(texts);

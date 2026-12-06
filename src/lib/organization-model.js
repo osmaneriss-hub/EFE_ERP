@@ -1,0 +1,6 @@
+// Organization master data, not a new company/tenant or bank account.
+export const orgKinds={branch:"İşletme şubeleri",distributor:"Distribütörler",regional_directorate:"Bölge müdürlükleri",sales_channel:"Satış kanalları",profit_center:"Kâr merkezleri",workplace:"İş yerleri",store:"Mağazalar",bank_branch:"Banka şubeleri"};
+export const orgParents={branch:[],distributor:["branch"],regional_directorate:["branch","distributor"],sales_channel:["branch","distributor","regional_directorate"],profit_center:["branch","distributor","regional_directorate"],workplace:["branch","distributor"],store:["branch","distributor","workplace"],bank_branch:[]};
+export const orgCommon=["code","name","legal_name","contact_name","address","address2","city","district","postal_code","country","phone","phone2","phone3","fax","fax2","fax3","email","email2","email3","website","tax_office","tax_number","special_code","description"];
+export const orgDistributor=["application_area","group_code","extra_group_code","level_group1","level_group2","management_hierarchy1","management_hierarchy2","task_mail_result"];
+export const orgGridFields={kind:"text",tracking_no:"number",code:"text",name:"text",legal_name:"text",parent_name:"text",bank_name:"text",city:"text",district:"text",country:"text",special_code:"text",is_active:"boolean",revision:"number"};

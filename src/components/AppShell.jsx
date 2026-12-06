@@ -35,6 +35,10 @@ const GROUPS = [
     { to: "/profil", label: "Profil ve MFA", icon: Users },
   ] },
   {
+    title: "Organizasyon",
+    items: [{to:"/organizasyon",label:"Organizasyon kartları",icon:Building2}],
+  },
+  {
     title: "Satış",
     items: [
       { to: "/cariler", label: "Cariler", icon: Users },
