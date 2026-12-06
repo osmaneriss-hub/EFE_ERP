@@ -148,3 +148,9 @@ Kod commit: `446405b95c43e206007b8764884a9c2464ffa6eb`. Önceki teslim: `afe0e00
 Kod commit: `50a5ab93d428e8d576fd8c847198e35257670e61`. Önceki teslim: `f7a79305383fca2c66ecd337505ee3ff4d47cf6c`.
 
 5 kaynak/test dosyası: RecordScreen.jsx, RelatedRecords.jsx, DocumentDetails.jsx, related-records.server.js, panorama-related-smoke.mjs. Ayrı kart belge sekmeleri, ürün id ile izinli kalem ayrımı ve satın alma detay allowlist. 10/10 gerçek SQLite, SHA 5/5. Kaynak kodu aday, kesin ekran 0/446; kısmi sayımlar 50/446, 38/88 korunur. Aday 047. Karar: tüm belge toplamı korunur, yalnız ürün satırları ayrılır, cari tüm izinli satırları görür; ayrı belge rotası yok. Resmi yardım metinleri erişildi, gerçek ekran görüntüsü 0, piksel karşılaştırması ve tam ERP/HTTP/Chrome/build/lint NOT_RUN. Main/canlı korunur, ara kurulum yok. Devam: gerçek kart bağlamı, bağımsız kalan sekmeler, kaynak belge geçişi ve entegrasyon kabulü. [Kanıt](audit/evidence/PANORAMA_ASAMA_21_TEST.md).
+
+## Panorama Paket 01 — aşama 22 (6 Aralık 2026)
+
+Kod commit: `5b9473ae25771681887434f1640b8a6ca8a5fed3`. Önceki teslim: `e399045912c79c5cbe9451678c4bea0f8eaac9c4`.
+
+4 kaynak/test dosyası. Aşama 21 teslim e3990459 doğrulandı; Aşama 22 alış siparişi–fatura–iade–fiş bağı ve bağlı belge gezinmesi. 11/11 gerçek SQLite, SHA 5/5, NODE_EXIT=0. Kısmi 50/446 ve 38/88; kesin 0. Aday 047. Kararlar: salt okunur, iki ek gezinme seviyesi, alt belge kendi kapsamı, ürün iadesi kesin fatura satırı, cari ve şirket bağı. İlk shell pipeline çıkış anomalisi doğrudan tekrar ile giderildi. Yeni gerçek görsel/resmi görsel karşılaştırması, tam ERP/HTTP/Chrome/build/lint/performans NOT_RUN. Main/canlı korunur, ara kurulum yok. Devam: diğer kart ve hareket bağları, gerçek transaction kabulü, tam ekranlar. [Kanıt](audit/evidence/PANORAMA_ASAMA_22_TEST.md).

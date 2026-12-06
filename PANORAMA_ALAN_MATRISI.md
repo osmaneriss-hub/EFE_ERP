@@ -236,3 +236,9 @@ Seçim verisi id + updated_date; criteria mevcut filtre/sıralama; alan allowlis
 Kod commit: `50a5ab93d428e8d576fd8c847198e35257670e61`. Önceki teslim: `f7a79305383fca2c66ecd337505ee3ff4d47cf6c`.
 
 İlişkili kayıt yanıtında line_scope=product; satın alma kalemlerinde izinli unit_cost, received_qty ve supplier_product_snapshot {supplier_code,unit,lead_days}. Ürün id satır filtresi; belge toplamları değiştirilmez. Cari kapsamı bütün izinli belge kalemleri. Kalıcı veri alanı/migration yok.
+
+## Panorama Paket 01 — aşama 22 (6 Aralık 2026)
+
+Kod commit: `5b9473ae25771681887434f1640b8a6ca8a5fed3`. Önceki teslim: `e399045912c79c5cbe9451678c4bea0f8eaac9c4`.
+
+Alış iadesi görünümünde belge, cari, durum, iade tarihi, kaynak fatura, miktar, brüt TL, iade alacağı ve geri alınan tutar. Kayıtlı değerler kullanılır, yeniden hesaplanmaz. Ürün aidiyeti PurchaseReturn.invoice_id + line_index ve PurchaseInvoice.lines.product_id üzerinden çözülür.

@@ -221,3 +221,9 @@ URN-001/CRM-001 mevcut ürün ve müşteri referansları ile liste-toplu işlem 
 Kod commit: `50a5ab93d428e8d576fd8c847198e35257670e61`. Önceki teslim: `f7a79305383fca2c66ecd337505ee3ff4d47cf6c`.
 
 Resmi ürün ve müşteri yardım metinleri yeniden incelendi: https://yardim.univera.com.tr/Help/tr-TR/Urun.html ve https://yardim.univera.com.tr/Help/tr-TR/Musteri.html. Liste-kart yapısı doğrulandı. Bağlı belge sekmeleri şartnameye dayanır; resmi görsel karşılaştırması yapılmadı.
+
+## Panorama Paket 01 — aşama 22 (6 Aralık 2026)
+
+Kod commit: `5b9473ae25771681887434f1640b8a6ca8a5fed3`. Önceki teslim: `e399045912c79c5cbe9451678c4bea0f8eaac9c4`.
+
+Mevcut ürün/müşteri, alış siparişi, alış faturası ve alış iadesi hedef referansları korunur. Bu tur yeni resmi ekran görseli veya tam Panorama iş akışı doğrulaması yok. Şartname §4, §5, §7, §8, §20 ve §22 bağlantılı kayıt kapsamı; kesin eşdeğerlik DOĞRULANAMADI.

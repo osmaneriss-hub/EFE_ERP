@@ -132,3 +132,9 @@ URN-001/CRM-001 seçili liste sınıflandırması ve ön inceleme eklendi; 2/2 h
 Kod commit: `50a5ab93d428e8d576fd8c847198e35257670e61`. Önceki teslim: `f7a79305383fca2c66ecd337505ee3ff4d47cf6c`.
 
 URN-002/CRM-002 ayrı izinli bağlı belge sekmeleri ve ürün alış/satış kalem bağlamı geliştirildi. 10/10 SQLite, 5/5 SHA. Kalan: tam kart alanları, gerçek belge navigasyonu, vergi/depozito/diğer sekmeler, tam ERP ve görsel kabul. Önceki kısmi 38/88, kesin 0.
+
+## Panorama Paket 01 — aşama 22 (6 Aralık 2026)
+
+Kod commit: `5b9473ae25771681887434f1640b8a6ca8a5fed3`. Önceki teslim: `e399045912c79c5cbe9451678c4bea0f8eaac9c4`.
+
+Mevcut ürün/cari belge sekmelerinde alış iadeleri ve belge zinciri kaynak adayları. 11/11 SQLite, 5/5 SHA. 38/88 kısmi, 0 kesin. Gerçek kart gezinmesi, bağımsız sekmeler, tam işlem ve görsel kabulü açık.

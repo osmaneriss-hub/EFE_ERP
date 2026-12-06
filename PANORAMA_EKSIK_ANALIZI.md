@@ -255,3 +255,9 @@ Kod commit: `446405b95c43e206007b8764884a9c2464ffa6eb`. Önceki teslim: `afe0e00
 Kod commit: `50a5ab93d428e8d576fd8c847198e35257670e61`. Önceki teslim: `f7a79305383fca2c66ecd337505ee3ff4d47cf6c`.
 
 Belge sekme ayrımı ve ürün kalem bağlamı geliştirildi. 10/10 gerçek SQLite test (8 regresyon + 2 yeni). Açık: ürün/cari ana kart navigasyonu, kalan işlevsel sekmeler, gerçek kaynak belgeye geçiş, vergi/depozito, diğer toplu işlemler, gerçek ERP işlem zinciri ve ekran karşılaştırması. Kısmi 50/446, 38/88; kesin 0.
+
+## Panorama Paket 01 — aşama 22 (6 Aralık 2026)
+
+Kod commit: `5b9473ae25771681887434f1640b8a6ca8a5fed3`. Önceki teslim: `e399045912c79c5cbe9451678c4bea0f8eaac9c4`.
+
+Bağlı belge salt okunur gezinmesi ve alış iadesi kaynak satırı sorgusu adaylandı. 11/11 gerçek SQLite, 5/5 SHA. Ürün aidiyeti belirsiz eski iadelerin görünümü, diğer kaynak zincirleri, gerçek performans ve tarayıcı, tam entegrasyon ve Panorama eşdeğerliği açık.

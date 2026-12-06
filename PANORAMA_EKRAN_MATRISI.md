@@ -393,3 +393,9 @@ URN-001/CRM-001 çoklu seçim ve ön inceleme/toplu sınıflandırma kaynak aday
 Kod commit: `50a5ab93d428e8d576fd8c847198e35257670e61`. Önceki teslim: `f7a79305383fca2c66ecd337505ee3ff4d47cf6c`.
 
 URN-002/CRM-002 kart bağlamı: ayrı izinli belge sekmeleri; ürün alış/satış geçmişinde ürün id bazlı izinli kalem görünümü. Mevcut kayıtlar/işlevler korunur. Kesin kabul yok; önceki kısmi 50/446 ve 38/88 sayımları ihtiyatlı biçimde korunur; alt ekran envanter eşleştirmesi ayrıca yapılacak.
+
+## Panorama Paket 01 — aşama 22 (6 Aralık 2026)
+
+Kod commit: `5b9473ae25771681887434f1640b8a6ca8a5fed3`. Önceki teslim: `e399045912c79c5cbe9451678c4bea0f8eaac9c4`.
+
+Ürün/cari ilişkili belge görünümü ile alış siparişi, faturası, iadesi ve muhasebe fişi kaynak bağlantıları güçlendirildi. 0 yeni benzersiz hedef sayıldı: 38/88, 50/446 kısmi; 0 kesin. Tarayıcı/görsel kabul açık.

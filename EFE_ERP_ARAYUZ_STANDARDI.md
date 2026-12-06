@@ -194,3 +194,9 @@ Seçim kolonu 44 px, sola sabit; diğer sabit kolon offset'i uyarlanır. Ön inc
 Kod commit: `50a5ab93d428e8d576fd8c847198e35257670e61`. Önceki teslim: `f7a79305383fca2c66ecd337505ee3ff4d47cf6c`.
 
 Ayrı kart sekmeleri mevcut kompakt CardWorkspace üzerinden; seçili ürün satırlarının kapsam etiketi ve belge toplamı açıklaması. Gerçek ekran ölçümü, üç çözünürlük ve Panorama piksel/yerleşim karşılaştırması NOT_RUN.
+
+## Panorama Paket 01 — aşama 22 (6 Aralık 2026)
+
+Kod commit: `5b9473ae25771681887434f1640b8a6ca8a5fed3`. Önceki teslim: `e399045912c79c5cbe9451678c4bea0f8eaac9c4`.
+
+Mevcut kompakt ilişkili belge paneli, iki ek derinlikte aç/kapat; alt belge bağlamı açıkça belirtilir. Ürün filtresi alt belgeye aktarılmaz. Gerçek ekran görüntüsü 0, üç çözünürlük NOT_RUN.

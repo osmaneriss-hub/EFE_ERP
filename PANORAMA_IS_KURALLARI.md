@@ -154,3 +154,9 @@ Yalnız system:admin; şirket/filtre kapsamı gerçek SQL ile, updated_date ve t
 Kod commit: `50a5ab93d428e8d576fd8c847198e35257670e61`. Önceki teslim: `f7a79305383fca2c66ecd337505ee3ff4d47cf6c`.
 
 Mevcut ilgili belge sunucu izinleri, şirket kapsamı ve satış sahiplik maskesi korunur. Ürün bağlamında yalnız seçili ürünün izinli satırları döner; belge toplamı tüm belgeye aittir. Cari bağlamında izinli tüm satırlar korunur. Satın alma detayı izinli alanlarla ve purchase:read kontrolüyle döner. Yeni yazma/mali hareket yok.
+
+## Panorama Paket 01 — aşama 22 (6 Aralık 2026)
+
+Kod commit: `5b9473ae25771681887434f1640b8a6ca8a5fed3`. Önceki teslim: `e399045912c79c5cbe9451678c4bea0f8eaac9c4`.
+
+Alış siparişi ↔ fatura ve fatura ↔ iade bağı belge id + aynı şirket + aynı cari. Ürün iadesi ayrıca geçerli integer satır indeksi ve kaynak fatura kaleminin product_id eşleşmesi. İade muhasebe fişi source=purchase_return ve source_id eşleşmesiyle. Finansal işlem veya tutar değişikliği yok. İade alacağı geri ödeme fiş zinciri bu tur eklenmedi. İzin ve şirket kontrolü her alt sorguda tekrar yapılır.

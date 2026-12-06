@@ -498,3 +498,9 @@ Mevcut /urunler ve /cariler ana listelerinde yöneticiye seçili kartları toplu
 Kod commit: `50a5ab93d428e8d576fd8c847198e35257670e61`. Önceki teslim: `f7a79305383fca2c66ecd337505ee3ff4d47cf6c`.
 
 Mevcut /urunler ve /cariler kart çalışma alanlarında izinli belge türleri ayrı sekmeler olarak açılır. Yeni bağımsız menü veya rota yok.
+
+## Panorama Paket 01 — aşama 22 (6 Aralık 2026)
+
+Kod commit: `5b9473ae25771681887434f1640b8a6ca8a5fed3`. Önceki teslim: `e399045912c79c5cbe9451678c4bea0f8eaac9c4`.
+
+Mevcut ürün/cari ve alış belge listelerinde ilişkili kayıt bileşeni üzerinden alış iadesi ve bağlı belge açma. Yeni menü/bağımsız rota yok. Mevcut belge ekranları korunur.
