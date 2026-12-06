@@ -15,12 +15,25 @@ function query(db,user,criteria){
  const linked=(table,ref,field,extra="")=>`(SELECT json_extract(d.data,'$.${field}') FROM records d WHERE d.company_id=r.company_id AND d.entity='${table}' AND d.id=json_extract(r.data,'$.${ref}')${extra})`;
  const unitLink=ref=>`CASE WHEN coalesce(json_extract(r.data,'$.${ref}'),'')='' THEN ${linked("Product","product_id","unit")} ELSE ${linked("ProductUnit",ref,"unit"," AND json_extract(d.data,'$.product_id')=json_extract(r.data,'$.product_id')")} END`;
  const childProjection={attribute_code:linked("ProductAttributeDefinition","definition_id","code"),attribute_name:linked("ProductAttributeDefinition","definition_id","name"),reference_name:linked("Product","value_reference_id","name"),product_code:linked("Product","product_id","code"),product_name:linked("Product","product_id","name"),unit_name:unitLink("unit_id"),contained_name:`CASE WHEN json_extract(r.data,'$.contained_count') IS NULL THEN NULL ELSE ${unitLink("contained_unit_id")} END`,party_name:`CASE WHEN coalesce(json_extract(r.data,'$.party_id'),'')='' THEN 'Genel' ELSE ${linked("Party","party_id","legal_name")} END`,alternative_code:linked("Product","alternative_id","code"),alternative_name:linked("Product","alternative_id","name"),alternative_unit:linked("Product","alternative_id","unit"),component_code:linked("Product","component_id","code"),component_name:linked("Product","component_id","name"),component_unit:linked("Product","component_id","unit")};
+ const stockReport=entity==="ProductStockReport",movementReport=entity==="ProductMovementReport";
+ const sourceEntity=stockReport?"Product":movementReport?"StockMovement":entity;
+ const physical="coalesce(m.qty_m,0)/1000.0";
+ const stockProjection={physical_qty:physical,movement_count:"coalesce(m.n,0)",last_movement_date:"m.last_date",category_name:linked("CatalogDefinition","category_id","name"," AND json_extract(d.data,'$.kind')='category'"),brand_name:linked("CatalogDefinition","brand_id","name"," AND json_extract(d.data,'$.kind')='brand'"),stock_status:`CASE WHEN ${physical}<0 THEN 'Negatif' WHEN ${physical}=0 THEN 'Sıfır' WHEN json_extract(r.data,'$.min_stock')>0 AND ${physical}<json_extract(r.data,'$.min_stock') THEN 'Minimum altı' WHEN json_extract(r.data,'$.max_stock')>0 AND ${physical}>json_extract(r.data,'$.max_stock') THEN 'Maksimum üstü' ELSE 'Normal' END`};
+ const movementProjection={product_code:linked("Product","product_id","code"),current_product_name:linked("Product","product_id","name"),current_unit:linked("Product","product_id","unit")};
  const projection=Object.keys(fields).map(key=>{
   const link=definitionNames[entity]?.[key];
-  const value=child&&Object.hasOwn(childProjection,key)?childProjection[key]:entity==="Product"&&key==="distributor_name"?`(SELECT json_extract(d.data,'$.name') FROM records d WHERE d.company_id=r.company_id AND d.entity='OrganizationUnit' AND json_extract(d.data,'$.kind')='distributor' AND d.id=json_extract(r.data,'$.distributor_id'))`:link?`(SELECT json_extract(d.data,'$.name') FROM records d WHERE d.company_id=r.company_id AND d.entity='CatalogDefinition' AND d.id=json_extract(r.data,'$.${link}'))`:`json_extract(r.data,'$.${key}')`;
+  const value=stockReport&&Object.hasOwn(stockProjection,key)?stockProjection[key]:movementReport&&Object.hasOwn(movementProjection,key)?movementProjection[key]:child&&Object.hasOwn(childProjection,key)?childProjection[key]:entity==="Product"&&key==="distributor_name"?`(SELECT json_extract(d.data,'$.name') FROM records d WHERE d.company_id=r.company_id AND d.entity='OrganizationUnit' AND json_extract(d.data,'$.kind')='distributor' AND d.id=json_extract(r.data,'$.distributor_id'))`:link?`(SELECT json_extract(d.data,'$.name') FROM records d WHERE d.company_id=r.company_id AND d.entity='CatalogDefinition' AND d.id=json_extract(r.data,'$.${link}'))`:`json_extract(r.data,'$.${key}')`;
   return value+" AS "+quote(key);
  });
  const fixed=[],fixedParams=[];
+ if(criteria.report_from!==undefined||criteria.report_to!==undefined){
+  if(!movementReport||!admin)throw Error("Rapor tarih kapsamı geçersiz.");
+  const validDate=v=>typeof v==="string"&&/^\d{4}-\d{2}-\d{2}$/.test(v)&&Number.isFinite(Date.parse(v))&&new Date(v).toISOString().slice(0,10)===v;
+  const from=criteria.report_from,to=criteria.report_to;
+  if((from!==undefined&&!validDate(from))||(to!==undefined&&!validDate(to))||(from&&to&&from>to))throw Error("Rapor tarih aralığı geçersiz.");
+  if(from){fixed.push("json_extract(r.data,'$.movement_date')>=?");fixedParams.push(from);}
+  if(to){fixed.push("json_extract(r.data,'$.movement_date')<=?");fixedParams.push(to);}
+ }
  if(criteria.product_type_scope!==undefined){
   if(entity!=="Product"||!admin||!productTypes.includes(criteria.product_type_scope))throw Error("Ürün tipi kapsamı geçersiz.");
   fixed.push("json_extract(r.data,'$.product_type')=?");fixedParams.push(criteria.product_type_scope);
@@ -32,8 +45,9 @@ function query(db,user,criteria){
   if(!def||!Object.hasOwn(productDefinitionFields,def.kind))throw Error("Ürün tanımı bulunamadı.");
   fixed.push("json_extract(r.data,'$."+productDefinitionFields[def.kind]+"')=?");fixedParams.push(criteria.product_definition_id);
  }
- const base=`SELECT r.id,r.created_date,r.updated_date,${projection.join(",")}${admin?",r.data AS raw":""} FROM records r WHERE r.company_id=? AND r.entity=?${activeOnly?" AND json_extract(r.data,'$.is_active')=1":""}${fixed.length?" AND "+fixed.join(" AND "):""}`;
- const where=[],params=[user.company_id,entity,...fixedParams];
+ const join=stockReport?" LEFT JOIN (SELECT json_extract(data,'$.product_id') product_id,sum(CAST(round(coalesce(json_extract(data,'$.qty'),0)*1000) AS INTEGER)) qty_m,count(*) n,max(json_extract(data,'$.movement_date')) last_date FROM records WHERE company_id=? AND entity='StockMovement' GROUP BY json_extract(data,'$.product_id')) m ON m.product_id=r.id":"";
+ const base=`SELECT r.id,r.created_date,r.updated_date,${projection.join(",")}${admin?",r.data AS raw":""} FROM records r${join} WHERE r.company_id=? AND r.entity=?${activeOnly?" AND json_extract(r.data,'$.is_active')=1":""}${fixed.length?" AND "+fixed.join(" AND "):""}`;
+ const where=[],params=[...(stockReport?[user.company_id]:[]),user.company_id,sourceEntity,...fixedParams];
  const term=fold(search.trim()),filter=fold(filterValue.trim());
  const expressions=key=>fields[key]==="boolean"?[`efe_master_fold(${quote(key)})`,`CASE ${quote(key)} WHEN 1 THEN 'evet' WHEN 0 THEN 'hayır' ELSE '' END`]:[`efe_master_fold(${quote(key)})`];
  if(term){const terms=Object.keys(fields).flatMap(expressions);where.push("("+terms.map(c=>"instr("+c+",?)>0").join(" OR ")+")");params.push(...terms.map(()=>term));}

@@ -123,3 +123,27 @@ test("typed product attributes persist, reject invalid types and preserve audit 
   assert.equal(db.prepare("PRAGMA user_version").get().user_version,54);
  });
 });
+
+test("stock and movement reports share scoped filters and full export with signed physical ledger",async t=>{
+ const {product,write,read}=await fixture(t);
+ const p=await product("P",{min_stock:5,max_stock:20,safety_stock:3}),q=await product("Q",{is_active:false}),foreign=await product("F",{},b);
+ const movement=(store,product,day,qty,doc_no)=>store.entities.StockMovement.create({product_id:product.id,product_name:product.name,warehouse_id:"warehouse",warehouse_name:"Ana depo",lot_no:"LOT",movement_date:day,movement_type:qty>0?"goods_receipt":"sale_issue",qty,doc_no,unit_cost:2,total_cost:qty*2});
+ await write(s=>movement(s,p,"2026-12-01",10.125,"G1"));
+ await write(s=>movement(s,p,"2026-12-02",-6.125,"S1"));
+ await write(s=>movement(s,foreign,"2026-12-02",999,"SECRET"),b);
+ await read(db=>{
+  const c={...criteria,entity:"ProductStockReport",limit:1};
+  const first=readMasterGrid(db,a,c);assert.equal(first.total,2);assert.equal(first.rows[0].id,p.id);assert.equal(first.rows[0].physical_qty,4);assert.equal(first.rows[0].stock_status,"Minimum altı");assert.equal(first.rows[0].movement_count,2);assert.equal(first.rows[0].last_movement_date,"2026-12-02");
+  const second=readMasterGrid(db,a,{...c,offset:1});assert.equal(second.rows[0].id,q.id);assert.equal(second.rows[0].physical_qty,0);assert.equal(second.rows[0].stock_status,"Sıfır");
+  assert.deepEqual(masterExportBatches(db,a,c)(2048).map(x=>x.physical_qty),[4,0]);
+  assert.equal(readMasterGrid(db,a,{...c,filters:[{field:"physical_qty",operator:"gte",value:"3"}]}).total,1);
+  const m={...criteria,entity:"ProductMovementReport",sortKey:"movement_date",report_from:"2026-12-02",report_to:"2026-12-02"};
+  const page=readMasterGrid(db,a,m);assert.equal(page.total,1);assert.equal(page.rows[0].qty,-6.125);assert.equal(page.rows[0].product_code,"P");assert.equal(page.rows[0].doc_no,"S1");
+  assert.equal(masterExportBatches(db,a,m)(2048)[0].doc_no,"S1");
+  assert.equal(readMasterGrid(db,b,m).rows[0].doc_no,"SECRET");
+  assert.throws(()=>readMasterGrid(db,{...a,role:"sales"},m),/yetkisi/);
+  assert.throws(()=>readMasterGrid(db,a,{...m,report_from:"2026-12-03"}),/tarih/);
+  assert.throws(()=>readMasterGrid(db,a,{...m,report_from:"2026-02-30"}),/tarih/);
+  assert.throws(()=>masterExportBatches(db,a,{...c,report_from:"2026-12-01"}),/tarih/);
+ });
+});

@@ -12,7 +12,7 @@ import { purchaseCsvStream, salesCsvStream, masterCsvStream, reservePurchaseExpo
 
 const input = z.object({
   entity:z.enum([...Object.keys(purchaseGridFields),...Object.keys(salesGridFields),...Object.keys(masterGridFields)]), search:z.string().max(200),filterKey:z.string().max(40),
-  organization_kind:z.string().max(40).optional(),definition_kind:z.string().max(40).optional(),product_definition_id:z.uuid().optional(),product_type_scope:z.enum(productTypes).optional(),filterValue:z.string().max(200),sortKey:z.string().max(40),descending:z.boolean(),
+  report_from:z.iso.date().optional(),report_to:z.iso.date().optional(),organization_kind:z.string().max(40).optional(),definition_kind:z.string().max(40).optional(),product_definition_id:z.uuid().optional(),product_type_scope:z.enum(productTypes).optional(),filterValue:z.string().max(200),sortKey:z.string().max(40),descending:z.boolean(),
   filters:z.array(z.object({field:z.string().max(60),operator:z.enum(["eq","contains","gte","lte"]),value:z.string().trim().min(1).max(150)})).max(5).optional(),
   columns:z.array(z.object({key:z.string().max(40),label:z.string().max(100)})).min(1).max(32),
 });
@@ -51,6 +51,7 @@ export const Route = createFileRoute("/api/purchase-export")({
         return new Response("Erişim yetkisi gerekli.",{status:user?403:401,headers});
       }
       const {columns,...criteria}=input.parse(await readPayload(request));
+      if((criteria.report_from!==undefined||criteria.report_to!==undefined)&&criteria.entity!=="ProductMovementReport")throw Error("Rapor tarih kapsamı geçersiz.");
       if(criteria.organization_kind&&criteria.entity!=="OrganizationUnit")throw Error("Organizasyon kapsamı geçersiz.");
       if(criteria.product_type_scope!==undefined&&criteria.entity!=="Product")throw Error("Ürün tipi kapsamı geçersiz.");
       if((criteria.definition_kind&&criteria.entity!=="CatalogDefinition")||(criteria.product_definition_id&&criteria.entity!=="Product"))throw Error("Ürün tanım kapsamı geçersiz.");

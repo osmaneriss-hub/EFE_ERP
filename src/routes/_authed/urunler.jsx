@@ -8,6 +8,7 @@ import ProductInventoryPanel from "@/components/erp/ProductInventoryPanel";
 import ProductLinksPanel from "@/components/erp/ProductLinksPanel";
 import ProductCompositionPanel from "@/components/erp/ProductCompositionPanel";
 import {ProductAttributePanel,ProductAttributeDefinitions,ProductAttributeValues} from "@/components/erp/ProductAttributes";
+import ProductReports from "@/components/erp/ProductReports";
 import {ProductProfile} from "@/components/erp/ProductProfile";
 import {recordScreens} from "@/components/erp/record-screens";
 export const Route=createFileRoute("/_authed/urunler")({component:Screen});
@@ -41,7 +42,8 @@ const workspaces=[
  {key:"price",title:"Ürün fiyatları"},
  {key:"movement",title:"Ürün hareketleri"},
  {key:"bulk",title:"Toplu sınıflandırma"},
- {key:"stock",title:"Ürün stok inceleme"}
+ {key:"stock",title:"Ürün stok inceleme"},
+ {key:"reports",title:"Ürün raporları"}
 ];
 function selectedPanels(key,row){
  const all=panels(row);
@@ -74,9 +76,9 @@ function Screen(){
  const lockType=operation=>({...operation,fields:operation.fields.filter(f=>f.name!=="product_type"),run:(row,data)=>operation.run(row,{...data,product_type:current.type})});
  const columns=["cards","bulk"].includes(current.key)?base.columns:base.columns.filter(c=>["code","name","short_name","product_type","unit","barcode","brand_name","category_name","manufacturer_name","selling_price","vat_rate","is_active","serial_required","min_stock","safety_stock","max_stock"].includes(c.key));
  return <section className="grid gap-2"><nav aria-label="Ürün işlem alanları" className="flex flex-wrap gap-1 border rounded bg-card p-1">{workspaces.map(w=><Button key={w.key} size="sm" aria-pressed={current.key===w.key} variant={current.key===w.key?"default":"outline"} onClick={()=>{setActive(w.key);setRecordMode(false);setFeatureMode("products");}}>{w.title}</Button>)}</nav>
- {current.key!=="cards"&&<p className="text-xs text-muted-foreground">{typed?"Ürün türü liste kapsamını belirler; yeni kayıt seçili türe açılır.":current.key==="bulk"?"Seçili ürünleri gerekçeli toplu sınıflandırın.":current.key==="features"?"Ürün özellik tanımları, kart değerleri ve şirket geneli özellik kayıtları.":"Ürün seçip Detay ile ilgili işlem veya inceleme panelini açın; liste ve CSV ürün kartlarını kapsar."}</p>}
+ {current.key!=="cards"&&current.key!=="reports"&&<p className="text-xs text-muted-foreground">{typed?"Ürün türü liste kapsamını belirler; yeni kayıt seçili türe açılır.":current.key==="bulk"?"Seçili ürünleri gerekçeli toplu sınıflandırın.":current.key==="features"?"Ürün özellik tanımları, kart değerleri ve şirket geneli özellik kayıtları.":"Ürün seçip Detay ile ilgili işlem veya inceleme panelini açın; liste ve CSV ürün kartlarını kapsar."}</p>}
  {listMode&&<div className="flex items-center gap-1"><Button size="sm" variant={!recordMode?"default":"outline"} onClick={()=>setRecordMode(false)}>Ürün üzerinden işlem</Button><Button size="sm" variant={recordMode?"default":"outline"} onClick={()=>setRecordMode(true)}>Şirket geneli tanım kayıtları</Button><span className="text-xs text-muted-foreground">Yeni kayıt için ürün üzerinden işlem; tanım listesinde Detay ile ilgili ürünün düzenleme paneli.</span></div>}
  {current.key==="features"&&<nav className="flex flex-wrap gap-1">{[["products","Ürün kartları"],["definitions","Özellik tanımları"],["values","Özellik değer listesi"]].map(([k,l])=><Button key={k} size="sm" variant={featureMode===k?"default":"outline"} onClick={()=>setFeatureMode(k)}>{l}</Button>)}</nav>}
- {current.key==="features"&&featureMode==="definitions"?<ProductAttributeDefinitions/>:current.key==="features"&&featureMode==="values"?<ProductAttributeValues/>:listMode&&recordMode?<ProductRelationList key={listMode} mode={listMode}/>:<RecordScreen key={JSON.stringify([user.company_id,user.id,current.key])} {...base} title={current.title} columns={columns} productTypeScope={current.type} readonly={!editable} disableBulk={!["cards","bulk"].includes(current.key)} create={typed?lockType(base.create):base.create} actions={typed?base.actions.map(lockType):base.actions} detailPanels={row=>selectedPanels(current.key,row)}/>}
+ {current.key==="reports"?<ProductReports/>:current.key==="features"&&featureMode==="definitions"?<ProductAttributeDefinitions/>:current.key==="features"&&featureMode==="values"?<ProductAttributeValues/>:listMode&&recordMode?<ProductRelationList key={listMode} mode={listMode}/>:<RecordScreen key={JSON.stringify([user.company_id,user.id,current.key])} {...base} title={current.title} columns={columns} productTypeScope={current.type} readonly={!editable} disableBulk={!["cards","bulk"].includes(current.key)} create={typed?lockType(base.create):base.create} actions={typed?base.actions.map(lockType):base.actions} detailPanels={row=>selectedPanels(current.key,row)}/>}
  </section>;
 }
