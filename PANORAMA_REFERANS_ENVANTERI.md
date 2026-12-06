@@ -341,3 +341,9 @@ Resmi DepozitoIade.html yeniden açıldı; Depo Mik. ve seçili birim fiyatı do
 Kod: `691fbfad25def895bdc47aa7521b81239d080da8`; taban: `00db297d306e8f7388b3076af58fde926d841ab0`.
 
 DepozitoIade.html 06.12.2026 yeniden açıldı: çift yönlü vade ve İade Depo Ürünleri. Uygulama kısmi; gerçek görsel karşılaştırma yok.
+
+## Panorama Paket 01 — aşama 41 (6 Aralık 2026)
+
+Kod: `523dbd0a731da344a52bca5eb87820c5342a701b`; taban: `f35120e1c53b6ff147c7e3d837625747f9340546`.
+
+DepozitoIade.html yeniden açıldı: Hızlı Giriş, Toplu Kod Girişi ve Cari Bakiye doğrulandı. Ağırlıklı barkod ve gerçek hızlı seçim ekranı kapsamı açık.

@@ -274,3 +274,9 @@ Fiziksel stok toplamı, sabit nokta dönüşümü; negatif bakiye korunur. Mevcu
 Kod: `691fbfad25def895bdc47aa7521b81239d080da8`; taban: `00db297d306e8f7388b3076af58fde926d841ab0`.
 
 Etkin returns depo, aynı şirket store ve yönetici; aktif depozito ürünleri, pozitif net fiziksel miktar, mevcut ürünü tekrar eklememe, uygunsuz stok uyarısı, 200 satır sınırında tümünü reddetme. Vade 0–3650 gün, geçersiz tarih reddi. Stok/mali yazma yok.
+
+## Panorama Paket 01 — aşama 41 (6 Aralık 2026)
+
+Kod: `523dbd0a731da344a52bca5eb87820c5342a701b`; taban: `f35120e1c53b6ff147c7e3d837625747f9340546`.
+
+Yönetici, aynı şirket, kesin metin eşleşmesi, aktif depozito ürünü ve aktif bağlı birim. Çakışma ve geçersiz satırda tüm grup reddi; 200 satır/32000 karakter sınırı. Tekrarlar ayrı satır. Mali/stock yazma yok.

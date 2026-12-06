@@ -650,3 +650,9 @@ Kod: `01f10d3eacf9a1aaabbd7de4fb0cd3a679ea0eb3`; taban: `6311b13bb042c3be92d799e
 Kod: `691fbfad25def895bdc47aa7521b81239d080da8`; taban: `00db297d306e8f7388b3076af58fde926d841ab0`.
 
 19/19 hedefli test (3 yeni, 16 regresyon), SHA 14/14. [Kanıt](audit/evidence/PANORAMA_ASAMA_40_TEST.md). Yeni 1 saf tarih+2 fixture store testi; gerçek API/UI NOT_RUN.
+
+## Panorama Paket 01 — aşama 41 (6 Aralık 2026)
+
+Kod: `523dbd0a731da344a52bca5eb87820c5342a701b`; taban: `f35120e1c53b6ff147c7e3d837625747f9340546`.
+
+23/23 hedefli test, SHA 16/16; kesinti sonrası temiz tekrar, NODE_EXIT=0. [Kanıt](audit/evidence/PANORAMA_ASAMA_41_TEST.md). HTTP/JSX/Chrome ve tam kabul NOT_RUN.

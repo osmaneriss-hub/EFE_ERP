@@ -356,3 +356,9 @@ Satır depo miktarı (sorgu anı, temel ve seçili birim), fiyat kuralı kimliğ
 Kod: `691fbfad25def895bdc47aa7521b81239d080da8`; taban: `00db297d306e8f7388b3076af58fde926d841ab0`.
 
 Vade tarihi düzenlenebilir; vade günü/tarih dönüşümü ortak modül. İade depo ürünleri: ürün kimliği, kod/ad, temel miktar/birim, uyarılar; fiyat ve DI/DS bilinmiyor.
+
+## Panorama Paket 01 — aşama 41 (6 Aralık 2026)
+
+Kod: `523dbd0a731da344a52bca5eb87820c5342a701b`; taban: `f35120e1c53b6ff147c7e3d837625747f9340546`.
+
+Geçici çözümleme alanları: kod/barkod metni, TAB miktar, satır hata numarası, ürün ve birim kimliği, katsayı, temel miktar. Kalıcı veri modeli değişmedi.

@@ -381,3 +381,9 @@ Opsiyonel price_rule_id/price_snapshot JSON alanı; SQL migration yok, aday 053.
 Kod: `691fbfad25def895bdc47aa7521b81239d080da8`; taban: `00db297d306e8f7388b3076af58fde926d841ab0`.
 
 Yeni migration ve şema değişikliği yok; aday 053, canlı son bilinen 043. Eski kayıtlar değiştirilmedi.
+
+## Panorama Paket 01 — aşama 41 (6 Aralık 2026)
+
+Kod: `523dbd0a731da344a52bca5eb87820c5342a701b`; taban: `f35120e1c53b6ff147c7e3d837625747f9340546`.
+
+Yeni migration ve şema değişikliği yok; aday 053, son bilinen canlı 043.

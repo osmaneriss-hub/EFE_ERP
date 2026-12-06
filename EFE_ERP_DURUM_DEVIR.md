@@ -268,3 +268,9 @@ Kod: `01f10d3eacf9a1aaabbd7de4fb0cd3a679ea0eb3`; taban: `6311b13bb042c3be92d799e
 Kod: `691fbfad25def895bdc47aa7521b81239d080da8`; taban: `00db297d306e8f7388b3076af58fde926d841ab0`.
 
 7 kaynak/test/paket dosyası. A39 dal teslimi doğrulandı; A40 çift yönlü vade, iade depo ürünleri sorgu ve toplu taslak ekleme. 19/19 hedefli, SHA 14/14. Aday 053; önceki 38/88 paket, 50/446 genel, 0 kesin. Karar: yalnız etkin iade deposu ve pozitif aktif depozito ürünleri, tekrar ekleme yok, 200 satır sınırında tüm ekleme reddi, uygunsuz miktar uyarısı, fiyat/DI/DS bilinmiyor, teyit zorunlu; stok veya mali işlem yok. Depo değişiminde satır manuel kontrolü, gerçek store/API/UI/build/tam migration ve görsel NOT_RUN. Ana şartname 25 bölüm açıldı. Main/canlı korunur; ara kurulum yok. Devam: hızlı giriş, toplu kod/barkod ve cari bakiye bağlantıları. [Kanıt](audit/evidence/PANORAMA_ASAMA_40_TEST.md).
+
+## Panorama Paket 01 — aşama 41 (6 Aralık 2026)
+
+Kod: `523dbd0a731da344a52bca5eb87820c5342a701b`; taban: `f35120e1c53b6ff147c7e3d837625747f9340546`.
+
+5 kaynak/test/paket dosyası. A41 kesinti sonrası aday doğrulandı; hızlı/toplu kod-barkod çözümleme, birim korunması ve cari ekstre bağlantısı. 23/23 hedefli (4 yeni gerçek minimal SQLite, 19 önceki), SHA 16/16. Aday 053, önceki 38/88 paket, 50/446 genel, kesin 0. Karar: tek hatada tüm grup reddi, ayrı tekrar satırları, 200 satır/32000 karakter, ağırlıklı barkod yok. Cari ekstre mevcut bileşenle kaynak düzeyinde; gerçek UI/API/ekstre/derleme/tam migration/görsel ve mali entegrasyon NOT_RUN. Ana şartname A41'de üç parçada açıldı. Main/canlı korunur, ara kurulum yok. Devam: bağımsız iade başlığının sevk adresi, ödeme varsayılanları ve doğrulanmış hareket tipi altyapısı. [Kanıt](audit/evidence/PANORAMA_ASAMA_41_TEST.md).

@@ -634,3 +634,9 @@ Mevcut kısmi hedef ilerletildi, sayım değişmedi: önceki 50/446 ve 38/88, ke
 Kod: `691fbfad25def895bdc47aa7521b81239d080da8`; taban: `00db297d306e8f7388b3076af58fde926d841ab0`.
 
 Yeni hedef sayımı yapılmadı; önceki 50/446 genel, 38/88 paket kısmi, kesin 0.
+
+## Panorama Paket 01 — aşama 41 (6 Aralık 2026)
+
+Kod: `523dbd0a731da344a52bca5eb87820c5342a701b`; taban: `f35120e1c53b6ff147c7e3d837625747f9340546`.
+
+Yeni hedef sayımı yok: önceki 50/446 genel, 38/88 paket kısmi, kesin 0.

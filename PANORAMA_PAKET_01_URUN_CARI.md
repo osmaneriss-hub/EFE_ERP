@@ -252,3 +252,9 @@ Depozito taslak satırında fiziksel stok ve fiyat önerisi; gerçek entegrasyon
 Kod: `691fbfad25def895bdc47aa7521b81239d080da8`; taban: `00db297d306e8f7388b3076af58fde926d841ab0`.
 
 Bağımsız depozito taslağında çift yönlü vade ve iade deposundan ürün ekleme; 19/19 hedefli test, kesin kabul yok.
+
+## Panorama Paket 01 — aşama 41 (6 Aralık 2026)
+
+Kod: `523dbd0a731da344a52bca5eb87820c5342a701b`; taban: `f35120e1c53b6ff147c7e3d837625747f9340546`.
+
+Depozito taslağında hızlı kod-barkod ve cari ekstre; 23/23 hedefli test. Kesin kabul yok.

@@ -375,3 +375,9 @@ Kod: `01f10d3eacf9a1aaabbd7de4fb0cd3a679ea0eb3`; taban: `6311b13bb042c3be92d799e
 Kod: `691fbfad25def895bdc47aa7521b81239d080da8`; taban: `00db297d306e8f7388b3076af58fde926d841ab0`.
 
 19/19 hedefli test, SHA 14/14. Açık: gerçek store/API/UI, seri/lot, stok/mali kesinleştirme, DI/DS, depo değişiminde manuel satır kontrolü, Panorama tam kabul.
+
+## Panorama Paket 01 — aşama 41 (6 Aralık 2026)
+
+Kod: `523dbd0a731da344a52bca5eb87820c5342a701b`; taban: `f35120e1c53b6ff147c7e3d837625747f9340546`.
+
+23/23 hedefli (4 yeni SQLite, 19 önceki), SHA 16/16. Açık: ağırlıklı barkod, hızlı çoklu rehber, UI/HTTP/gerçek ekstre, mali kesinleştirme, tam ekran kabulü.

@@ -513,3 +513,9 @@ Mevcut kısmi ekran ilerletildi; önceki 38/88 paket, 50/446 genel, kesin 0; yen
 Kod: `691fbfad25def895bdc47aa7521b81239d080da8`; taban: `00db297d306e8f7388b3076af58fde926d841ab0`.
 
 Mevcut kısmi ekran ilerledi. Önceki 38/88 paket, 50/446 genel kısmi; kesin 0. Yeni sayım yapılmadı.
+
+## Panorama Paket 01 — aşama 41 (6 Aralık 2026)
+
+Kod: `523dbd0a731da344a52bca5eb87820c5342a701b`; taban: `f35120e1c53b6ff147c7e3d837625747f9340546`.
+
+Mevcut kısmi ekran geliştirildi. Önceki sayım 38/88 paket, 50/446 genel, kesin 0; yeni sayım yapılmadı.

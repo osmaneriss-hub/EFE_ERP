@@ -314,3 +314,9 @@ Kompakt satır tablosunda Depo miktarı ve Fiyat rehberi kolonları; seçilen bi
 Kod: `691fbfad25def895bdc47aa7521b81239d080da8`; taban: `00db297d306e8f7388b3076af58fde926d841ab0`.
 
 Mevcut kompakt taslak ekranı; tarih alanı ve toplu ürün ekleme aracı, uyarı alanı. Üç çözünürlük NOT_RUN.
+
+## Panorama Paket 01 — aşama 41 (6 Aralık 2026)
+
+Kod: `523dbd0a731da344a52bca5eb87820c5342a701b`; taban: `f35120e1c53b6ff147c7e3d837625747f9340546`.
+
+Kompakt çok satırlı kod giriş ve ön izleme/hata paneli; mevcut cari ekstre yeniden kullanılır. Gerçek ekran/çözünürlük NOT_RUN.
