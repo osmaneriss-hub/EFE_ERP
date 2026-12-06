@@ -44,3 +44,32 @@ test('purchase history returns only allowed line data for the product and party 
  assert.equal(page(db,admin,{entity:'Party',id:'p',target:'PurchaseInvoice'}).rows[0].lines.length,2);
  assert.throws(()=>page(db,sales,{entity:'Product',id:'x',target:'PurchaseInvoice'}),/yetkiniz/);
 });
+
+
+test('purchase chain uses exact company, party and invoice line identity',()=>{
+ add('PurchaseOrder','po22',{party_id:'p',doc_no:'PO22'});
+ add('PurchaseInvoice','pi22',{party_id:'p',order_id:'po22',doc_no:'PI22',lines:[{product_id:'x',qty:2},{product_id:'y',qty:3}]});
+ add('PurchaseInvoice','pi22wrong',{party_id:'other',order_id:'po22',lines:[{product_id:'x'}]});
+ add('PurchaseInvoice','pi22foreign',{party_id:'p',order_id:'po22',lines:[{product_id:'x'}]},'b');
+ add('PurchaseReturn','pr22',{party_id:'p',invoice_id:'pi22',line_index:0,qty:1,total_gross:20});
+ add('PurchaseReturn','pr22y',{party_id:'p',invoice_id:'pi22',line_index:1,qty:1});
+ add('PurchaseReturn','pr22bad',{party_id:'p',invoice_id:'pi22',line_index:9});
+ add('PurchaseReturn','pr22string',{party_id:'p',invoice_id:'pi22',line_index:'0'});
+ add('PurchaseReturn','pr22wrong',{party_id:'other',invoice_id:'pi22',line_index:0});
+ add('PurchaseReturn','pr22foreign',{party_id:'p',invoice_id:'pi22',line_index:0},'b');
+ add('JournalEntry','j22',{source:'purchase_return',source_id:'pr22'});
+ add('JournalEntry','j22wrong',{source:'sales_invoice',source_id:'pr22'});
+ const all=(entity,id,target,user=admin)=>page(db,user,{entity,id,target,limit:100});
+ assert.deepEqual(all('PurchaseOrder','po22','PurchaseInvoice').rows.map(r=>r.id),['pi22']);
+ assert.equal(all('PurchaseInvoice','pi22','PurchaseOrder').rows[0].id,'po22');
+ assert.deepEqual(all('Product','x','PurchaseReturn').rows.map(r=>r.id),['pr22']);
+ assert.equal(all('Product','x','PurchaseReturn').rows[0].total_gross,20);
+ assert.equal(all('PurchaseReturn','pr22','PurchaseInvoice').rows[0].id,'pi22');
+ assert.equal(all('PurchaseReturn','pr22','JournalEntry').rows[0].id,'j22');
+ assert.equal(all('PurchaseInvoice','pi22','PurchaseReturn').total,4);
+ assert.throws(()=>all('Product','x','PurchaseReturn',sales),/yetkiniz/);
+ const procurement={company_id:'a',id:'buyer',role:'procurement'};
+ assert.equal(all('PurchaseReturn','pr22','PurchaseInvoice',procurement).total,1);
+ assert.throws(()=>all('PurchaseReturn','pr22','JournalEntry',procurement),/yetkiniz/);
+ assert.throws(()=>all('PurchaseInvoice','pi22','PurchaseReturn',other),/bulunamadı/);
+});

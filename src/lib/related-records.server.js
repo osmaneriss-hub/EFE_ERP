@@ -2,8 +2,8 @@ import { permits } from "./permissions.js";
 import { relatedTargets } from "./related-records.js";
 import { salesGridScope, salesGridFields } from "./sales-grid.js";
 
-const dateFields={SalesOrder:"order_date",DeliveryNote:"delivery_date",SalesInvoice:"invoice_date",SalesReturn:"return_date",Collection:"collection_date",PurchaseOrder:"order_date",PurchaseInvoice:"invoice_date",StockMovement:"movement_date",CashMovement:"movement_date",JournalEntry:"entry_date"};
-const summaries={SalesReturn:["doc_no","party_name","status","total_gross","return_date"],PurchaseOrder:["doc_no","party_name","status","total_gross","order_date"],PurchaseInvoice:["doc_no","party_name","status","total_gross","invoice_date"],StockMovement:["doc_no","product_name","movement_date","warehouse_name","lot_no","serial_no","qty","movement_type"],CashMovement:["doc_no","movement_date","account_name","direction","amount","ref_no"],JournalEntry:["doc_no","entry_date","status","total_debit","total_credit","description"]};
+const dateFields={SalesOrder:"order_date",DeliveryNote:"delivery_date",SalesInvoice:"invoice_date",SalesReturn:"return_date",Collection:"collection_date",PurchaseOrder:"order_date",PurchaseInvoice:"invoice_date",PurchaseReturn:"return_date",StockMovement:"movement_date",CashMovement:"movement_date",JournalEntry:"entry_date"};
+const summaries={SalesReturn:["doc_no","party_name","status","total_gross","return_date"],PurchaseOrder:["doc_no","party_name","status","total_gross","order_date"],PurchaseInvoice:["doc_no","party_name","status","total_gross","invoice_date"],PurchaseReturn:["doc_no","invoice_no","party_name","status","return_date","qty","total_gross","refund_due_amount","refunded_amount"],StockMovement:["doc_no","product_name","movement_date","warehouse_name","lot_no","serial_no","qty","movement_type"],CashMovement:["doc_no","movement_date","account_name","direction","amount","ref_no"],JournalEntry:["doc_no","entry_date","status","total_debit","total_credit","description"]};
 const pick=(row,keys)=>Object.fromEntries(keys.filter(key=>Object.hasOwn(row,key)).map(key=>[key,row[key]]));
 const extract=key=>`json_extract(data,'$.${key}')`;
 const member=(array,key)=>`EXISTS(SELECT 1 FROM json_each(records.data,'$.${array}') AS member WHERE json_extract(member.value,'$.${key}')=?)`;
@@ -19,7 +19,21 @@ function sourceRecord(db,user,entity,id){
 }
 function relation(entity,id,row,target){
   if(entity==="Party")return [extract("party_id")+"=?",[id]];
-  if(entity==="Product")return target==="StockMovement"?[extract("product_id")+"=?",[id]]:[member("lines","product_id"),[id]];
+  if(entity==="Product"){
+    if(target==="PurchaseReturn")return [`EXISTS(SELECT 1 FROM records AS invoice JOIN json_each(invoice.data,'$.lines') AS line
+      WHERE invoice.company_id=records.company_id AND invoice.entity='PurchaseInvoice'
+      AND invoice.id=json_extract(records.data,'$.invoice_id')
+      AND json_extract(invoice.data,'$.party_id')=json_extract(records.data,'$.party_id')
+      AND typeof(json_extract(records.data,'$.line_index'))='integer'
+      AND line.key=json_extract(records.data,'$.line_index')
+      AND json_extract(line.value,'$.product_id')=?)`,[id]];
+    return target==="StockMovement"?[extract("product_id")+"=?",[id]]:[member("lines","product_id"),[id]];
+  }
+  if(entity==="PurchaseOrder"&&target==="PurchaseInvoice")return [`${extract("order_id")}=? AND ${extract("party_id")}=?`,[id,row.party_id??null]];
+  if(entity==="PurchaseInvoice"&&target==="PurchaseOrder")return [`id=? AND ${extract("party_id")}=?`,[row.order_id??null,row.party_id??null]];
+  if(entity==="PurchaseInvoice"&&target==="PurchaseReturn")return [`${extract("invoice_id")}=? AND ${extract("party_id")}=?`,[id,row.party_id??null]];
+  if(entity==="PurchaseReturn"&&target==="PurchaseInvoice")return [`id=? AND ${extract("party_id")}=?`,[row.invoice_id??null,row.party_id??null]];
+  if(entity==="PurchaseReturn"&&target==="JournalEntry")return [`${extract("source")}='purchase_return' AND ${extract("source_id")}=?`,[id]];
   if(entity==="SalesOrder")return [extract("order_id")+"=?",[id]];
   if(entity==="DeliveryNote"&&target==="SalesOrder")return ["id=?",[row.order_id??null]];
   if(entity==="DeliveryNote"&&target==="SalesInvoice")return [`(${extract("delivery_note_id")}=? OR ${arrayMember("delivery_note_ids")})`,[id,id]];
