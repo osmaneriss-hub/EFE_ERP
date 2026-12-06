@@ -399,3 +399,9 @@ Banka kartı ve hesap hiyerarşisi, DBS yetkinliği, kart bankası, varsayılan 
 Kod: `31dfe4f7a9a7f4f81553e18bb7c24da96c812dc3`; taban: `76460ebbf0c19491b497ce6c60d3277c5261105c`.
 
 Banka kartı ve hesap hiyerarşisi, DBS yetkinliği, varsayılan hareket parametresi, KDV muafiyet/dip iskonto, kesin depozito faturası ve gerçek ERP görsel karşılaştırması açık.
+
+## Panorama Paket 01 — aşama 45 (6 Aralık 2026)
+
+Kod: `9517ebb5b435e33122de530fcef55ce323784bfd`; taban: `8acb589201c287fa98e5eecb3ba8b62ed5c87cd1`.
+
+DBS sözleşmesi ve müşteri-hesap ataması, banka şubesi, POS komisyon/bloke/valör, banka parametreleri, diğer ticari belgelerin ortak entegrasyonu, kesin iade ve ekran kabulü açık.

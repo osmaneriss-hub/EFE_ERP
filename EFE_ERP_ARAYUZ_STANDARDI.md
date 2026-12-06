@@ -338,3 +338,9 @@ Mevcut kompakt formda tanım ve hesap seçimleri; iptal durumunda kayıtlı kod/
 Kod: `31dfe4f7a9a7f4f81553e18bb7c24da96c812dc3`; taban: `76460ebbf0c19491b497ce6c60d3277c5261105c`.
 
 Üretici seçimi ve tarih kompakt başlığa eklendi. Kullanıcı isteğiyle ayrı HTML hedef simülasyonu (15 örnek ekran, sentetik veriler, arama/menü/gezinme/düzenleme) üretildi; 1440x900 Chromium örnek ürün/cari/fatura görüntüleri ve temel etkileşim kontrolü alındı. Bu gerçek ERP görüntüsü değildir; Panorama görsel kabulü NOT_RUN.
+
+## Panorama Paket 01 — aşama 45 (6 Aralık 2026)
+
+Kod: `9517ebb5b435e33122de530fcef55ce323784bfd`; taban: `8acb589201c287fa98e5eecb3ba8b62ed5c87cd1`.
+
+Kompakt hesap tablosu ve bağımlı banka/hesap seçimleri. Gerçek uygulama görüntüsü NOT_RUN.

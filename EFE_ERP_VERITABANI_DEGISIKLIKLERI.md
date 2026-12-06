@@ -405,3 +405,9 @@ CatalogDefinition tür enum genişletildi; DepositReturnDraft JSON şeması beş
 Kod: `31dfe4f7a9a7f4f81553e18bb7c24da96c812dc3`; taban: `76460ebbf0c19491b497ce6c60d3277c5261105c`.
 
 Dört isteğe bağlı DepositReturnDraft JSON alanı. Mevcut üretici ana veri ilişkisi yeniden kullanılır. Yeni migration yok, aday 053. Tam store ve migration NOT_RUN.
+
+## Panorama Paket 01 — aşama 45 (6 Aralık 2026)
+
+Kod: `9517ebb5b435e33122de530fcef55ce323784bfd`; taban: `8acb589201c287fa98e5eecb3ba8b62ed5c87cd1`.
+
+Mevcut JSON records modelinde CatalogDefinition yeni tür, CashAccount isteğe bağlı bank_id, DepositReturnDraft üç isteğe bağlı banka alanı. Yeni migration yok; aday 053. Şema/gerçek SQLite geçişi NOT_RUN.

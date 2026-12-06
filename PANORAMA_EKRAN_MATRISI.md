@@ -537,3 +537,9 @@ Depozito iade başlığı: hareket tipi katalog seçimi ve planlanan banka/POS h
 Kod: `31dfe4f7a9a7f4f81553e18bb7c24da96c812dc3`; taban: `76460ebbf0c19491b497ce6c60d3277c5261105c`.
 
 Depozito iade başlığına sevk tarihi ve üretici seçimi; ürün rehberi, toplu kod/barkod, iade depo ürünleri ve kayıt doğrulaması üretici kapsamlı. KISMİ.
+
+## Panorama Paket 01 — aşama 45 (6 Aralık 2026)
+
+Kod: `9517ebb5b435e33122de530fcef55ce323784bfd`; taban: `8acb589201c287fa98e5eecb3ba8b62ed5c87cd1`.
+
+Banka ana veri kartı, hesap bağlantı paneli, depozito iade banka seçimi. KISMİ; tarayıcı kabulü yok.

@@ -292,3 +292,9 @@ Kod: `3891b94b80d146157b49a0920bd790bae5ce39c0`; taban: `bfc16acaadb4eec3bb9aeb8
 Kod: `31dfe4f7a9a7f4f81553e18bb7c24da96c812dc3`; taban: `76460ebbf0c19491b497ce6c60d3277c5261105c`.
 
 11 kaynak/model/test/paket dosyası. Üretici kapsamı ve sevk tarihi. 3/3 hedefli ve SHA 2/2; aday SQLite 053, 38/88 paket ve 50/446 genel kısmi, kesin 0. Ana şartnamenin tamamı bu tur yeniden okunmadı, önceki talimat ve resmi depozito kılavuzu uygulandı. Main 6bfaf4d1eb5ef7ba97c6dcf5f39ebfc8644301ce doğrulandı; canlı/ara kurulum yok. Tam store/API/React/build/lint/Chrome ve Panorama ekran kabulü açık. Simülasyon ayrı sentetik prototip, gerçek ERP kabulü değildir. A45: banka ana kartı-hesap ilişkisi ve doğrulanmış mali parametre altyapısı.
+
+## Panorama Paket 01 — aşama 45 (6 Aralık 2026)
+
+Kod: `9517ebb5b435e33122de530fcef55ce323784bfd`; taban: `8acb589201c287fa98e5eecb3ba8b62ed5c87cd1`.
+
+A45: 14 kaynak/model/test/paket dosyası; banka ana veri türü, mevcut banka/POS hesaplarının bağlantı yönetimi ve depozito taslağında banka bağımlı hesap seçimi. Aday SQLite 053; yeni migration yok. Önceki 38/88 paket ve 50/446 genel kısmi sayımı korunur; kesin 0. 3/3 hedefli fixture test; SHA 2/2. Main 6bfaf4d1eb5ef7ba97c6dcf5f39ebfc8644301ce doğrulandı. Canlı veri/ara kurulum yok. Tam entegrasyon, ekran kabulü ve tüm şartnamenin eksiksiz yeniden okunması bu tur doğrulanmadı (çıktı kesildi). Devam: müşteri-banka hesabı ataması, DBS uygunluğu, ortak ticari belge entegrasyonu; doğrulanmamış mali işleyiş oluşturma.

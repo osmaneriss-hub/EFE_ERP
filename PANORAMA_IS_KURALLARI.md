@@ -298,3 +298,9 @@ Yeni taslakta etkin hareket tanımı varsa seçim gerekli; mevcut metinli taslak
 Kod: `31dfe4f7a9a7f4f81553e18bb7c24da96c812dc3`; taban: `76460ebbf0c19491b497ce6c60d3277c5261105c`.
 
 Etkin manufacturer tanımı gerekir; yanlış şirket/tür/pasif doğrudan SQL rehberinde reddedilir. Ürün eşleşmesi kayıtta yeniden doğrulanır; hızlı kod çakışması önceki gibi reddedilir. Sevk tarihi isteğe bağlı ve geçerli takvim günü; referansta tarihler arası sıralama kuralı doğrulanmadığından tahmin edilmedi. Taslak stok/mali hareket üretmez.
+
+## Panorama Paket 01 — aşama 45 (6 Aralık 2026)
+
+Kod: `9517ebb5b435e33122de530fcef55ce323784bfd`; taban: `8acb589201c287fa98e5eecb3ba8b62ed5c87cd1`.
+
+Admin ve companyStore kapsamı, önceki banka bağlantısı kontrolü; hesap bağlantısı yalnız metadata değiştirir. Etkin banka/POS hesabı ve etkin banka türü; aktif bağlı hesap varken banka pasifleştirilemez. Aynı şirket banka kodu tekrarına karşı sunucu kontrolü. Banka seçimi yalnız transfer/DBS/kredi kartı; hesap türü ve TL koşulları A43'ten korunur. Seçilmiş hesap ile banka eşleşmesi zorunlu; eski bağlantısız hesaplar için banka boş olabilir. Banka/hesap taslakta isteğe bağlı; gerçek ödeme, stok veya muhasebe kaydı yok.
