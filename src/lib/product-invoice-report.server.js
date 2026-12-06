@@ -68,7 +68,7 @@ function buildEvents(user,from,to){
   eventSelect("purchase_return_lines","purchase_return","return_date",-1,between("return_date"))
  ].join(" UNION ALL ");
  const cte="WITH "+salesInvoice+","+salesReturn+","+purchaseInvoice+","+purchaseReturn+",events AS ("+events+")";
- return {cte,params:[user.company_id,user.company_id,user.company_id,user.company_id,from,to,from,to,from,to,from,to,from,to,from,to]};
+ return {cte,params:[user.company_id,user.company_id,user.company_id,user.company_id,from,to,from,to,from,to,from,to,from,to,from,to,from,to]};
 }
 const salesKinds="('sale','sales_return','sales_return_reversal','sales_cancel')";
 const salesRows="('sale','sales_return','sales_return_reversal','sales_cancel','sales_cancel_date_missing')";
