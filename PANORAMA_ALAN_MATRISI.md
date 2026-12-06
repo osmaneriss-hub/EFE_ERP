@@ -290,3 +290,9 @@ ProductUnit isteğe bağlı contained_unit_id (boş=temel) ve contained_count (1
 Kod commit: `8c6a6dc95f412e81b3c05a2256b40f284baa5aa3`. Önceki teslim: `d2e92793dd698ebd39bee48c50a2c01a0bd46107`.
 
 ProductComposition: product_id, component_id, kind=deposit/bundle, qty (temel ürün başına bağlı ürün temel miktarı), is_active, reason. İleri/ters ilişkilerde kod, ad, miktar birimi, etkinlik kontrolü. Ürün tipi ayrı sınıflandırma olarak eklenmedi.
+
+## Panorama Paket 01 — aşama 31 (6 Aralık 2026)
+
+Kod commit: `76055d22ea60fcfbfed405cbe32833b56115486a`. Önceki teslim: `a93a65eb6a070c5eb72db2d1d5000ec3c72286f3`.
+
+composition_snapshot v1: temel birim, ilişki ve bileşen kimliği, kod/ad, birim, tür, temel birim başına oran, bileşen etkinliği. İzinli ilişki yanıtı iç kimlikleri/gerekçeyi sunmaz. Eski alan yoksa belirsiz, boş yeni entries ise kayıt anında ilişki yok.

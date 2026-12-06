@@ -202,3 +202,9 @@ Kod commit: `64cf6b2de85b6b5ba5dbc4ea0982ea6c387a2627`. Önceki teslim: `5cb6272
 Kod commit: `8c6a6dc95f412e81b3c05a2256b40f284baa5aa3`. Önceki teslim: `d2e92793dd698ebd39bee48c50a2c01a0bd46107`.
 
 9 kaynak/model/migration/test/paket dosyası. Depozito ve karma koli ana veri ilişkileri, ileri/ters görünüm, miktar/gerekçe/döngü/etkinlik/mükerrer kontrolü. 3/3 hedefli test (2 fixture, 1 SQLite), SHA 4/4. Aday 048; canlı son bilinen 043. 38/88 paket, 50/446 genel kısmi, kesin 0. Karar: iki ilişki türü, üç ondalık ve etkin depozito/seri bileşende tam sayı, yalnız yönetici, ters yön salt okunur, otomatik stok/mali işlem yok. Tam 25 bölüm üç parçada incelendi. Tam store/transaction/audit, migration zinciri, API, UI, build/lint, performans, gerçek ekran ve Panorama karşılaştırması NOT_RUN. Main/canlı korunur; ara kurulum yok. Devam: belge snapshot ve depozito/karma koli gerçek operasyon kuralları, entegrasyon kabulü. [Kanıt](audit/evidence/PANORAMA_ASAMA_30_TEST.md).
+
+## Panorama Paket 01 — aşama 31 (6 Aralık 2026)
+
+Kod commit: `76055d22ea60fcfbfed405cbe32833b56115486a`. Önceki teslim: `a93a65eb6a070c5eb72db2d1d5000ec3c72286f3`.
+
+7 kaynak/test/paket dosyası; teklif/sipariş/sevk/fatura/iade için doğrudan bileşen tanımı tarihsel snapshot kaynak adayı. 17/17 hedefli test, SHA 9/9. Aday 048, 38/88 paket, 50/446 genel kısmi, kesin 0. Kararlar: oran temel birim başına, tek seviye, etkin ilişki/pasif bileşen bilgisi, eski kayda geriye dönük tanım yok, otomatik stok/mali hareket yok. POS/bağımsız yollar, gerçek belge yazma, tam migration, HTTP/Chrome/build/lint ve Panorama görseli NOT_RUN. İlk SHA metin hatası düzeltildi. Şartname başlıkları ve §1–6 metni kontrol edildi, tamamı bu tur yeniden okunmadı. Main/canlı korunur, ara kurulum yok. Devam: gerçek ERP entegrasyon testleri, depozito fiziksel ve mali işlem kuralları, karma koli operasyonu. [Kanıt](audit/evidence/PANORAMA_ASAMA_31_TEST.md).

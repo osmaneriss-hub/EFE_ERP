@@ -315,3 +315,9 @@ Yeni SQL migration yok; aday 047, son bilinen canlı 043. ProductUnit JSON model
 Kod commit: `8c6a6dc95f412e81b3c05a2256b40f284baa5aa3`. Önceki teslim: `d2e92793dd698ebd39bee48c50a2c01a0bd46107`.
 
 Yeni 048_product_composition.sql: şirket/ürün/bileşen/tür unique ve şirket/bileşen reverse indeks. ProductComposition store allowlist ve JSON model. İzole migration testi PASS; tam 001–048 zinciri NOT_RUN. Aday 048, son bilinen canlı 043. Eski veri değiştirilmedi.
+
+## Panorama Paket 01 — aşama 31 (6 Aralık 2026)
+
+Kod commit: `76055d22ea60fcfbfed405cbe32833b56115486a`. Önceki teslim: `a93a65eb6a070c5eb72db2d1d5000ec3c72286f3`.
+
+SQL migration yok; aday 048, son bilinen canlı 043. Mevcut belge JSON kalemlerine opsiyonel snapshot; geçmiş veri değişmez. Tam migration ve gerçek store NOT_RUN.

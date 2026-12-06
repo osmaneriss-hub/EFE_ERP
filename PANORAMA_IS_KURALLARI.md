@@ -208,3 +208,9 @@ Kod commit: `64cf6b2de85b6b5ba5dbc4ea0982ea6c387a2627`. Önceki teslim: `5cb6272
 Kod commit: `8c6a6dc95f412e81b3c05a2256b40f284baa5aa3`. Önceki teslim: `d2e92793dd698ebd39bee48c50a2c01a0bd46107`.
 
 Yönetici API, şirket kapsamlı store; aynı ürün yasak, mükerrer üçlü yasak, kimlik değişmez, etkin ilişkide pasif kart engeli ve tüm etkin türler üzerinde döngü denetimi. 0.001–1000000, üç ondalık; etkin depozito veya seri takipli bileşen tam sayı. Gerekçe 5–240. Mevcut audit akışı kaynak düzeyinde kullanılır; gerçek store kabulü yok. Stok/mali işlem oluşturulmaz.
+
+## Panorama Paket 01 — aşama 31 (6 Aralık 2026)
+
+Kod commit: `76055d22ea60fcfbfed405cbe32833b56115486a`. Önceki teslim: `a93a65eb6a070c5eb72db2d1d5000ec3c72286f3`.
+
+Yeni teklif ve sipariş sunucuda doğrudan etkin ilişkileri yakalar; kabul edilmiş tekliften sipariş, sevk ve iade kaynak oranları kopyalar, mevcut fatura spread yolunu korur. Eski snapshot'sız belgeye güncel oran eklenmez. Pasif bileşen bilgisi görünür. Temel miktar başına oran, fiziksel/mali hareket değil; fiyat/vergi/stok aritmetiği değiştirilmedi. POS ve diğer bağımsız yollar kapsam dışı.

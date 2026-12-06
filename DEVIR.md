@@ -121,3 +121,9 @@ development/panorama-ilk-toplu dalı. 7 kaynak/model/test/paket dosyası; 3/3 ge
 Kod commit: `8c6a6dc95f412e81b3c05a2256b40f284baa5aa3`. Önceki teslim: `d2e92793dd698ebd39bee48c50a2c01a0bd46107`.
 
 development/panorama-ilk-toplu. 9 kaynak/model/migration/test dosyası, 3/3 hedefli test, SHA 4/4. Depozito ve karma koli ana veri, aday SQLite 048. 11 zorunlu MD + paket, toplu liste, devir ve kanıt. Tam entegrasyon/görsel NOT_RUN. Main/canlı korunur; ara kurulum yok.
+
+## Panorama Paket 01 — aşama 31 (6 Aralık 2026)
+
+Kod commit: `76055d22ea60fcfbfed405cbe32833b56115486a`. Önceki teslim: `a93a65eb6a070c5eb72db2d1d5000ec3c72286f3`.
+
+development/panorama-ilk-toplu. 7 kaynak/test dosyası; 17/17 hedefli test, SHA 9/9. Belge bileşen snapshot; aday 048. 11 zorunlu MD + paket, toplu liste, devir ve kanıt. Tam ERP ve görsel NOT_RUN; main/canlı korunur, ara kurulum yok.

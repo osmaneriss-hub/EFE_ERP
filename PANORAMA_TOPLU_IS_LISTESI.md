@@ -568,3 +568,9 @@ Aşama 29 mevcut kısmi ürün kartı hedefini ilerletir. Yeni benzersiz ekran s
 Kod commit: `8c6a6dc95f412e81b3c05a2256b40f284baa5aa3`. Önceki teslim: `d2e92793dd698ebd39bee48c50a2c01a0bd46107`.
 
 Aşama 30 mevcut kısmi ürün kartı hedefini ilerletir; yeni benzersiz ekran sayılmadı: 50/446 genel, 38/88 paket, 0 kesin.
+
+## Panorama Paket 01 — aşama 31 (6 Aralık 2026)
+
+Kod commit: `76055d22ea60fcfbfed405cbe32833b56115486a`. Önceki teslim: `a93a65eb6a070c5eb72db2d1d5000ec3c72286f3`.
+
+Aşama 31 mevcut kısmi hedefleri ilerletti; 50/446 genel, 38/88 paket, kesin 0.
