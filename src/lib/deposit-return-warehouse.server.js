@@ -1,12 +1,14 @@
+import {manufacturerSnapshot,matchesManufacturer} from "./deposit-draft-manufacturer.js";
 import {scaled,fmt} from "./money.server.js";
 import {isDepositProduct} from "./product-types.js";
-export async function returnWarehouseProducts(store,user,{warehouse_id,existing_product_ids=[],line_count=0}){
+export async function returnWarehouseProducts(store,user,{warehouse_id,existing_product_ids=[],line_count=0,manufacturer_id=""}){
  if(user?.role!=="admin"||!user.company_id)throw Error("Yetki gerekli.");
  if(!Array.isArray(existing_product_ids)||existing_product_ids.some(id=>typeof id!=="string"||!id)||!Number.isSafeInteger(line_count)||line_count<existing_product_ids.length||line_count>200)throw Error("Satır bilgisi geçersiz.");
  const w=await store.entities.Warehouse.get(warehouse_id);
  if(w.id!==warehouse_id||w.kind!=="returns"||w.is_active!==true)throw Error("Etkin iade deposu seçilmeli.");
+ await manufacturerSnapshot(store,manufacturer_id);
  const products=await store.entities.Product.filter({product_type:"Depozito",is_active:true});
- const byId=new Map(products.filter(isDepositProduct).map(p=>[p.id,p]));
+ const byId=new Map(products.filter(p=>isDepositProduct(p)&&matchesManufacturer(p,manufacturer_id)).map(p=>[p.id,p]));
  const balances=new Map();
  for(const m of await store.entities.StockMovement.filter({warehouse_id})){
   if(m.warehouse_id!==warehouse_id)throw Error("Stok kapsamı geçersiz.");

@@ -1,10 +1,12 @@
+import {assertSqlManufacturer,matchesManufacturer} from "./deposit-draft-manufacturer.js";
 import {isDepositProduct} from "./product-types.js";
 import {draftLineAmounts} from "./deposit-draft-amounts.js";
 
 // Exact text identifiers: preserve leading zeros; never interpret weighted barcode formats.
-export function resolveDepositEntries(db,user,{mode,text,line_count=0}){
+export function resolveDepositEntries(db,user,{mode,text,line_count=0,manufacturer_id=""}){
  if(user?.role!=="admin"||!user.company_id)throw Error("Yetki gerekli.");
  if(!["code","barcode"].includes(mode)||typeof text!=="string"||text.length>32000||!Number.isSafeInteger(line_count)||line_count<0||line_count>200)throw Error("Giriş bilgisi geçersiz.");
+ assertSqlManufacturer(db,user.company_id,manufacturer_id);
  const input=text.split(/\r?\n/).map((value,index)=>({value,index:index+1})).filter(r=>r.value.trim());
  if(!input.length||input.length+line_count>200)throw Error("Belge için 1–200 satır sınırı geçerli.");
  const findCode=db.prepare("SELECT id,data FROM records WHERE company_id=? AND entity='Product' AND json_extract(data,'$.code')=?");
@@ -27,6 +29,7 @@ export function resolveDepositEntries(db,user,{mode,text,line_count=0}){
    if(candidates.size!==1)throw Error(candidates.size?"Kod birden fazla ürün/birime ait.":"Kod bulunamadı.");
    const {p,unitId}=[...candidates.values()][0];
    if(!isDepositProduct(p))throw Error("Etkin depozito ürünü gerekli.");
+   if(!matchesManufacturer(p,manufacturer_id))throw Error("Ürün seçilen üreticiye ait değil.");
    const unit=unitId?unpack(get.get(user.company_id,"ProductUnit",unitId)):null;
    const amounts=draftLineAmounts({qty,unit_id:unitId,unit_factor:unit?.factor},p,unit);
    rows.push({product_id:p.id,product_code:p.code,product_name:p.name,qty:amounts.qty,unit:amounts.unit,unit_id:amounts.unit_id,unit_factor:amounts.unit_factor,base_unit:amounts.base_unit,base_qty:amounts.base_qty,unit_price:null,discount_rate:0,record_type:"",description:"",special_code:""});

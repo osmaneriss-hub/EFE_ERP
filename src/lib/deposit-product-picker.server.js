@@ -1,13 +1,16 @@
+import {assertSqlManufacturer} from "./deposit-draft-manufacturer.js";
 import {isDepositProduct} from "./product-types.js";
 
 // A dedicated guide for the future independent deposit-return document.
-export function depositProductPage(db,user,{search="",mode="search",offset=0}={}){
+export function depositProductPage(db,user,{search="",mode="search",offset=0,manufacturer_id=""}={}){
  if(user?.role!=="admin"||!user.company_id)throw Error("Yetki gerekli.");
  if(!["search","code","barcode"].includes(mode)||typeof search!=="string"||search.length>150||!Number.isSafeInteger(offset)||offset<0)throw Error("Rehber sorgusu geçersiz.");
  const term=search.trim();
  const code="json_extract(p.data,'$.code')",name="json_extract(p.data,'$.name')";
  const scope=["p.company_id=?","p.entity='Product'","json_extract(p.data,'$.product_type')='Depozito'","json_extract(p.data,'$.is_active')=1"];
  const params=[user.company_id];
+ assertSqlManufacturer(db,user.company_id,manufacturer_id);
+ if(manufacturer_id){scope.push("json_extract(p.data,'$.manufacturer_id')=?");params.push(manufacturer_id);}
  if(mode==="code"||mode==="barcode"){
   if(!term)return {rows:[],total:0,start:0,size:50};
   if(mode==="code"){scope.push(code+"=?");params.push(term);}

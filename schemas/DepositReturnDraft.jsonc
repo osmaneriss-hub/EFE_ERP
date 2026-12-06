@@ -25,6 +25,10 @@
     "representative_name": {
       "type": "string"
     },
+    "manufacturer_id":{"type":"string"},
+    "manufacturer_code":{"type":"string"},
+    "manufacturer_name":{"type":"string"},
+    "shipment_date":{"type":"string"},
     "movement_type_id":{"type":"string"},
     "movement_type_code":{"type":"string"},
     "payment_account_id":{"type":"string"},

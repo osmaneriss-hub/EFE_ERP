@@ -1,3 +1,4 @@
+import {shippingDate,matchesManufacturer,manufacturerSnapshot} from "./deposit-draft-manufacturer.js";
 import {movementSnapshot,accountSnapshot} from "./deposit-draft-finance.js";
 import {deliverySnapshot} from "./deposit-draft-header.js";
 import {verifyDraftPrice} from "./deposit-draft-trade.js";
@@ -20,6 +21,8 @@ export async function saveDepositReturnDraft(store,user,input,{preview=false,pri
  const [party,warehouse,rep]=await Promise.all([store.entities.Party.get(input.party_id),store.entities.Warehouse.get(input.warehouse_id),store.entities.CatalogDefinition.get(input.representative_id)]);
  if(party.is_active!==true||!['customer','both'].includes(party.party_type))throw Error("Etkin müşteri gerekli.");
  if(warehouse.is_active===false||rep.kind!=="representative"||rep.is_active!==true)throw Error("Etkin depo ve temsilci gerekli.");
+ const manufacturer=await manufacturerSnapshot(store,input.manufacturer_id);
+ const shipment_date=shippingDate(input.shipment_date);
  const due_date=draftDueDate(input.return_date,input.payment_term_days);
  const movement=await movementSnapshot(store,input,old),description=text(input.description??"",500),special_code=text(input.special_code??"",80),matbu_no=text(input.matbu_no??"",80);
  if(!["open_account","cheque","credit_card","dbs","transfer"].includes(input.payment_type))throw Error("Ödeme tipi geçersiz.");
@@ -28,6 +31,7 @@ export async function saveDepositReturnDraft(store,user,input,{preview=false,pri
  for(const row of input.lines){
   const p=await store.entities.Product.get(row.product_id);
   if(!isDepositProduct(p))throw Error("Yalnız etkin depozito ürünü seçilebilir.");
+  if(!matchesManufacturer(p,manufacturer.manufacturer_id))throw Error("Ürün seçilen üreticiye ait değil.");
   if(typeof row.qty!=="number"||!Number.isFinite(row.qty)||row.qty<=0||row.qty>1000000||!Number.isSafeInteger(Math.round(row.qty*1000))||Math.round(row.qty*1000)/1000!==row.qty)throw Error("Miktar en fazla üç ondalık basamaklı olmalı.");
   const unit=row.unit_id?await store.entities.ProductUnit.get(row.unit_id):null;
   const amounts=draftLineAmounts(row,p,unit);
@@ -37,7 +41,7 @@ export async function saveDepositReturnDraft(store,user,input,{preview=false,pri
  }
  const address=await deliverySnapshot(store,party,input.delivery_address_id);
  const account=await accountSnapshot(store,input);
- const data={...address,...movement,...account,party_id:party.id,party_name:party.legal_name,warehouse_id:warehouse.id,warehouse_name:warehouse.name,representative_id:rep.id,representative_name:rep.name,return_date:input.return_date,payment_term_days:input.payment_term_days,due_date,payment_type:input.payment_type,matbu_no,special_code,description,lines,totals:draftTotals(lines),status:"draft",revision:(old?.revision??0)+1};
+ const data={...address,...movement,...account,...manufacturer,shipment_date,party_id:party.id,party_name:party.legal_name,warehouse_id:warehouse.id,warehouse_name:warehouse.name,representative_id:rep.id,representative_name:rep.name,return_date:input.return_date,payment_term_days:input.payment_term_days,due_date,payment_type:input.payment_type,matbu_no,special_code,description,lines,totals:draftTotals(lines),status:"draft",revision:(old?.revision??0)+1};
  if(preview)return data;
  if(old)return c.update(old.id,data);
  const seq=(await c.filter()).reduce((max,r)=>Math.max(max,r.draft_sequence??0),0)+1;
