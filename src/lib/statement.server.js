@@ -1,3 +1,4 @@
+import {statementPurchasePayments} from "./statement-payment-links.js";
 import {invoiceBalance} from "./receivable-balance.js";
 import {exposure} from "./sales.server.js";
 import {agingBuckets,classifyDueDate} from "./receivable-aging.js";
@@ -20,8 +21,7 @@ export async function statementImpl(sr, { party_id, from, to }) {
     sr.entities.PurchaseReturn.filter({party_id,status:"posted"}),
   ]);
 
-  const purchaseNumbers=items(purchInv).map(i=>i.doc_no);
-  const cashOut=purchaseNumbers.length ? await sr.entities.CashMovement.filter({source:"purchase_payment",ref_no:{$in:purchaseNumbers}}) : [];
+  const {payments:cashOut,warnings:paymentWarnings}=await statementPurchasePayments(sr,party_id,items(purchInv));
   const rows = [];
   for (const i of items(salesInv)) {
     if (i.status !== "posted") continue;
@@ -39,7 +39,7 @@ export async function statementImpl(sr, { party_id, from, to }) {
   }
   for (const r of items(purchaseReturns)) rows.push({date:r.return_date,doc_no:r.doc_no,kind:"Alış iadesi",debit:scaled(r.total_gross,2),credit:0n});
   for (const m of items(cashOut)) {
-    rows.push({ date: m.movement_date, doc_no: m.doc_no, kind: "Tedarikçi ödemesi", due_date: null, debit: scaled(m.applied_amount ?? m.amount, 2), credit: 0n });
+    rows.push({ date: m.movement_date, doc_no: m.doc_no, kind: "Tedarikçi ödemesi", due_date: null, debit: scaled(m.applied_amount ?? m.amount, 2), credit: 0n, link_status:m.link_status, ...(m.link_status==="exact"?{source_entity:"CashMovement",source_id:m.id}:{}) });
   }
   for(const c of items(endorsements)) {
     for (const endorsement of chequeEndorsements(c)) {
@@ -73,6 +73,7 @@ export async function statementImpl(sr, { party_id, from, to }) {
     lines.push({
       date: r.date, doc_no: r.doc_no, kind: r.kind, due_date: r.due_date,
       debit: fmt(r.debit), credit: fmt(r.credit), balance: fmt(opening + running),
+      ...(r.link_status?{link_status:r.link_status}:{}),...(r.source_id?{source_entity:r.source_entity,source_id:r.source_id}:{}),
     });
   }
 
@@ -98,6 +99,7 @@ export async function statementImpl(sr, { party_id, from, to }) {
     closing: fmt(opening + running),
     totals: { debit: fmt(debit), credit: fmt(credit) },
     lines,
+    paymentWarnings,
     aging: {
       ...Object.fromEntries(agingBuckets.map(key=>[key,fmt(buckets[key])])),
       total:fmt(agingBuckets.reduce((sum,key)=>sum+buckets[key],0n)),

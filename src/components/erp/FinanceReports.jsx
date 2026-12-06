@@ -72,7 +72,8 @@ export function PartyStatement() {
       <ResultTable columns={[["invoice_open","Açık fatura",true],["order_open","Açık sipariş",true],["total","Toplam risk",true],["limit","Kredi limiti",true]]} rows={[data.risk]}/>
       <p className="text-xs">{data.risk.available===null?"Limit tanımlanmamış":`Kalan limit: ${formatTRY(data.risk.available)}`} · {data.risk.overdue?"30 günü aşan gecikme var":"30 günü aşan gecikme yok"}. Satış riski, seçilen ekstre döneminden bağımsız güncel durumdur.</p>
     </section>}
-    <ResultTable columns={[["date","Tarih"],["doc_no","Belge"],["kind","İşlem"],["debit","Borç",true],["credit","Alacak",true],["balance","Bakiye",true]]} rows={data.lines} />
+    {!!(data.paymentWarnings?.legacy||data.paymentWarnings?.unresolved)&&<p role="status" className="rounded border p-2 text-xs">Tüm kayıt geçmişi: {data.paymentWarnings.legacy} eski tekil referanslı ödeme dahil (kimlik doğrulanmadı); {data.paymentWarnings.unresolved} çelişkili/belirsiz ödeme hariç. Mutabakat gerekli.</p>}
+    <ResultTable columns={[["date","Tarih"],["doc_no","Belge"],["kind","İşlem"],["payment_link_label","Ödeme bağı"],["debit","Borç",true],["credit","Alacak",true],["balance","Bakiye",true]]} rows={data.lines.map(r=>({...r,payment_link_label:r.link_status==="exact"?"Kimlik doğrulandı":r.link_status==="legacy_reference"?"Eski referans · incele":"—"}))} />
     <ResultTable columns={[["not_due","Vadesi gelmemiş",true],["d30","1–30",true],["d60","31–60",true],["d90","61–90",true],["d90p","91+",true],["unknown","Vade belirsiz",true]]} rows={[data.aging]} />
   </>}</Period>;
 }
