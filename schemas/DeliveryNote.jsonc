@@ -3,6 +3,11 @@
   "type": "object",
   "description": "Sevk irsaliyesi. Stok \u00e7\u0131k\u0131\u015f\u0131 burada yap\u0131l\u0131r.",
   "properties": {
+    "delivery_address_snapshot": {
+      "type": ["object", "null"],
+      "description": "Sipariş oluşturma anındaki teslimat adresi; cari kart değişikliği geçmiş belgeyi değiştirmez.",
+      "properties": {"id":{"type":["string","null"]},"label":{"type":"string"},"address":{"type":"string"},"country":{"type":"string"},"city":{"type":"string"},"district":{"type":"string"},"postal_code":{"type":"string"},"is_default":{"type":"boolean"}}
+    },
     "doc_no": {
       "type": "string"
     },

@@ -4449,4 +4449,10 @@ test("Panorama müşteri adresi: tek varsayılan, sahiplik, pasifleştirme ve ta
   const result=await write(sr=>deliverOrderImpl(sr,o.id));
   const notes=await read(sr=>sr.entities.DeliveryNote.filter({order_id:o.id}));
   assert.equal(notes[0].delivery_address_snapshot.address,"Adres B");assert(result);
+  const {invoiceDelivery}=await import("../src/lib/dispatch-invoice.server.js");
+  const invoice=await write(sr=>invoiceDelivery(sr,notes[0].id));
+  assert.equal((await read(sr=>sr.entities.SalesInvoice.get(invoice.id))).delivery_address_snapshot.address,"Adres B");
+  const contact=(name)=>write(sr=>saveCustomerDirectory(sr,{party_id:party.id,kind:"contact",data:{full_name:name,is_active:true,is_primary:true}}));
+  const c1=await contact("Birinci");await contact("İkinci");
+  assert.equal((await read(sr=>sr.entities.PartyContact.get(c1.id))).is_primary,false);
 });
