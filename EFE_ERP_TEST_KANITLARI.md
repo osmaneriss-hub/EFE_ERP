@@ -777,3 +777,11 @@ Kaynak 464e21f368109ed54f9615d2d62cc99e7f2b9c9b; run 47712453616/job 14628105965
 
 ## B08 — ürün raporları, 7 Aralık 2026
 Taban 9053c9db21b7232d216e24db168d4a6059a48822. URN-045 özgün EFE çözümü, URN-043 ilişkili inceleme. İki salt okunur sanal grid: şirket geneli ürün fiziksel stok defteri dengesi (mili birim işaretli toplam, hareket sayısı, son tarih, minimum/maksimum uyarısı, sıfır/negatif, kategori/marka; pasif ve hareketsiz kart dahil), şirket geneli hareket defteri (dahil başlangıç/bitiş, ürün/depo/raf/lot/seri/SKT/belge/maliyet). Admin, şirket kapsamı, filtre/sıralama/sayfa, aynı kapsam tüm CSV, mevcut kart stok/iz/maliyet ve hareket paneli. Fiziksel miktar rezervasyonlu satışa uygun stok değildir; farklı birimler toplanmaz. Güncel ad/birim tarihsel snapshot değildir; maliyet boşsa hesaplanmaz. Yeni test 341 beklenir; CI ve görsel NOT_RUN. Tarihsel stok bakiyesi, stok değerleme, satış/alış kârlılık raporları, resmi Panorama ekranı açık. Şema 054 değişmedi, ana dal/canlı korunur. Önceki 60/446 kısmi, kesin 0 yeniden sayılmadı. Kanıt audit/evidence/PANORAMA_B08_TEST.md.
+
+
+## B08 gerçek teknik kabul
+Kaynak 4c02406064fa67dcd8846674cb86a7a19eb4616a; run 47713162144/job 146283322506 https://github.com/osmaneriss-hub/EFE_ERP/actions/runs/47713162144 . Gerçek log 341/341 PASS, 0 FAIL/SKIP; yeni test 292 PASS; lint/build/HTTP 1/1 PASS. Görsel NOT_RUN.
+
+
+## B09 — dönemsel stok ve kayıtlı maliyet, 7 Aralık 2026
+Taban 6408cae658ea743eb96b3581ca63211dbc40fa11. URN-045: salt okunur ProductPeriodReport, iki tarih zorunlu; açılış < başlangıç, dönem iki sınır dahil, kapanış <= bitiş. İşaretli hareket, giriş/pozitif sunulan çıkış, kapanış; BigInt sabit nokta dönüşümleri ve SQL tam sayı toplamları, taşma hatası kapalı; kayıtlı signed total_cost kuruş toplamı, eksik maliyet ilgili tutarı NULL bırakır, geçersiz/boş tarih sayılır ve tutar güvenilmez (miktar yalnız bilinen tarih). Aktif/pasif, sıfır, şirket/admin, filtre/sayfa/sıralama, tarih kolonları dahil bütün eşleşmeler CSV. Güncel kart birimi/tanımı; geçmiş kart snapshot, finansal değerleme, tarihsel karantina/rezervasyon, kârlılık değil. Resmi Panorama ekranı DOĞRULANAMADI; özgün çözüm, gerçek görsel NOT_RUN. Yeni test 342 beklenir; CI NOT_RUN. Şema 054 değişmedi. Main/canlı korunur, ara kurulum yok; 60/446 kısmi, kesin 0 yeniden sayılmadı. Kanıt audit/evidence/PANORAMA_B09_TEST.md.

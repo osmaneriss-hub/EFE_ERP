@@ -147,3 +147,31 @@ test("stock and movement reports share scoped filters and full export with signe
   assert.throws(()=>masterExportBatches(db,a,{...c,report_from:"2026-12-01"}),/tarih/);
  });
 });
+
+test("period stock report reconciles signed quantities and recorded costs, flags missing history and exports same period",async t=>{
+ const {product,write,read}=await fixture(t);
+ const p=await product("P"),q=await product("Q"),u=await product("U"),z=await product("Z",{is_active:false}),foreign=await product("F",{},b);
+ const movement=(store,product,day,qty,total_cost)=>store.entities.StockMovement.create({product_id:product.id,warehouse_id:"W",lot_no:"L",movement_date:day,movement_type:qty>0?"goods_receipt":"sale_issue",qty,...(total_cost===undefined?{}:{total_cost})});
+ await write(s=>movement(s,p,"2026-11-30",10.125,20.25));
+ await write(s=>movement(s,p,"2026-12-01",2.375,4.75));
+ await write(s=>movement(s,p,"2026-12-02",-3.5,-7));
+ await write(s=>movement(s,p,"2026-12-03",99,198));
+ await write(s=>movement(s,q,"2026-11-30",5,10));
+ await write(s=>movement(s,q,"2026-12-01",-1,undefined));
+ await write(s=>movement(s,u,"",2,4));
+ await write(s=>movement(s,foreign,"2026-12-01",999,999),b);
+ await read(db=>{
+  const c={...criteria,entity:"ProductPeriodReport",report_from:"2026-12-01",report_to:"2026-12-02"};
+  const page=readMasterGrid(db,a,c);assert.equal(page.total,4);
+  const row=page.rows.find(x=>x.id===p.id);assert.deepEqual([row.opening_qty,row.incoming_qty,row.outgoing_qty,row.closing_qty],[10.125,2.375,3.5,9]);
+  assert.deepEqual([row.opening_cost,row.period_cost_delta,row.closing_cost],[20.25,-2.25,18]);assert.equal(row.period_movement_count,2);
+  const missing=page.rows.find(x=>x.id===q.id);assert.equal(missing.opening_cost,10);assert.equal(missing.period_cost_delta,null);assert.equal(missing.closing_cost,null);assert.equal(missing.closing_qty,4);assert.equal(missing.missing_cost_count,1);
+  const unknown=page.rows.find(x=>x.id===u.id);assert.equal(unknown.undated_count,1);assert.equal(unknown.closing_cost,null);
+  const zero=page.rows.find(x=>x.id===z.id);assert.equal(zero.closing_qty,0);assert.equal(zero.closing_cost,0);
+  const exp=masterExportBatches(db,a,{...c,filters:[{field:"closing_qty",operator:"gte",value:"8"}]})(2048);assert.equal(exp.length,1);assert.equal(exp[0].period_from,"2026-12-01");assert.equal(exp[0].period_to,"2026-12-02");assert.equal(exp[0].closing_cost,18);
+  assert.equal(readMasterGrid(db,b,c).rows[0].closing_qty,999);
+  assert.throws(()=>readMasterGrid(db,a,{...c,report_to:undefined}),/tarih/);
+  assert.throws(()=>readMasterGrid(db,a,{...c,report_from:"2026-12-03"}),/tarih/);
+  assert.throws(()=>readMasterGrid(db,{...a,role:"accounting"},c),/yetkisi/);
+ });
+});
