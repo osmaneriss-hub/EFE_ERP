@@ -119,3 +119,10 @@ Kompakt ürün içi stok, seri/lot ve maliyet tabloları; geçmiş sorguları su
 Kod commit: `17afa7de6f485fe5ae486650e48dc2c1e553f990`.
 
 Ürün kartında kompakt tablolar; mevcut ProductTrade cache kapsamı korunur. Dört yeni görünüm 50 satırlı istemci sayfalaması; API şirket kapsamındaki ilgili kayıtları ve mevcut sözleşme hesabını topluca okur. Büyük veri sunucu sayfalaması/perf açık. Bileşen kardeş key değerleri ayrıldı.
+
+
+## Panorama ilk toplu görev — aşama 11 (6 Aralık 2026)
+
+Kod commitleri: `e82a3e8709e972a89d45666367c16b3239333c0f`, `582d2d1f35c0c538c47dc16e29da68578f5d34b6`.
+
+Kompakt fiziksel özellikler form ve kart özeti, tedarikçi ürün tanım tablosu, alış belge kalem detayları. Yeni tedarikçi tablosu istemci sayfalı; store bütün ilgili model satırlarını okuyabilir. Büyük veri performansı, çözünürlük ve Chrome kabulü ölçülmedi.

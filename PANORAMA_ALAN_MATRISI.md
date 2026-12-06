@@ -163,3 +163,10 @@ Depo/raf gruplama stockLotsRaw ile mevcut kayıtlardan; lot bazında held ve exp
 Kod commit: `17afa7de6f485fe5ae486650e48dc2c1e553f990`.
 
 ProductAlternative: product_id, alternative_id, is_active, note. Muadil ürünün güncel kod/ad/birim ve uygunluğu hesaplanır. BOM ve tedarikçi sözleşmeleri mevcut gerçek veri modelinden okunur; tedarikçi geçmişi posted alış faturası bazında, aynı fatura çift sayılmaz. Fire ve tedarikçi ürün kodu uydurulmaz.
+
+
+## Panorama ilk toplu görev — aşama 11 (6 Aralık 2026)
+
+Kod commitleri: `e82a3e8709e972a89d45666367c16b3239333c0f`, `582d2d1f35c0c538c47dc16e29da68578f5d34b6`.
+
+Product width_mm,length_mm,height_mm,gross_weight_g,net_weight_g,content_ml (opsiyonel tam sayı/null), packaging_type. Dış ölçü hacmi L=mm³/1e6; net içerik ile ayrı. ProductSupplier product_id,party_id,supplier_code,unit,lead_days,is_active. PurchaseOrder/Invoice satır supplier_product_snapshot şemaları eklendi.

@@ -273,3 +273,18 @@ Kod commit: `17afa7de6f485fe5ae486650e48dc2c1e553f990`.
 | URN-014 Depozito | Depozito kodu, ürün, birim, miktar, tutar | Bu turda değiştirilmedi | Depozito stok, iade ve muhasebe iş kuralları |
 
 Tüm ekranlar KISMİ veya EKSİK. TAM kabul yok.
+
+
+## Panorama ilk toplu görev — aşama 11 (6 Aralık 2026)
+
+Kod commitleri: `e82a3e8709e972a89d45666367c16b3239333c0f`, `582d2d1f35c0c538c47dc16e29da68578f5d34b6`.
+
+| Ekran | Şartname hedefi | Aday geliştirme | Açık fark |
+|---|---|---|---|
+| URN-003 Genel bilgiler / birimler | Ölçüler, ağırlık, ambalaj, içerik ve hacim | Temel birim için mm/g/ml alanları, dış ölçü hacmi L olarak hesaplanır; eksik ölçü bilinmiyor, düzenleme ve kart özeti | Alternatif birim bazlı fiziksel ölçüler, paket/koli/palet katsayıları, diğer kimlik alanları ve görsel kabul |
+| URN-015 Tedarikçiler | Tedarikçi ürün kodu, birim, termin, durum | Ayrı ProductSupplier ana verisi, şirket/cari kapsamı, kod ve çift tekilliği, etkinlik, temel birim ve tahmini termin | Tedarikçi alternatif birimi, onay akışı, bağımsız tedarikçi politikası ve görsel kabul |
+| Alış siparişi ve alış faturası | Bağlı ticari ürün bilgisi | Sipariş satırına sunucuda supplier_product_snapshot; mevcut fatura satırı kopyalama akışı ve detay alanları | Gerçek sipariş/fatura işlem zinciri testi; tedarikçi koduyla arama ve çıktı |
+| URN-014 Depozito | Depozito kodu, miktar, tutar, stok/iade/mali ilişkiler | Değiştirilmedi | Tam depozito hareket ve muhasebe motoru |
+| URN-006 Vergiler | Ayrıntılı vergi ve ticari özellikler | Mevcut işlev korunur | Vergi motoru ve ürün tipi iş kuralları |
+
+TAM kabul yok.

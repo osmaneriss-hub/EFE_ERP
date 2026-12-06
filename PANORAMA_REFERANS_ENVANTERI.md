@@ -126,3 +126,10 @@ URN-003/006/007/008/011/017 tasarım YERLESIM.json kayıtları c1c0af3 üzerinde
 Kod commit: `17afa7de6f485fe5ae486650e48dc2c1e553f990`.
 
 URN-012_MUADIL_URUNLER, URN-013_RECETE, URN-014_DEPOZITO_ILISKILERI, URN-015_TEDARIKCILER tasarım YERLESIM.json dosyaları c1c0af3 üzerinden incelendi. Resmi Panorama görüntüsü ve çalışan ekran karşılaştırması yok.
+
+
+## Panorama ilk toplu görev — aşama 11 (6 Aralık 2026)
+
+Kod commitleri: `e82a3e8709e972a89d45666367c16b3239333c0f`, `582d2d1f35c0c538c47dc16e29da68578f5d34b6`.
+
+Ana şartname ve AGENTS.md güncel dalda doğrulandı. URN-003, URN-006, URN-014, URN-015 önceki tasarım kayıtları ve şartname bölüm 7 üzerinden kapsamlandı. Resmi Panorama görüntüsü ve çalışan ERP ekranı karşılaştırılmadı.

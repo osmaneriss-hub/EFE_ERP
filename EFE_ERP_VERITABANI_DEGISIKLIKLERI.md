@@ -188,3 +188,10 @@ Yeni SQL migration yok. Aday şema 044 korunur; canlı DB son bilinen 043. Veri 
 Kod commit: `17afa7de6f485fe5ae486650e48dc2c1e553f990`.
 
 045_product_alternatives.sql yeni aday kısmi unique index, ProductAlternative kayıt modeli. 001–044 korunur. 045 izole sentetik records tablosunda test edildi, gerçek tüm migration zinciri ve canlı DB'de uygulanmadı. Canlı son bilinen 043.
+
+
+## Panorama ilk toplu görev — aşama 11 (6 Aralık 2026)
+
+Kod commitleri: `e82a3e8709e972a89d45666367c16b3239333c0f`, `582d2d1f35c0c538c47dc16e29da68578f5d34b6`.
+
+Yeni aday 046_product_suppliers.sql; ProductSupplier kayıt modeli ve iki unique index. Fiziksel alanlar mevcut records JSON üzerinde, ayrı SQL sütunu yok. 001–045 korunur. İzole 046 indeks kontrolü geçti; canlı DB ve tam migration zinciri uygulanmadı. Son bilinen canlı 043.

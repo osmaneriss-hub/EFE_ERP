@@ -425,3 +425,10 @@ Mevcut /urunler ve ProductTrade paneli korunur; depo stokları, seri/lot ve mali
 Kod commit: `17afa7de6f485fe5ae486650e48dc2c1e553f990`.
 
 Mevcut /urunler ProductTrade altında dört ilişkili görünüm. Reçete ve tedarikçi sözleşmesi mevcut modüllerde yönetilmeye devam eder; yeni bağımsız rota yok.
+
+
+## Panorama ilk toplu görev — aşama 11 (6 Aralık 2026)
+
+Kod commitleri: `e82a3e8709e972a89d45666367c16b3239333c0f`, `582d2d1f35c0c538c47dc16e29da68578f5d34b6`.
+
+Mevcut /urunler kartında fiziksel özellikler ve tedarikçi ürün tanımları; alış siparişi ve fatura detayları mevcut rotalarda. Yeni menü yok.

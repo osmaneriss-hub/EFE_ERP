@@ -84,3 +84,10 @@ Yeni üç görünüm, Yenile, arama/temizle, önceki/sonraki, İzle/Kapat; İzle
 Kod commit: `17afa7de6f485fe5ae486650e48dc2c1e553f990`.
 
 Muadil Yeni/Düzenle/Kaydet/pasifleştir; her görünüm Yenile, sayfalama, İzle/Kapat. İzle ilgili satır özetidir, tam kaynak belge açılışı değildir. Diğer sekmeler salt okunur.
+
+
+## Panorama ilk toplu görev — aşama 11 (6 Aralık 2026)
+
+Kod commitleri: `e82a3e8709e972a89d45666367c16b3239333c0f`, `582d2d1f35c0c538c47dc16e29da68578f5d34b6`.
+
+Mevcut Düzenle/Kaydet ile fiziksel alanlar; tedarikçi Yeni/Düzenle/İzle/Kaydet, etkin/pasif, Yenile ve sayfalama. Muadil formunda eksik boolean seçenekleri düzeltildi. Alış satırında tedarikçi kodu ve tahmini termin okunur.

@@ -72,3 +72,10 @@ Temel 88570e7152e6e35e74b4f743200ac1bb505e1a2c; kod 31ee99fe0a759a969d6844ca65bc
 Kod commit: `17afa7de6f485fe5ae486650e48dc2c1e553f990`.
 
 Temel 13c043a83108f30f5edc0923ccb7973e11550f19; kod 17afa7de6f485fe5ae486650e48dc2c1e553f990, devir commitinde ayrıca React kardeş key düzeltmesi. 9 farklı kod/model/test/migration dosyası ve 11 zorunlu MD ile hedefli kanıt dosyası. Muadil, reçete, tedarikçi geçmişi/sözleşme görünümleri adaylandı. 3/3 gerçek fixture birim testi, 1 SQLite indeks kontrolü, SHA 3/3. Tam ERP ve görsel kabul NOT_RUN. Aday SQLite 045; canlı son bilinen 043. Main ve canlı DB korunur, ara kurulum yok. Kesin ekran kabulü 0/446. Kararlar: yönlü muadil, aynı temel birim, admin erişimi, otomatik ikame yok; tedarikçi geçmişi onaylı tedarikçi listesi değildir. Kalan: depozito, ürün fiziksel/ticari alanları, fire/çok seviyeli reçete, tedarikçi ana veri ilişkileri, tam ERP ve gerçek ekran kabulü.
+
+
+## Panorama ilk toplu görev — aşama 11 (6 Aralık 2026)
+
+Kod commitleri: `e82a3e8709e972a89d45666367c16b3239333c0f`, `582d2d1f35c0c538c47dc16e29da68578f5d34b6`.
+
+Temel 7bbb0333e9e8bbec98a5f26b618c0358ce230987; kod e82a3e8709e972a89d45666367c16b3239333c0f ve 582d2d1f35c0c538c47dc16e29da68578f5d34b6. Fiziksel ürün alanları, tedarikçi ürün master ve alış snapshot adaylandı. 6/6 gerçek hedefli birim PASS + 1 bağımsız SQLite indeks kontrolü; SHA 5/5. Tam ERP kabul NOT_RUN. Aday 046, canlı son bilinen 043; Main ve canlı veri korunur, ara kurulum yok. Kesin ekran kabulü 0/446. Kararlar: temel birim ölçüsü, mm/g/ml, hacim ve içerik ayrı; tedarikçi kodu tekil ve termin tahmini; depozito için sahte mali işlem yok. Kalan: depozito, ürün tipi/vergi, alternatif birim fiziksel alanı, denetim geçmişi, tam ERP ve ekran kabulü.

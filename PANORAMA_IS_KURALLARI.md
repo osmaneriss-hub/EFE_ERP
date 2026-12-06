@@ -81,3 +81,10 @@ Admin-only ProductTrade kapsamı korunur. stockLotsRaw availability, avgCost ve 
 Kod commit: `17afa7de6f485fe5ae486650e48dc2c1e553f990`.
 
 Admin yetkisi ve şirket kapsamlı store; kendi kendine muadil, aynı yönlü tekrar, farklı birimle etkin tanım engellenir. Mevcut ürün sonradan pasif veya farklı birimdeyse uygun değil olarak gösterilir. Yönlü tanım; otomatik ikame yok. Sözleşme kalan taahhüdü mevcut listPurchaseContracts motorundan alınır, satın alma işlemi otomatik oluşmaz. Depozito iş akışı değiştirilmedi.
+
+
+## Panorama ilk toplu görev — aşama 11 (6 Aralık 2026)
+
+Kod commitleri: `e82a3e8709e972a89d45666367c16b3239333c0f`, `582d2d1f35c0c538c47dc16e29da68578f5d34b6`.
+
+Admin master yazma, admin tedarikçi kartı, purchase:create yalnız ilgili ürün/tedarikçi tercih okuması. Şirket kapsamı ve iki unique index. Net ağırlık brütten fazla olamaz; boş ölçü null, sıfır ayrı değer, eksik boyutlarda hacim bilinmiyor. Aynı tedarikçide kod tekil (büyük/küçük harf duyarlı), ürün/tedarikçi çifti tekil. Mevcut temel birim kullanılır; birim değişirse eski bağlantı uygun değil. Tahmini termin teyit edilen teslim tarihine yazılmaz. Tedarikçi kodu yeni siparişte snapshot; eski belgeler yeniden yazılmaz. Mevcut fiyat, bütçe, stok ve muhasebe kuralları değişmedi.
