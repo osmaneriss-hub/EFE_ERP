@@ -380,3 +380,11 @@ Kaynak 89c707091e08330a416ec99e1273b5e020102a74; run 47709843861/job 14627271066
 
 ## B06.3 şirket geneli ürün tanım kayıtları — 7 Aralık 2026
 Taban f8f9c892212c788e76da4d1a4d21f23d6a8fcb91. URN-031/032/033/034/035/040/041/042: mevcut ürün üzerinden işlem korunarak 5 gerçek alt kayıt listesi (alternatif barkod, birim, fiyat, eşdeğer, depozito/paket bileşimi) eklendi. Şirket kapsamlı SQL bağlantıları, admin, izinli kolon, sayfa, filtre, sıralama, aynı kapsam CSV; kayıp bağlantı boş gösterilir. Detay mevcut ana ürün panelini açar; yeni kayıt ürün üzerinden yapılır; seçili alt kayıt doğrudan tek tıkla düzenlenmez. Ana barkod mevcut ürün kartı alanındadır. Bileşim listesi her üç sekmede tüm iki türü gösterir. Dinamik özellikler, tam raporlar, resmi Panorama görselleri ve tarayıcı kabulü açık. 1 yeni SQLite regresyonu, beklenen 338; yeni CI NOT_RUN. Şema 053, migration yok; önceki 60/446 kısmi, kesin 0 yeniden sayılmadı. Main/canlı korunur. Kanıt audit/evidence/PANORAMA_B06_3_TEST.md.
+
+
+## B06.3 gerçek teknik kabul
+Kaynak 9bc12dbf740d61b540b8cc077cf48f5d0512ce47; run 47710309833/job 146274214361 https://github.com/osmaneriss-hub/EFE_ERP/actions/runs/47710309833 . Gerçek log 338/338 PASS, 0 FAIL, 0 SKIP; yeni test 289 PASS; lint/build/HTTP 1/1 PASS. Görsel NOT_RUN.
+
+
+## B07 — dinamik ürün özellikleri (7 Aralık 2026)
+Taban b35afef8a83ec692927b2a9c06fd21daec541010. URN-018/039 ve şartname 18: 6 veri tipi, ayrı tanım/değer, yönetici yetkisi, şirket kapsamı, gerekçe/denetim, seçenek ve tür koruması, ürün kartı sayfalı değer paneli, şirket geneli filtre/sıralama/CSV. Migration 054, iki benzersiz indeks ve tanım lookup; mevcut kayıtlar değiştirilmez. İsteğe bağlı özellik, zorunluluk/otomatik iş kuralı/diğer modül entegrasyonu henüz yok; tanım seçenekleri değer varsa değişmez, pasif değer tarihçede kalır, referans yalnız ürün. Yeni test adayı 339, CI/görsel NOT_RUN. Panorama özel ekranı doğrulanamadı; özgün şartname çözümü. Main ve canlı korunur, kurulum yok. Önceki 60/446 kısmi, kesin 0 yeniden sayılmadı. Kanıt audit/evidence/PANORAMA_B07_TEST.md.

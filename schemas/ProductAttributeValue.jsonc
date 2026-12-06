@@ -1,0 +1,56 @@
+{
+  "title": "ProductAttributeValue",
+  "type": "object",
+  "properties": {
+    "product_id": {
+      "type": "string"
+    },
+    "definition_id": {
+      "type": "string"
+    },
+    "value_type": {
+      "enum": [
+        "text",
+        "number",
+        "date",
+        "boolean",
+        "choice",
+        "reference"
+      ]
+    },
+    "value_text": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "value_number": {
+      "type": [
+        "number",
+        "null"
+      ]
+    },
+    "value_boolean": {
+      "type": [
+        "boolean",
+        "null"
+      ]
+    },
+    "value_reference_id": {
+      "type": "string"
+    },
+    "is_active": {
+      "type": "boolean"
+    },
+    "reason": {
+      "type": "string"
+    }
+  },
+  "required": [
+    "product_id",
+    "definition_id",
+    "value_type",
+    "is_active",
+    "reason"
+  ]
+}

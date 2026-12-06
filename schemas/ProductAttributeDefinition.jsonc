@@ -1,0 +1,42 @@
+{
+  "title": "ProductAttributeDefinition",
+  "type": "object",
+  "properties": {
+    "code": {
+      "type": "string",
+      "maxLength": 40
+    },
+    "name": {
+      "type": "string",
+      "maxLength": 100
+    },
+    "value_type": {
+      "enum": [
+        "text",
+        "number",
+        "date",
+        "boolean",
+        "choice",
+        "reference"
+      ]
+    },
+    "options_text": {
+      "type": "string",
+      "maxLength": 3000
+    },
+    "is_active": {
+      "type": "boolean"
+    },
+    "reason": {
+      "type": "string",
+      "maxLength": 240
+    }
+  },
+  "required": [
+    "code",
+    "name",
+    "value_type",
+    "is_active",
+    "reason"
+  ]
+}

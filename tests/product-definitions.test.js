@@ -1,4 +1,5 @@
 import test from "node:test";
+import {saveAttributeDefinition,saveAttributeValue,productAttributePage} from "../src/lib/product-attributes.server.js";
 import assert from "node:assert/strict";
 import {mkdtempSync,rmSync} from "node:fs";
 import {tmpdir} from "node:os";
@@ -95,5 +96,30 @@ test("company-wide product relation grids expose exact linked records and export
   assert.throws(()=>masterExportBatches(db,{...a,role:"accounting"},c),/yetkisi/);
   assert.throws(()=>readMasterGrid(db,a,{...c,sortKey:"product_id"}),/sütunu/);
   assert.equal(readMasterGrid(db,b,c).rows[0].product_code,"SECRET");
+ });
+});
+
+test("typed product attributes persist, reject invalid types and preserve audit history",async t=>{
+ const {product,write,read}=await fixture(t);
+ const p=await product("A"),ref=await product("B"),foreign=await product("F",{},b);
+ const def=(code,value_type,options_text="")=>write(s=>saveAttributeDefinition(s,a,{code,name:code,value_type,options_text,is_active:true,reason:"Sentetik tanım"}));
+ const d=await def("DATE","date"),n=await def("NUM","number"),c=await def("CHOICE","choice","Kırmızı\nMavi"),r=await def("REF","reference"),flag=await def("FLAG","boolean"),txt=await def("TEXT","text");
+ const value=(definition,value,is_active=true)=>write(s=>saveAttributeValue(s,a,{product_id:p.id,definition_id:definition.id,value,is_active,reason:"Sentetik değer"}));
+ await assert.rejects(def("date","date"),/zaten/);
+ await assert.rejects(value(d,"2026-02-30"),/Tarih/);await value(d,"2026-02-28");
+ await assert.rejects(value(n,"12"),/Sayısal/);await value(n,12.5);
+ await assert.rejects(value(c,"Yeşil"),/seçenek/);await value(c,"Mavi");
+ await assert.rejects(value(r,foreign.id),/bulunamadı/);await value(r,ref.id);
+ await value(flag,false);await value(txt,"  örnek  ");
+ await assert.rejects(write(s=>saveAttributeDefinition(s,a,{...c,options_text:"Mavi",reason:"Seçenek değişimi"})),/değiştirilemez/);
+ const changed=await value(n,15);assert.equal(changed.value_number,15);await value(n,undefined,false);
+ await read(async db=>{
+  const page=await productAttributePage(db,companyStore(db,a),a,{product_id:p.id});assert.equal(page.total,6);assert.equal(page.rows.find(x=>x.code==="NUM").current.is_active,false);
+  assert.equal(page.rows.find(x=>x.code==="FLAG").current.value_boolean,false);assert.equal(page.rows.find(x=>x.code==="TEXT").current.value_text,"örnek");
+  const q={...criteria,entity:"ProductAttributeValue",sortKey:"attribute_code",filters:[{field:"value_number",operator:"gte",value:"14"}]};assert.equal(readMasterGrid(db,a,q).total,1);assert.equal(masterExportBatches(db,a,q)(2048)[0].value_number,15);
+  assert.equal(readMasterGrid(db,b,{...criteria,entity:"ProductAttributeValue"}).total,0);
+  assert.throws(()=>readMasterGrid(db,{...a,role:"sales"},q),/yetkisi/);
+  assert.ok(cardAuditPage(db,"a",{entity:"Product",record_id:p.id}).rows.some(x=>x.entity==="ProductAttributeValue"&&x.changes.some(c=>c.field==="value_number")));
+  assert.equal(db.prepare("PRAGMA user_version").get().user_version,54);
  });
 });

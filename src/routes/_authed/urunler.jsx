@@ -7,11 +7,13 @@ import ProductTrade from "@/components/erp/ProductTrade";
 import ProductInventoryPanel from "@/components/erp/ProductInventoryPanel";
 import ProductLinksPanel from "@/components/erp/ProductLinksPanel";
 import ProductCompositionPanel from "@/components/erp/ProductCompositionPanel";
+import {ProductAttributePanel,ProductAttributeDefinitions,ProductAttributeValues} from "@/components/erp/ProductAttributes";
 import {ProductProfile} from "@/components/erp/ProductProfile";
 import {recordScreens} from "@/components/erp/record-screens";
 export const Route=createFileRoute("/_authed/urunler")({component:Screen});
 function panels(row){return [
  {id:"general",label:"Genel bilgiler",content:<ProductProfile row={row}/>},
+ {id:"attributes",label:"Dinamik özellikler",content:<ProductAttributePanel productId={row.id}/>},
  {id:"units",label:"Birimler ve barkodlar",content:<ProductTrade row={row} sections={["unit","barcode"]} standalone/>},
  {id:"prices",label:"Fiyatlar",content:<ProductTrade row={row} sections={["price"]} standalone/>},
  {id:"tax",label:"Vergiler",content:<ProductProfile row={row} tax/>},
@@ -47,7 +49,7 @@ function selectedPanels(key,row){
  if(["barcode","unit","price","movement"].includes(key))return [{id:key,label:{barcode:"Alternatif barkodlar",unit:"Ambalaj ve dönüşüm",price:"Fiyat listeleri / simülasyon",movement:"Stok hareketleri"}[key],content:<ProductTrade row={row} sections={[key]} standalone/>},...all.filter(p=>p.id==="general")];
  if(key==="stock")return all.filter(p=>["stock","trace","cost"].includes(p.id));
  if(key==="alternatives")return all.filter(p=>p.id==="alternatives");
- if(key==="features")return all.filter(p=>["general","units","tax"].includes(p.id));
+ if(key==="features")return [...all.filter(p=>p.id==="attributes"),...all.filter(p=>["general","units","tax"].includes(p.id))];
  return all;
 }
 const relationLists={
@@ -64,16 +66,17 @@ function ProductRelationList({mode}){
  return <RecordScreen title={config.title} entity={config.entity} columns={columns} readonly detailComponent={Details}/>;
 }
 function Screen(){
- const {user}=useAuth(),[active,setActive]=useState("cards"),[recordMode,setRecordMode]=useState(false);
+ const {user}=useAuth(),[active,setActive]=useState("cards"),[recordMode,setRecordMode]=useState(false),[featureMode,setFeatureMode]=useState("products");
  if(user?.role!=="admin")return <RecordScreen {...recordScreens.urunler} detailPanels={panels}/>;
  const current=workspaces.find(w=>w.key===active)??workspaces[0],base=recordScreens.urunler;
  const listMode=["deposit","bundle","package"].includes(current.key)?"composition":Object.hasOwn(relationLists,current.key)?current.key:null;
  const typed=Boolean(current.type),editable=typed||["cards","features","bulk"].includes(current.key);
  const lockType=operation=>({...operation,fields:operation.fields.filter(f=>f.name!=="product_type"),run:(row,data)=>operation.run(row,{...data,product_type:current.type})});
  const columns=["cards","bulk"].includes(current.key)?base.columns:base.columns.filter(c=>["code","name","short_name","product_type","unit","barcode","brand_name","category_name","manufacturer_name","selling_price","vat_rate","is_active","serial_required","min_stock","safety_stock","max_stock"].includes(c.key));
- return <section className="grid gap-2"><nav aria-label="Ürün işlem alanları" className="flex flex-wrap gap-1 border rounded bg-card p-1">{workspaces.map(w=><Button key={w.key} size="sm" aria-pressed={current.key===w.key} variant={current.key===w.key?"default":"outline"} onClick={()=>{setActive(w.key);setRecordMode(false);}}>{w.title}</Button>)}</nav>
- {current.key!=="cards"&&<p className="text-xs text-muted-foreground">{typed?"Ürün türü liste kapsamını belirler; yeni kayıt seçili türe açılır.":current.key==="bulk"?"Seçili ürünleri gerekçeli toplu sınıflandırın.":current.key==="features"?"Mevcut fiziksel ve sınıflandırma alanları; dinamik özellik motoru değildir.":"Ürün seçip Detay ile ilgili işlem veya inceleme panelini açın; liste ve CSV ürün kartlarını kapsar."}</p>}
+ return <section className="grid gap-2"><nav aria-label="Ürün işlem alanları" className="flex flex-wrap gap-1 border rounded bg-card p-1">{workspaces.map(w=><Button key={w.key} size="sm" aria-pressed={current.key===w.key} variant={current.key===w.key?"default":"outline"} onClick={()=>{setActive(w.key);setRecordMode(false);setFeatureMode("products");}}>{w.title}</Button>)}</nav>
+ {current.key!=="cards"&&<p className="text-xs text-muted-foreground">{typed?"Ürün türü liste kapsamını belirler; yeni kayıt seçili türe açılır.":current.key==="bulk"?"Seçili ürünleri gerekçeli toplu sınıflandırın.":current.key==="features"?"Ürün özellik tanımları, kart değerleri ve şirket geneli özellik kayıtları.":"Ürün seçip Detay ile ilgili işlem veya inceleme panelini açın; liste ve CSV ürün kartlarını kapsar."}</p>}
  {listMode&&<div className="flex items-center gap-1"><Button size="sm" variant={!recordMode?"default":"outline"} onClick={()=>setRecordMode(false)}>Ürün üzerinden işlem</Button><Button size="sm" variant={recordMode?"default":"outline"} onClick={()=>setRecordMode(true)}>Şirket geneli tanım kayıtları</Button><span className="text-xs text-muted-foreground">Yeni kayıt için ürün üzerinden işlem; tanım listesinde Detay ile ilgili ürünün düzenleme paneli.</span></div>}
- {listMode&&recordMode?<ProductRelationList key={listMode} mode={listMode}/>:<RecordScreen key={JSON.stringify([user.company_id,user.id,current.key])} {...base} title={current.title} columns={columns} productTypeScope={current.type} readonly={!editable} disableBulk={!["cards","bulk"].includes(current.key)} create={typed?lockType(base.create):base.create} actions={typed?base.actions.map(lockType):base.actions} detailPanels={row=>selectedPanels(current.key,row)}/>}
+ {current.key==="features"&&<nav className="flex flex-wrap gap-1">{[["products","Ürün kartları"],["definitions","Özellik tanımları"],["values","Özellik değer listesi"]].map(([k,l])=><Button key={k} size="sm" variant={featureMode===k?"default":"outline"} onClick={()=>setFeatureMode(k)}>{l}</Button>)}</nav>}
+ {current.key==="features"&&featureMode==="definitions"?<ProductAttributeDefinitions/>:current.key==="features"&&featureMode==="values"?<ProductAttributeValues/>:listMode&&recordMode?<ProductRelationList key={listMode} mode={listMode}/>:<RecordScreen key={JSON.stringify([user.company_id,user.id,current.key])} {...base} title={current.title} columns={columns} productTypeScope={current.type} readonly={!editable} disableBulk={!["cards","bulk"].includes(current.key)} create={typed?lockType(base.create):base.create} actions={typed?base.actions.map(lockType):base.actions} detailPanels={row=>selectedPanels(current.key,row)}/>}
  </section>;
 }

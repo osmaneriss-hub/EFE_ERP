@@ -10,6 +10,8 @@ export const masterGridFields={
  ProductUnit:{...text("product_code product_name unit contained_name packaging_type"),...number("factor contained_count width_mm length_mm height_mm gross_weight_g net_weight_g content_ml"),...flag("is_active")},
  ProductPrice:{...text("product_code product_name name party_name unit_name currency valid_from valid_to"),...number("min_qty unit_price discount_rate"),...flag("is_active")},
  ProductAlternative:{...text("product_code product_name alternative_code alternative_name alternative_unit note"),...flag("is_active")},
+ ProductAttributeDefinition:{...text("code name value_type options_text"),...flag("is_active")},
+ ProductAttributeValue:{...text("product_code product_name attribute_code attribute_name value_type value_text reference_name reason"),...number("value_number"),...flag("value_boolean is_active")},
  ProductComposition:{...text("product_code product_name kind component_code component_name component_unit reason"),...number("qty"),...flag("is_active")},
 };
 const publicKeys={
@@ -25,6 +27,6 @@ export function masterGridScope(user,entity){
  if(!Object.hasOwn(masterGridFields,entity)||!permits(user,...[recordPermissions[entity]].flat()))throw new Error("Ana veri erişim yetkisi gerekli.");
  const admin=permits(user,"system:admin"),financial=permits(user,"ledger:read","cash:read","purchase:read");
  const fields=masterGridFields[entity];
- if(["ProductBarcode","ProductUnit","ProductPrice","ProductAlternative","ProductComposition"].includes(entity)&&!admin)throw Error("Ana veri erişim yetkisi gerekli.");
+ if(["ProductBarcode","ProductUnit","ProductPrice","ProductAlternative","ProductComposition","ProductAttributeDefinition","ProductAttributeValue"].includes(entity)&&!admin)throw Error("Ana veri erişim yetkisi gerekli.");
  return {fields:admin||financial?fields:Object.fromEntries(publicKeys[entity].map(k=>[k,fields[k]])),activeOnly:!admin&&!financial,admin};
 }
