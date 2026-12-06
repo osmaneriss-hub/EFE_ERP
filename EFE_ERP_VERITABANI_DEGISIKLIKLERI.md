@@ -441,3 +441,9 @@ OrganizationUnit JSON şeması ve companyStore entity allowlist. Aday 053, migra
 Taban `3a1f98ccccd2db940b8647bcd54f7069f34efb72`; kaynak `0e4785e0f464711d1634afc37aad192d4c3428a9`.
 
 Product JSON şeması 8 isteğe bağlı alan, mevcut 053. Yeni migration yok. Takip numarası metadata ilk kaydında mevcut ürünler üzerinden transaction ile, DB-level benzersiz indeks yok. Eski ürünler ve belgeler değiştirilmez.
+
+## Panorama B05 / T03 — 7 Aralık 2026
+
+Taban `8abbb5bb5877807094cf25f3fb9975eac27ece1a`; kaynak `9b11b386e07522824443d9bfbc2c67d189a99738`.
+
+Mevcut JSON records; iki yeni tanım türü, iki isteğe bağlı ürün ID alanı. Aday 053, migration yok; eski kayıtlar topluca değişmez. Kod tekillik ve parent kuralları transaction servisinde; yeni DB indeksi yok.

@@ -344,3 +344,9 @@ B04 T02 17 kaynak/test/schema/paket dosyası; 12 kart sekmesi, ürün kimlik ve 
 ## B04 — gerçek teknik kabul sonucu
 
 Kaynak 0e4785e0f464711d1634afc37aad192d4c3428a9. GitHub Actions run 47704784706/job 146256717910: https://github.com/osmaneriss-hub/EFE_ERP/actions/runs/47704784706 . Job tamamlandı, conclusion success. Gerçek log: 331/331 yerel test PASS, 0 FAIL, 0 SKIP; product-identity.test.js 3/3 (285–287) PASS; lint PASS; üretim derlemesi PASS; mevcut HTTP kabulü 1/1 PASS. Yeni ürün kimliği için özel HTTP senaryosu eklenmedi; mevcut regresyon HTTP testidir. Tarayıcı/görsel/Panorama kabulü NOT_RUN. 60/446 genel kısmi, 38/88 paket kısmi, kesin 0; aynı hedefler yeniden sayılmadı. Ana dal ve canlı korunur.
+
+## Panorama B05 / T03 — 7 Aralık 2026
+
+Taban `8abbb5bb5877807094cf25f3fb9975eac27ece1a`; kaynak `9b11b386e07522824443d9bfbc2c67d189a99738`.
+
+B05 T03 20 kaynak/test/model/paket dosyası, 9 tanım türü + dinamik grup, bağlı ürün listesi, seviye 1/2. Ana şartname 25 bölüm tamamı bu tur yeniden okundu; SHA db843e676a7023e3e9e208b23d278da096f69424. 15 katalog hedefinin referansları getirildi; iki resmi sayfa erişildi, Ürün Grup sayfası erişilemedi. 60/446 genel ve 38/88 ürün/cari önceki sayım korunur; kesin 0. CI sonucu bu notta doğrulanmadı. Aday 053; main 6bfaf4d1eb5ef7ba97c6dcf5f39ebfc8644301ce korundu. Açık kampanya, ek alan, dosya, seviyeli toplu atama, görsel kabul. Sonraki T04 ürün işlemleri.

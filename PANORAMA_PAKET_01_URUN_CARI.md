@@ -312,3 +312,9 @@ B03 yeni organizasyon çalışma alanı; ürün/cari 38/88 kısmi sayımı deği
 Taban `3a1f98ccccd2db940b8647bcd54f7069f34efb72`; kaynak `0e4785e0f464711d1634afc37aad192d4c3428a9`.
 
 B04 T02 ürün kartı ortaklaştırması, kimlik alanı ve distribütör bağı. 15 hedef incelendi, önceki 38/88 kısmi korunur; yeni kesin kabul yok.
+
+## Panorama B05 / T03 — 7 Aralık 2026
+
+Taban `8abbb5bb5877807094cf25f3fb9975eac27ece1a`; kaynak `9b11b386e07522824443d9bfbc2c67d189a99738`.
+
+T03 ürün tanım çalışma alanı mevcut ana veri üzerine; seviye 1/2, dinamik grup ve bağlı ürün. Eski 38/88 sayımı korunur; kesin kabul yok.

@@ -334,3 +334,9 @@ Yalnız admin, şirketStore ve SQL company_id; tür sabit, izinli üst tür DAG,
 Taban `3a1f98ccccd2db940b8647bcd54f7069f34efb72`; kaynak `0e4785e0f464711d1634afc37aad192d4c3428a9`.
 
 Yeni metadata ile kayıt ilk kez zenginleştirildiğinde şirket içi artışlı takip kodu; eski ürünlere toplu geriye dönük numara atanmaz. Distribütör şirket kapsamlı OrganizationUnit ve doğru tür/etkinlik; etkin ürün bağlıyken distribütör pasifleştirilemez. GTİP biçim ve uygulama yeri enum doğrulanır. Mevcut stok/muhasebe/fiyat hesaplaması değişmez. ÜrünComposition denetim geçmişinde iki yönlü ilişki ve audit alanları. Finansal rol listesinde yeni sütunlar görünür, satış rolüne genişletilmez.
+
+## Panorama B05 / T03 — 7 Aralık 2026
+
+Taban `8abbb5bb5877807094cf25f3fb9975eac27ece1a`; kaynak `9b11b386e07522824443d9bfbc2c67d189a99738`.
+
+Yalnız admin yeni çalışma alanı ve sabit kapsam parametreleri. Ürün tanımı ve bağlı ürün sorgusu company_id ve açık tür/alan listesi; aynı CSV kapsamı. Seviye 2 yalnız seviye 1'e bağlı; etkin üst, şirket kapsamı, seviyeli grup kodu Türkçe katlamayla tekil, kullanılan üst değiştirilemez, etkin çocuk/ürün varken pasifleştirme yok. Ürün seviyeleri birbiriyle eşleşir. Dinamik grup yeni seviye adlarını mevcut koşul motorunda kullanır. Seviyeli toplu atama ayrıca eklenmedi; diğer toplu işlemler korunur.

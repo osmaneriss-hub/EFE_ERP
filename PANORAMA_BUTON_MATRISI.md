@@ -337,3 +337,9 @@ Ortak liste Yeni kart/Düzenle, etkin-pasif, yenile, arama/çoklu filtre/sırala
 Taban `3a1f98ccccd2db940b8647bcd54f7069f34efb72`; kaynak `0e4785e0f464711d1634afc37aad192d4c3428a9`.
 
 Mevcut Yeni/Düzenle, fiyat simülasyonu, birim/barkod, muadil/tedarikçi, depozito/paket düzenlemesi, stok geçmişi/CSV korunur. Ayrı sekmeler, lazy-mount. Kaydet ve Yeni ve ilgili belge işlevlerinin tam kabulü açık.
+
+## Panorama B05 / T03 — 7 Aralık 2026
+
+Taban `8abbb5bb5877807094cf25f3fb9975eac27ece1a`; kaynak `9b11b386e07522824443d9bfbc2c67d189a99738`.
+
+Yeni/Düzenle, arama, koşullu filtre, sıralama, CSV/yazdır, kolon yönetimi, bağlı ürün listesi ve denetim sekmesi, dinamik grup düzenleme ve mevcut toplu sınıflandırma. Bağlı ürün listesi salt okunur. Eski ekranlar aynı kayıtları kullanır.

@@ -416,3 +416,9 @@ OrganizationUnit: tür, artışlı takip, kod, ad, unvan, üst birim/banka ID ve
 Taban `3a1f98ccccd2db940b8647bcd54f7069f34efb72`; kaynak `0e4785e0f464711d1634afc37aad192d4c3428a9`.
 
 Product: tracking_no, distributor_id, oem_code, external_code, center_code, special_code, application_area, gtip. 6 yeni liste kolonu, distribütör adı şirket kapsamlı ilişkisel sorgudan; tüm metadata admin kartında. GTİP boş veya 12 rakam biçim kontrolü, tarife doğrulaması değildir. Uygulama yeri sınıflandırması, işlem yetkisi değil. Alış/satış KDV henüz ortak vat_rate; yeni vergi tutarı uydurulmadı.
+
+## Panorama B05 / T03 — 7 Aralık 2026
+
+Taban `8abbb5bb5877807094cf25f3fb9975eac27ece1a`; kaynak `9b11b386e07522824443d9bfbc2c67d189a99738`.
+
+CatalogDefinition iki yeni tür product_level1/product_level2; Product iki isteğe bağlı ID; türe göre dinamik isim projection, filtre ve CSV. Ortak kod/ad/aktiflik/üst grup. Yeni ürün kartı seviyeli grup 1/2 bağımlı rehber. Üretici kod/adı mevcut kayıtla ortak.

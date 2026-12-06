@@ -401,3 +401,9 @@ T01 17/17 tasarım REFERANS.md dosyası okundu. Resmi Distribütör https://yard
 Taban `3a1f98ccccd2db940b8647bcd54f7069f34efb72`; kaynak `0e4785e0f464711d1634afc37aad192d4c3428a9`.
 
 B04 T02 15 hedefin tasarım referans bağlantıları incelendi; resmi Ürün sayfası https://yardim.univera.com.tr/Help/tr-TR/Urun.html 7 Aralık 2026 açıldı. Takip, distribütör, uygulama yeri, merkez/özel kod, GTİP, birim, satış/alış KDV, ek vergi/seri özellikleri karşılaştırıldı. Görsel dosyalar yeniden incelenmedi.
+
+## Panorama B05 / T03 — 7 Aralık 2026
+
+Taban `8abbb5bb5877807094cf25f3fb9975eac27ece1a`; kaynak `9b11b386e07522824443d9bfbc2c67d189a99738`.
+
+B05 T03: 15 katalog REFERANS.md dosyası getirildi. Ürün https://yardim.univera.com.tr/Help/tr-TR/Urun.html ve Üretici https://yardim.univera.com.tr/Help/tr-TR/listid166.html 7 Aralık 2026 erişildi. Ürün kılavuzundaki iki seviyeli grup alanı ile üretici kod/adı doğrulandı. Ürün Grup https://yardim.univera.com.tr/Help/tr-TR/listid127.html bu tur erişilemedi. 2 seviyenin ebeveyn ilişkisi EFE tasarım kararıdır; Panorama'nın aynı hiyerarşi kuralı doğrulanmadı. Görseller incelenmedi.

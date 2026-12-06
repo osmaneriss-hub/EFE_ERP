@@ -374,3 +374,9 @@ Taban `30b399316f3fe98bc6a7767011b34ca9e12cc00e`; kaynak `9b3494015525e71e8ca750
 Taban `3a1f98ccccd2db940b8647bcd54f7069f34efb72`; kaynak `0e4785e0f464711d1634afc37aad192d4c3428a9`.
 
 12 bağımsız kart paneli mevcut CardWorkspace ve mevcut ticari, stok, ilişki bileşenleriyle. Genel profil 3 sütunlu kompakt bilgi, vergi sekmesinde mevcut KDV sınırlaması belirtilir. Kart formu aynı EntityFormDialog. Gerçek Chrome üç çözünürlük NOT_RUN.
+
+## Panorama B05 / T03 — 7 Aralık 2026
+
+Taban `8abbb5bb5877807094cf25f3fb9975eac27ece1a`; kaynak `9b11b386e07522824443d9bfbc2c67d189a99738`.
+
+Yeni çalışma alanı 10 sekme; mevcut ortak RecordScreen, form, kolon, filtre ve CSV; alt detayda bağlı ürünler/denetim. Ürün kartı seviyeli gruplar. Gerçek tarayıcı, ekran çözünürlük ve Panorama görsel kabulü NOT_RUN.

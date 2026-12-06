@@ -435,3 +435,9 @@ B03 T01 10 yeni kaynak adayı; 6 mevcut rota bağlantısı, ORG-017 açık. Bank
 Taban `3a1f98ccccd2db940b8647bcd54f7069f34efb72`; kaynak `0e4785e0f464711d1634afc37aad192d4c3428a9`.
 
 B04 açık: ayrı alış/satış KDV, ÖTV/ÖİV, maksimum iskonto, özel seri/lot ve ağırlık kuralları, onay iş akışı, distribütör erişim/operasyon, varsayılan ticari birimler, dinamik alan, dosya, ürün kampanya ve görsel kabul. Mevcut ürün kartı ve ilişkiler yeniden oluşturulmadı. Tam teknik CI sonucu bekleniyor.
+
+## Panorama B05 / T03 — 7 Aralık 2026
+
+Taban `8abbb5bb5877807094cf25f3fb9975eac27ece1a`; kaynak `9b11b386e07522824443d9bfbc2c67d189a99738`.
+
+T03 kampanya, dinamik ek alan ve dosya yönetimi açık. Ürün Grup resmi sayfası bu tur erişilemedi; gerçek ekran karşılaştırması yok. Seviyeli grup toplu atama, koşullarda ID bazlı seçim (mevcut ad bazlı), daha geniş ticari belge ve fiyat/kampanya entegrasyonu açık. Yeni CI sonucu ayrı kaydedilecek.
