@@ -47,3 +47,22 @@ Her EFE ERP geliştirme ve kabul işleminden önce [PANORAMA_ANA_GELISTIRME_SART
 
 ### Zorunlu ekran görseli teslimi — kullanıcı talimatı, 6 Aralık 2026
 Her geliştirme tesliminde ve her tamamlanan ekranda kullanıcıya gerçek çalışan EFE ERP ekran görüntüsü ve erişilebilen resmi Panorama referans ekran görüntüsü yan yana veya ayrı eşleştirilmiş bağlantılarla paylaşılır. Ekran ID, çözünürlük, kaynak commit, rota, test ortamı ve çekim tarihi belirtilir. Alanlar, kolonlar, butonlar, sekmeler, ekran doluluğu, veri/API bağlantısı, yetki ve iş kuralları ile test kanıtı karşılaştırılır. Görseller audit/evidence altında sürüme özel saklanır; gerçek işletme verisi veya sırlar gösterilmez. Resmi referans erişilemiyorsa veya gerçek ERP ekranı çalıştırılamıyorsa durum açıkça DOĞRULANAMADI olarak kaydedilir. Tasarım kataloğu çizimleri gerçek ekran görüntüsü yerine geçmez. KISMİ veya NOT_RUN ekranı tamamlandı/PASS olarak gösterme. Her teslimin kullanıcıya gösterilen sonucunda görsel teslim durumu mutlaka yer alır.
+
+
+## KALICI ÇALIŞMA VE SOHBET KAPASİTESİ OPTİMİZASYONU — 7 Aralık 2026
+
+Kullanıcının bağlayıcı çalışma biçimi talimatı:
+- Geliştirme kapsamını, kalitesini ve Panorama şartnamesini kesinlikle azaltma.
+- Toplu geliştirme modelini koru.
+- Sohbet cevaplarını mümkün olduğunca 5–6 satırla sınırlandır.
+- Ayrıntılı açıklamaları, analizleri ve teknik raporları GitHub üzerindeki MD belgelerinde sakla.
+- Değişmeyen belgeleri SHA kontrolüyle doğrula; bağlayıcı şartnamenin zorunlu incelemelerini atlama.
+- Kaynak dosyalarının yalnızca gerekli bölümlerini getir. Gerektiğinde dosyanın tamamını incele.
+- Test loglarında sonuçları, hataları ve gerekli kanıtları incele; gereksiz uzun çıktıları sohbet bağlamına taşıma.
+- Gerçek testleri, güvenlik kontrollerini ve ekran karşılaştırmalarını azaltma.
+- Her turda zorunlu MD belgelerini güncelle.
+- Main dalını ve mevcut çalışan işlevleri koru.
+- Gereksiz açıklama, tekrar, tablo ve dekoratif görseller kullanma.
+- Zorunlu ekran görüntüsü teslimlerini koru.
+
+Her geliştirme sonunda yalnızca sürüm, yapılan işler, GitHub commit bağlantısı, test sonucu, MD bağlantısı, açık sorunlar ve sıradaki görevi bildir. Gerçek görsel teslimi ve karşılaştırma bağlantıları MD içinde tutulur ve kullanıcıya sonuçta sunulur; görsel kanıt yoksa açıkça belirtilir. Amaç geliştirme kapasitesini artırmak, sohbetin hızlı dolmasını önlemek ve hiçbir işlevsel gereksinimden ödün vermemektir. Bu talimat önceki zorunlu kabul ve ekran kanıtı kurallarını gevşetmez; ana şartnamenin tamamına ilişkin zorunlu incelemeler devam eder.
