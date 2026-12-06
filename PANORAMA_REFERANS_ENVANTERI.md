@@ -269,3 +269,9 @@ Mevcut cari/finans referansları korunur; §8, §14, §17, §19–22 tedarikçi 
 Kod commit: `64cf6b2de85b6b5ba5dbc4ea0982ea6c387a2627`. Önceki teslim: `5cb6272b88620e434e0529fadc31d283d32579cf`.
 
 Mevcut ürün kartı referansı https://yardim.univera.com.tr/Help/tr-TR/Urun.html ve şartname §7 birimler/ambalaj; yeni resmi görsel karşılaştırması yok.
+
+## Panorama Paket 01 — aşama 30 (6 Aralık 2026)
+
+Kod commit: `8c6a6dc95f412e81b3c05a2256b40f284baa5aa3`. Önceki teslim: `d2e92793dd698ebd39bee48c50a2c01a0bd46107`.
+
+Aşama 30: depozito/iade edilebilir ambalaj ve karma koli/paket için aynı şirket içindeki ürün ilişkileri. Yalnız ana veri; mali veya stok hareketi yok. Şartname §6.2, §7, §8, §13, §19–24; resmi ürün referansı mevcut. Bu tur yeni resmi ekran karşılaştırması yok.

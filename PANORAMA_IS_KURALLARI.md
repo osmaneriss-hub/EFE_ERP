@@ -202,3 +202,9 @@ Mevcut ödeme formülü korunur: brüt - ödenen - iade + iade alacağı; bekley
 Kod commit: `64cf6b2de85b6b5ba5dbc4ea0982ea6c387a2627`. Önceki teslim: `5cb6272b88620e434e0529fadc31d283d32579cf`.
 
 İç birim aynı ürüne ait, etkin üst birimin iç birimi etkin olmalı. Hiyerarşi döngüsü ve yanlış katsayı reddedilir; sabit nokta temel katsayısı=alt birim katsayısı×tam sayı adet. Etkin üst ambalajın kullandığı iç birimin temel adı/katsayısı/pasifliği korunur. Fiziksel düzenleme mevcut ilişkiyi korur; bağımsız birimler desteklenir. Satış ve stok dönüşüm aritmetiği değiştirilmedi. Depozito ve karma ürün ilişkisi ayrı açık iş.
+
+## Panorama Paket 01 — aşama 30 (6 Aralık 2026)
+
+Kod commit: `8c6a6dc95f412e81b3c05a2256b40f284baa5aa3`. Önceki teslim: `d2e92793dd698ebd39bee48c50a2c01a0bd46107`.
+
+Yönetici API, şirket kapsamlı store; aynı ürün yasak, mükerrer üçlü yasak, kimlik değişmez, etkin ilişkide pasif kart engeli ve tüm etkin türler üzerinde döngü denetimi. 0.001–1000000, üç ondalık; etkin depozito veya seri takipli bileşen tam sayı. Gerekçe 5–240. Mevcut audit akışı kaynak düzeyinde kullanılır; gerçek store kabulü yok. Stok/mali işlem oluşturulmaz.

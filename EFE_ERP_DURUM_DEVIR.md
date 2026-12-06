@@ -196,3 +196,9 @@ Kod commit: `5365ba8d26eef2704787777df878799d920349c4`. Önceki teslim: `33f7c7c
 Kod commit: `64cf6b2de85b6b5ba5dbc4ea0982ea6c387a2627`. Önceki teslim: `5cb6272b88620e434e0529fadc31d283d32579cf`.
 
 7 kaynak/model/test/paket dosyası. Aynı ürün içinde paket–koli–palet hiyerarşisi ve katsayı doğrulaması, form ve liste kolonları. 3/3 birim testi, SHA 3/3. 38/88 paket, 50/446 genel kısmi, kesin 0; aday 047. Kararlar: opsiyonel ilişki, 1–1000000 tam sayı, temel birime doğrudan mevcut dönüşüm korunur, aktif üst ambalajın iç birimini koru; depozito ve karma koli ayrı. Gerçek saveProductTrade, store/SQL, API, satış/stok, tarayıcı ve görsel kabul NOT_RUN. Ana şartnamenin §7–8 ve ilgili AGENTS kuralları okundu, tamamı bu tur yeniden okunmadı. Main/canlı korunur, ara kurulum yok. Devam: depozito, karma koli ve ürün kartı işlevleri ile gerçek entegrasyon kabulü. [Kanıt](audit/evidence/PANORAMA_ASAMA_29_TEST.md).
+
+## Panorama Paket 01 — aşama 30 (6 Aralık 2026)
+
+Kod commit: `8c6a6dc95f412e81b3c05a2256b40f284baa5aa3`. Önceki teslim: `d2e92793dd698ebd39bee48c50a2c01a0bd46107`.
+
+9 kaynak/model/migration/test/paket dosyası. Depozito ve karma koli ana veri ilişkileri, ileri/ters görünüm, miktar/gerekçe/döngü/etkinlik/mükerrer kontrolü. 3/3 hedefli test (2 fixture, 1 SQLite), SHA 4/4. Aday 048; canlı son bilinen 043. 38/88 paket, 50/446 genel kısmi, kesin 0. Karar: iki ilişki türü, üç ondalık ve etkin depozito/seri bileşende tam sayı, yalnız yönetici, ters yön salt okunur, otomatik stok/mali işlem yok. Tam 25 bölüm üç parçada incelendi. Tam store/transaction/audit, migration zinciri, API, UI, build/lint, performans, gerçek ekran ve Panorama karşılaştırması NOT_RUN. Main/canlı korunur; ara kurulum yok. Devam: belge snapshot ve depozito/karma koli gerçek operasyon kuralları, entegrasyon kabulü. [Kanıt](audit/evidence/PANORAMA_ASAMA_30_TEST.md).

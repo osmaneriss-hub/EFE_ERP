@@ -242,3 +242,9 @@ Kompakt sekme, borç/iade ayrı özet, tıklanabilir vade dilimleri, 11 kolonlu 
 Kod commit: `64cf6b2de85b6b5ba5dbc4ea0982ea6c387a2627`. Önceki teslim: `5cb6272b88620e434e0529fadc31d283d32579cf`.
 
 Mevcut kompakt birim tablosu iç birim ve iç adet kolonları; form rehberi mevcut etkin alternatif birimleri gösterir. Gerçek tarayıcı ve üç çözünürlük NOT_RUN.
+
+## Panorama Paket 01 — aşama 30 (6 Aralık 2026)
+
+Kod commit: `8c6a6dc95f412e81b3c05a2256b40f284baa5aa3`. Önceki teslim: `d2e92793dd698ebd39bee48c50a2c01a0bd46107`.
+
+Kompakt iki tür seçimi, 9 kolon, ileri/ters ilişkiler, 50 satır sayfa, düzenleme formu. Etkinlik kontrolü tam operasyonel uygunluk değildir. Gerçek ekran ve üç çözünürlük NOT_RUN.

@@ -309,3 +309,9 @@ Yeni SQL migration yok; aday 047, son bilinen canlı 043. Mevcut PurchaseInvoice
 Kod commit: `64cf6b2de85b6b5ba5dbc4ea0982ea6c387a2627`. Önceki teslim: `5cb6272b88620e434e0529fadc31d283d32579cf`.
 
 Yeni SQL migration yok; aday 047, son bilinen canlı 043. ProductUnit JSON modelinde iki opsiyonel alan; eski bağımsız birimler korunur. Gerçek model/store kabulü NOT_RUN.
+
+## Panorama Paket 01 — aşama 30 (6 Aralık 2026)
+
+Kod commit: `8c6a6dc95f412e81b3c05a2256b40f284baa5aa3`. Önceki teslim: `d2e92793dd698ebd39bee48c50a2c01a0bd46107`.
+
+Yeni 048_product_composition.sql: şirket/ürün/bileşen/tür unique ve şirket/bileşen reverse indeks. ProductComposition store allowlist ve JSON model. İzole migration testi PASS; tam 001–048 zinciri NOT_RUN. Aday 048, son bilinen canlı 043. Eski veri değiştirilmedi.

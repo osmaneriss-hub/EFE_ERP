@@ -284,3 +284,9 @@ Fatura, tarih, vade, döviz, brüt TL, ödeme, iade, iade alacağı, geri alına
 Kod commit: `64cf6b2de85b6b5ba5dbc4ea0982ea6c387a2627`. Önceki teslim: `5cb6272b88620e434e0529fadc31d283d32579cf`.
 
 ProductUnit isteğe bağlı contained_unit_id (boş=temel) ve contained_count (1–1000000 tam sayı veya null). İç adet yoksa bağımsız birim. Mevcut temel katsayı, barkod, fiyat ve fiziksel ölçüler korunur.
+
+## Panorama Paket 01 — aşama 30 (6 Aralık 2026)
+
+Kod commit: `8c6a6dc95f412e81b3c05a2256b40f284baa5aa3`. Önceki teslim: `d2e92793dd698ebd39bee48c50a2c01a0bd46107`.
+
+ProductComposition: product_id, component_id, kind=deposit/bundle, qty (temel ürün başına bağlı ürün temel miktarı), is_active, reason. İleri/ters ilişkilerde kod, ad, miktar birimi, etkinlik kontrolü. Ürün tipi ayrı sınıflandırma olarak eklenmedi.

@@ -303,3 +303,9 @@ Kod commit: `5365ba8d26eef2704787777df878799d920349c4`. Önceki teslim: `33f7c7c
 Kod commit: `64cf6b2de85b6b5ba5dbc4ea0982ea6c387a2627`. Önceki teslim: `5cb6272b88620e434e0529fadc31d283d32579cf`.
 
 3/3 gerçek JS birim testi, 3/3 SHA. Açık: gerçek saveProductTrade/SQL/HTTP/UI, satış/stok regresyonu, depozito ve karma koli, görsel kabul. Yalnız aynı ürün birimleri.
+
+## Panorama Paket 01 — aşama 30 (6 Aralık 2026)
+
+Kod commit: `8c6a6dc95f412e81b3c05a2256b40f284baa5aa3`. Önceki teslim: `d2e92793dd698ebd39bee48c50a2c01a0bd46107`.
+
+3/3 hedefli test (2 fixture, 1 SQLite migration), SHA 4/4. Açık: otomatik depozito/karma koli belge, stok ve cari/muhasebe işlemleri; gerçek store/transaction/audit; tam migration ve görsel kabul.
