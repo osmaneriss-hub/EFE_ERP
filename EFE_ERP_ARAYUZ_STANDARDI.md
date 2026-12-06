@@ -91,3 +91,10 @@ Mevcut RecordScreen içinde üç mali sekme, kompakt tablolar, gerçek değerler
 Kod commit: `6857859ad4eea27d646a3777d19199ecfdd83591`.
 
 Kompakt tablo, dönem kontrolleri ve mali özet, izinli seçili cari bağlamı, şirket/kullanıcı/rol bazlı query cache. Chrome ve gerçek Panorama yan yana kanıtı açık.
+
+
+## Panorama ilk toplu görev — aşama 7 (6 Aralık 2026)
+
+Kod commit: `f8387b1536b0ef202bd72b5f950927d4cbc436ce`.
+
+Cari kartında Ödeme ve iskonto form grubu, sipariş ve manuel TL tahsilat ekranındaki varsayılanlar. Müşteri değiştirilince eski fiyat kuralı temizlenir; Chrome kullanılabilirlik ve doluluk doğrulaması açık.

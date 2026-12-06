@@ -44,3 +44,10 @@ Temel 5b0259927bdd0423dfa4a1b3c0b9b96928fa0872; kod 6fc78ad135cd6a92508decf0351d
 Kod commit: `6857859ad4eea27d646a3777d19199ecfdd83591`.
 
 Temel e8d6628193ebc64cf2c9f8703838ac0bd1d72ec0; kod 6857859ad4eea27d646a3777d19199ecfdd83591; 9 kod/test dosyası, 11 zorunlu MD. CRM-015 kart içi ekstre, CRM-016–018 ortak vade sınıflandırması; iki SHA doğrulanmış birim testi 2/2 PASS, gerçek store entegrasyon NOT_RUN. CRM-004 ödeme tercihleri, döviz, çek riski/iskonto işlevsel motor entegrasyonu açık. Main/canlı veri korunur, ara kurulum yok. Teknik kabul R93; kesin ekran kabulü 0/446. Gerçek Panorama/çalışan ekran görselleri, tam iş kuralları, kaynak belge geçişleri, sunucu sayfalama ve tam kabul açık.
+
+
+## Panorama ilk toplu görev — aşama 7 (6 Aralık 2026)
+
+Kod commit: `f8387b1536b0ef202bd72b5f950927d4cbc436ce`.
+
+Temel 96084617971c9ac94120ff22abe6a9dded87bdff; kod f8387b1536b0ef202bd72b5f950927d4cbc436ce; 13 kod/model/test dosyası, 11 zorunlu MD. CRM-004, SAT-004, FIN-009 üç tercih adaylandı. SHA doğrulanmış 4/4 birim PASS; tam store/transaction/HTTP/lint/build/Chrome NOT_RUN. Kullanıcı emri gereği ekran TAM/PASS 0/446. Main ve canlı DB korunur; ara kurulum yok. Kalan: diğer ödeme kanalları ve izin politikası, teminat/risk, adresler ve yetkili kişiler, diğer kart sekmeleri, gerçek görseller ve kabul.

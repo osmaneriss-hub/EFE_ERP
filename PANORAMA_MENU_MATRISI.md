@@ -397,3 +397,10 @@ Mevcut /cariler ve /cariler/$partyId yolları korunur. Seçili cari mali paneli 
 Kod commit: `6857859ad4eea27d646a3777d19199ecfdd83591`.
 
 /cariler seçili kayıt altında ekstre paneli; mevcut /cariler/$partyId rotası korunur. Yeni menü yok.
+
+
+## Panorama ilk toplu görev — aşama 7 (6 Aralık 2026)
+
+Kod commit: `f8387b1536b0ef202bd72b5f950927d4cbc436ce`.
+
+Mevcut /cariler, /siparisler, /tahsilatlar kullanılır; yeni menü yok.

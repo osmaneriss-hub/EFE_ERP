@@ -53,3 +53,10 @@ reports:read mevcut alacak merkezi yetkisi korunur; yeni API yalnız seçili car
 Kod commit: `6857859ad4eea27d646a3777d19199ecfdd83591`.
 
 Mevcut ledger:read erişimi korunur, server getPartyStatement tarih sırası doğrulaması eklenir. Ortak classifyDueDate yalnız yaşlandırma sınıflandırmasını değiştirir; kredi onay exposure kuralına ve finansal yazma işlemlerine dokunulmadı. Satış riski ve ekstre bakiyesi farklı kavramlardır.
+
+
+## Panorama ilk toplu görev — aşama 7 (6 Aralık 2026)
+
+Kod commit: `f8387b1536b0ef202bd72b5f950927d4cbc436ce`.
+
+Standart iskonto varsayılandır, zorunlu minimum değildir. Açık 0 veya liste fiyatı iskonto değeri öncelikli. Fiyat kuralı varsa açık iskonto gerekir. Mevcut %30 tavan ve %5 üzeri onay korunur. Döviz seçimi form varsayılanıdır, API fiyat birimini gizlice değiştirmez; kur/tarih/referans zorunluluğu korunur. TL yöntem tercihi, kullanıcı değiştirebilir; yasaklı yöntem kuralı değildir. Yeni sipariş otomatik tahsilat oluşturmaz.

@@ -98,3 +98,10 @@ CRM-004, CRM-015/016/017/018 YERLESIM.json referans kayıtları tasarım commit 
 Kod commit: `6857859ad4eea27d646a3777d19199ecfdd83591`.
 
 CRM-004, CRM-015–018 önceki tasarım JSON alan/buton kayıtlarıyla devam edildi. Yeni resmi Panorama görüntüsü elde edilmedi.
+
+
+## Panorama ilk toplu görev — aşama 7 (6 Aralık 2026)
+
+Kod commit: `f8387b1536b0ef202bd72b5f950927d4cbc436ce`.
+
+Ana şartname 25 bölüm bütünü okundu. Önceki CRM-004/SAT-004/FIN-009 tasarım kayıtları ile kaynak karşılaştırıldı. Yeni resmi ekran görüntüsü doğrulaması yapılmadı.

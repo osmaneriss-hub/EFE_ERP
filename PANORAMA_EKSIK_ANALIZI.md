@@ -86,3 +86,16 @@ Kod commit: `6857859ad4eea27d646a3777d19199ecfdd83591`.
 | CRM-004 Mali bilgiler | Mevcut vergi, vade ve limit alanları korundu | Ödeme tercihi, varsayılan döviz, çek vadesi, risk katsayıları ve iskonto için işlevsel entegrasyon açık; sahte alan eklenmedi |
 
 Kart içi ekstre gerçek kaynak API'sine bağlandı ancak tam Panorama eşdeğerliği yok. Büyük hacimde API tüm seçili dönem satırlarını döndürür; istemci sayfalama, sunucu sayfalama açık.
+
+
+## Panorama ilk toplu görev — aşama 7 (6 Aralık 2026)
+
+Kod commit: `f8387b1536b0ef202bd72b5f950927d4cbc436ce`.
+
+| Ekran | Panorama gereksinimi | Aday geliştirme | Açık fark |
+|---|---|---|---|
+| CRM-004 | Döviz türü, ödeme şekli, standart iskonto | Party kartında üç doğrulanan tercih, admin kayıt ve temizleme (iskonto için sıfır) | İzin verilen yöntemler, çek vadesi, teminat/risk katsayıları, cari muhasebe hesabı, mükellefiyet tipi ve görsel kabul |
+| SAT-004 | Müşteri seçimi ile fiyat/iskonto/döviz | Sipariş formunda otomatik döviz/iskonto, müşteri değişiminde eski fiyat ve kural sıfırlanır, sunucu eksik iskontoda cari tercihini uygular | Teklif/POS/bayi/mobil tüm kanallar, ödeme tipi/planı, vade/adres ve tam belge kartı |
+| FIN-009 | Müşteri ödeme yöntemi, kasa/banka, eşleştirme | Yetkili ayrı API ile TL manuel tahsilat formuna yöntem ön seçimi | Gerçek hesap seçimi, izinli ödeme yöntemleri politikası, çek/senet, döviz tahsilatı, tüm kart/görsel kabul |
+
+İzin verilen ödeme yöntemleri ve risk katsayıları bütün işlem kanallarına güvenli bağlanmadan eklenmedi; adres/kişiler ve kalan kart sekmeleri açık.

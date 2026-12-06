@@ -135,3 +135,29 @@ ok 2 - eksik ve hatalı vade bilinmiyor; eski veya uydurma vade yok
 # duration_ms 80.716431
 ```
 9 geçerli sınır günü ve 7 geçersiz/eksik tarih girdisi iki test içinde doğrulandı. commercial.test.js gerçek store entegrasyon senaryosu eklendi ancak çalıştırılmadı. Tam proje kaynak checkout, kilitli bağımlılıklar, kabul gerektirdiği Node 22.22+ ortamı, gerçek UI/HTTP/build/lint ve mali mutabakat sağlanmadı. PASS yalnız iki hedefli birim testine aittir.
+
+
+## Panorama ilk toplu görev — aşama 7 (6 Aralık 2026)
+
+Kod commit: `f8387b1536b0ef202bd72b5f950927d4cbc436ce`.
+
+Node v22.16.0; geçici izole ES module dizini /tmp/efe-preferences-MIfGvw. GitHub blob SHA eşleşmesi git hash-object ile doğrulandı ve komut hash farkında duracak şekilde çalıştırıldı:
+- src/lib/customer-preferences.js 585240af6c42c278ff5aa7fe01a19bbedffcff5b
+- tests/customer-preferences.test.js bfbc502d2b816e0322bf8db519ebc922c19bb7b8
+Komut: node --test tests/customer-preferences.test.js
+```
+ok 1 - legacy customer defaults stay TRY cash zero
+ok 2 - valid configured preferences
+ok 3 - invalid preferences rejected
+ok 4 - manual zero and list discount take precedence
+1..4
+# tests 4
+# suites 0
+# pass 4
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 93.024728
+```
+Bu sadece yardımcı fonksiyonların gerçek birim testi, gerçek sipariş ve muhasebe transaction testleri değil. commercial.test.js entegrasyon senaryosu eklendi ancak NOT_RUN. Tam kaynak/bağımlılık ortamı yok; lint, build, HTTP, Chrome ve ekran kabulü NOT_RUN.

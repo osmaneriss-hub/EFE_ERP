@@ -135,3 +135,10 @@ Seçili cari kapsamı party_id üzerinden; mevcut receivablesOverview hesaplama 
 Kod commit: `6857859ad4eea27d646a3777d19199ecfdd83591`.
 
 Mevcut statementImpl sonuçları: tarih, belge, açıklama, vade, borç, alacak, bakiye, devir, dönem toplamı ve kapanış. Yeni kayıt alanı yok. Belirsiz vade ayrı sınıflandırılır; invoice_date yerine vade uydurulmaz. Yeni mali tercihler eklenmedi.
+
+
+## Panorama ilk toplu görev — aşama 7 (6 Aralık 2026)
+
+Kod commit: `f8387b1536b0ef202bd72b5f950927d4cbc436ce`.
+
+Party: default_currency (TRY/USD/EUR/GBP veya boş), default_payment_method (cash/bank_transfer/card veya boş), mevcut default_discount_rate (%0–30). JSON şema, Zod ve domain yazma doğrulaması. Satış picker yalnız satış varsayılan döviz/iskonto alanlarını verir; tahsilat tercihi ayrı collections:write okuma API'sinde.

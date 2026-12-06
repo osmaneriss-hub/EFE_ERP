@@ -56,3 +56,10 @@ Risk ve limit, Açık faturalar, Borç yaşlandırma sekmeleri; Yenile, vade fil
 Kod commit: `6857859ad4eea27d646a3777d19199ecfdd83591`.
 
 Ekstreyi aç/Kapat, Yenile, başlangıç/bitiş, İzle, sayfalama, dönem CSV. İzle mevcut ekstre satır özetini açar; orijinal belge kartı değildir. CSV seçili dönem tüm hareket satırlarıdır; devir/özet satırları CSV'de bulunmaz.
+
+
+## Panorama ilk toplu görev — aşama 7 (6 Aralık 2026)
+
+Kod commit: `f8387b1536b0ef202bd72b5f950927d4cbc436ce`.
+
+Mevcut Düzenle/Kaydet, müşteri seçimi, liste fiyatı uygula ve tahsilat yöntem seçimi gerçek veriyle bağlandı. Farklı müşteri seçilince fiyat yeniden belirlenmeli. Ödeme yöntemi seçmek tahsilat kaydı oluşturmaz.
