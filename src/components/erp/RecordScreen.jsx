@@ -9,6 +9,7 @@ import EntityFormDialog from "@/components/EntityFormDialog";
 import { formatTRY, METHOD_LABEL } from "@/lib/format";
 import DocumentDetails from "@/components/erp/DocumentDetails";
 import RelatedRecords from "@/components/erp/RelatedRecords";
+import SupplierPayables from "@/components/erp/SupplierPayables";
 import CustomerReceivables from "@/components/erp/CustomerReceivables";
 import CustomerStatement from "@/components/erp/CustomerStatement";
 import CustomerDirectory from "@/components/erp/CustomerDirectory";
@@ -252,6 +253,7 @@ export function RecordScreen({ title, entity, columns: allColumns, create, actio
       ...(entity==="Party"&&permits(user,"system:admin")?[{id:"directory",label:"Adresler / kişiler",content:<CustomerDirectory row={detail}/>},{id:"prices",label:"Özel fiyatlar",content:<CustomerPrices row={detail}/>}]:[]),
       ...relatedTargets(user,entity).map(target=>({id:"related-"+target,label:entity==="Product"&&target==="PurchaseInvoice"?"Alış geçmişi":entity==="Product"&&target==="SalesInvoice"?"Satış geçmişi":relationLabels[target],content:<RelatedRecords entity={entity} row={detail} fixedTarget={target}/>})),
       ...(entity==="Party"&&detail.party_type!=="supplier"&&permits(user,"reports:read")?[{id:"risk",label:"Mali bilgiler / risk",content:<CustomerReceivables row={detail}/>}]:[]),
+      ...(entity==="Party"&&["supplier","both"].includes(detail.party_type)&&permits(user,"purchase:read")?[{id:"payables",label:"Tedarikçi açık borç / vade",content:<SupplierPayables row={detail}/>}]:[]),
       ...(entity==="Party"&&permits(user,"ledger:read")?[{id:"statement",label:"Cari ekstre",content:<CustomerStatement row={detail}/>}]:[]),
       ...(permits(user,"system:admin")?[{id:"audit",label:"Denetim geçmişi",content:<CardAuditPanel entity={entity} recordId={detail.id}/>}]:[]),
     ]}/>}

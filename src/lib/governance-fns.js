@@ -162,6 +162,10 @@ export const getCustomerReceivables=createServerFn({method:'GET'}).middleware([p
   .validator(z.object({party_id:z.uuid()}))
   .handler(async({data,context:{store}})=>(await import('./receivables.server.js')).customerReceivables(store,data.party_id));
 
+export const getSupplierPayables=createServerFn({method:'GET'}).middleware([permissionRead('purchase:read')])
+  .validator(z.object({party_id:z.uuid()}))
+  .handler(async({data,context:{store}})=>(await import('./supplier-payables.server.js')).supplierPayables(store,data.party_id,(await import('./stock.server.js')).istanbulToday()));
+
 export const getProcurementOverview=createServerFn({method:'GET'}).middleware([permissionRead('purchase:read')])
   .validator(dateRange).handler(async({data,context:{store}})=>(await import('./procurement-overview.server.js')).procurementOverview(store,data));
 
