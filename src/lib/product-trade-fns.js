@@ -35,3 +35,7 @@ export const getPurchaseSupplierSnapshot=createServerFn({method:"GET"}).middlewa
 });
 
 export const getSalesUnitOptions=createServerFn({method:"GET"}).middleware([permissionRead("orders:create")]).validator(z.object({product_id:id})).handler(async({data,context})=>(await import("./sales-unit.server.js")).salesUnitOptions(context.store,data.product_id));
+
+export const getCustomerPrices=createServerFn({method:"GET"}).middleware([permissionRead("system:admin")]).validator(z.object({party_id:id,search:z.string().max(150).default(""),offset:z.number().int().nonnegative().max(Number.MAX_SAFE_INTEGER).default(0)})).handler(async({data,context})=>(await import("./customer-prices.server.js")).customerPricePage(context.db,context.store,context.user.company_id,data));
+export const getCustomerPriceUnits=createServerFn({method:"GET"}).middleware([permissionRead("system:admin")]).validator(z.object({product_id:id})).handler(async({data,context})=>(await import("./customer-prices.server.js")).customerPriceUnits(context.store,data.product_id));
+export const putCustomerPrice=createServerFn({method:"POST"}).middleware([adminWrite]).validator(z.object({party_id:id,product_id:id,id:id.optional(),data:price.omit({party_id:true})})).handler(async({data,context})=>(await import("./customer-prices.server.js")).saveCustomerPrice(context.store,data));

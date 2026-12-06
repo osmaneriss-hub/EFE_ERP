@@ -2,6 +2,8 @@
   "name": "PartyAddress",
   "type": "object",
   "properties": {
+    "address_type":{"type":"string","enum":["delivery","billing","other"],"default":"delivery"},
+    "neighborhood":{"type":"string","maxLength":200},
     "party_id": {
       "type": "string"
     },

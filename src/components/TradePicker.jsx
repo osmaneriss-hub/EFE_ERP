@@ -16,7 +16,7 @@ export default function TradePicker({entity,purchase=false,value,selectedLabel,o
   const account=entity==="Account";
   const read=reader??(entity==="WorkOrder"?capacityOrderPicker:account?ledgerAccountPicker:purchase?purchasePicker:salesPicker);
   const label=entity==="WorkOrder"?"İş emri":account?"Hesap":entity==="Product"?"Ürün":purchase?"Tedarikçi":"Müşteri";
-  const query=useQuery({queryKey:["trade-picker",user.company_id,user.id,Boolean(reader),purchase,entity,search,exactCode,offset],
+  const query=useQuery({queryKey:["trade-picker",user.company_id,user.id,user.role,Boolean(reader),purchase,entity,search,exactCode,offset],
     queryFn:()=>read({data:{entity,search,offset,exactCode}})});
   const page=query.data;
   const options=(page?.rows??[]).map(row=>({value:account?row.code:row.id,label:[row.code,row.label].filter(Boolean).join(" · ")}));

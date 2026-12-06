@@ -8,13 +8,13 @@ const fields={
  ProductSupplier:["product_id","party_id","supplier_code","unit","lead_days","is_active"],
  BillOfMaterials:["product_id","revision","output_qty","lines"],
  Party:["code","legal_name","short_name","party_type","is_active","payment_term_days","credit_limit","default_currency","default_payment_method","allow_tl_cash","allow_tl_bank_transfer","allow_tl_card","default_discount_rate","party_group_id","segment_id","chain_id","representative_id","region_id"],
- PartyAddress:["party_id","label","country","city","district","is_default","is_active"],
+ PartyAddress:["party_id","label","address_type","country","city","district","is_default","is_active"],
  PartyContact:["party_id","title","is_primary","is_active"],
  RepresentativePlan:["party_id","representative_id","valid_from","valid_to","is_active"],
 };
 const privateFields={
  Party:["tax_number","tax_office","billing_address","shipping_address","phone","email","contact_name","contact_person","tckn","vkn"],
- PartyAddress:["address","postal_code"],
+ PartyAddress:["address","neighborhood","postal_code"],
  PartyContact:["full_name","phone","email"],
 };
 function parse(raw){

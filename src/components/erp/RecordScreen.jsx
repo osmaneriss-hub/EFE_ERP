@@ -13,6 +13,9 @@ import CustomerReceivables from "@/components/erp/CustomerReceivables";
 import CustomerStatement from "@/components/erp/CustomerStatement";
 import CustomerDirectory from "@/components/erp/CustomerDirectory";
 import CardAuditPanel from "@/components/erp/CardAuditPanel";
+import CardWorkspace from "@/components/erp/CardWorkspace";
+import CustomerPrices from "@/components/erp/CustomerPrices";
+import {relatedTargets} from "@/lib/related-records";
 import {masterGridFields,masterGridScope} from "@/lib/master-grid";
 import { listPurchaseGrid, listSalesGrid, listMasterGrid, listRecords } from "@/lib/catalog-fns";
 import { purchaseGridFields } from "@/lib/purchase-grid";
@@ -217,13 +220,15 @@ export function RecordScreen({ title, entity, columns: allColumns, create, actio
     </Table></div>
     {!loading&&!query.error&&!visible.length&&<p className="text-sm text-muted-foreground">Kayıt bulunamadı.</p>}
     {detail&&<div className="rounded border"><div className="flex items-center justify-between bg-secondary px-3 py-1"><strong className="text-sm">Seçili kayıt · {detail.code??detail.doc_no??detail.name??"Detay"}</strong><Button size="sm" variant="ghost" onClick={()=>setSelected(null)}>Kapat</Button></div><dl className="grid gap-x-4 gap-y-1 p-3 sm:grid-cols-2 xl:grid-cols-3 text-xs">{columns.map(c=><div key={c.key} className="flex justify-between gap-2 border-b py-1"><dt className="text-muted-foreground">{c.label}</dt><dd><Cell column={c} row={detail}/></dd></div>)}</dl></div>}
-    {detail&&<DocumentDetails entity={entity} row={detail}/>}
-    {detail&&<RelatedRecords entity={entity} row={detail}/> }
-    {detail&&entity==="Party"&&<CustomerReceivables row={detail}/> }
-    {detail&&entity==="Party"&&<CustomerStatement row={detail}/> }
-    {detail&&entity==="Party"&&permits(user,"system:admin")&&<CustomerDirectory key={JSON.stringify([user.company_id,user.id,detail.id])} row={detail}/> }
-    {detail&&DetailComponent&&permits(user,"system:admin")&&<DetailComponent key={detail.id} row={detail}/> }
-    {detail&&["Party","Product"].includes(entity)&&permits(user,"system:admin")&&<CardAuditPanel key={JSON.stringify([user.company_id,user.id,user.role,entity,detail.id])} entity={entity} recordId={detail.id}/> }
+    {detail&&["Party","Product"].includes(entity)&&<CardWorkspace key={JSON.stringify([user.company_id,user.id,user.role,entity,detail.id])} panels={[
+      ...(DetailComponent&&permits(user,"system:admin")?[{id:"trade",label:"Birim / fiyat / stok / ürün ilişkileri",content:<DetailComponent row={detail}/>}]:[]),
+      ...(entity==="Party"&&permits(user,"system:admin")?[{id:"directory",label:"Adresler / kişiler",content:<CustomerDirectory row={detail}/>},{id:"prices",label:"Özel fiyatlar",content:<CustomerPrices row={detail}/>}]:[]),
+      ...(relatedTargets(user,entity).length?[{id:"related",label:"İlişkili belgeler / hareketler",content:<RelatedRecords entity={entity} row={detail}/>}]:[]),
+      ...(entity==="Party"&&detail.party_type!=="supplier"&&permits(user,"reports:read")?[{id:"risk",label:"Mali bilgiler / risk",content:<CustomerReceivables row={detail}/>}]:[]),
+      ...(entity==="Party"&&permits(user,"ledger:read")?[{id:"statement",label:"Cari ekstre",content:<CustomerStatement row={detail}/>}]:[]),
+      ...(permits(user,"system:admin")?[{id:"audit",label:"Denetim geçmişi",content:<CardAuditPanel entity={entity} recordId={detail.id}/>}]:[]),
+    ]}/>}
+    {detail&&!["Party","Product"].includes(entity)&&<><DocumentDetails entity={entity} row={detail}/><RelatedRecords entity={entity} row={detail}/>{DetailComponent&&permits(user,"system:admin")&&<DetailComponent key={detail.id} row={detail}/>}</>}
     {!read&&<div className="flex flex-wrap items-center gap-2 text-xs"><Button size="sm" variant="outline" disabled={loading||currentPage===0} onClick={()=>setPage(currentPage-1)}>Önceki</Button><span>Sayfa {currentPage+1}{serverGrid?` / ${lastPage+1}`:""}</span><Button size="sm" variant="outline" disabled={loading||(serverGrid?currentPage>=lastPage:items.length<size)} onClick={()=>setPage(currentPage+1)}>Sonraki</Button><select aria-label="Sayfa boyutu" className="rounded border bg-card p-1" value={size} onChange={e=>{setSize(Number(e.target.value));setPage(0);}}>{[25,50,100,250,500].map(n=><option key={n} value={n}>{n} / sayfa</option>)}</select></div>}
     {!readonly && Custom && <Custom open={Boolean(editor && !editor.action)} onOpenChange={v => { if (!v) setEditor(null); }} onDone={reload} />}
     {editor && (editor.action || (create && !Custom)) && <Modal edit={editor} create={create} close={() => setEditor(null)} reload={reload} />}

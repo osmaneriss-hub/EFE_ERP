@@ -52,7 +52,7 @@ export default function ProductTrade({row}){
     <p className="border-t px-2 py-1.5 text-muted-foreground">Fiyat simülasyonu bilgilendirme amaçlıdır. Sipariş, fatura, stok ve muhasebe kayıtlarına otomatik uygulanmaz.</p>
     {edit&&<EntityFormDialog open onOpenChange={v=>{if(!v)setEdit(null);}} title={edit.kind==='preview'?'Fiyat simülasyonu':labels[edit.kind]} fields={fields[edit.kind]} initial={edit.row??defaults[edit.kind]} submitLabel={edit.kind==='preview'?'Hesapla':'Kaydet'} onSubmit={async data=>{
       if(edit.kind==='preview'){setResult(await quoteProductPrice({data:{product_id:product.id,...data}}));return;}
-      await putProductTrade({data:{product_id:product.id,id:edit.row?.id,kind:edit.kind,data}});setResult(null);await cache.invalidateQueries({queryKey:scope});
+      await putProductTrade({data:{product_id:product.id,id:edit.row?.id,kind:edit.kind,data}});setResult(null);await cache.invalidateQueries({queryKey:scope});await cache.invalidateQueries({predicate:q=>['customer-prices','customer-price-units','sales-unit-options','sales-price','card-audit'].includes(q.queryKey[0])});
     }}/>}
   </div>;
 }
