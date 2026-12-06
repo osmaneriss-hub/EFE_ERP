@@ -119,3 +119,10 @@ Mevcut iade Kaydet, fatura seçimi ve ilişkili İzle/Kapat korunur; iade miktar
 Kod commit: `0d5bc1d0fa95292197063388020966291f98f911`.
 
 Detay butonu, ekran belirteci, liste/detay yakalama. Kaynak işlev butonları değiştirilmedi.
+
+
+## Panorama ilk toplu görev — aşama 16 (6 Aralık 2026)
+
+Kod commit: `ce49d1e075d77e4d4c306ae028682e1af8cb4eec`.
+
+Cari düzenleme/Kaydet; izinli tahsilat yöntemleri seçimde, tamamı kapalıysa Kaydet devre dışı. POS sunucuda reddeder; POS formunda yöntem görünür kalabilir.

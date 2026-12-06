@@ -437,3 +437,19 @@ Komut: node --test tests/sales-unit.test.js tests/sales-partition.test.js
 # duration_ms 145.024081
 ```
 Yeni ekran aracı capture_screen fonksiyonunun metni ayrı /tmp/efe_screen_helper_smoke.py dosyasına kopyalandı. Chromium 144.0.7559.96 gerçek açıldı. Sentetik HTML (ERP değil) üzerinde iki navigasyon denendi; ikisi de ERR_BLOCKED_BY_ADMINISTRATOR (file:/// ve http://127.0.0.1:43431/fixture.html). Ekran yakalama helper smoke = BLOCKED, 0 PNG. Güvenlik politikasını aşma denenmedi. Bu deneme yeni scriptin tamamının veya gerçek ERP'nin testi değildir. Gerçek fixture seed, tam migration/ERP entegrasyonu, build/lint/HTTP, Chromium gerçek ERP ekranları NOT_RUN; Node >=22.22.0 ve tam kilitli checkout gerekli.
+
+
+## Panorama ilk toplu görev — aşama 16 (6 Aralık 2026)
+
+Kod commit: `ce49d1e075d77e4d4c306ae028682e1af8cb4eec`.
+
+Node v22.16.0, /tmp/efe-a16-tmI3FU, GitHub blob SHA 2/2 eşleşti: src/lib/customer-preferences.js 0e646bd81138600f55a0ab841ecc2723e8bd73f7; tests/customer-preferences.test.js 21918b0f0a4c98f825c5ab5369bfc9bae31be561. Komut: node --test tests/customer-preferences.test.js
+
+```
+# tests 7
+# pass 7
+# fail 0
+# skipped 0
+# duration_ms 130.781535
+``
+4 eski + 3 yeni hedefli saf fonksiyon testi. Gerçek companyStore ile yasaklı yöntemlerin Collection/CashMovement/JournalEntry oluşturmadığını ve havaleye izin verildiğini sınayan commercial.test.js testi yazıldı, NOT_RUN. POS/HTTP, lint/build, gerçek ERP Chrome ve görsel kabul NOT_RUN. Önceki tarayıcı engeli nedeniyle bu tur gerçek ERP PNG yok.

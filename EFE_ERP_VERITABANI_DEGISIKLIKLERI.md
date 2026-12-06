@@ -223,3 +223,10 @@ Yeni migration yok. Aday şema 046, canlı son bilinen 043; SalesReturn JSON şe
 Kod commit: `0d5bc1d0fa95292197063388020966291f98f911`.
 
 Yeni migration yok. Aday 046, canlı son bilinen 043. Fixture yeni geçici DB, kalıcı işletme verisi yok.
+
+
+## Panorama ilk toplu görev — aşama 16 (6 Aralık 2026)
+
+Kod commit: `ce49d1e075d77e4d4c306ae028682e1af8cb4eec`.
+
+Yeni migration yok; aday SQLite 046. Üç opsiyonel JSON alanı, şema güncellendi. Canlı DB açılmadı.

@@ -198,3 +198,10 @@ SalesReturn satırlarında mevcut sales_unit_snapshot bilgisi; kaynak sipariş m
 Kod commit: `0d5bc1d0fa95292197063388020966291f98f911`.
 
 Sentetik test ürün, alternatif birim, adres, kişi, sipariş, iki sevk ve fatura, iade ve tahsilat. Gerçek üretim verisi yok; uygulama alanı değişmedi.
+
+
+## Panorama ilk toplu görev — aşama 16 (6 Aralık 2026)
+
+Kod commit: `ce49d1e075d77e4d4c306ae028682e1af8cb4eec`.
+
+Party allow_tl_cash, allow_tl_bank_transfer, allow_tl_card opsiyonel boolean. Varsayılan true; eksik eski alanlar izinli. API getCollectionPreference allowed ve method döndürür.

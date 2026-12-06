@@ -354,3 +354,11 @@ Kod commit: `0d5bc1d0fa95292197063388020966291f98f911`.
 | FIN-009 | /tahsilatlar | Fatura eşleştirmeleri | NOT_RUN |
 
 Üç çözünürlük 1366×768, 1440×900, 1920×1080; 21 ekran/çözünürlük çifti, liste ve detay toplam 42 PNG hedefi. CAPTURED yalnız görüntü üretildiği anlamına gelir, 20 maddeli ekran kabulü değildir. Panorama resmi referansları aşama 14 kanıtında kayıtlı; bu tur yeni referans doğrulaması yapılmadı.
+
+
+## Panorama ilk toplu görev — aşama 16 (6 Aralık 2026)
+
+Kod commit: `ce49d1e075d77e4d4c306ae028682e1af8cb4eec`.
+
+CRM-004 mali bilgiler: nakit/havale/kart TL tahsilat izinleri ve varsayılan uyumluluğu. FIN-009 manuel tahsilat: yalnız izinli yöntemler, sunucu kontrolü. FIN-013 POS: ödeme tutarı pozitif olan yöntemler sipariş açılmadan doğrulanır. CRM-026: üç izin alanı denetim görünümünde. CRM-002 cari kartta düzenleme. Tümü KISMİ, gerçek ekran kabulü yok. Döviz, çek/senet ve iade yöntemleri bu politika kapsamı dışında; eski kayıtlarda varsayılan izinli. Tüm izinler kapatılabilir (varsayılan boş olmalı).
+Sayım: 39/446 doğrudan kısmi; 0 kesin; 407 diğer. Tam satır listesi PANORAMA_TOPLU_IS_LISTESI.md.

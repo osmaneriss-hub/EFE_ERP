@@ -217,3 +217,10 @@ Kod commit: `0d5bc1d0fa95292197063388020966291f98f911`.
 
 Üç çözünürlük 1366×768, 1440×900, 1920×1080; 21 ekran/çözünürlük çifti, liste ve detay toplam 42 PNG hedefi. CAPTURED yalnız görüntü üretildiği anlamına gelir, 20 maddeli ekran kabulü değildir. Panorama resmi referansları aşama 14 kanıtında kayıtlı; bu tur yeni referans doğrulaması yapılmadı.
 Tam kabul ve Panorama karşılaştırması açık.
+
+
+## Panorama ilk toplu görev — aşama 16 (6 Aralık 2026)
+
+Kod commit: `ce49d1e075d77e4d4c306ae028682e1af8cb4eec`.
+
+407 yeni doğrudan iş kaydı olmayan hedef + 39 kısmi; tüm 446 kabul açık. Tam liste PANORAMA_TOPLU_IS_LISTESI.md. Ödeme hesabı, FX, çek/senet, risk, POS yöntemi form görünümü, depozito açık.

@@ -110,3 +110,10 @@ Temel d4da6aafb8fffbce19a16d87436fb3b82bf5e971; kod 759da3b20db5dfd948c96eb9bba8
 Kod commit: `0d5bc1d0fa95292197063388020966291f98f911`.
 
 Temel 923aa81bff5c90eeae9118d320923df8ac8c0f23; kod 0d5bc1d0fa95292197063388020966291f98f911. İki yeni ekran kanıtı betiği, 11 MD ve sürüm kanıtı. Önceki 7/7 hedefli test tekrar PASS, SHA 5/5; yeni ekran aracı helper smoke BLOCKED, gerçek ERP NOT_RUN. Karar: mevcut Playwright Python kullanımı, üç çözünürlük ve sentetik yeni DB, gerçek uygulama dışında üretilmiş görsel kabul edilmez. Çalıştırma yalnız izole temiz checkout (Node >=22.22.0, npm ci, Python playwright ve chromium): python3 scripts/panorama-screen-evidence.py [--chrome /path/to/chrome]. Çıktı audit/evidence/screens-<SHA>-<UTC>/; gerçek görüntüler manifest ile incelenir. Canlı sistem ve main korunur. Ara kurulum yok. Kesin ekran kabul 0/446. Kalan gerçek ERP build, tam zincir, görsel kabul, depozito/vergiler ve diğer ekranlar.
+
+
+## Panorama ilk toplu görev — aşama 16 (6 Aralık 2026)
+
+Kod commit: `ce49d1e075d77e4d4c306ae028682e1af8cb4eec`.
+
+Kod ce49d1e075d77e4d4c306ae028682e1af8cb4eec; 11 kaynak/test/model dosyası. 7/7 hedefli test, SHA 2/2. 446 ekran, 39 kısmi, 407 diğer, 0 kesin. Tam iş listesi PANORAMA_TOPLU_IS_LISTESI.md. Aday 046, canlı son bilinen 043. Main/canlı korunur, ara kurulum yok. Karar: TL kapsamı, varsayılan izinli eski veriler, POS ön kontrol, tüm izinler kapatılabilir. Gerçek ERP entegrasyon/ekran ve resmi karşılaştırma açık.

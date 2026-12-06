@@ -460,3 +460,10 @@ Mevcut satış siparişi, sevk, satış faturası, satış iadesi ve tahsilat ek
 Kod commit: `0d5bc1d0fa95292197063388020966291f98f911`.
 
 Mevcut yedi rota; yeni menü yok. Ekran aracı ayrı izole kabul süreci.
+
+
+## Panorama ilk toplu görev — aşama 16 (6 Aralık 2026)
+
+Kod commit: `ce49d1e075d77e4d4c306ae028682e1af8cb4eec`.
+
+Mevcut /cariler, /tahsilatlar, /pos. Yeni rota yok.

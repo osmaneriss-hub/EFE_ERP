@@ -156,3 +156,10 @@ Kod commit: `759da3b20db5dfd948c96eb9bba879a2580e925d`.
 Kod commit: `0d5bc1d0fa95292197063388020966291f98f911`.
 
 Üç çözünürlükte ekran yakalama aracı; commit ve rota manifestte, CAPTURED kabul değildir. Ekran kanıtı kullanıcıya her teslimde ayrıca sunulur.
+
+
+## Panorama ilk toplu görev — aşama 16 (6 Aralık 2026)
+
+Kod commit: `ce49d1e075d77e4d4c306ae028682e1af8cb4eec`.
+
+Kompakt cari ödeme izin grubu ve manuel tahsilat seçimi. Gerçek ekran görüntüsü NOT_RUN.
