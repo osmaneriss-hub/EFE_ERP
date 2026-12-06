@@ -303,3 +303,9 @@ Yeni SQL migration yok; aday SQLite 047, son bilinen canlı 043. Salt okunur rap
 Kod commit: `5365ba8d26eef2704787777df878799d920349c4`. Önceki teslim: `33f7c7c5b1f74a41e0dab9e844957536e8a6220e`.
 
 Yeni SQL migration yok; aday 047, son bilinen canlı 043. Mevcut PurchaseInvoice alanları salt okunur.
+
+## Panorama Paket 01 — aşama 29 (6 Aralık 2026)
+
+Kod commit: `64cf6b2de85b6b5ba5dbc4ea0982ea6c387a2627`. Önceki teslim: `5cb6272b88620e434e0529fadc31d283d32579cf`.
+
+Yeni SQL migration yok; aday 047, son bilinen canlı 043. ProductUnit JSON modelinde iki opsiyonel alan; eski bağımsız birimler korunur. Gerçek model/store kabulü NOT_RUN.

@@ -196,3 +196,9 @@ Yeni ödeme kesin fatura id+cari id+yön ile doğrulanır; üç sorgu id üzerin
 Kod commit: `5365ba8d26eef2704787777df878799d920349c4`. Önceki teslim: `33f7c7c5b1f74a41e0dab9e844957536e8a6220e`.
 
 Mevcut ödeme formülü korunur: brüt - ödenen - iade + iade alacağı; bekleyen iade alacağı = hak - fiili geri ödeme. Eski fallback mevcut ödeme davranışına uyumlu. Yalnız posted ve seçili cari; purchase:read API yetkisi. Negatif tutar ve belirsiz vade uyarısı. Kuruş BigInt; muhasebe/ödeme yazma yok.
+
+## Panorama Paket 01 — aşama 29 (6 Aralık 2026)
+
+Kod commit: `64cf6b2de85b6b5ba5dbc4ea0982ea6c387a2627`. Önceki teslim: `5cb6272b88620e434e0529fadc31d283d32579cf`.
+
+İç birim aynı ürüne ait, etkin üst birimin iç birimi etkin olmalı. Hiyerarşi döngüsü ve yanlış katsayı reddedilir; sabit nokta temel katsayısı=alt birim katsayısı×tam sayı adet. Etkin üst ambalajın kullandığı iç birimin temel adı/katsayısı/pasifliği korunur. Fiziksel düzenleme mevcut ilişkiyi korur; bağımsız birimler desteklenir. Satış ve stok dönüşüm aritmetiği değiştirilmedi. Depozito ve karma ürün ilişkisi ayrı açık iş.

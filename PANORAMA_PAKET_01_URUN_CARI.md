@@ -174,3 +174,9 @@ Cari ekstre ödeme kimliği ve uyarıları adaylandı. 4/4 fixture store birim t
 Kod commit: `5365ba8d26eef2704787777df878799d920349c4`. Önceki teslim: `33f7c7c5b1f74a41e0dab9e844957536e8a6220e`.
 
 Cari kartı tedarikçi/both açık borç ve iade alacağı ayrı görünüm; 3/3 fixture testi. Yeni kesin ekran yok, 38/88 kısmi. Gerçek kabul açık.
+
+## Panorama Paket 01 — aşama 29 (6 Aralık 2026)
+
+Kod commit: `64cf6b2de85b6b5ba5dbc4ea0982ea6c387a2627`. Önceki teslim: `5cb6272b88620e434e0529fadc31d283d32579cf`.
+
+Ürün birim hiyerarşisi ve ambalaj katsayı doğrulaması adaylandı; 3/3 birim testi. Depozito, karma koli, gerçek entegrasyon ve ekran kabulü açık. 38/88 kısmi, 0 kesin.

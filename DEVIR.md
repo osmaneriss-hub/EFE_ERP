@@ -109,3 +109,9 @@ development/panorama-ilk-toplu dalı. 6 kaynak/test/paket dosyası; 4/4 Node bir
 Kod commit: `5365ba8d26eef2704787777df878799d920349c4`. Önceki teslim: `33f7c7c5b1f74a41e0dab9e844957536e8a6220e`.
 
 development/panorama-ilk-toplu; 6 kaynak/test dosyası, 3/3 fixture testi, 4/4 SHA. Tedarikçi açık borç/vade/iade alacağı. 11 zorunlu MD + paket, toplu liste, devir ve kanıt. Aday 047; tam ERP ve görsel NOT_RUN; ara kurulum yok.
+
+## Panorama Paket 01 — aşama 29 (6 Aralık 2026)
+
+Kod commit: `64cf6b2de85b6b5ba5dbc4ea0982ea6c387a2627`. Önceki teslim: `5cb6272b88620e434e0529fadc31d283d32579cf`.
+
+development/panorama-ilk-toplu dalı. 7 kaynak/model/test/paket dosyası; 3/3 gerçek birim testi, SHA 3/3. Aynı ürün ambalaj hiyerarşisi. 11 zorunlu MD + paket, toplu liste, devir ve kanıt. Aday 047; tam ERP/ekran NOT_RUN. Main/canlı korunur, ara kurulum yok.

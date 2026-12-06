@@ -190,3 +190,9 @@ Kod commit: `04233a46253d045e54f8b7eb985ca81823163e1b`. Önceki teslim: `90e1261
 Kod commit: `5365ba8d26eef2704787777df878799d920349c4`. Önceki teslim: `33f7c7c5b1f74a41e0dab9e844957536e8a6220e`.
 
 6 kaynak/test/paket dosyası; tedarikçi açık borç, vade ve bekleyen iade alacağı sekmesi, CSV, bağlı faturalar. 3/3 fixture birim testi, 4/4 SHA. Aday 047, 38/88 paket ve 50/446 genel kısmi, kesin 0. Karar: cari tip supplier/both, purchase:read, mevcut ödeme formülü, pozitif borç ve iade alacağı ayrı; eski fallback korunur, veri değiştirilmez. Gerçek ERP store/SQL, HTTP, UI/CSV, build/lint, Chrome, 320 mutabakatı ve Panorama görseli NOT_RUN. Şartname başlıkları/ilgili bölümler kontrol edildi, tamamı yeniden okunmadı. Main/canlı korunur, ara kurulum yok. Devam: gerçek entegrasyon kabulü, ürün kartı eksik sekmeleri ve mali mutabakat. [Kanıt](audit/evidence/PANORAMA_ASAMA_28_TEST.md).
+
+## Panorama Paket 01 — aşama 29 (6 Aralık 2026)
+
+Kod commit: `64cf6b2de85b6b5ba5dbc4ea0982ea6c387a2627`. Önceki teslim: `5cb6272b88620e434e0529fadc31d283d32579cf`.
+
+7 kaynak/model/test/paket dosyası. Aynı ürün içinde paket–koli–palet hiyerarşisi ve katsayı doğrulaması, form ve liste kolonları. 3/3 birim testi, SHA 3/3. 38/88 paket, 50/446 genel kısmi, kesin 0; aday 047. Kararlar: opsiyonel ilişki, 1–1000000 tam sayı, temel birime doğrudan mevcut dönüşüm korunur, aktif üst ambalajın iç birimini koru; depozito ve karma koli ayrı. Gerçek saveProductTrade, store/SQL, API, satış/stok, tarayıcı ve görsel kabul NOT_RUN. Ana şartnamenin §7–8 ve ilgili AGENTS kuralları okundu, tamamı bu tur yeniden okunmadı. Main/canlı korunur, ara kurulum yok. Devam: depozito, karma koli ve ürün kartı işlevleri ile gerçek entegrasyon kabulü. [Kanıt](audit/evidence/PANORAMA_ASAMA_29_TEST.md).

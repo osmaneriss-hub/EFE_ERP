@@ -435,3 +435,9 @@ Mevcut kısmi cari ekstre işlevi ilerletildi; yeni benzersiz ekran sayılmadı.
 Kod commit: `5365ba8d26eef2704787777df878799d920349c4`. Önceki teslim: `33f7c7c5b1f74a41e0dab9e844957536e8a6220e`.
 
 Mevcut cari kartı hedefi ilerletildi, yeni benzersiz ekran sayılmadı. 38/88 paket ve 50/446 genel kısmi, kesin 0. Gerçek ekran kabulü açık.
+
+## Panorama Paket 01 — aşama 29 (6 Aralık 2026)
+
+Kod commit: `64cf6b2de85b6b5ba5dbc4ea0982ea6c387a2627`. Önceki teslim: `5cb6272b88620e434e0529fadc31d283d32579cf`.
+
+Mevcut ürün kartı birim/ambalaj işlevi ilerletildi; yeni benzersiz ekran sayılmadı. 38/88 paket, 50/446 genel kısmi, kesin 0.
