@@ -97,3 +97,9 @@ development/panorama-ilk-toplu dalı. 5 kaynak/test dosyası; 14/14 SQLite, SHA 
 Kod commit: `6f4fd191bb356607489ccf377a5c0f2e21d4b0f9`. Önceki teslim: `a4cbf706382795c7d2de384ac959c1b6e40c1414`.
 
 development/panorama-ilk-toplu. 7 kaynak/test/paket dosyası, 5/5 JS ve SHA 5/5. Ortak bakiye/yaşlandırma, CSV ve belge ilişkileri. 11 zorunlu MD + paket, toplu liste, devir, ana plan, eksikler ve kanıt güncellendi. Aday 047; main/canlı korunur; ara kurulum yok. Tam kabul NOT_RUN.
+
+## Panorama Paket 01 — aşama 27 (6 Aralık 2026)
+
+Kod commit: `04233a46253d045e54f8b7eb985ca81823163e1b`. Önceki teslim: `90e1261ff0228dfeab7d2490c25d58b1d01979a2`.
+
+development/panorama-ilk-toplu dalı. 6 kaynak/test/paket dosyası; 4/4 Node birim testi, SHA 2/2. Ekstre ödeme bağları ve uyarılar. 11 zorunlu MD + paket, toplu liste, devir, kanıt güncellendi. Main/canlı korunur, aday 047, ara kurulum yok. Tam kabul ve görsel NOT_RUN.

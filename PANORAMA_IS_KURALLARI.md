@@ -184,3 +184,9 @@ Kod commit: `fcd39fba079cd7b07b2931934c86583cc1a9ce16`. Önceki teslim: `077174d
 Kod commit: `6f4fd191bb356607489ccf377a5c0f2e21d4b0f9`. Önceki teslim: `a4cbf706382795c7d2de384ac959c1b6e40c1414`.
 
 Ortak invoiceBalance: brüt−tahsil−iade+geri ödeme, BigInt. Rapor, cari ekstre yaşlandırması ve sipariş risk hesaplaması aynı formülü çağırır. Sipariş onayının mevcut 30 günlük kontrolü değiştirilmedi. Belirsiz vade raporda ayrı, negatif açık bakiye mevcut mutabakat uyarısı; yaşlandırma 1 günden başlar. Cari limit ve açık sipariş politikası değişmedi. Toplamlar sunucuda, CSV aynı filtreli detay kapsamından. Risk teminat/kur/muhasebe mutabakatı değildir.
+
+## Panorama Paket 01 — aşama 27 (6 Aralık 2026)
+
+Kod commit: `04233a46253d045e54f8b7eb985ca81823163e1b`. Önceki teslim: `90e1261ff0228dfeab7d2490c25d58b1d01979a2`.
+
+Yeni ödeme kesin fatura id+cari id+yön ile doğrulanır; üç sorgu id üzerinden tekilleşir. Çelişkili açık kimlik belge no ile eşleştirilmez. Eski kimliksiz tekil referans önceki ekstre uyumu için dahil ve açıkça doğrulanmamış; mükerrer referans ve belirsiz hareket hariç, sayaçla uyarılır. Geçmiş kayıt yazılmaz; rapor bakiyesi değişebilir. Tam mutabakat açık.

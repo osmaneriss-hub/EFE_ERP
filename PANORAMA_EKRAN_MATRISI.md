@@ -423,3 +423,9 @@ Mevcut kısmi kart ve finans bağlantıları ilerletildi. Yeni benzersiz ekran s
 Kod commit: `6f4fd191bb356607489ccf377a5c0f2e21d4b0f9`. Önceki teslim: `a4cbf706382795c7d2de384ac959c1b6e40c1414`.
 
 Mevcut kısmi cari mali bilgiler, risk, açık fatura ve yaşlandırma işlevleri ilerletildi; 38/88 paket, 50/446 genel kısmi, 0 kesin. Yeni benzersiz ekran sayılmadı.
+
+## Panorama Paket 01 — aşama 27 (6 Aralık 2026)
+
+Kod commit: `04233a46253d045e54f8b7eb985ca81823163e1b`. Önceki teslim: `90e1261ff0228dfeab7d2490c25d58b1d01979a2`.
+
+Mevcut kısmi cari ekstre işlevi ilerletildi; yeni benzersiz ekran sayılmadı. 38/88 paket, 50/446 genel kısmi, kesin 0.

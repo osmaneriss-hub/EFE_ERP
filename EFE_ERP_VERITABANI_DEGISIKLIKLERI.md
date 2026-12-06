@@ -291,3 +291,9 @@ SQL migration yok. Aday 047, son bilinen canlı 043. Mevcut JSON kaynak kimlikle
 Kod commit: `6f4fd191bb356607489ccf377a5c0f2e21d4b0f9`. Önceki teslim: `a4cbf706382795c7d2de384ac959c1b6e40c1414`.
 
 Yeni SQL migration yok, aday 047, son bilinen canlı 043. Yeni kalıcı alan yok. API yanıtı detailTotals ile genişler. Gerçek migration zinciri NOT_RUN.
+
+## Panorama Paket 01 — aşama 27 (6 Aralık 2026)
+
+Kod commit: `04233a46253d045e54f8b7eb985ca81823163e1b`. Önceki teslim: `90e1261ff0228dfeab7d2490c25d58b1d01979a2`.
+
+Yeni SQL migration yok; aday SQLite 047, son bilinen canlı 043. Salt okunur rapor değişikliği; eski veri ve mali kayıtlar değiştirilmedi.

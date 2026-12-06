@@ -178,3 +178,9 @@ Kod commit: `fcd39fba079cd7b07b2931934c86583cc1a9ce16`. Önceki teslim: `077174d
 Kod commit: `6f4fd191bb356607489ccf377a5c0f2e21d4b0f9`. Önceki teslim: `a4cbf706382795c7d2de384ac959c1b6e40c1414`.
 
 7 kaynak/test/paket dosyası; ortak kuruş bakiye, yaşlandırma toplamları, sunucudan filtreli fatura toplamı, CSV ve ilişkili belge bağlamı. 5/5 JS birim testi, SHA 5/5. 38/88 paket, 50/446 genel kısmi; kesin 0; aday 047. İlk aday tarayıcı/sunucu import riski nedeniyle yayımlanmadı, son aday toplamları sunucuda üretir. Mevcut onay 30 gün ve kredi politikası korunur. Gerçek store, ERP, HTTP, CSV indirme, Chrome, build/lint, mutabakat ve görsel NOT_RUN. Şartname açıldı, ilgili bölümler incelendi, tamamının yeniden okunduğu doğrulanmadı. Main/canlı korunur; ara kurulum yok. Devam: gerçek entegrasyon kabulü, cari ekstre kaynağı, tedarikçi açık borç ve risk bileşenleri. [Kanıt](audit/evidence/PANORAMA_ASAMA_26_TEST.md).
+
+## Panorama Paket 01 — aşama 27 (6 Aralık 2026)
+
+Kod commit: `04233a46253d045e54f8b7eb985ca81823163e1b`. Önceki teslim: `90e1261ff0228dfeab7d2490c25d58b1d01979a2`.
+
+6 kaynak/test/paket dosyası; ekstre tedarikçi ödeme kimliği, eski referans ayrımı, mutabakat uyarısı ve kesin kaynak gezinmesi. 4/4 gerçek birim testi (fixture store), SHA 2/2. Aday 047; 38/88 paket, 50/446 genel kısmi, kesin 0. Karar: eski tekil belge referansı mevcut bakiye uyumu için doğrulanmamış olarak dahil kalır, çelişkili/belirsiz ödeme hariç; eski veriye yazılmaz, rapor tutarı değişebilir. Gerçek store/SQL, mali mutabakat, UI/HTTP/CSV/build/lint/Chrome ve Panorama görselleri NOT_RUN. Main/canlı korunur; ara kurulum yok. Devam: tedarikçi açık borç ve yaşlandırma, gerçek store/mali ve görsel kabul. [Kanıt](audit/evidence/PANORAMA_ASAMA_27_TEST.md).

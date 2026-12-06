@@ -528,3 +528,9 @@ Mevcut cari ve alış faturası kartı ilişkili kayıtlarında çek/senet; cari
 Kod commit: `6f4fd191bb356607489ccf377a5c0f2e21d4b0f9`. Önceki teslim: `a4cbf706382795c7d2de384ac959c1b6e40c1414`.
 
 Mevcut cari mali panel ve alacak risk merkezi korunur; açık fatura detayına bağlı belge görünümü ve CSV eklenir. Yeni menü/rota yok.
+
+## Panorama Paket 01 — aşama 27 (6 Aralık 2026)
+
+Kod commit: `04233a46253d045e54f8b7eb985ca81823163e1b`. Önceki teslim: `90e1261ff0228dfeab7d2490c25d58b1d01979a2`.
+
+Mevcut cari kartı ve bağımsız cari ekstre raporuna ödeme bağı durumu ve mutabakat uyarısı. Yeni menü/rota yok.
