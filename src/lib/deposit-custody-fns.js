@@ -1,7 +1,7 @@
 import {createServerFn} from "@tanstack/react-start";
 import {z} from "zod";
 import {adminWrite,permissionRead} from "./auth-middleware.js";
-import {depositCustodyReport,recordDepositCustody} from "./deposit-custody.server.js";
+import {depositCustodyReport,recordDepositCustody,reverseDepositCustody} from "./deposit-custody.server.js";
 import {istanbulToday} from "./stock.server.js";
 const id=z.string().min(1).max(64);
 export const getDepositCustody=createServerFn({method:"GET"}).middleware([permissionRead("system:admin")]).validator(z.object({party_id:id})).handler(({data,context})=>depositCustodyReport(context.store,context.user,data.party_id));

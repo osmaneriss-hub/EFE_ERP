@@ -25,9 +25,11 @@ function totals(rows){
  for(const r of rows){
   if(r.kind==="issue")issued+=units(r.qty);
   else if(r.kind==="return")returned+=units(r.qty);
+  else if(r.kind==="reverse_issue")issued-=units(r.qty);
+  else if(r.kind==="reverse_return")returned-=units(r.qty);
   else throw Error("Ambalaj hareketi geçersiz.");
  }
- if(returned>issued)throw Error("Ambalaj bakiyesi mutabakat gerektiriyor.");
+ if(issued<0n||returned<0n||returned>issued)throw Error("Ambalaj bakiyesi mutabakat gerektiriyor.");
  return {issued,returned};
 }
 export async function depositCustodyReport(store,user,partyId){
@@ -45,6 +47,7 @@ export async function depositCustodyReport(store,user,partyId){
   for(const source of candidates){
    const k=key(source.invoice_id,source.line_index,source.component_id),list=groups.get(k)??[];
    if(invoice.status!=="posted"&&!list.length)continue;
+   if(list.some(m=>m.unit!==source.unit)){issues.push({invoice_no:invoice.doc_no,reason:"Kaynak birimi değişmiş; yeni hareket kapalı, geçmiş korunuyor."});continue;}
    const {issued,returned}=totals(list);groups.delete(k);
    const outstanding=issued-returned;
    const room=BigInt(source.maximum)-issued;
@@ -58,10 +61,11 @@ export async function depositCustodyReport(store,user,partyId){
  const balances=new Map();
  for(const m of movements){
   const k=JSON.stringify([m.component_id,m.unit]),entry=balances.get(k)??{component_id:m.component_id,code:m.code,name:m.name,unit:m.unit,issued:0n,returned:0n};
-  if(m.kind==="issue")entry.issued+=units(m.qty);else if(m.kind==="return")entry.returned+=units(m.qty);else throw Error("Ambalaj hareketi geçersiz.");
+  if(m.kind==="issue")entry.issued+=units(m.qty);else if(m.kind==="return")entry.returned+=units(m.qty);else if(m.kind==="reverse_issue")entry.issued-=units(m.qty);else if(m.kind==="reverse_return")entry.returned-=units(m.qty);else throw Error("Ambalaj hareketi geçersiz.");
   balances.set(k,entry);
  }
- return {sources,issues,legacy,movements,balances:[...balances.values()].map(r=>({...r,issued:fmt(r.issued,0),returned:fmt(r.returned,0),outstanding:fmt(r.issued-r.returned,0)}))};
+ const reversed=new Map(movements.filter(m=>m.reversal_of).map(m=>[m.reversal_of,m.id]));
+ return {sources,issues,legacy,movements:movements.map(m=>({...m,reversed_by:reversed.get(m.id)??null})),balances:[...balances.values()].map(r=>({...r,issued:fmt(r.issued,0),returned:fmt(r.returned,0),outstanding:fmt(r.issued-r.returned,0)}))};
 }
 export async function recordDepositCustody(store,user,input,today){
  if(!permits(user,"system:admin"))throw Error("Yetki gerekli.");
@@ -81,6 +85,7 @@ export async function recordDepositCustody(store,user,input,today){
  const source=sourceRows(invoice).find(r=>r.line_index===line_index&&r.component_id===component_id);
  if(!source)throw Error("Doğrulanmış depozito kaynak satırı gerekli.");
  const rows=await c.filter({party_id,invoice_id,line_index,component_id});
+ if(rows.some(m=>m.unit!==source.unit))throw Error("Kaynak birimi değişmiş; mutabakat gerekli.");
  const {issued,returned}=totals(rows);
  if(kind==="issue"){
   if(invoice.status!=="posted"||!party.is_active||!source.source_active||issued+n>BigInt(source.maximum))throw Error("Kaynak fatura, etkinlik veya teslim sınırı uygun değil.");
@@ -88,4 +93,26 @@ export async function recordDepositCustody(store,user,input,today){
   if(!component.is_active||component.serial_required||component.unit!==source.unit)throw Error("Güncel bileşen birimi/seri takibi uygun değil.");
  }else if(n>issued-returned)throw Error("İade miktarı açık ambalaj bakiyesini aşıyor.");
  return c.create({party_id,invoice_id,invoice_no:invoice.doc_no,line_index,component_id,code:source.code,name:source.name,unit:source.unit,kind,qty,reason:reason.trim(),request_id,movement_date:today,actor_id:user.id});
+}
+
+export async function reverseDepositCustody(store,user,input,today){
+ if(!permits(user,"system:admin"))throw Error("Yetki gerekli.");
+ const {party_id,movement_id,reason,request_id}=input;
+ if(typeof reason!=="string"||reason.trim().length<5||reason.trim().length>240||typeof request_id!=="string"||!/^[a-zA-Z0-9_-]{16,100}$/.test(request_id))throw Error("Düzeltme bilgileri geçersiz.");
+ await store.entities.Party.get(party_id);
+ const c=store.entities.DepositCustody;
+ const original=await c.get(movement_id);
+ if(original.party_id!==party_id||!["issue","return"].includes(original.kind))throw Error("Seçili cariye ait asıl hareket gerekli.");
+ const [existing]=await c.filter({request_id});
+ if(existing){
+  if(existing.reversal_of!==movement_id||existing.party_id!==party_id||existing.reason!==reason.trim())throw Error("İşlem anahtarı farklı kayıtla kullanıldı.");
+  return existing;
+ }
+ if((await c.filter({reversal_of:movement_id})).length)throw Error("Hareket daha önce düzeltilmiş.");
+ const rows=await c.filter({party_id,invoice_id:original.invoice_id,line_index:original.line_index,component_id:original.component_id});
+ const sameUnit=rows.filter(m=>m.unit===original.unit);
+ const reversal={party_id,invoice_id:original.invoice_id,invoice_no:original.invoice_no,line_index:original.line_index,component_id:original.component_id,code:original.code,name:original.name,unit:original.unit,kind:original.kind==="issue"?"reverse_issue":"reverse_return",qty:original.qty,reason:reason.trim(),request_id,movement_date:today,actor_id:user.id,reversal_of:original.id};
+ // Validate against remaining original quantities, even if the invoice was cancelled or removed.
+ totals([...sameUnit,reversal]);
+ return c.create(reversal);
 }

@@ -30,7 +30,9 @@
     "kind": {
       "enum": [
         "issue",
-        "return"
+        "return",
+        "reverse_issue",
+        "reverse_return"
       ]
     },
     "qty": {
@@ -50,6 +52,10 @@
     },
     "actor_id": {
       "type": "string"
+    },
+    "reversal_of": {
+      "type": "string",
+      "description": "Değiştirilmeyen asıl hareketin kimliği; yalnız ters kayıt için"
     }
   },
   "required": [
