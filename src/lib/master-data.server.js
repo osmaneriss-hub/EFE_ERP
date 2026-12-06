@@ -1,3 +1,4 @@
+import {validateProductType} from "./product-types.js";
 import { fmt, scaled } from "./money.server.js";
 import {validateCustomerPreferences,validateCollectionPolicy} from "./customer-preferences.js";
 import {normalizePhysical} from "./product-physical.js";
@@ -52,7 +53,7 @@ export async function saveCatalogMaster(store,entity,data,id){
   const collection=store.entities[entity];
   const old=id?await collection.get(id):{};
   const merged={...old,...data};
-  if (entity === "Product") stockThresholds(merged);
+  if (entity === "Product") {stockThresholds(merged);if(Object.hasOwn(data,"product_type"))validateProductType(data.product_type);}
   if(entity==="Party"){validateCustomerPreferences(data);validateCollectionPolicy(merged);}
   for(const [field,kind] of Object.entries(masterLinks[entity]??{})){
     if(!merged[field]) continue;

@@ -2,18 +2,75 @@
   "title": "Product",
   "type": "object",
   "properties": {
-    "master_change_batch_id":{"type":"string"},
-    "master_change_reason":{"type":"string","maxLength":240},
-    "manufacturer_id":{"type":"string"},
-    "extra_product_group_id":{"type":"string"},
-    "short_name": {"type": "string", "maxLength": 80},
-    "width_mm": {"type":["integer","null"],"minimum":0,"maximum":1000000000},
-    "length_mm": {"type":["integer","null"],"minimum":0,"maximum":1000000000},
-    "height_mm": {"type":["integer","null"],"minimum":0,"maximum":1000000000},
-    "gross_weight_g": {"type":["integer","null"],"minimum":0,"maximum":1000000000},
-    "net_weight_g": {"type":["integer","null"],"minimum":0,"maximum":1000000000},
-    "content_ml": {"type":["integer","null"],"minimum":0,"maximum":1000000000},
-    "packaging_type":{"type":"string","maxLength":80},
+    "master_change_batch_id": {
+      "type": "string"
+    },
+    "master_change_reason": {
+      "type": "string",
+      "maxLength": 240
+    },
+    "manufacturer_id": {
+      "type": "string"
+    },
+    "extra_product_group_id": {
+      "type": "string"
+    },
+    "short_name": {
+      "type": "string",
+      "maxLength": 80
+    },
+    "width_mm": {
+      "type": [
+        "integer",
+        "null"
+      ],
+      "minimum": 0,
+      "maximum": 1000000000
+    },
+    "length_mm": {
+      "type": [
+        "integer",
+        "null"
+      ],
+      "minimum": 0,
+      "maximum": 1000000000
+    },
+    "height_mm": {
+      "type": [
+        "integer",
+        "null"
+      ],
+      "minimum": 0,
+      "maximum": 1000000000
+    },
+    "gross_weight_g": {
+      "type": [
+        "integer",
+        "null"
+      ],
+      "minimum": 0,
+      "maximum": 1000000000
+    },
+    "net_weight_g": {
+      "type": [
+        "integer",
+        "null"
+      ],
+      "minimum": 0,
+      "maximum": 1000000000
+    },
+    "content_ml": {
+      "type": [
+        "integer",
+        "null"
+      ],
+      "minimum": 0,
+      "maximum": 1000000000
+    },
+    "packaging_type": {
+      "type": "string",
+      "maxLength": 80
+    },
     "code": {
       "type": "string"
     },
@@ -64,6 +121,33 @@
     },
     "description": {
       "type": "string"
+    },
+    "product_type": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "enum": [
+        "",
+        "Normal",
+        "Karma Koli",
+        "POP",
+        "Bedelsiz",
+        "Depozito",
+        "Demirbaş",
+        "E-İskonto Hediye",
+        "Paket Ürün",
+        "Hizmet",
+        "Sayaç",
+        "Stand",
+        "Palye",
+        "Hammadde",
+        "Yarı Mamul",
+        "Mamul",
+        "Promosyon Ürünü",
+        "Rakip Ürün",
+        null
+      ]
     }
   },
   "required": [

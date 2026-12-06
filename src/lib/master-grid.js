@@ -3,12 +3,12 @@ const text=keys=>Object.fromEntries(keys.split(" ").map(key=>[key,"text"]));
 const number=keys=>Object.fromEntries(keys.split(" ").map(key=>[key,"number"]));
 const flag=keys=>Object.fromEntries(keys.split(" ").map(key=>[key,"boolean"]));
 export const masterGridFields={
- Product:{...text("code name short_name category_name subcategory_name product_group_name brand_name manufacturer_name extra_product_group_name responsible_name representative_name barcode unit"),...number("purchase_price selling_price vat_rate min_stock safety_stock max_stock shelf_life_days"),...flag("serial_required is_active")},
+ Product:{...text("code name short_name category_name subcategory_name product_group_name brand_name manufacturer_name extra_product_group_name responsible_name representative_name barcode unit product_type"),...number("purchase_price selling_price vat_rate min_stock safety_stock max_stock shelf_life_days"),...flag("serial_required is_active")},
  Party:{...text("code legal_name short_name party_type party_group_name segment_name chain_name representative_name region_name"),...number("payment_term_days credit_limit"),...flag("is_active")},
  CatalogDefinition:{...text("kind code name parent_name"),...flag("is_active")},
 };
 const publicKeys={
- Product:["code","name","short_name","unit","selling_price","vat_rate","serial_required","is_active"],
+ Product:["code","name","short_name","unit","product_type","selling_price","vat_rate","serial_required","is_active"],
  Party:["code","legal_name","short_name","party_type","payment_term_days","is_active"],
 };
 export const definitionNames={

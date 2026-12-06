@@ -1,3 +1,4 @@
+import {productTypes} from "./product-types.js";
 import {masterGridFields} from "./master-grid.js";
 import {readMasterGrid} from "./master-grid.server.js";
 import { purchaseGridFields } from "./purchase-grid.js";
@@ -43,6 +44,7 @@ const masterEntities = {
     barcode:z.string().trim().max(64).optional(), manufacturer_code:smallText, description:smallText,
     ...Object.fromEntries(["width_mm","length_mm","height_mm","gross_weight_g","net_weight_g","content_ml"].map(key=>[key,z.union([z.number().int().min(0).max(1e9),z.literal(""),z.null()]).optional()])),
     packaging_type:z.string().trim().max(80).optional(),
+    product_type:z.union([z.enum(productTypes),z.literal("")]).nullish(),
     purchase_price: balance.default(0), selling_price: balance.default(0),
     vat_rate: z.number().min(0).max(100).default(20),
     serial_required: z.boolean().optional(),
@@ -190,3 +192,5 @@ export const listMasterGrid=createServerFn({method:"GET"}).middleware([requireUs
  filters:z.array(z.object({field:z.string().max(60),operator:z.enum(["eq","contains","gte","lte"]),value:z.string().trim().min(1).max(150)})).max(5).optional(),
  entity:z.enum(Object.keys(masterGridFields)),search:z.string().max(200).default(""),filterKey:z.string().max(40).default(""),filterValue:z.string().max(200).default(""),sortKey:z.string().max(40).default(""),descending:z.boolean().default(false),limit:z.number().int().min(1).max(500).default(50),offset:z.number().int().nonnegative().max(Number.MAX_SAFE_INTEGER).default(0),
 })).handler(({data,context})=>readMasterGrid(context.db,context.user,data));
+
+export const getDepositProductPage=createServerFn({method:"GET"}).middleware([permissionRead("system:admin")]).validator(z.object({search:z.string().max(150).default(""),mode:z.enum(["search","code","barcode"]).default("search"),offset:z.number().int().nonnegative().max(Number.MAX_SAFE_INTEGER).default(0)})).handler(async({data,context:{db,user}})=>(await import("./deposit-product-picker.server.js")).depositProductPage(db,user,data));
