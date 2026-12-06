@@ -77,3 +77,10 @@ Bu aşamada mevcut RecordScreen sunucu arama, filtre, sayfalama ve tam CSV'ye ba
 Kod commit: `11af76cf15c5b82ae06ea3dd53149a60c1200ce0`.
 
 Mevcut ortak kayıt ekranında seçili kayıt bağlamlı kompakt ilişkili sekmeler, gerçek sayfalama ve salt okunur belge detayları. Tam masaüstü kart düzeni ve üç çözünürlükte Chrome karşılaştırması açık.
+
+
+## Panorama ilk toplu görev — aşama 5 (6 Aralık 2026)
+
+Kod commit: `6fc78ad135cd6a92508decf0351d0f348ba30e80`.
+
+Mevcut RecordScreen içinde üç mali sekme, kompakt tablolar, gerçek değerler ve uyarılar. 50 satırlı istemci sayfalama; tüm seçili cari açık faturaları API yanıtında gelir, büyük hacim sunucu sayfalaması açık. Chrome kabulü NOT_RUN.

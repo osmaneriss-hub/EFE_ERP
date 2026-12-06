@@ -121,3 +121,10 @@ Satış listelerinde sadece izinli sütunlar aranabilir, filtrelenebilir ve sır
 Kod commit: `11af76cf15c5b82ae06ea3dd53149a60c1200ce0`.
 
 Bağlantı alanları: party_id, lines[].product_id, order_id, delivery_note_id, delivery_note_ids[], allocations[].invoice_id, source/source_id. Sorgu şirket kapsamı, hedef izinleri, sipariş sahipliği, depo maskesi; maliyet ve billing_party ilgili panelde taşınmaz. Yeni kalıcı alan yok.
+
+
+## Panorama ilk toplu görev — aşama 5 (6 Aralık 2026)
+
+Kod commit: `6fc78ad135cd6a92508decf0351d0f348ba30e80`.
+
+Seçili cari kapsamı party_id üzerinden; mevcut receivablesOverview hesaplama yolu kullanılır. Açık fatura: brüt - tahsil - iade + geri ödeme; altı vade aralığı, belge sayısı, borç=brüt+geri ödeme, alacak=tahsil+iade. Yalnız açık belgeler. Cari muhasebe bakiyesiyle eşitlik iddiası yok.

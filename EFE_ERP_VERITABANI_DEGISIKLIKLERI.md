@@ -146,3 +146,10 @@ Yeni SQL migration yok. Mevcut SQLite 043 kayıt JSON'u ve read snapshot kullan�
 Kod commit: `11af76cf15c5b82ae06ea3dd53149a60c1200ce0`.
 
 SQLite 043 korunur; yeni migration yok. records JSON alanları üzerinden parametreli, salt okunur sorgular.
+
+
+## Panorama ilk toplu görev — aşama 5 (6 Aralık 2026)
+
+Kod commit: `6fc78ad135cd6a92508decf0351d0f348ba30e80`.
+
+SQLite 043 korunur. Yeni migration ve kalıcı veri alanı yok.

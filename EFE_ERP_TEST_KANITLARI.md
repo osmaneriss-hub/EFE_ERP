@@ -82,3 +82,32 @@ ok 8 - invalid page and unrelated entity rejected
 # duration_ms 93.446851
 ```
 Bu sonuç yalnız ilişkili kayıt okuma/SQL/sayfalama ve rol filtrelerine aittir. Gerçek kısmi sevk ve mali kayıt oluşturma işlemi çalıştırılmadı; sentetik kayıt ilişkileri kullanıldı. Depoya eklenen commercial.test.js entegrasyon testi NOT_RUN. Tam npm regresyon/lint/build/HTTP/Chrome/gerçek mali mutabakat NOT_RUN.
+
+
+## Panorama ilk toplu görev — aşama 5 (6 Aralık 2026)
+
+Kod commit: `6fc78ad135cd6a92508decf0351d0f348ba30e80`.
+
+Node v22.16.0, node:sqlite :memory:, sentetik records tablosu ve şirket kapsamlı fixture veri adaptörü. Tam ERP companyStore, auth middleware, gerçek migration zinciri ve HTTP çalıştırılmadı. Tarih sabit 2026-12-06, stock.server.js saat fonksiyonu stub (çağrılırsa hata). Yerelde iki gerçek GitHub dosyası git hash-object ile birebir doğrulandı:
+- receivables.server.js 5bc95f72c689d58f524f851cbed47e0cc99bcdc5
+- money.server.js 41a87a605f2b955d204f711c778cabe3d71b1580
+
+Komut: node --disable-warning=ExperimentalWarning --test check.mjs; izole /tmp/efe-crm-a5 dizininde. Gerçek TAP özeti:
+```
+ok 1 - scoped and global calculations agree
+ok 2 - partial collection and return balances
+ok 3 - unknown due date is separate
+ok 4 - risk and limit
+ok 5 - aging reconciles to open invoice total
+ok 6 - customer and company isolation in fixture store
+1..6
+# tests 6
+# suites 0
+# pass 6
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 121.442888
+```
+Bu 6 PASS yalnız hesaplama ve fixture adaptörü kapsamıdır. Ticari test dosyasındaki gerçek store entegrasyon testi yazıldı, yürütülmedi. Tam regresyon/lint/build/HTTP/Chrome ve ekran kabulü NOT_RUN.

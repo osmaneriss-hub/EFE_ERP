@@ -187,3 +187,18 @@ Kod commit: `11af76cf15c5b82ae06ea3dd53149a60c1200ce0`.
 | FIN-009 | Cari ve muhasebe ilişkisi | Tahsilat allocation.invoice_id; kasa ve muhasebe source/source_id | Tam işlem kartı, ödeme hesabı seçimi ve görsel kabul |
 
 Tüm ekranlar AÇIK; çalışan görsel ve Panorama karşılaştırması yapılmadı.
+
+
+## Panorama ilk toplu görev — aşama 5 (6 Aralık 2026)
+
+Kod commit: `6fc78ad135cd6a92508decf0351d0f348ba30e80`.
+
+| Ekran | Panorama tasarım hedefi | Aday kod | Açık fark |
+|---|---|---|---|
+| CRM-004 Mali bilgiler | Vergi, ödeme yöntemi, döviz, vade, kredi limitleri, risk katsayıları, iskonto | Seçili cari mali özet paneli | Mali ana veri düzenleme alanlarının tamamı ve kurallar |
+| CRM-015 Cari ekstre | Tarih, belge, açıklama, borç, alacak, bakiye | Mevcut yetkili ekstre ekranına bağlantı | Kart içi ekstre sekmesi ve görsel kabul |
+| CRM-016 Açık faturalar | Fatura, tarih, vade, toplam, tahsil, kalan | Gerçek belge bakiye detayları, vade filtresi, sayfalama, İzle | Tam belge kartına doğrudan geçiş, görsel kabul |
+| CRM-017 Risk ve limit | Bakiye, açık sipariş riski, gecikmiş borç, kredi/kullanılabilir limit | Mevcut alacak motoruyla seçili cari özeti | Muhasebe bakiyesi, teminat/çek riski, diğer risk kuralları ve görsel kabul |
+| CRM-018 Borç yaşlandırma | Vade aralığı, belge sayısı, borç, alacak, kalan | Altı vade dilimi, tutar ve belge sayısı, İzle | Muhasebe mutabakatı, görsel kabul |
+
+Tüm ekranlar AÇIK; gerçek görsel kabulü yok.

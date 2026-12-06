@@ -30,3 +30,10 @@ Sonraki: gerçek referans PNG/SVG ve çalışan görseller, alan/buton farkları
 Kod commit: `11af76cf15c5b82ae06ea3dd53149a60c1200ce0`.
 
 Temel 2db8f6d6606aa03dacb6e5788012ecb79dfa89e3; kod 11af76cf15c5b82ae06ea3dd53149a60c1200ce0. Altı kod/test dosyası, 11 zorunlu MD ve hedefli tekrar çalıştırma betiği. URN/CRM belge sekmeleri ve SAT/FIN belge ilişkileri adaylandı. Hedefli SQLite okuma testi 8/8 PASS (kaynak SHA doğrulanmış), tam kabul NOT_RUN; kullanıcı emri uyarınca hiçbir ekran TAM/PASS değil. Main ve canlı DB korunur; ara kurulum yok. Son kabul R93. Kalan: bütün ekran alanları, gerçek Panorama/EFE görseli, ürün/müşteri tüm sekmeleri, çoklu filtre, finansal işlem zinciri gerçek kabulü. 
+
+
+## Panorama ilk toplu görev — aşama 5 (6 Aralık 2026)
+
+Kod commit: `6fc78ad135cd6a92508decf0351d0f348ba30e80`.
+
+Temel 5b0259927bdd0423dfa4a1b3c0b9b96928fa0872; kod 6fc78ad135cd6a92508decf0351d0f348ba30e80; 5 kod/test dosyası, 11 zorunlu MD. CRM mali sekmeler adaylandı. İzole SQLite hesaplama testi 6/6 PASS (iki gerçek kaynak SHA doğrulandı, fixture store/saat stub); gerçek store entegrasyon ve tam kabul NOT_RUN. Main ve canlı DB değiştirilmedi; ara kurulum yok. Son kabul R93, kesin Panorama ekran kabulü 0/446. Kalan: gerçek görseller, CRM tüm sekmeler/ödeme ve vergi ana veri kuralları, teminat/muhasebe mutabakatı, gerçek belge geçişleri ve tam uygulama testleri.

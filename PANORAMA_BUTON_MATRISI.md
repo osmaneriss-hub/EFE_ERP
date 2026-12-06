@@ -42,3 +42,10 @@ Mevcut Yenile, Temizle, Sütunlar ve CSV eylemleri korunarak tüm sonuçlara akt
 Kod commit: `11af76cf15c5b82ae06ea3dd53149a60c1200ce0`.
 
 Gerçek sekmeler, İzle, Kapat ve sayfalama işlevleri adaylandı. Yeni belge oluşturma/silme veya finansal aksiyon yok; tam buton matrisi kabulü açık.
+
+
+## Panorama ilk toplu görev — aşama 5 (6 Aralık 2026)
+
+Kod commit: `6fc78ad135cd6a92508decf0351d0f348ba30e80`.
+
+Risk ve limit, Açık faturalar, Borç yaşlandırma sekmeleri; Yenile, vade filtresi, İzle ve sayfalama; Cari ekstre yalnız ledger:read. Yeni finansal yazma/silme eylemi yok.

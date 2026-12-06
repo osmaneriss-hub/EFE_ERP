@@ -383,3 +383,10 @@ Mevcut dört rota korunur; yeni menü eklenmedi. Ortak liste mekanizması yeni l
 Kod commit: `11af76cf15c5b82ae06ea3dd53149a60c1200ce0`.
 
 Mevcut altı rota ve ortak RecordScreen korunur. İlişkiler aynı kartta salt okunur İzle panelinde açılır; yeni bağımsız rotalar yok.
+
+
+## Panorama ilk toplu görev — aşama 5 (6 Aralık 2026)
+
+Kod commit: `6fc78ad135cd6a92508decf0351d0f348ba30e80`.
+
+Mevcut /cariler ve /cariler/$partyId yolları korunur. Seçili cari mali paneli ve yetkili ekstre bağlantısı eklendi; yeni menü yok.

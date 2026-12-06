@@ -39,3 +39,10 @@ Satış finansal yazma motorlarına müdahale edilmedi. CSV aynı şirket/rol/s�
 Kod commit: `11af76cf15c5b82ae06ea3dd53149a60c1200ce0`.
 
 İlişki yalnız kayıt kimliği üzerinden; belge numarası eşleştirmesi yapılmaz. Sipariş/irsaliye/fatura/tahsilat/muhasebe motorları değiştirilmedi. Tarihçe okuması, mali işlem doğrulaması yerine geçmez.
+
+
+## Panorama ilk toplu görev — aşama 5 (6 Aralık 2026)
+
+Kod commit: `6fc78ad135cd6a92508decf0351d0f348ba30e80`.
+
+reports:read mevcut alacak merkezi yetkisi korunur; yeni API yalnız seçili cari ve şirket kapsamlı store üzerinden okur. Geçmiş tarihli rapor, teminat, kur değerlemesi veya muhasebe mutabakatı değildir. Finansal yazma motoru değişmedi. Mevcut risk hesaplamasının diğer kural farkları açık.
