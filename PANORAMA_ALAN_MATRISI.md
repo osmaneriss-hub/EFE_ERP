@@ -142,3 +142,10 @@ Mevcut statementImpl sonuçları: tarih, belge, açıklama, vade, borç, alacak,
 Kod commit: `f8387b1536b0ef202bd72b5f950927d4cbc436ce`.
 
 Party: default_currency (TRY/USD/EUR/GBP veya boş), default_payment_method (cash/bank_transfer/card veya boş), mevcut default_discount_rate (%0–30). JSON şema, Zod ve domain yazma doğrulaması. Satış picker yalnız satış varsayılan döviz/iskonto alanlarını verir; tahsilat tercihi ayrı collections:write okuma API'sinde.
+
+
+## Panorama ilk toplu görev — aşama 8 (6 Aralık 2026)
+
+Kod commitleri: `28e58273375047f9772c48b12c05629b0cf884f1`, `3ac5ec1d7ef1e9ce6b3e99fd2edd1c9aea786f06`.
+
+Yeni PartyAddress ve PartyContact kayıtları; party_id, adres adı/açık adres/ülke/il/ilçe/posta kodu/varsayılan/aktiflik, kişi ad/görev/telefon/e-posta/birincil/aktiflik. SatışOrder/DeliveryNote/SalesInvoice delivery_address_snapshot şemaları güncellendi. Adres tipi henüz ayrı alan değil; tüm adresler teslimat adresidir.

@@ -63,3 +63,10 @@ Ekstreyi aç/Kapat, Yenile, başlangıç/bitiş, İzle, sayfalama, dönem CSV. �
 Kod commit: `f8387b1536b0ef202bd72b5f950927d4cbc436ce`.
 
 Mevcut Düzenle/Kaydet, müşteri seçimi, liste fiyatı uygula ve tahsilat yöntem seçimi gerçek veriyle bağlandı. Farklı müşteri seçilince fiyat yeniden belirlenmeli. Ödeme yöntemi seçmek tahsilat kaydı oluşturmaz.
+
+
+## Panorama ilk toplu görev — aşama 8 (6 Aralık 2026)
+
+Kod commitleri: `28e58273375047f9772c48b12c05629b0cf884f1`, `3ac5ec1d7ef1e9ce6b3e99fd2edd1c9aea786f06`.
+
+Adres/kişi tablosu, Yeni, Düzenle/İzle, Kaydet, Kapat, Yenile, sayfalama ve pasifleştirme. Fiziksel silme yok. Sipariş adres rehberi etkin adresleri listeler.

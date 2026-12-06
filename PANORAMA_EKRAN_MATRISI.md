@@ -230,3 +230,17 @@ Kod commit: `f8387b1536b0ef202bd72b5f950927d4cbc436ce`.
 | FIN-009 | Müşteri ödeme yöntemi, kasa/banka, eşleştirme | Yetkili ayrı API ile TL manuel tahsilat formuna yöntem ön seçimi | Gerçek hesap seçimi, izinli ödeme yöntemleri politikası, çek/senet, döviz tahsilatı, tüm kart/görsel kabul |
 
 TAM yok; gerçek ekran karşılaştırması açık.
+
+
+## Panorama ilk toplu görev — aşama 8 (6 Aralık 2026)
+
+Kod commitleri: `28e58273375047f9772c48b12c05629b0cf884f1`, `3ac5ec1d7ef1e9ce6b3e99fd2edd1c9aea786f06`.
+
+| Ekran | Tasarım referansı | Aday geliştirme | Açık fark |
+|---|---|---|---|
+| CRM-005 Adresler | Adres tipi, adres, il, ilçe, varsayılan, durum | Çoklu teslimat adresleri, adres adı, açık adres, ülke/il/ilçe/posta kodu, varsayılan ve aktif/pasif | Ayrı adres tipi, mahalle, sevk gün/sıra ve resmi görsel karşılaştırma |
+| CRM-006 Yetkili kişiler | Ad soyad, görev, telefon, e-posta, birincil | Ayrı kişi kayıtları; tüm referans kolonları, aktif/pasif, Yeni/Düzenle | Rol ayrıntıları, kart içi tam düzen ve gerçek görsel/HTTP kabulü |
+| SAT-004 Sipariş | Müşterinin varsayılan sevk adresi | Etkin teslimat adresi seçimi; gerçek sunucu doğrulaması, kayıt anı kopyası | Adres tipi, diğer sipariş kanalları/görsel kabul |
+| SAT-006/008 İrsaliye/fatura | Adres ve kaynak belge sürekliliği | Sipariş adres kopyasının sevk ve iki faturalanma yoluna aktarılması; ilgili belge detayında gösterim | Gerçek işlem zinciri kabulü; e-irsaliye XML ve sevk operasyonlarının tam eşlemesi |
+
+Kesin ekran kabulü yok; tüm satırlar KISMİ/DOĞRULANAMADI.

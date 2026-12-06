@@ -98,3 +98,10 @@ Kompakt tablo, dönem kontrolleri ve mali özet, izinli seçili cari bağlamı, 
 Kod commit: `f8387b1536b0ef202bd72b5f950927d4cbc436ce`.
 
 Cari kartında Ödeme ve iskonto form grubu, sipariş ve manuel TL tahsilat ekranındaki varsayılanlar. Müşteri değiştirilince eski fiyat kuralı temizlenir; Chrome kullanılabilirlik ve doluluk doğrulaması açık.
+
+
+## Panorama ilk toplu görev — aşama 8 (6 Aralık 2026)
+
+Kod commitleri: `28e58273375047f9772c48b12c05629b0cf884f1`, `3ac5ec1d7ef1e9ce6b3e99fd2edd1c9aea786f06`.
+
+Ortak RecordScreen seçili cari altında kompakt sekmeler, tablolar, düzenleme formu; siparişte teslimat adresi seçimi. Listeler 50 satırlı istemci sayfalama; tüm cari kayıtları okunur. 1366/1440/1920 görsel kabulü açık.

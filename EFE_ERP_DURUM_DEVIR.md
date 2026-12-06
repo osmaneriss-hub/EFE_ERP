@@ -51,3 +51,10 @@ Temel e8d6628193ebc64cf2c9f8703838ac0bd1d72ec0; kod 6857859ad4eea27d646a3777d191
 Kod commit: `f8387b1536b0ef202bd72b5f950927d4cbc436ce`.
 
 Temel 96084617971c9ac94120ff22abe6a9dded87bdff; kod f8387b1536b0ef202bd72b5f950927d4cbc436ce; 13 kod/model/test dosyası, 11 zorunlu MD. CRM-004, SAT-004, FIN-009 üç tercih adaylandı. SHA doğrulanmış 4/4 birim PASS; tam store/transaction/HTTP/lint/build/Chrome NOT_RUN. Kullanıcı emri gereği ekran TAM/PASS 0/446. Main ve canlı DB korunur; ara kurulum yok. Kalan: diğer ödeme kanalları ve izin politikası, teminat/risk, adresler ve yetkili kişiler, diğer kart sekmeleri, gerçek görseller ve kabul.
+
+
+## Panorama ilk toplu görev — aşama 8 (6 Aralık 2026)
+
+Kod commitleri: `28e58273375047f9772c48b12c05629b0cf884f1`, `3ac5ec1d7ef1e9ce6b3e99fd2edd1c9aea786f06`.
+
+Temel b0fa110264606fa149f70a06d4cffec41a041ad2; kod 28e58273375047f9772c48b12c05629b0cf884f1 ve 3ac5ec1d7ef1e9ce6b3e99fd2edd1c9aea786f06. 21 farklı kod/model/test/migration dosyası, 11 zorunlu MD. Yeni 044 aday migration, canlı şema 043 son bilinen durum. İzole gerçek SQLite 6/6 PASS, SHA 2/2; tam ERP kabul NOT_RUN. Kesin ekran kabulü 0/446. Main ve canlı DB korunur, ara kurulum yok. Tasarım tercihleri: adres/kişiler ayrı kayıt türleri, admin yönetimi, etkin tek varsayılan/birincil, fatura adresi fallback ve geçmiş belge kopyası. Açık: adres türleri, ürün kartı sekmeleri, müşteri risk/ödeme kuralları, tüm ekranlar ve gerçek görseller, tam regression ve migration kabulü.

@@ -161,3 +161,32 @@ ok 4 - manual zero and list discount take precedence
 # duration_ms 93.024728
 ```
 Bu sadece yardımcı fonksiyonların gerçek birim testi, gerçek sipariş ve muhasebe transaction testleri değil. commercial.test.js entegrasyon senaryosu eklendi ancak NOT_RUN. Tam kaynak/bağımlılık ortamı yok; lint, build, HTTP, Chrome ve ekran kabulü NOT_RUN.
+
+
+## Panorama ilk toplu görev — aşama 8 (6 Aralık 2026)
+
+Kod commitleri: `28e58273375047f9772c48b12c05629b0cf884f1`, `3ac5ec1d7ef1e9ce6b3e99fd2edd1c9aea786f06`.
+
+Gerçek çalışma: Node v22.16.0, node:sqlite :memory:, /tmp/efe-directory-rihyJc, sentetik records tablosu ve şirket kapsamlı fixture store. Kaynak dosyası ve SQL migration git hash-object doğrulandı (2/2):
+- src/lib/customer-directory.server.js: b6a950ed512086207493635aa6f39fedf5d52680
+- migrations/044_customer_directory.sql: 87e7b4be27b75958de54af027c3ab2d6b18ccf45
+Komut: node --disable-warning=ExperimentalWarning --test check.mjs
+```
+GITHUB_BLOB_MATCH=2/2
+ok 1 - default address switch and unique index
+ok 2 - primary contact switch and unique index
+ok 3 - wrong party and company denied
+ok 4 - snapshot independent of edits and inactive excluded
+ok 5 - legacy fallback and no fabricated address
+ok 6 - validation and active-only options
+1..6
+# tests 6
+# suites 0
+# pass 6
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 101.274231
+```
+Bu gerçek hedefli test sadece doğrulanan domain kaynak dosyası ve 044 SQL'i, gerçek SQLite indeksleri, fixture store ve sentetik veriler kapsamındadır; gerçek ERP companyStore/audit/auth/transaction, tüm migration zinciri ve sipariş→irsaliye→fatura testi çalıştırılmadı. commercial.test.js gerçek store ve işlem zinciri entegrasyon senaryosu yazıldı, NOT_RUN. Önceki iki hedefli test dosyası test:local komutuna eklendi. Tam checkout/Node 22.22+/bağımlılık, lint/build/HTTP/Chrome ve görsel kabul NOT_RUN.

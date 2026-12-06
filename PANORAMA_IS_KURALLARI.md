@@ -60,3 +60,10 @@ Mevcut ledger:read erişimi korunur, server getPartyStatement tarih sırası do�
 Kod commit: `f8387b1536b0ef202bd72b5f950927d4cbc436ce`.
 
 Standart iskonto varsayılandır, zorunlu minimum değildir. Açık 0 veya liste fiyatı iskonto değeri öncelikli. Fiyat kuralı varsa açık iskonto gerekir. Mevcut %30 tavan ve %5 üzeri onay korunur. Döviz seçimi form varsayılanıdır, API fiyat birimini gizlice değiştirmez; kur/tarih/referans zorunluluğu korunur. TL yöntem tercihi, kullanıcı değiştirebilir; yasaklı yöntem kuralı değildir. Yeni sipariş otomatik tahsilat oluşturmaz.
+
+
+## Panorama ilk toplu görev — aşama 8 (6 Aralık 2026)
+
+Kod commitleri: `28e58273375047f9772c48b12c05629b0cf884f1`, `3ac5ec1d7ef1e9ce6b3e99fd2edd1c9aea786f06`.
+
+Admin yazma ve okuma, orders:create yalnız etkin müşterinin etkin teslimat adresi seçenekleri; şirket store kapsamı, cari sahipliği, bir etkin varsayılan adres ve bir etkin birincil kişi. Adres pasif olunca varsayılan kaldırılır. Varsayılan yoksa mevcut fatura adresi kullanılır, o da yoksa null; geçmiş belge yeniden hesaplanmaz. İzinli sipariş/irsaliye/fatura detaylarında belge adresi gösterilir; yetkili kişi bilgisi ayrı kalır. Finans yazma motoru ve vergi fatura adresi değişmedi.
