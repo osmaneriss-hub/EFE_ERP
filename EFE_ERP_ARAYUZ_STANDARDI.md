@@ -350,3 +350,9 @@ Kompakt hesap tablosu ve bağımlı banka/hesap seçimleri. Gerçek uygulama gö
 Kod: `6411df0f5937fd80020bb61f0873245a7665d0c4`; taban: `5c4c66a24204be4f9fb9350840eb4582eeacc09a`.
 
 Kompakt müşteri ve hesap listeleri ile gerekçeli atama formu; gerçek tarayıcı/3 çözünürlük kontrolü NOT_RUN.
+
+## Panorama B01 — toplu geliştirme modeli (6 Aralık 2026)
+
+Kod: `b5e314a8f31f7d12b9080015e80a3d84ae42f48b`; taban: `65a3e16dd15bc92a989d5e41980725efd489490b`.
+
+RecordScreen genel kolon ayarları, sıralama, sabitleme, gizleme ve isimli görünüm; ana veri dışı varsayılan layout değişmez, kullanıcı düzen seçerse uygulanır. Tarayıcı kabulü NOT_RUN.

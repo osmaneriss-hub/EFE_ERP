@@ -288,3 +288,9 @@ Mevcut depozito taslağı ve ana veri tanımları ilerletildi; 38/88 kısmi, kes
 Kod: `6411df0f5937fd80020bb61f0873245a7665d0c4`; taban: `5c4c66a24204be4f9fb9350840eb4582eeacc09a`.
 
 Müşteri hesap ataması ve depozito DBS doğrulaması eklendi; önceki 38/88 kısmi ve kesin 0 sayımı korunur.
+
+## Panorama B01 — toplu geliştirme modeli (6 Aralık 2026)
+
+Kod: `b5e314a8f31f7d12b9080015e80a3d84ae42f48b`; taban: `65a3e16dd15bc92a989d5e41980725efd489490b`.
+
+B01 ortak RecordScreen kapsamı ürün/cari listelerini de kapsar, önceki 38/88 kısmi korunur. Yeni çalışma modeli modül paketleri; kaynak PANORAMA_TOPLU_GELISTIRME_MODELI.md.

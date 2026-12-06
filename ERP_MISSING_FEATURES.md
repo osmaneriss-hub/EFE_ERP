@@ -339,3 +339,9 @@ Nakit bütçesi, bağımsız onay, revizyon, dönem kilidi ve yıllık entegrasy
 Kod commit: `6f4fd191bb356607489ccf377a5c0f2e21d4b0f9`. Önceki teslim: `a4cbf706382795c7d2de384ac959c1b6e40c1414`.
 
 Mevcut alacak/risk/ekstre bakiye formülü ortaklaştırıldı; açık fatura toplamları/CSV ve belge ilişkileri adaylandı. Gerçek store, mutabakat, tedarikçi borç yaşlandırma, çek/senet risk katsayısı, tam ekran kabulü açık. 5/5 birim testi; 0 kesin ekran.
+
+## Panorama B01 — toplu geliştirme modeli (6 Aralık 2026)
+
+Kod: `b5e314a8f31f7d12b9080015e80a3d84ae42f48b`; taban: `65a3e16dd15bc92a989d5e41980725efd489490b`.
+
+B01 sonrası 446 hedef tam kabul açık; ortak grid 9 mevcut listeye bağlandı. Tam test/ekran/CI, DBS şube ve ticari belge entegrasyonu, 32 paket kapsamı açık.

@@ -417,3 +417,9 @@ Mevcut JSON records modelinde CatalogDefinition yeni tür, CashAccount isteğe b
 Kod: `6411df0f5937fd80020bb61f0873245a7665d0c4`; taban: `5c4c66a24204be4f9fb9350840eb4582eeacc09a`.
 
 CustomerBankAssignment JSON şeması ve companyStore entity allowlist eklendi. Mevcut genel records tablosu kullanılır. Yeni migration yok, aday 053; gerçek SQLite/audit/şirket izolasyonu bu tur NOT_RUN.
+
+## Panorama B01 — toplu geliştirme modeli (6 Aralık 2026)
+
+Kod: `b5e314a8f31f7d12b9080015e80a3d84ae42f48b`; taban: `65a3e16dd15bc92a989d5e41980725efd489490b`.
+
+Yeni migration yok; mevcut records JSON verisi ve sorgu altyapısı kullanıldı. Aday 053. 2201 sentetik satır (2200 aynı şirket + 1 diğer şirket) minimal SQLite testinde kullanıldı, gerçek migration NOT_RUN.

@@ -377,3 +377,9 @@ Resmi https://yardim.univera.com.tr/Help/tr-TR/DepozitoIade.html banka kodu kred
 Kod: `6411df0f5937fd80020bb61f0873245a7665d0c4`; taban: `5c4c66a24204be4f9fb9350840eb4582eeacc09a`.
 
 Resmi Müşteri-Hesap https://yardim.univera.com.tr/Help/tr-TR/MusteriHesap.html ve DBS https://yardim.univera.com.tr/Help/tr-TR/DBSTahsilat.html ile DepozitoIade.html incelendi. Müşteriye banka hesabı atama kaynak karşılığı eklendi; şube ve gerçek DBS tahsilat entegrasyonu açık.
+
+## Panorama B01 — toplu geliştirme modeli (6 Aralık 2026)
+
+Kod: `b5e314a8f31f7d12b9080015e80a3d84ae42f48b`; taban: `65a3e16dd15bc92a989d5e41980725efd489490b`.
+
+B01: ana şartname bölüm 3/4 ortak ekran/liste standardı, 446 benzersiz katalog ID ve 18 modül doğrulandı. Bu tur resmi yardım sayfaları yeniden açılmadı; mevcut envanter temel alındı.

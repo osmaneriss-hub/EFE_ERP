@@ -304,3 +304,9 @@ A45: 14 kaynak/model/test/paket dosyası; banka ana veri türü, mevcut banka/PO
 Kod: `6411df0f5937fd80020bb61f0873245a7665d0c4`; taban: `5c4c66a24204be4f9fb9350840eb4582eeacc09a`.
 
 A46: 10 kaynak/model/test/paket dosyası; müşteri hesap ataması, DBS taslak kontrolü. Hedefli 3/3, A45 tekrar 3/3, SHA 2/2. Önceki 38/88 paket ve 50/446 genel kısmi sayımı değişmedi, kesin 0; yeni ekran sayımı yapılmadı. Aday 053, migration yok. Main 6bfaf4d1eb5ef7ba97c6dcf5f39ebfc8644301ce doğrulandı; canlı/ara kurulum yok. Ana şartname bu tur bütünüyle tekrar okunmadı. Devam: DBS hesap rehberi müşteri filtresi, şube/gerçek sözleşme kuralları, ortak ticari belge başlıkları; tam kabul ve gerçek görsel karşılaştırma.
+
+## Panorama B01 — toplu geliştirme modeli (6 Aralık 2026)
+
+Kod: `b5e314a8f31f7d12b9080015e80a3d84ae42f48b`; taban: `65a3e16dd15bc92a989d5e41980725efd489490b`.
+
+Yeni çalışma modeli B01: 11 kaynak/test/paket dosyası, 9 mevcut liste rotası ve ortak RecordScreen; 7/7 hedefli, 13/13 SHA. 446 hedef 32 paket, 18 modül. 50/446 önceki doğrudan kısmi ve 38/88 ürün/cari sayımı korunur, kesin TAM 0. Aday 053, main 6bfaf4d1eb5ef7ba97c6dcf5f39ebfc8644301ce doğrulandı; canlı veri/ara kurulum yok. Ana şartnamenin tamamı bu tur yeniden okunmadı; önceki kaynak ve ilgili 3/4 bölümü kullanıldı. Tam kabul/ekran NOT_RUN. Yeni plan PANORAMA_TOPLU_GELISTIRME_MODELI.md.

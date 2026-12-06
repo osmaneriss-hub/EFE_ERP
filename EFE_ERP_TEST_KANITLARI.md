@@ -686,3 +686,9 @@ Node v22.16.0 gerçek çalıştırma 3/3 fixture PASS, iki test edilen dosya SHA
 Kod: `6411df0f5937fd80020bb61f0873245a7665d0c4`; taban: `5c4c66a24204be4f9fb9350840eb4582eeacc09a`.
 
 A46 3/3 gerçek Node fixture, A45 3/3 tekrar PASS. A46 test edilen iki dosya yerel/GitHub blob SHA eşleşmesi. Tam uygulama, API, SQLite, lint/build, HTTP ve ekran NOT_RUN. Kanıt audit/evidence/PANORAMA_ASAMA_46_TEST.md.
+
+## Panorama B01 — toplu geliştirme modeli (6 Aralık 2026)
+
+Kod: `b5e314a8f31f7d12b9080015e80a3d84ae42f48b`; taban: `65a3e16dd15bc92a989d5e41980725efd489490b`.
+
+7/7 hedefli Node testi, 13/13 GitHub blob SHA eşleşmesi; SQLite 2200 satır tam aktarım yardımcı sorgusu (2048+152), rol/şirket izolasyonu, Türkçe arama, izinli kolon, görünüm ve DBS filtreleri. Tam CI/React/HTTP/lint/build/migration NOT_RUN. Kanıt audit/evidence/PANORAMA_B01_TEST.md.

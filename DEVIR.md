@@ -223,3 +223,9 @@ A45: banka ana veri türü ve CashAccount bağlantı paneli, depozito taslak ban
 Kod: `6411df0f5937fd80020bb61f0873245a7665d0c4`; taban: `5c4c66a24204be4f9fb9350840eb4582eeacc09a`.
 
 A46: müşteri banka hesabı atama paneli, gerekçe ve revision, DBS seçili hesap kontrolü. 10 kaynak/model/test/paket, 3/3 hedefli, A45 3/3 tekrar, 2/2 SHA. Aday 053, tam kabul NOT_RUN. Main ve canlı korunur. MD kanıt: audit/evidence/PANORAMA_ASAMA_46_TEST.md.
+
+## Panorama B01 — toplu geliştirme modeli (6 Aralık 2026)
+
+Kod: `b5e314a8f31f7d12b9080015e80a3d84ae42f48b`; taban: `65a3e16dd15bc92a989d5e41980725efd489490b`.
+
+B01: kullanıcı onaylı toplu çalışma modeli. 11 kaynak/test dosyası, 9 mevcut liste, ortak kolon yönetimi, DBS filtre. 7/7 hedefli, 13/13 SHA. Aday 053; main/canlı korunur. Tam kabul NOT_RUN. 32 paket planı PANORAMA_TOPLU_GELISTIRME_MODELI.md; audit/evidence/PANORAMA_B01_TEST.md.

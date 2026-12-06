@@ -310,3 +310,9 @@ Admin ve companyStore kapsamı, önceki banka bağlantısı kontrolü; hesap ba�
 Kod: `6411df0f5937fd80020bb61f0873245a7665d0c4`; taban: `5c4c66a24204be4f9fb9350840eb4582eeacc09a`.
 
 Admin, şirket kapsamlı store, etkin müşteri, etkin bankaya bağlı TL banka hesabı, aynı etkin atamanın tekrarını ve eski revision'ı reddetme. Gerekçe zorunlu. DBS taslağında seçilmiş hesap için müşteri/banka/hesap etkin eşleşmesi zorunlu. Hesapsız DBS taslağı eksik olarak saklanabilir. Havale atamaları bilgi amaçlı; mevcut havale işlemleri değişmez. Banka onayı veya tahsilat yok. Müşteri-hesap bağı işletmenin mevcut CashAccount hesabını ifade eder, müşterinin özel banka hesabı değildir.
+
+## Panorama B01 — toplu geliştirme modeli (6 Aralık 2026)
+
+Kod: `b5e314a8f31f7d12b9080015e80a3d84ae42f48b`; taban: `65a3e16dd15bc92a989d5e41980725efd489490b`.
+
+Mevcut recordPermissions ile rol, SQL company_id ile şirket kapsamı; filtre/CSV sütun allowlist; sayfalama ve tam sonuç aktarımı, Türkçe boolean etiketi. DBS rehberinde etkin müşteri, aktif DBS ataması ve güncel banka/hesap eşleşmesi. Mali hareket işleyişi değişmedi.
