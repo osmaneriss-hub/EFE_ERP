@@ -18,6 +18,7 @@ export function gridViewKey(user,screen){
   return 'efe:grid:1:'+JSON.stringify([user.company_id,user.id,user.role,screen]);
 }
 import {validateGroupFilters} from "./catalog-groups.js";
+import {normalizeColumnLayout} from "./grid-column-layout.js";
 
 export function normalizeGridView(value,columns,masterFields){
   const keys=new Set(columns.map(c=>c.key));
@@ -30,7 +31,7 @@ export function normalizeGridView(value,columns,masterFields){
     try{filters=validateGroupFilters("",v.filters??[],allowed,{allowEmpty:true});}
     catch{filters=[];}
   }
-  return {...(masterFields?{filters}:{}),search:typeof v.search==='string'?v.search.slice(0,200):'',filterKey,
+  return {...(masterFields?{filters,columnLayout:normalizeColumnLayout(columns,v.columnLayout)}:{}),search:typeof v.search==='string'?v.search.slice(0,200):'',filterKey,
     filterValue:filterKey&&typeof v.filterValue==='string'?v.filterValue.slice(0,200):'',
     sortKey:keys.has(v.sortKey)?v.sortKey:'',descending:v.descending===true,
     hidden:hidden.length===keys.size?[]:hidden,size:[25,50,100,250,500].includes(v.size)?v.size:50};

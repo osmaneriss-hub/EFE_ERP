@@ -13,6 +13,8 @@ import CustomerReceivables from "@/components/erp/CustomerReceivables";
 import CustomerStatement from "@/components/erp/CustomerStatement";
 import CustomerDirectory from "@/components/erp/CustomerDirectory";
 import CardAuditPanel from "@/components/erp/CardAuditPanel";
+import GridColumnSettings from "@/components/erp/GridColumnSettings";
+import {normalizeColumnLayout,resolveColumnLayout,ACTION_COLUMN_WIDTH} from "@/lib/grid-column-layout";
 import MasterFilterPanel from "@/components/erp/MasterFilterPanel";
 import CardWorkspace from "@/components/erp/CardWorkspace";
 import CustomerPrices from "@/components/erp/CustomerPrices";
@@ -53,6 +55,7 @@ export function RecordScreen({ title, entity, columns: allColumns, create, actio
   const [filterValue,setFilterValue]=useState("");
   const [advancedFilters,setAdvancedFilters]=useState([]);
   const [hidden,setHidden]=useState([]);
+  const [columnLayout,setColumnLayout]=useState(null);
   const [selected,setSelected]=useState(null);
   const [size,setSize]=useState(50);
   const [editor, setEditor] = useState(null);
@@ -78,7 +81,7 @@ export function RecordScreen({ title, entity, columns: allColumns, create, actio
     let items=[];
     try{if(viewKey)items=parseGridViews(window.localStorage.getItem(viewKey),columns,masterFields);}catch{/* Storage may be disabled. */}
     setViewState({key:viewKey,items});setChosenView("");setViewName("");
-    setSearch("");setFilterKey("");setFilterValue("");setAdvancedFilters([]);setSort({key:"",descending:false});setHidden([]);setPage(0);setSize(50);setSelected(null);
+    setSearch("");setFilterKey("");setFilterValue("");setAdvancedFilters([]);setSort({key:"",descending:false});setHidden([]);setColumnLayout(null);setPage(0);setSize(50);setSelected(null);
     // The storage scope changes only with user, role or screen, not column array identity.
   },[viewKey]);
   function storeViews(items){
@@ -91,13 +94,13 @@ export function RecordScreen({ title, entity, columns: allColumns, create, actio
     const previous=savedViews.find(v=>v.name===name);
     if(previous&&!window.confirm(name+" görünümü güncellensin mi?"))return;
     if(!previous&&savedViews.length>=20){setWarning("En fazla 20 görünüm kaydedilebilir.");return;}
-    const view=normalizeGridView({search,filterKey,filterValue,sortKey:sort.key,descending:sort.descending,hidden,size,filters:advancedFilters},columns,masterFields);
+    const view=normalizeGridView({search,filterKey,filterValue,sortKey:sort.key,descending:sort.descending,hidden,size,filters:advancedFilters,columnLayout},columns,masterFields);
     storeViews([...savedViews.filter(v=>v.name!==name),{name,view}]);setChosenView(name);
   }
   function applyView(name){
     setChosenView(name);const entry=savedViews.find(v=>v.name===name);if(!entry)return;
     const v=normalizeGridView(entry.view,columns,masterFields);setAdvancedFilters(v.filters??[]);setViewName(name);setSearch(v.search);setFilterKey(v.filterKey);setFilterValue(v.filterValue);
-    setSort({key:v.sortKey,descending:v.descending});setHidden(v.hidden);setSize(v.size);setPage(0);setSelected(null);
+    setSort({key:v.sortKey,descending:v.descending});setHidden(v.hidden);setColumnLayout(v.columnLayout??null);setSize(v.size);setPage(0);setSelected(null);
   }
   function deleteView(){if(chosenView&&window.confirm("Kayıtlı görünüm silinsin mi?")){storeViews(savedViews.filter(v=>v.name!==chosenView));setChosenView("");setViewName("");}}
   const canWrite = permits(user, writePermission ?? create?.permission ?? "system:admin");
@@ -126,7 +129,10 @@ export function RecordScreen({ title, entity, columns: allColumns, create, actio
   const total = serverGrid ? waitingForText ? 0 : grid.data?.total ?? 0 : items.length;
   const currentPage = serverGrid ? Math.floor((grid.data?.offset ?? page * size) / size) : page;
   const lastPage = Math.max(0, Math.ceil(total / size) - 1);
-  const visibleColumns=columns.filter(c=>!hidden.includes(c.key));
+  const layout=masterGrid?resolveColumnLayout(columns,columnLayout,hidden):null;
+  const visibleColumns=layout?.columns??columns.filter(c=>!hidden.includes(c.key));
+  const pinned=key=>Boolean(layout&&Object.hasOwn(layout.offsets,key));
+  const pinStyle=key=>pinned(key)?{position:"sticky",left:layout.offsets[key],zIndex:1}:undefined;
   const visible=serverGrid ? items : filterGrid(items,columns,{search,filterKey,filterValue,sortKey:sort.key,descending:sort.descending});
   const detail=visible.find(r=>r.id&&r.id===selected);
   const filterOptions=[...new Set([...items.map(r=>String(r[filterKey]??'')),filterValue].filter(Boolean))].sort((a,b)=>a.localeCompare(b,'tr',{numeric:true}));
@@ -198,7 +204,7 @@ export function RecordScreen({ title, entity, columns: allColumns, create, actio
       <select aria-label="Filtre sütunu" className="h-8 rounded border bg-card px-2" value={filterKey} onChange={e=>{setFilterKey(e.target.value);setFilterValue("");if(serverGrid)setPage(0);}}><option value="">Filtre sütunu</option>{columns.map(c=><option key={c.key} value={c.key}>{c.label}</option>)}</select>
       {serverGrid ? <Input aria-label="Filtre değeri" placeholder="Tam değer" maxLength={200} disabled={!filterKey} value={filterValue}
         onChange={e=>{setFilterValue(e.target.value);setPage(0);}} className="h-8 max-w-48"/> : <select aria-label="Filtre değeri" className="h-8 max-w-48 rounded border bg-card px-2" value={filterValue} disabled={!filterKey} onChange={e=>setFilterValue(e.target.value)}><option value="">Tümü</option>{filterOptions.map(x=><option key={x}>{x}</option>)}</select>}
-      <details className="relative"><summary className="cursor-pointer rounded border bg-card px-2 py-1.5">Sütunlar ({visibleColumns.length})</summary><div className="absolute z-30 grid max-h-80 min-w-48 gap-1 overflow-auto rounded border bg-card p-2 shadow-lg">{columns.map(c=><label key={c.key} className="flex gap-2"><input type="checkbox" checked={!hidden.includes(c.key)} disabled={visibleColumns.length===1&&!hidden.includes(c.key)} onChange={e=>setHidden(h=>e.target.checked?h.filter(k=>k!==c.key):[...h,c.key])}/>{c.label}</label>)}</div></details>
+      {masterGrid?<GridColumnSettings columns={columns} value={normalizeColumnLayout(columns,columnLayout)} hidden={hidden} setHidden={setHidden} onChange={setColumnLayout}/>:<details className="relative"><summary className="cursor-pointer rounded border bg-card px-2 py-1.5">Sütunlar ({visibleColumns.length})</summary><div className="absolute z-30 grid max-h-80 min-w-48 gap-1 overflow-auto rounded border bg-card p-2 shadow-lg">{columns.map(c=><label key={c.key} className="flex gap-2"><input type="checkbox" checked={!hidden.includes(c.key)} disabled={visibleColumns.length===1&&!hidden.includes(c.key)} onChange={e=>setHidden(h=>e.target.checked?h.filter(k=>k!==c.key):[...h,c.key])}/>{c.label}</label>)}</div></details>}
       <Button size="sm" variant="ghost" onClick={reset}>Temizle</Button>
       <span className="ml-auto text-muted-foreground">{fullExport?"CSV tüm eşleşmeleri içerir":serverGrid?"CSV mevcut sayfayı içerir":read?"Tüm yüklenen sonuç":"Arama, filtre ve sıralama mevcut sayfada"}</span>
     </div>
@@ -213,12 +219,13 @@ export function RecordScreen({ title, entity, columns: allColumns, create, actio
     </div>}
     {loading && <p>Yükleniyor…</p>}
     {(warning || query.error) && <p role="alert" className="text-destructive">{warning || query.error.message}</p>}
-    <div className="rounded border min-w-0 overflow-hidden"><Table>
-      <TableHeader><TableRow>{visibleColumns.map(c=><TableHead className={c.money?"text-right":""} key={c.key}><button type="button" onClick={()=>{setSort(s=>({key:c.key,descending:s.key===c.key?!s.descending:false}));if(serverGrid)setPage(0);}}>{c.label}{sort.key===c.key?(sort.descending?" ↓":" ↑"):" ↕"}</button></TableHead>)}
+    <div className="rounded border min-w-0 overflow-hidden"><Table style={layout?{tableLayout:"fixed",width:layout.totalWidth}:undefined}>
+      {layout&&<colgroup>{visibleColumns.map(c=><col key={c.key} style={{width:layout.widths[c.key]}}/>)}<col style={{width:ACTION_COLUMN_WIDTH}}/></colgroup>}
+      <TableHeader><TableRow>{visibleColumns.map(c=><TableHead className={(c.money?"text-right ":"")+(pinned(c.key)?"bg-secondary border-r ":"")+(layout?"overflow-hidden":"")} style={pinStyle(c.key)} key={c.key}><button className={layout?"max-w-full truncate":undefined} title={c.label} type="button" onClick={()=>{setSort(s=>({key:c.key,descending:s.key===c.key?!s.descending:false}));if(serverGrid)setPage(0);}}>{c.label}{sort.key===c.key?(sort.descending?" ↓":" ↑"):" ↕"}</button></TableHead>)}
         <TableHead>İşlemler</TableHead>
       </TableRow></TableHeader>
-      <TableBody>{visible.map((row,i)=><TableRow key={row.id??i} data-state={row.id&&row.id===selected?"selected":undefined} className="odd:bg-secondary/20">
-        {visibleColumns.map(c=><TableCell key={c.key} className={(c.money?"text-right tabular-nums ":"")+"h-8 py-1 whitespace-nowrap"}><Cell column={c} row={row}/></TableCell>)}
+      <TableBody>{visible.map((row,i)=><TableRow key={row.id??i} data-state={row.id&&row.id===selected?"selected":undefined} className="odd:bg-secondary/20" onDoubleClick={masterGrid&&row.id?e=>{if(!e.target.closest("button,a,input,select,textarea,label"))setSelected(row.id);}:undefined}>
+        {visibleColumns.map(c=><TableCell key={c.key} style={pinStyle(c.key)} className={(c.money?"text-right tabular-nums ":"")+"h-8 py-1 whitespace-nowrap "+(pinned(c.key)?"bg-card border-r ":"")+(layout?"overflow-hidden text-ellipsis":"")} title={layout&&row[c.key]!=null?String(row[c.key]):undefined}><Cell column={c} row={row}/></TableCell>)}
         <TableCell className="whitespace-nowrap space-x-1 h-8 py-1">{row.id&&<Button variant="ghost" size="sm" onClick={()=>setSelected(s=>s===row.id?null:row.id)}>Detay</Button>}{!readonly&&updateActions.filter(a=>!a.when||a.when(row)).map(a=><Button key={a.label} variant="outline" size="sm" disabled={busy} onClick={()=>invoke(a,row)}>{a.label}</Button>)}</TableCell>
       </TableRow>)}</TableBody>
     </Table></div>
