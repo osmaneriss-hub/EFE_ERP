@@ -374,3 +374,9 @@ delivery_address_id ve sunucuda oluşturulan delivery_address_text; aktif müşt
 Kod: `3891b94b80d146157b49a0920bd790bae5ce39c0`; taban: `bfc16acaadb4eec3bb9aeb870404b51235f709c4`.
 
 movement_type_id, movement_type_code, payment_account_id, payment_account_code, payment_account_name; ad/kod sunucu tarafından ana kayıttan alınır. Eski movement_type metni korunur.
+
+## Panorama Paket 01 — aşama 44 (6 Aralık 2026)
+
+Kod: `31dfe4f7a9a7f4f81553e18bb7c24da96c812dc3`; taban: `76460ebbf0c19491b497ce6c60d3277c5261105c`.
+
+manufacturer_id, manufacturer_code, manufacturer_name, shipment_date. İsteğe bağlı alanlar; üretici ad/kodu sunucudan, sevk tarihi gerçek ISO takvim günü.

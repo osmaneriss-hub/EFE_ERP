@@ -270,3 +270,9 @@ Mevcut depozito iade taslak işlevi ilerletildi; yeni benzersiz ekran yok. Paket
 Kod: `3891b94b80d146157b49a0920bd790bae5ce39c0`; taban: `bfc16acaadb4eec3bb9aeb870404b51235f709c4`.
 
 Mevcut depozito taslağı ilerletildi; 38/88 kısmi, kesin 0; yeni benzersiz ekran sayımı yapılmadı.
+
+## Panorama Paket 01 — aşama 44 (6 Aralık 2026)
+
+Kod: `31dfe4f7a9a7f4f81553e18bb7c24da96c812dc3`; taban: `76460ebbf0c19491b497ce6c60d3277c5261105c`.
+
+A44 mevcut depozito taslağı ilerletildi; 38/88 kısmi, kesin 0; yeni benzersiz ekran sayımı yapılmadı.

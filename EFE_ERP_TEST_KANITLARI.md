@@ -668,3 +668,9 @@ Kod: `b5e5730fb0c99e3bbe4c234d895db1ef80e323a6`; taban: `ac562051ca67d43863d1b70
 Kod: `3891b94b80d146157b49a0920bd790bae5ce39c0`; taban: `bfc16acaadb4eec3bb9aeb870404b51235f709c4`.
 
 3/3 gerçek Node fixture testi ve 2/2 GitHub blob SHA eşleşmesi. Tam ERP regresyonu, HTTP, lint/build ve gerçek ekran NOT_RUN. [Kanıt](audit/evidence/PANORAMA_ASAMA_43_TEST.md).
+
+## Panorama Paket 01 — aşama 44 (6 Aralık 2026)
+
+Kod: `31dfe4f7a9a7f4f81553e18bb7c24da96c812dc3`; taban: `76460ebbf0c19491b497ce6c60d3277c5261105c`.
+
+3/3 hedefli Node testi (1 gerçek minimal SQLite, 2 saf/fixture); 2/2 test edilen dosya Git blob SHA eşleşmesi. Önceki testler, tüm entegrasyon, React, lint/build, gerçek Chrome kabulü NOT_RUN. Ayrı simülasyon tarayıcı temel etkileşimi PASS; ERP testi değildir. [Kanıt](audit/evidence/PANORAMA_ASAMA_44_TEST.md).

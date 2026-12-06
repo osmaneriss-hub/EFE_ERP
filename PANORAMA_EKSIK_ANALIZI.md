@@ -393,3 +393,9 @@ Adres ve uyumlu ödeme varsayılanı kaynak adayı. Hareket tipi katalog/paramet
 Kod: `3891b94b80d146157b49a0920bd790bae5ce39c0`; taban: `bfc16acaadb4eec3bb9aeb870404b51235f709c4`.
 
 Banka kartı ve hesap hiyerarşisi, DBS yetkinliği, kart bankası, varsayılan hareket parametresi, tam mali iade ve görsel karşılaştırma açık; yeni kesin hedef yok.
+
+## Panorama Paket 01 — aşama 44 (6 Aralık 2026)
+
+Kod: `31dfe4f7a9a7f4f81553e18bb7c24da96c812dc3`; taban: `76460ebbf0c19491b497ce6c60d3277c5261105c`.
+
+Banka kartı ve hesap hiyerarşisi, DBS yetkinliği, varsayılan hareket parametresi, KDV muafiyet/dip iskonto, kesin depozito faturası ve gerçek ERP görsel karşılaştırması açık.

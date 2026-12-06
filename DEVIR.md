@@ -205,3 +205,9 @@ A42 kaynak adayı: sevkiyat adresi ve uyumlu ödeme varsayılanı; 3/3 hedefli f
 Kod: `3891b94b80d146157b49a0920bd790bae5ce39c0`; taban: `bfc16acaadb4eec3bb9aeb870404b51235f709c4`.
 
 A43: 10 kaynak/model/test/paket dosyası; hareket tipi tanımı ve taslak ödeme hesabı, 3/3 fixture, 2/2 SHA. Aday 053; main/canlı korunur. Tam kabul/görsel NOT_RUN. Ara kurulum yok. EFE_ERP_DURUM_DEVIR.md ve audit/evidence/PANORAMA_ASAMA_43_TEST.md.
+
+## Panorama Paket 01 — aşama 44 (6 Aralık 2026)
+
+Kod: `31dfe4f7a9a7f4f81553e18bb7c24da96c812dc3`; taban: `76460ebbf0c19491b497ce6c60d3277c5261105c`.
+
+A44: 11 kaynak/model/test/paket dosyası; üretici kapsamlı ürün seçimi ve sevk tarihi; 3/3 hedefli, SHA 2/2. Aday 053; main/canlı korunur. Tam kabul/görsel NOT_RUN. Hedef simülasyonu ayrı. Ara kurulum yok. EFE_ERP_DURUM_DEVIR.md ve audit/evidence/PANORAMA_ASAMA_44_TEST.md.

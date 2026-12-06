@@ -286,3 +286,9 @@ Kod: `b5e5730fb0c99e3bbe4c234d895db1ef80e323a6`; taban: `ac562051ca67d43863d1b70
 Kod: `3891b94b80d146157b49a0920bd790bae5ce39c0`; taban: `bfc16acaadb4eec3bb9aeb870404b51235f709c4`.
 
 10 kaynak/model/test/paket dosyası. Hareket tipi ve mevcut banka/POS hesabı taslak bağlantısı. 3/3 fixture, SHA 2/2. Aday 053, 38/88 paket ve 50/446 genel kısmi, kesin 0. Ana şartname A42'de tam açılmıştı; A43'te ilgili bölümleri tekrar incelendi, tamamı yeniden okunmadı. Main SHA 6bfaf4d1eb5ef7ba97c6dcf5f39ebfc8644301ce doğrulandı. Canlı ve ara kurulum yok. Tam store/API/JSX/build/lint/Chrome ve görsel NOT_RUN. Devam: gerçek banka ana verisi-hesap hiyerarşisi, belge üretici rehberi ve sevk tarihi; mali kurallar doğrulanmadan kesin kayıt oluşturma.
+
+## Panorama Paket 01 — aşama 44 (6 Aralık 2026)
+
+Kod: `31dfe4f7a9a7f4f81553e18bb7c24da96c812dc3`; taban: `76460ebbf0c19491b497ce6c60d3277c5261105c`.
+
+11 kaynak/model/test/paket dosyası. Üretici kapsamı ve sevk tarihi. 3/3 hedefli ve SHA 2/2; aday SQLite 053, 38/88 paket ve 50/446 genel kısmi, kesin 0. Ana şartnamenin tamamı bu tur yeniden okunmadı, önceki talimat ve resmi depozito kılavuzu uygulandı. Main 6bfaf4d1eb5ef7ba97c6dcf5f39ebfc8644301ce doğrulandı; canlı/ara kurulum yok. Tam store/API/React/build/lint/Chrome ve Panorama ekran kabulü açık. Simülasyon ayrı sentetik prototip, gerçek ERP kabulü değildir. A45: banka ana kartı-hesap ilişkisi ve doğrulanmış mali parametre altyapısı.

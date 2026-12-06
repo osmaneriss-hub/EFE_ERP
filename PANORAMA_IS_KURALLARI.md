@@ -292,3 +292,9 @@ Tek işaretli varsayılan adres otomatik gelir; birden fazla varsayılanda seçi
 Kod: `3891b94b80d146157b49a0920bd790bae5ce39c0`; taban: `bfc16acaadb4eec3bb9aeb870404b51235f709c4`.
 
 Yeni taslakta etkin hareket tanımı varsa seçim gerekli; mevcut metinli taslakta değişmeden saklama, tanım yoksa taslak metni mümkün. Tanımlı hareket kaldırılmaz; pasif/yanlış tür reddedilir. Havale/DBS bank, kredi kartı pos; etkin TL hesabı, eksik currency mevcut ERP TL varsayımı. Hesap isteğe bağlı ve yalnız planlama. Banka, cari, stok, muhasebe işlemi yok.
+
+## Panorama Paket 01 — aşama 44 (6 Aralık 2026)
+
+Kod: `31dfe4f7a9a7f4f81553e18bb7c24da96c812dc3`; taban: `76460ebbf0c19491b497ce6c60d3277c5261105c`.
+
+Etkin manufacturer tanımı gerekir; yanlış şirket/tür/pasif doğrudan SQL rehberinde reddedilir. Ürün eşleşmesi kayıtta yeniden doğrulanır; hızlı kod çakışması önceki gibi reddedilir. Sevk tarihi isteğe bağlı ve geçerli takvim günü; referansta tarihler arası sıralama kuralı doğrulanmadığından tahmin edilmedi. Taslak stok/mali hareket üretmez.

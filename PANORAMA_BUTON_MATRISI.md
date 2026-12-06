@@ -295,3 +295,9 @@ Mevcut müşteri rehberi seçimi adres ve ödeme varsayılanlarını çağırır
 Kod: `3891b94b80d146157b49a0920bd790bae5ce39c0`; taban: `bfc16acaadb4eec3bb9aeb870404b51235f709c4`.
 
 Hareket tipi ve ödeme hesabı seçimleri mevcut form, Hesapla ve Taslağı kaydet akışlarına bağlanır. Ödeme tipi/müşteri değişince hesap temizlenir.
+
+## Panorama Paket 01 — aşama 44 (6 Aralık 2026)
+
+Kod: `31dfe4f7a9a7f4f81553e18bb7c24da96c812dc3`; taban: `76460ebbf0c19491b497ce6c60d3277c5261105c`.
+
+Üretici rehberi/temizle, ürün rehberi, hızlı giriş ve iade depo ürünleri seçili üretici kapsamında. Satırlar varken üretici seçimi/temizleme engellenir; satırlar sessizce silinmez.

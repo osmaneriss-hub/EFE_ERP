@@ -359,3 +359,9 @@ Resmi Depozito İade kılavuzu (https://yardim.univera.com.tr/Help/tr-TR/Depozit
 Kod: `3891b94b80d146157b49a0920bd790bae5ce39c0`; taban: `bfc16acaadb4eec3bb9aeb870404b51235f709c4`.
 
 06.12.2026 resmi DepozitoIade.html başlık alanları yeniden incelendi: zorunlu hareket tipi, ödeme yöntemine göre banka kodu ve DBS/havale için seçilen bankanın hesabı. EFE mevcut CashAccount bağlantısı kısmi karşılıktır; bağımsız banka kodu ve hiyerarşi açık.
+
+## Panorama Paket 01 — aşama 44 (6 Aralık 2026)
+
+Kod: `31dfe4f7a9a7f4f81553e18bb7c24da96c812dc3`; taban: `76460ebbf0c19491b497ce6c60d3277c5261105c`.
+
+Resmi https://yardim.univera.com.tr/Help/tr-TR/DepozitoIade.html 06.12.2026 açıldı: başlık sevk tarihi ve üretici rehberi; üretici seçimine bağlı detay ürünlerinin listelenmesi. A44 mevcut depozito taslak karşılığı KISMİ. Banka kodu ve hesap hiyerarşisi A43 sonrası açık.

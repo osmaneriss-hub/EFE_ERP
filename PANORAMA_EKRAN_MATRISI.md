@@ -531,3 +531,9 @@ Bağımsız depozito iade taslak başlığı: seçili müşterinin sevkiyat adre
 Kod: `3891b94b80d146157b49a0920bd790bae5ce39c0`; taban: `bfc16acaadb4eec3bb9aeb870404b51235f709c4`.
 
 Depozito iade başlığı: hareket tipi katalog seçimi ve planlanan banka/POS hesabı; KISMİ. Ayrı banka kartı, DBS tanımları, kesin belge ve görsel açık.
+
+## Panorama Paket 01 — aşama 44 (6 Aralık 2026)
+
+Kod: `31dfe4f7a9a7f4f81553e18bb7c24da96c812dc3`; taban: `76460ebbf0c19491b497ce6c60d3277c5261105c`.
+
+Depozito iade başlığına sevk tarihi ve üretici seçimi; ürün rehberi, toplu kod/barkod, iade depo ürünleri ve kayıt doğrulaması üretici kapsamlı. KISMİ.
