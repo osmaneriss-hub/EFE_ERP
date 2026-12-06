@@ -149,3 +149,10 @@ Kompakt birim seçimi ve kaynak sipariş birim kolonu; gerçek çözünürlük t
 Kod commit: `759da3b20db5dfd948c96eb9bba879a2580e925d`.
 
 İade formunda açık temel birim etiketleri, kaynak sipariş birimi açıklaması; ilgili belge ayrıntısı. Panorama resmi görselleri üç bölümlü yoğun belge formu gösteriyor, mevcut EFE ERP formunun aynı dolulukta olduğu kanıtlanmadı. Çözünürlük testleri NOT_RUN.
+
+
+## Panorama ilk toplu görev — aşama 15 (6 Aralık 2026)
+
+Kod commit: `0d5bc1d0fa95292197063388020966291f98f911`.
+
+Üç çözünürlükte ekran yakalama aracı; commit ve rota manifestte, CAPTURED kabul değildir. Ekran kanıtı kullanıcıya her teslimde ayrıca sunulur.

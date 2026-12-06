@@ -112,3 +112,10 @@ Satış birimi seçimi, liste fiyatını uygula, miktar önizleme, mevcut Kaydet
 Kod commit: `759da3b20db5dfd948c96eb9bba879a2580e925d`.
 
 Mevcut iade Kaydet, fatura seçimi ve ilişkili İzle/Kapat korunur; iade miktarı temel birim etiketi; tahmini tutar kesin sunucu tutarı olarak sunulmaz.
+
+
+## Panorama ilk toplu görev — aşama 15 (6 Aralık 2026)
+
+Kod commit: `0d5bc1d0fa95292197063388020966291f98f911`.
+
+Detay butonu, ekran belirteci, liste/detay yakalama. Kaynak işlev butonları değiştirilmedi.

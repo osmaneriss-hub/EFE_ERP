@@ -191,3 +191,10 @@ unit_id, unit_factor girişleri, sales_unit_snapshot (unit_id,unit,base_unit,fac
 Kod commit: `759da3b20db5dfd948c96eb9bba879a2580e925d`.
 
 SalesReturn satırlarında mevcut sales_unit_snapshot bilgisi; kaynak sipariş miktarı ve birim ile gerçek iade qty temel birim ayrı. Satış iade listesi ve izinli ilişkili satır detayında gösterilir.
+
+
+## Panorama ilk toplu görev — aşama 15 (6 Aralık 2026)
+
+Kod commit: `0d5bc1d0fa95292197063388020966291f98f911`.
+
+Sentetik test ürün, alternatif birim, adres, kişi, sipariş, iki sevk ve fatura, iade ve tahsilat. Gerçek üretim verisi yok; uygulama alanı değişmedi.

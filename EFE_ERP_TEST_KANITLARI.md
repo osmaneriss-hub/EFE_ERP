@@ -415,3 +415,25 @@ Resmi Panorama kılavuzunda 6 Aralık 2026 tarihinde doğrulanan görsel kaynakl
 - SAT-010/011: https://yardim.univera.com.tr/Help/tr-TR/IadeFaturasiSaglam.html ; kılavuzdaki başlık/detay https://yardim.univera.com.tr/Help/tr-TR/lib/2022-12-16_15h56_4243.png ; görselin altındaki oluşturulma yeri iade irsaliyesi olarak göründüğünden fatura ve irsaliye görsel ayrımı kesin doğrulanamadı.
 - SAT-006: katalog yolu PANORAMA_TASARIM/05_SATIS/SAT-006_SATIS_IRSALIYELERI_BELGE_KARTI/EKRAN_TASARIMI.png (design/panorama-ekran-katalogu); bu bir tasarım çizimidir, resmi satış irsaliyesi görseli bu tur alınmadı.
 EFE ERP gerçek çalışma zamanı görüntüsü: NOT_RUN. Tam checkout ve kilitli bağımlılık ortamı yok; mevcut çalışma ortamı Node 22.16.0, proje >=22.22.0 gerektiriyor. Chromium mevcut olması tek başına ekran kabulü değildir. Üretim ortamına bağlanılmadı.
+
+
+## Panorama ilk toplu görev — aşama 15 (6 Aralık 2026)
+
+Kod commit: `0d5bc1d0fa95292197063388020966291f98f911`.
+
+Aşama 14 satış hesapları yeniden çalıştırıldı. Node v22.16.0, /tmp/efe-a13:
+git hash-object ile 5/5 eşleşme:
+80b5b79ce44b90e05af0edfcb986dd0f4fb7c59c src/lib/sales-unit.server.js
+41a87a605f2b955d204f711c778cabe3d71b1580 src/lib/money.server.js
+c126357fed3a4ba962013e201ae479227d529154 tests/sales-unit.test.js
+99487026b16f01df60aea75b8be385a42ab8af8b src/lib/sales-partition.js
+69f574c9a18b95366d72fb08ab29ecb7b65a8ca9 tests/sales-partition.test.js
+Komut: node --test tests/sales-unit.test.js tests/sales-partition.test.js
+```
+# tests 7
+# pass 7
+# fail 0
+# skipped 0
+# duration_ms 145.024081
+```
+Yeni ekran aracı capture_screen fonksiyonunun metni ayrı /tmp/efe_screen_helper_smoke.py dosyasına kopyalandı. Chromium 144.0.7559.96 gerçek açıldı. Sentetik HTML (ERP değil) üzerinde iki navigasyon denendi; ikisi de ERR_BLOCKED_BY_ADMINISTRATOR (file:/// ve http://127.0.0.1:43431/fixture.html). Ekran yakalama helper smoke = BLOCKED, 0 PNG. Güvenlik politikasını aşma denenmedi. Bu deneme yeni scriptin tamamının veya gerçek ERP'nin testi değildir. Gerçek fixture seed, tam migration/ERP entegrasyonu, build/lint/HTTP, Chromium gerçek ERP ekranları NOT_RUN; Node >=22.22.0 ve tam kilitli checkout gerekli.

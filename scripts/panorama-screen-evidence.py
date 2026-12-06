@@ -61,12 +61,12 @@ def main():
     try:
         with tempfile.TemporaryDirectory(prefix="efe-screen-") as tmp:
             env = {k:v for k,v in os.environ.items() if not k.startswith("EFE_")}
-            env.update(EFE_DB_PATH=str(Path(tmp)/"fixture.sqlite"), EFE_MIGRATIONS=str(root/"migrations"), EFE_SCREEN_FIXTURE="1", EFE_SCREEN_PASSWORD=password)
+            env.update(EFE_DB_PATH=str(Path(tmp)/"fixture.sqlite"), EFE_MIGRATIONS=str(root/"migrations"), EFE_SCREEN_FIXTURE="1")
             with (output/"build.log").open("w") as log:
                 subprocess.run(["npm","run","build"],cwd=root,env=env,stdout=log,stderr=subprocess.STDOUT,check=True)
             if git("status","--porcelain","--untracked-files=no"):
                 raise RuntimeError("Build izlenen kaynakları değiştirdi; commit kanıtı geçersiz.")
-            seed = subprocess.check_output(["node","scripts/panorama-screen-seed.mjs"],cwd=root,env=env,text=True)
+            seed = subprocess.check_output(["node","scripts/panorama-screen-seed.mjs"],cwd=root,env={**env,"EFE_SCREEN_PASSWORD":password},text=True)
             fixture = json.loads(seed.strip().splitlines()[-1])
             with socket.socket() as s:
                 s.bind(("127.0.0.1",0))

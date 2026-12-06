@@ -109,3 +109,10 @@ Yalnız TL ve kayıpsız dönüşüm: miktar 3, temel birim fiyat 2 ondalık, me
 Kod commit: `759da3b20db5dfd948c96eb9bba879a2580e925d`.
 
 Kısmi fatura ve iade için mevcut kümülatif kuruş dağıtımı ortak cumulativePortion fonksiyonunda; geçersiz miktar, negatif kaynak tutarı, önceki tutar aşımı ve negatif pay engellenir. İade hesaplamasında önceki gerçek tutar dikkate alınır. Kaynak birim kopyası yalnız bilgilendiricidir, gerçek stok hareketleri temel birim. İade/ödeme/yevmiye mevcut motorundan, ek mali kayıt üretilmez. TL alternatifi sınırlaması korunur.
+
+
+## Panorama ilk toplu görev — aşama 15 (6 Aralık 2026)
+
+Kod commit: `0d5bc1d0fa95292197063388020966291f98f911`.
+
+Fixture geçici yeni SQLite, ayrı loopback port, rastgele parola, şirket kapsamı; mevcut iş motorlarından 12 temel miktar, 720 TL fatura toplamı, 120 TL iade, 60 TL tahsilat, 4 dengeli fiş beklentisi. Bu zincir henüz çalıştırılmadı. Canlı DB yok. Tarayıcı dış istekleri engellenir.

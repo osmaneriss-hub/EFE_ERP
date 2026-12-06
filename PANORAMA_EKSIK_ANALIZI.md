@@ -199,3 +199,21 @@ Kod commit: `759da3b20db5dfd948c96eb9bba879a2580e925d`.
 | FIN-009 Tahsilat | Cari, tutar, yöntem, fatura eşleştirmesi | Yeni gerçek store senaryosuna kısmi tahsilat ve yevmiye mutabakatı dahil | Gerçek test NOT_RUN; KISMİ |
 
 Gerçek çalışan ekran yok; 0/446 kesin kabul. Sağlam/bozuk depo ve ürün tipi/vergi/depozito, alternatif birim hassasiyeti, gerçek uygulama kabulü açık.
+
+
+## Panorama ilk toplu görev — aşama 15 (6 Aralık 2026)
+
+Kod commit: `0d5bc1d0fa95292197063388020966291f98f911`.
+
+| Ekran | Rota | Kanıt hedefi | Gerçek EFE ERP görüntüsü |
+|---|---|---|---|
+| URN-002 | /urunler | Birim dönüşümleri ve ürün kartı | NOT_RUN |
+| CRM-002 | /cariler | Adres ve yetkili kişiler | NOT_RUN |
+| SAT-004 | /siparisler | Kaynak sipariş birimi | NOT_RUN |
+| SAT-006 | /irsaliye | Temel sevk miktarı | NOT_RUN |
+| SAT-008 | /faturalar | Kaynak sipariş birimi | NOT_RUN |
+| SAT-010 | /iadeler | Temel iade miktarı | NOT_RUN |
+| FIN-009 | /tahsilatlar | Fatura eşleştirmeleri | NOT_RUN |
+
+Üç çözünürlük 1366×768, 1440×900, 1920×1080; 21 ekran/çözünürlük çifti, liste ve detay toplam 42 PNG hedefi. CAPTURED yalnız görüntü üretildiği anlamına gelir, 20 maddeli ekran kabulü değildir. Panorama resmi referansları aşama 14 kanıtında kayıtlı; bu tur yeni referans doğrulaması yapılmadı.
+Tam kabul ve Panorama karşılaştırması açık.

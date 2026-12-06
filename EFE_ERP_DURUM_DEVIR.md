@@ -103,3 +103,10 @@ Her geliştirme tesliminde ve her tamamlanan ekranda kullanıcıya gerçek çal�
 Kod commit: `759da3b20db5dfd948c96eb9bba879a2580e925d`.
 
 Temel d4da6aafb8fffbce19a16d87436fb3b82bf5e971; kod 759da3b20db5dfd948c96eb9bba879a2580e925d. 10 kaynak/model/test/paket dosyası, 11 zorunlu MD ve sürüm kanıtı. 7/7 gerçek hedefli test (3 yeni, 4 önceki yeniden çalıştırıldı), SHA 5/5. Gerçek store zincir testi NOT_RUN. Aday 046, canlı son bilinen 043, main ve işletme verisi korunur; kurulum yok. Kesin ekran kabulü 0/446. Kararlar: ortak kümülatif tutar fonksiyonu, iade temel birim, kaynak sipariş snapshot, mevcut geri ödeme ve muhasebe akışı korunur. Resmi Panorama görsel URL'leri doğrulandı, gerçek EFE ERP görseli alınamadı. Tam checkout/Node>=22.22.0 ve kilitli bağımlılıkla izole kabul ve üç çözünürlükte ekran çekimi sonraki kabul önkoşulu. Depozito ve vergi iş kuralları açık.
+
+
+## Panorama ilk toplu görev — aşama 15 (6 Aralık 2026)
+
+Kod commit: `0d5bc1d0fa95292197063388020966291f98f911`.
+
+Temel 923aa81bff5c90eeae9118d320923df8ac8c0f23; kod 0d5bc1d0fa95292197063388020966291f98f911. İki yeni ekran kanıtı betiği, 11 MD ve sürüm kanıtı. Önceki 7/7 hedefli test tekrar PASS, SHA 5/5; yeni ekran aracı helper smoke BLOCKED, gerçek ERP NOT_RUN. Karar: mevcut Playwright Python kullanımı, üç çözünürlük ve sentetik yeni DB, gerçek uygulama dışında üretilmiş görsel kabul edilmez. Çalıştırma yalnız izole temiz checkout (Node >=22.22.0, npm ci, Python playwright ve chromium): python3 scripts/panorama-screen-evidence.py [--chrome /path/to/chrome]. Çıktı audit/evidence/screens-<SHA>-<UTC>/; gerçek görüntüler manifest ile incelenir. Canlı sistem ve main korunur. Ara kurulum yok. Kesin ekran kabul 0/446. Kalan gerçek ERP build, tam zincir, görsel kabul, depozito/vergiler ve diğer ekranlar.

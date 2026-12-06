@@ -453,3 +453,10 @@ Mevcut satış siparişi ve ilgili irsaliye/fatura rotaları korunur, yeni menü
 Kod commit: `759da3b20db5dfd948c96eb9bba879a2580e925d`.
 
 Mevcut satış siparişi, sevk, satış faturası, satış iadesi ve tahsilat ekranları korunur. Yeni menü yok.
+
+
+## Panorama ilk toplu görev — aşama 15 (6 Aralık 2026)
+
+Kod commit: `0d5bc1d0fa95292197063388020966291f98f911`.
+
+Mevcut yedi rota; yeni menü yok. Ekran aracı ayrı izole kabul süreci.
