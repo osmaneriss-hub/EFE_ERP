@@ -1,3 +1,4 @@
+import {movementSnapshot,accountSnapshot} from "./deposit-draft-finance.js";
 import {deliverySnapshot} from "./deposit-draft-header.js";
 import {verifyDraftPrice} from "./deposit-draft-trade.js";
 import {draftLineAmounts,draftTotals} from "./deposit-draft-amounts.js";
@@ -20,7 +21,7 @@ export async function saveDepositReturnDraft(store,user,input,{preview=false,pri
  if(party.is_active!==true||!['customer','both'].includes(party.party_type))throw Error("Etkin müşteri gerekli.");
  if(warehouse.is_active===false||rep.kind!=="representative"||rep.is_active!==true)throw Error("Etkin depo ve temsilci gerekli.");
  const due_date=draftDueDate(input.return_date,input.payment_term_days);
- const movement_type=text(input.movement_type,80,true),description=text(input.description??"",500),special_code=text(input.special_code??"",80),matbu_no=text(input.matbu_no??"",80);
+ const movement=await movementSnapshot(store,input,old),description=text(input.description??"",500),special_code=text(input.special_code??"",80),matbu_no=text(input.matbu_no??"",80);
  if(!["open_account","cheque","credit_card","dbs","transfer"].includes(input.payment_type))throw Error("Ödeme tipi geçersiz.");
  if(!Array.isArray(input.lines)||!input.lines.length||input.lines.length>200)throw Error("1–200 ürün satırı gerekli.");
  const lines=[];
@@ -35,7 +36,8 @@ export async function saveDepositReturnDraft(store,user,input,{preview=false,pri
   lines.push({product_id:p.id,product_code:p.code,product_name:p.name,...amounts,...priceMeta,record_type:row.record_type,description:text(row.description??"",240),special_code:text(row.special_code??"",80),serial_required:!!p.serial_required});
  }
  const address=await deliverySnapshot(store,party,input.delivery_address_id);
- const data={...address,party_id:party.id,party_name:party.legal_name,warehouse_id:warehouse.id,warehouse_name:warehouse.name,representative_id:rep.id,representative_name:rep.name,movement_type,return_date:input.return_date,payment_term_days:input.payment_term_days,due_date,payment_type:input.payment_type,matbu_no,special_code,description,lines,totals:draftTotals(lines),status:"draft",revision:(old?.revision??0)+1};
+ const account=await accountSnapshot(store,input);
+ const data={...address,...movement,...account,party_id:party.id,party_name:party.legal_name,warehouse_id:warehouse.id,warehouse_name:warehouse.name,representative_id:rep.id,representative_name:rep.name,return_date:input.return_date,payment_term_days:input.payment_term_days,due_date,payment_type:input.payment_type,matbu_no,special_code,description,lines,totals:draftTotals(lines),status:"draft",revision:(old?.revision??0)+1};
  if(preview)return data;
  if(old)return c.update(old.id,data);
  const seq=(await c.filter()).reduce((max,r)=>Math.max(max,r.draft_sequence??0),0)+1;

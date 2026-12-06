@@ -25,6 +25,11 @@
     "representative_name": {
       "type": "string"
     },
+    "movement_type_id":{"type":"string"},
+    "movement_type_code":{"type":"string"},
+    "payment_account_id":{"type":"string"},
+    "payment_account_code":{"type":"string"},
+    "payment_account_name":{"type":"string"},
     "movement_type": {
       "type": "string"
     },
