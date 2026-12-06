@@ -233,3 +233,9 @@ Mevcut ürün/müşteri, alış siparişi, alış faturası ve alış iadesi hed
 Kod commit: `4149fb21b0a7665cca9de870e520ce2d0ee83dc3`. Önceki teslim: `4d5e61cebc609ec3334926bc9b2df6f9f786e5c2`.
 
 Mevcut ürün/müşteri ve finansal kayıt bağlantı referansları korunur. Yeni resmi görsel veya Panorama iş akışı karşılaştırması bu tur yapılmadı. Şartname §8, §14, §15, §19–22 kapsamı; eşdeğerlik DOĞRULANAMADI.
+
+## Panorama Paket 01 — aşama 24 (6 Aralık 2026)
+
+Kod commit: `6ce04b829fadd57e00d88e3f90a932d50b6d5495`. Önceki teslim: `f2984e3ea1131a687e88c8bfa16fcaecd465961d`.
+
+Mevcut finans/ödeme ve cari kart referansları korunur. Şartname §14, §19, §20 ve §22 kapsamında kaynak fatura bağlantısı. Bu tur yeni resmi yardım görseli veya karşılaştırma yok.

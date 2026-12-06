@@ -160,3 +160,9 @@ Kod commit: `5b9473ae25771681887434f1640b8a6ca8a5fed3`. Önceki teslim: `e399045
 Kod commit: `4149fb21b0a7665cca9de870e520ce2d0ee83dc3`. Önceki teslim: `4d5e61cebc609ec3334926bc9b2df6f9f786e5c2`.
 
 4 kaynak/test dosyası. Cari kasa hareketleri ve iade/fatura/fiş kaynak bağlantıları. 12/12 SQLite, SHA 5/5, NODE_EXIT=0. Kısmi 50/446, 38/88 paket; kesin 0. Aday 047. Kararlar: salt okunur, kesin cari ve kaynak anahtarı, eski kimliksiz ödemeler tahminle bağlanmaz, ekstre hesabı değiştirilmez. Açık eski TL ödeme kimliği, döviz/çek/senet ilişkileri, mali mutabakat ve tam ERP kabulü. Şartname başlıkları/ilgili kod kontrol edildi; tüm şartname metni bu tur yeniden okunmadı. Gerçek ekran ve Panorama görseli karşılaştırması NOT_RUN. Main/canlı korunur; ara kurulum yok. [Kanıt](audit/evidence/PANORAMA_ASAMA_23_TEST.md).
+
+## Panorama Paket 01 — aşama 24 (6 Aralık 2026)
+
+Kod commit: `6ce04b829fadd57e00d88e3f90a932d50b6d5495`. Önceki teslim: `f2984e3ea1131a687e88c8bfa16fcaecd465961d`.
+
+9 kaynak/model/test dosyası; TL/döviz tedarikçi ödemesi kaynak kimliği ve çift yönlü fatura/kasa gezinmesi. 13/13 hedefli test, SHA 6/6, NODE_EXIT=0. 50/446 kısmi, 38/88 paket, kesin 0. Aday 047. Karar: invoice_id ayrı metadata, source_id mevcut tekillik mantığında kalır; kesin cari/fatura/kaynak/yön sorgusu, eski ödeme tahmini eşleştirme yok; ekstre hesabı değiştirilmedi. Gerçek ödeme yazma/rollback/idempotency, muhasebe ve ekstre mutabakatı, tam ERP, tarayıcı ve görsel NOT_RUN. Main/canlı korunur, ara kurulum yok. Devam: çek/senet ve döviz bağlantıları, ödeme entegrasyon kabulü ve kart kapsamı. [Kanıt](audit/evidence/PANORAMA_ASAMA_24_TEST.md).

@@ -144,3 +144,9 @@ Mevcut ürün/cari belge sekmelerinde alış iadeleri ve belge zinciri kaynak ad
 Kod commit: `4149fb21b0a7665cca9de870e520ce2d0ee83dc3`. Önceki teslim: `4d5e61cebc609ec3334926bc9b2df6f9f786e5c2`.
 
 Ürün/cari ilişkili kayıtlar ve cari kasa sekmesi; iade geri ödeme, alış fatura ve kasa fişi kaynak bağları. 12/12 sorgu testi. 38/88 kısmi, 0 kesin; eski kimliksiz ödeme ve tam ekran kabulü açık.
+
+## Panorama Paket 01 — aşama 24 (6 Aralık 2026)
+
+Kod commit: `6ce04b829fadd57e00d88e3f90a932d50b6d5495`. Önceki teslim: `f2984e3ea1131a687e88c8bfa16fcaecd465961d`.
+
+Mevcut cari ve alış belgesi zinciri için yeni ödeme kaynak kimliği ve çift yönlü sorgu. 13/13 hedefli test; gerçek yazma, eski ödeme, çek/senet ve görsel açık. 38/88 kısmi, kesin 0.

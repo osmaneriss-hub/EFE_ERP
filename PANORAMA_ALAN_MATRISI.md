@@ -248,3 +248,9 @@ Alış iadesi görünümünde belge, cari, durum, iade tarihi, kaynak fatura, mi
 Kod commit: `4149fb21b0a7665cca9de870e520ce2d0ee83dc3`. Önceki teslim: `4d5e61cebc609ec3334926bc9b2df6f9f786e5c2`.
 
 Kasa ilişkili kayıt kolonları: belge, tarih, cari, hesap, yön, tutar, mahsup, kaynak türü, referans. Kimlik eşleştirmesi party_id ve kayıtlı source/source_id üzerinden. Kayıtlı tutarlar yeniden hesaplanmaz. Eski kimliksiz TL ödemeleri açık.
+
+## Panorama Paket 01 — aşama 24 (6 Aralık 2026)
+
+Kod commit: `6ce04b829fadd57e00d88e3f90a932d50b6d5495`. Önceki teslim: `f2984e3ea1131a687e88c8bfa16fcaecd465961d`.
+
+CashMovement için opsiyonel party_id ve purchase_invoice_id model alanı. Yeni TL/döviz tedarikçi ödemelerinde fatura ve cari kimliği ayrı saklanacak; işlem source_id kimliği değiştirilmez. Kayıtlı tutar ve döviz mahsup hesapları korunur.

@@ -206,3 +206,9 @@ Mevcut kompakt ilişkili belge paneli, iki ek derinlikte aç/kapat; alt belge ba
 Kod commit: `4149fb21b0a7665cca9de870e520ce2d0ee83dc3`. Önceki teslim: `4d5e61cebc609ec3334926bc9b2df6f9f786e5c2`.
 
 Mevcut kompakt ilişki tablosuna cari, mahsup, kaynak ve referans kolonları. Kimliksiz eski ödeme kapsamı ekranda açıklanır. Gerçek EFE görüntüsü 0, resmi karşılaştırma ve üç çözünürlük NOT_RUN.
+
+## Panorama Paket 01 — aşama 24 (6 Aralık 2026)
+
+Kod commit: `6ce04b829fadd57e00d88e3f90a932d50b6d5495`. Önceki teslim: `f2984e3ea1131a687e88c8bfa16fcaecd465961d`.
+
+Mevcut kompakt belge tablosu; alış faturası ödeme sekmesinde kimliksiz eski kayıtların kapsam dışında kaldığı açıklanır. Kasa kaynağı ödeme değilse alış faturası sekmesi sunulmaz. Görsel ve üç çözünürlük NOT_RUN.

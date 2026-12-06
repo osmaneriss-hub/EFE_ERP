@@ -510,3 +510,9 @@ Mevcut ürün/cari ve alış belge listelerinde ilişkili kayıt bileşeni üzer
 Kod commit: `4149fb21b0a7665cca9de870e520ce2d0ee83dc3`. Önceki teslim: `4d5e61cebc609ec3334926bc9b2df6f9f786e5c2`.
 
 Mevcut /cariler kartında izinli kasa/banka hareketleri sekmesi ve ilişkili satış iade, alış iade, alış fatura ve kasa hareketi belgelerinde mevcut gezinme bileşeni genişletildi. Yeni menü/rota yok.
+
+## Panorama Paket 01 — aşama 24 (6 Aralık 2026)
+
+Kod commit: `6ce04b829fadd57e00d88e3f90a932d50b6d5495`. Önceki teslim: `f2984e3ea1131a687e88c8bfa16fcaecd465961d`.
+
+Mevcut alış faturası ve kasa/banka ilişkili kayıtlarına çift yönlü ödeme kaynağı erişimi. Yeni menü veya rota yok.

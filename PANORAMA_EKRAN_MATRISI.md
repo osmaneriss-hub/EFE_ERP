@@ -405,3 +405,9 @@ Kod commit: `5b9473ae25771681887434f1640b8a6ca8a5fed3`. Önceki teslim: `e399045
 Kod commit: `4149fb21b0a7665cca9de870e520ce2d0ee83dc3`. Önceki teslim: `4d5e61cebc609ec3334926bc9b2df6f9f786e5c2`.
 
 Mevcut kısmi ürün/cari ve belge ekranlarının kaynak ilişkileri ilerletildi; ayrı yeni ekran sayılmadı. 38/88 paket kısmi, 50/446 genel kısmi, kesin 0. Görsel/tarayıcı kabul açık.
+
+## Panorama Paket 01 — aşama 24 (6 Aralık 2026)
+
+Kod commit: `6ce04b829fadd57e00d88e3f90a932d50b6d5495`. Önceki teslim: `f2984e3ea1131a687e88c8bfa16fcaecd465961d`.
+
+Mevcut ürün/cari/finans belge ilişkileri güçlendirildi; yeni benzersiz ekran sayılmadı. 38/88 paket, 50/446 genel kısmi, kesin 0. Gerçek ekran kabulü açık.
