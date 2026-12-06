@@ -1,3 +1,4 @@
+import {purchasePaymentContext} from "./purchase-payment-context.js";
 import { openPurchaseBudgetStatuses, purchaseBudgetNet, purchaseBudgetPolicy, reservePurchaseBudget } from "./budget.server.js";
 import { splitSerialReceipt } from "./stock-serial.server.js";
 import {requireOpenForeignBatch} from "./foreign-valuation-batch.server.js";
@@ -436,7 +437,7 @@ export async function payPurchaseInvoiceImpl(sr, { id, amount, cash_account_id }
   const mv = await recordCash(sr, {
     account_id: cash_account_id, direction: "out", amount, counter_code: "320",
     description: `Alış faturası ödemesi ${inv.doc_no} - ${inv.party_name}`,
-    party_name: inv.party_name, source: "purchase_payment", ref_no: inv.doc_no,
+    ...purchasePaymentContext(inv), source: "purchase_payment",
   });
   await sr.entities.PurchaseInvoice.update(id, { paid_amount: fmt(scaled(inv.paid_amount, 2) + amt) });
   return { doc_no: mv.doc_no };

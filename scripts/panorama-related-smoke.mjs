@@ -110,3 +110,29 @@ test('return settlement and journal navigation use exact source, party and compa
  assert.throws(()=>all('CashMovement','cm23b','JournalEntry',finance),/yetkiniz/);
  assert.throws(()=>all('Party','p','CashMovement',sales),/yetkiniz/);
 });
+
+
+test('purchase payment context preserves distinct invoice and cash posting identities',async()=>{
+ const {purchasePaymentContext}=await import('../src/lib/purchase-payment-context.js');
+ const ctx=purchasePaymentContext({id:'pi22',party_id:'p',party_name:'Tedarikçi',doc_no:'PI22'});
+ assert.deepEqual(ctx,{purchase_invoice_id:'pi22',party_id:'p',party_name:'Tedarikçi',ref_no:'PI22'});
+ assert.throws(()=>purchasePaymentContext({id:'pi22'}),/kimliği/);
+ add('CashMovement','pay24a',{...ctx,source:'purchase_payment',direction:'out',amount:10});
+ add('CashMovement','pay24b',{...ctx,source:'purchase_payment',direction:'out',source_id:'foreign24',amount:15,applied_amount:12});
+ add('CashMovement','pay24legacy',{ref_no:'PI22',source:'purchase_payment',direction:'out',party_id:'p'});
+ add('CashMovement','pay24wrongparty',{...ctx,source:'purchase_payment',direction:'out',party_id:'other'});
+ add('CashMovement','pay24wrongsource',{...ctx,source:'manual',direction:'out'});
+ add('CashMovement','pay24wrongdirection',{...ctx,source:'purchase_payment',direction:'in'});
+ add('CashMovement','pay24foreign',{...ctx,source:'purchase_payment',direction:'out'},'b');
+ add('JournalEntry','pay24j1',{source:'purchase_payment',source_id:'pay24a'});
+ add('JournalEntry','pay24j2',{source:'purchase_payment',source_id:'foreign24'});
+ const all=(entity,id,target,user=admin)=>page(db,user,{entity,id,target,limit:100});
+ assert.deepEqual(all('PurchaseInvoice','pi22','CashMovement').rows.map(r=>r.id).sort(),['pay24a','pay24b']);
+ assert.equal(all('CashMovement','pay24a','PurchaseInvoice').rows[0].id,'pi22');
+ assert.equal(all('CashMovement','pay24b','PurchaseInvoice').rows[0].id,'pi22');
+ assert.equal(all('CashMovement','pay24a','JournalEntry').rows[0].id,'pay24j1');
+ assert.equal(all('CashMovement','pay24b','JournalEntry').rows[0].id,'pay24j2');
+ for(const id of ['pay24legacy','pay24wrongparty','pay24wrongsource','pay24wrongdirection'])assert.equal(all('CashMovement',id,'PurchaseInvoice').total,0);
+ assert.throws(()=>all('PurchaseInvoice','pi22','CashMovement',{company_id:'a',id:'buyer',role:'procurement'}),/yetkiniz/);
+ assert.throws(()=>all('CashMovement','pay24a','PurchaseInvoice',other),/bulunamadı/);
+});

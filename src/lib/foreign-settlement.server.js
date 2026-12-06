@@ -1,3 +1,4 @@
+import {purchasePaymentContext} from "./purchase-payment-context.js";
 import {requireUnvaluedToday} from "./foreign-valuation.server.js";
 import {ensureCodes} from "./accounting.server.js";
 import {divRound,fmt,scaled} from "./money.server.js";
@@ -49,7 +50,7 @@ export async function settleForeignInvoice(sr,{id,kind,account_id,foreign_amount
     account_id,currency:invoice.currency,direction:sale?"in":"out",foreign_amount,exchange_rate,reference,
     movement_date:today,counter_code:sale?"120":"320",...difference,
     description:`${invoice.doc_no} döviz ${sale?"tahsilatı":"ödemesi"}`,
-  },{source:sale?"foreign_collection":"purchase_payment",party_id:invoice.party_id,party_name:invoice.party_name,ref_no:invoice.doc_no,applied_amount:fmt(booked),counter_lines});
+  },{source:sale?"foreign_collection":"purchase_payment",...(sale?{party_id:invoice.party_id,party_name:invoice.party_name,ref_no:invoice.doc_no}:purchasePaymentContext(invoice)),applied_amount:fmt(booked),counter_lines});
   if (sale) {
     const doc_no=await nextNo(sr,"Collection","CL-"+today.slice(0,4)+"-",6);
     await sr.entities.Collection.create({ doc_no, collection_date:today, party_id:invoice.party_id, party_name:invoice.party_name,

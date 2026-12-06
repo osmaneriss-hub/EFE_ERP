@@ -8,10 +8,10 @@ export const relationTargets={
   SalesInvoice:["SalesOrder","DeliveryNote","Collection","SalesReturn","JournalEntry"],
   Collection:["SalesInvoice","CashMovement","JournalEntry"],
   PurchaseOrder:["PurchaseInvoice"],
-  PurchaseInvoice:["PurchaseOrder","PurchaseReturn","JournalEntry"],
+  PurchaseInvoice:["PurchaseOrder","PurchaseReturn","JournalEntry","CashMovement"],
   PurchaseReturn:["PurchaseInvoice","JournalEntry","CashMovement"],
   SalesReturn:["SalesInvoice","JournalEntry","CashMovement"],
-  CashMovement:["JournalEntry"],
+  CashMovement:["JournalEntry","PurchaseInvoice"],
 };
 export function relatedTargets(user,entity){
   if(!Object.hasOwn(relationTargets,entity)||!permits(user,...[recordPermissions[entity]].flat()))return [];

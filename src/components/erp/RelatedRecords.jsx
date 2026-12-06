@@ -30,7 +30,7 @@ function cell(row,key){
 }
 export default function RelatedRecords({entity,row,fixedTarget,depth=0}){
   const {user}=useAuth();
-  const allowed=relatedTargets(user,entity);
+  const allowed=relatedTargets(user,entity).filter(t=>!(entity==="CashMovement"&&t==="PurchaseInvoice"&&row.source!=="purchase_payment"));
   const targets=fixedTarget?allowed.filter(t=>t===fixedTarget):allowed;
   if(!targets.length)return null;
   return <RelatedPanel key={JSON.stringify([user.company_id,user.id,user.role,entity,row.id,fixedTarget])} entity={entity} row={row} user={user} targets={targets} depth={depth}/>;
@@ -50,6 +50,7 @@ function RelatedPanel({entity,row,user,targets,depth}){
     {targets.length>1&&<div className="flex flex-wrap gap-1 border-b p-1" role="tablist" aria-label="İlişkili kayıt türü">{targets.map(t=><Button role="tab" aria-selected={t===tab} key={t} size="sm" variant={t===tab?"default":"ghost"} onClick={()=>{setTab(t);setOffset(0);clearSelection();}}>{relationLabels[t]}</Button>)}</div>}
     {entity==="Product"&&tab==="PurchaseReturn"&&<p className="px-2 py-1 text-muted-foreground">Kaynak alış faturasındaki ürün satırına bağlı iadeler. Belge tutarı iade kaydının tamamıdır.</p>}
     {entity==="Product"&&!["StockMovement","PurchaseReturn"].includes(tab)&&<p className="px-2 py-1 text-muted-foreground">Liste tutarları belgenin tamamına aittir. İzle bölümünde yalnız bu ürüne ait izinli kalemler gösterilir.</p>}
+    {entity==="PurchaseInvoice"&&tab==="CashMovement"&&<p className="px-2 py-1 text-muted-foreground">Yalnız kaynak fatura ve cari kimliği birlikte kayıtlı tedarikçi ödemeleri. Eski kimliksiz ödemeler bu listede gösterilmez.</p>}
     {entity==="Party"&&tab==="CashMovement"&&<p className="px-2 py-1 text-muted-foreground">Yalnız kayıtlı cari kimliğiyle bağlı kasa/banka hareketleri. Eski kimliksiz ödemeler burada tahminle eşleştirilmez; ticari ekstre ayrı kapsamdır.</p>}
     {query.isPending&&<p className="p-2">Yükleniyor…</p>}
     {query.error&&<p className="p-2 text-destructive" role="alert">{query.error.message}</p>}

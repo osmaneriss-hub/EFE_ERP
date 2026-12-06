@@ -33,7 +33,7 @@ export async function defaultCashAccount(sr, method) {
   return acc;
 }
 
-export async function recordCash(sr, { account_id, direction, amount, description, date, counter_code, source, source_id, party_name, party_id, ref_no, external_reference, applied_amount, counter_lines }) {
+export async function recordCash(sr, { account_id, direction, amount, description, date, counter_code, source, source_id, party_name, party_id, ref_no, external_reference, applied_amount, counter_lines, purchase_invoice_id }) {
   const acc = await sr.entities.CashAccount.get(account_id);
   if (!acc.is_active || acc.gl_code === counter_code || scaled(amount,2) <= 0n) throw new Error("Hesap, karşı hesap veya tutar geçersiz.");
   const day = date || istanbulToday();
@@ -42,6 +42,7 @@ export async function recordCash(sr, { account_id, direction, amount, descriptio
     doc_no, movement_date: day, account_id: acc.id, account_name: acc.name, direction,
     amount: fmt(scaled(amount, 2)), description, counter_code, party_name: party_name || undefined, party_id,
     source: source || "manual", source_id, ref_no: ref_no || undefined, external_reference, applied_amount,
+    ...(source==="purchase_payment"&&purchase_invoice_id?{purchase_invoice_id}:{}),
   });
   await postJournal(sr, {
     entry_date: day, description, source: source === "manual" ? "cash" : source, source_id: source_id || mv.id,

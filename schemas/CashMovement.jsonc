@@ -34,6 +34,8 @@
     "description": {
       "type": "string"
     },
+    "party_id": {"type":"string"},
+    "purchase_invoice_id": {"type":"string","description":"Yeni tedarikçi ödemesinin kaynak alış faturasi kimliği"},
     "party_name": {
       "type": "string"
     },

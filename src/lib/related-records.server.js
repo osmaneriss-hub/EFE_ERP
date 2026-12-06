@@ -35,6 +35,11 @@ function relation(entity,id,row,target){
   if(entity==="PurchaseInvoice"&&target==="PurchaseOrder")return [`id=? AND ${extract("party_id")}=?`,[row.order_id??null,row.party_id??null]];
   if(entity==="PurchaseInvoice"&&target==="PurchaseReturn")return [`${extract("invoice_id")}=? AND ${extract("party_id")}=?`,[id,row.party_id??null]];
   if(entity==="PurchaseReturn"&&target==="PurchaseInvoice")return [`id=? AND ${extract("party_id")}=?`,[row.invoice_id??null,row.party_id??null]];
+  if(entity==="PurchaseInvoice"&&target==="CashMovement")return [`${extract("source")}='purchase_payment' AND ${extract("direction")}='out' AND ${extract("purchase_invoice_id")}=? AND ${extract("party_id")}=?`,[id,row.party_id??null]];
+  if(entity==="CashMovement"&&target==="PurchaseInvoice"){
+    if(row.source!=="purchase_payment"||row.direction!=="out"||typeof row.purchase_invoice_id!=="string"||!row.purchase_invoice_id||!row.party_id)return ["1=0",[]];
+    return [`id=? AND ${extract("party_id")}=?`,[row.purchase_invoice_id,row.party_id]];
+  }
   if(entity==="PurchaseInvoice"&&target==="JournalEntry")return [`${extract("source")}='purchase_invoice' AND ${extract("source_id")}=?`,[id]];
   if(entity==="PurchaseReturn"&&target==="JournalEntry")return [`${extract("source")}='purchase_return' AND ${extract("source_id")}=?`,[id]];
   if(entity==="PurchaseReturn"&&target==="CashMovement"){
