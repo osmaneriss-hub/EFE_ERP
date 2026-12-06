@@ -1,3 +1,4 @@
+import {draftLineAmounts,draftTotals} from "./deposit-draft-amounts.js";
 import {isDepositProduct} from "./product-types.js";
 
 const validDate=value=>typeof value==="string"&&/^\d{4}-\d{2}-\d{2}$/.test(value)&&Number.isFinite(Date.parse(value))&&new Date(Date.parse(value)).toISOString().slice(0,10)===value;
@@ -12,7 +13,7 @@ export function draftDueDate(date,days){
  if(!validDate(result))throw Error("Vade tarihi geçersiz.");
  return result;
 }
-export async function saveDepositReturnDraft(store,user,input){
+export async function saveDepositReturnDraft(store,user,input,{preview=false}={}){
  authorize(user);
  const c=store.entities.DepositReturnDraft;
  const old=input.id?await c.get(input.id):null;
@@ -29,11 +30,13 @@ export async function saveDepositReturnDraft(store,user,input){
   const p=await store.entities.Product.get(row.product_id);
   if(!isDepositProduct(p))throw Error("Yalnız etkin depozito ürünü seçilebilir.");
   if(typeof row.qty!=="number"||!Number.isFinite(row.qty)||row.qty<=0||row.qty>1000000||!Number.isSafeInteger(Math.round(row.qty*1000))||Math.round(row.qty*1000)/1000!==row.qty)throw Error("Miktar en fazla üç ondalık basamaklı olmalı.");
-  if(p.serial_required&&!Number.isSafeInteger(row.qty))throw Error("Seri takipli ürün miktarı tam sayı olmalı.");
+  const unit=row.unit_id?await store.entities.ProductUnit.get(row.unit_id):null;
+  const amounts=draftLineAmounts(row,p,unit);
   if(!["DI","DS",""] .includes(row.record_type))throw Error("Kayıt tipi geçersiz.");
-  lines.push({product_id:p.id,product_code:p.code,product_name:p.name,unit:p.unit,qty:row.qty,record_type:row.record_type,description:text(row.description??"",240),special_code:text(row.special_code??"",80),serial_required:!!p.serial_required});
+  lines.push({product_id:p.id,product_code:p.code,product_name:p.name,...amounts,record_type:row.record_type,description:text(row.description??"",240),special_code:text(row.special_code??"",80),serial_required:!!p.serial_required});
  }
- const data={party_id:party.id,party_name:party.legal_name,warehouse_id:warehouse.id,warehouse_name:warehouse.name,representative_id:rep.id,representative_name:rep.name,movement_type,return_date:input.return_date,payment_term_days:input.payment_term_days,due_date,payment_type:input.payment_type,matbu_no,special_code,description,lines,status:"draft",revision:(old?.revision??0)+1};
+ const data={party_id:party.id,party_name:party.legal_name,warehouse_id:warehouse.id,warehouse_name:warehouse.name,representative_id:rep.id,representative_name:rep.name,movement_type,return_date:input.return_date,payment_term_days:input.payment_term_days,due_date,payment_type:input.payment_type,matbu_no,special_code,description,lines,totals:draftTotals(lines),status:"draft",revision:(old?.revision??0)+1};
+ if(preview)return data;
  if(old)return c.update(old.id,data);
  const seq=(await c.filter()).reduce((max,r)=>Math.max(max,r.draft_sequence??0),0)+1;
  if(!Number.isSafeInteger(seq))throw Error("Taslak numarası sınırı aşıldı.");

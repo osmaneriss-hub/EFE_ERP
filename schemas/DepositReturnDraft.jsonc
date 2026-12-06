@@ -106,7 +106,111 @@
           },
           "serial_required": {
             "type": "boolean"
+          },
+          "unit_id": {
+            "type": "string"
+          },
+          "unit_factor": {
+            "type": "number"
+          },
+          "base_unit": {
+            "type": "string"
+          },
+          "base_qty": {
+            "type": "number"
+          },
+          "currency": {
+            "const": "TRY"
+          },
+          "unit_price": {
+            "type": [
+              "number",
+              "null"
+            ]
+          },
+          "discount_rate": {
+            "type": "number"
+          },
+          "vat_rate": {
+            "type": [
+              "number",
+              "null"
+            ]
+          },
+          "line_before_discount": {
+            "type": [
+              "number",
+              "null"
+            ]
+          },
+          "line_discount": {
+            "type": [
+              "number",
+              "null"
+            ]
+          },
+          "line_net": {
+            "type": [
+              "number",
+              "null"
+            ]
+          },
+          "line_vat": {
+            "type": [
+              "number",
+              "null"
+            ]
+          },
+          "line_total": {
+            "type": [
+              "number",
+              "null"
+            ]
           }
+        }
+      }
+    },
+    "totals": {
+      "type": "object",
+      "properties": {
+        "currency": {
+          "const": "TRY"
+        },
+        "complete": {
+          "type": "boolean"
+        },
+        "unpriced_count": {
+          "type": "integer"
+        },
+        "line_before_discount": {
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "line_discount": {
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "line_net": {
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "line_vat": {
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "line_total": {
+          "type": [
+            "number",
+            "null"
+          ]
         }
       }
     }
