@@ -1,0 +1,60 @@
+{
+  "name": "CatalogDynamicGroup",
+  "type": "object",
+  "properties": {
+    "target_entity": {
+      "enum": [
+        "Product",
+        "Party"
+      ]
+    },
+    "code": {
+      "type": "string",
+      "maxLength": 40
+    },
+    "name": {
+      "type": "string",
+      "maxLength": 120
+    },
+    "is_active": {
+      "type": "boolean"
+    },
+    "filters": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 5,
+      "items": {
+        "type": "object",
+        "properties": {
+          "field": {
+            "type": "string"
+          },
+          "operator": {
+            "enum": [
+              "eq",
+              "contains",
+              "gte",
+              "lte"
+            ]
+          },
+          "value": {
+            "type": "string",
+            "maxLength": 150
+          }
+        },
+        "required": [
+          "field",
+          "operator",
+          "value"
+        ]
+      }
+    }
+  },
+  "required": [
+    "target_entity",
+    "code",
+    "name",
+    "is_active",
+    "filters"
+  ]
+}

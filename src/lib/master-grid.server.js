@@ -1,4 +1,5 @@
 import {masterGridScope,definitionNames} from "./master-grid.js";
+import {validateGroupFilters} from "./catalog-groups.js";
 const fold=value=>String(value??"").normalize("NFC").toLocaleLowerCase("tr-TR");
 function query(db,user,criteria){
  const {entity,search="",filterKey="",filterValue="",sortKey="",descending=false}=criteria;
@@ -18,6 +19,10 @@ function query(db,user,criteria){
  const expressions=key=>fields[key]==="boolean"?[`efe_master_fold(${quote(key)})`,`CASE ${quote(key)} WHEN 1 THEN 'evet' WHEN 0 THEN 'hayır' ELSE '' END`]:[`efe_master_fold(${quote(key)})`];
  if(term){const terms=Object.keys(fields).flatMap(expressions);where.push("("+terms.map(c=>"instr("+c+",?)>0").join(" OR ")+")");params.push(...terms.map(()=>term));}
  if(filterKey&&filter){const terms=expressions(filterKey);where.push("("+terms.map(c=>c+"=?").join(" OR ")+")");params.push(...terms.map(()=>filter));}
+ for(const {field,operator,value} of validateGroupFilters(entity,criteria.filters??[],fields,{allowEmpty:true})){
+  if(operator==="gte"||operator==="lte"){where.push(quote(field)+(operator==="gte"?">=":"<=")+"?");params.push(Number(value));}
+  else {const terms=expressions(field);where.push("("+terms.map(c=>operator==="contains"?"instr("+c+",?)>0":c+"=?").join(" OR ")+")");params.push(...terms.map(()=>fold(value)));}
+ }
  const source=" FROM ("+base+")"+(where.length?" WHERE "+where.join(" AND "):"");
  const order=sortKey?`${quote(sortKey)} IS NULL ASC,${fields[sortKey]==="text"?"efe_master_fold("+quote(sortKey)+")":quote(sortKey)} ${descending?"DESC":"ASC"},id ASC`:"created_date DESC,id ASC";
  const unpack=(row,exporting=false)=>{
@@ -43,4 +48,10 @@ export function masterExportBatches(db,user,criteria){
   offset+=rows.length;
   return rows.map(row=>q.unpack(row,true));
  };
+}
+
+export function masterGroupMemberIds(db,user,criteria,ids){
+ const q=query(db,user,criteria);
+ if(!Array.isArray(ids)||!ids.length||ids.length>100||new Set(ids).size!==ids.length)throw Error("1–100 benzersiz kart seçin.");
+ return db.prepare("SELECT id FROM (SELECT id"+q.source+") WHERE id IN ("+ids.map(()=>"?").join(",")+")").all(...q.params,...ids).map(r=>r.id);
 }

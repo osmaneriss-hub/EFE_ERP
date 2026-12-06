@@ -3,6 +3,7 @@ import { useQuery } from "@tanstack/react-query";
 import { RecordScreen } from "@/components/erp/RecordScreen";
 import { recordScreens } from "@/components/erp/record-screens";
 import { listCategoryDefinitions } from "@/lib/catalog-fns";
+import MasterGroupPanel from "@/components/erp/MasterGroupPanel";
 import { useAuth } from "@/lib/AuthContext";
 
 export const Route = createFileRoute("/_authed/tanimlar")({ component: MasterDefinitions });
@@ -37,5 +38,6 @@ function MasterDefinitions() {
       </details>)}
     </details>
     <RecordScreen {...recordScreens.tanimlar}/>
+    <MasterGroupPanel key={JSON.stringify([user?.company_id,user?.id,user?.role])}/>
   </div>;
 }
