@@ -73,17 +73,17 @@ export async function previewProductPrice(store,productId,data){
 }
 
 // Base-unit commercial pricing. Explicit selection is revalidated in the write transaction.
-export async function salesPricePreview(store, {product_id, party_id, currency, qty}, day) {
-  const result=await previewProductPrice(store,product_id,{party_id,currency,qty,date:day,unit_id:''});
+export async function salesPricePreview(store, {product_id, party_id, currency, qty, unit_id}, day) {
+  const result=await previewProductPrice(store,product_id,{party_id,currency,qty,date:day,unit_id:unit_id??''});
   return result.price;
 }
 export async function confirmedSalesPrice(store, line, party_id, currency, day) {
   if(!line.price_rule_id)return {};
-  const price=await salesPricePreview(store,{product_id:line.product_id,party_id,currency,qty:line.qty},day);
+  const price=await salesPricePreview(store,{product_id:line.product_id,party_id,currency,qty:line.qty,unit_id:line.unit_id},day);
   if(!price||price.id!==line.price_rule_id||price.unit_price!==line.unit_price||price.discount_rate!==(line.discount_rate??0)) {
     throw new Error('Fiyat kuralı değişti veya geçersiz. Liste fiyatını yeniden seçin.');
   }
-  return {price_snapshot:{rule_id:price.id,name:price.name,pricing_date:day,party_id,currency,qty:line.qty,unit_price:price.unit_price,discount_rate:price.discount_rate}};
+  return {price_snapshot:{rule_id:price.id,name:price.name,pricing_date:day,party_id,currency,qty:line.qty,...(line.unit_id?{unit_id:line.unit_id}:{}),unit_price:price.unit_price,discount_rate:price.discount_rate}};
 }
 
 export function productMovementPage(db,company,productId,offset) {

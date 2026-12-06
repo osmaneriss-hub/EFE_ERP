@@ -29,7 +29,7 @@ export default function OrderForm({ open, onOpenChange, onDone }) {
     if(next?.id===party?.id)return;
     const defaults=customerPreferences(next);
     setParty(next);setAddressId("");setCurrency(defaults.currency);
-    setLines(rows=>rows.map(row=>({...row,unit_price:"",discount_rate:defaults.discount,price_rule_id:undefined})));
+    setLines(rows=>rows.map(row=>({...row,...(defaults.currency!=="TRY"&&row.unit_id?{unit_id:"",qty:""}:{}),unit_price:"",discount_rate:defaults.discount,price_rule_id:undefined})));
   }
   const [lines, setLines] = useState([EMPTY]);
   const [err, setErr] = useState("");
@@ -48,7 +48,7 @@ export default function OrderForm({ open, onOpenChange, onDone }) {
         data: {
           party_id: partyId,delivery_address_id:chosen||undefined,
           ...currencyFormData(e.currentTarget,currency),
-          lines: lines.map((l) => ({ product_id: l.product_id, qty: Number(l.qty), unit_price: Number(l.unit_price), discount_rate: Number(l.discount_rate || 0), price_rule_id:l.price_rule_id || undefined })),
+          lines: lines.map((l) => ({ product_id: l.product_id, unit_id:l.unit_id||undefined, qty: Number(l.qty), unit_price: Number(l.unit_price), discount_rate: Number(l.discount_rate || 0), price_rule_id:l.price_rule_id || undefined })),
         },
       });
       onDone(res);
@@ -70,12 +70,12 @@ export default function OrderForm({ open, onOpenChange, onDone }) {
             <TradePicker entity="Party" value={partyId} selectedLabel={party?.label} onChange={changeParty}/>
           </div>
           {partyId&&<label className="grid gap-1 text-xs">Teslimat adresi<select className="h-8 rounded border bg-background px-2" value={chosen} onChange={e=>setAddressId(e.target.value)} disabled={addresses.isFetching}><option value="">Varsayılan / fatura adresi</option>{(addresses.data??[]).map(a=><option key={a.id} value={a.id}>{a.label} · {a.address} {a.city}</option>)}</select>{addresses.error&&<span role="alert">{addresses.error.message}</span>}</label>}
-          <CurrencyFields currency={currency} onChange={next=>{setCurrency(next);setLines(rows=>rows.map(row=>({...row,unit_price:"",discount_rate:preferences.discount,price_rule_id:undefined})));}}/>
+          <CurrencyFields currency={currency} onChange={next=>{setCurrency(next);setLines(rows=>rows.map(row=>({...row,...(next!=="TRY"&&row.unit_id?{unit_id:"",qty:""}:{}),unit_price:"",discount_rate:preferences.discount,price_rule_id:undefined})));}}/>
           <div className="space-y-2">
             <Label className="block text-sm">Kalemler</Label>
             {lines.map((l, i) => (
               <OrderLineRow
-                key={i} line={l} partyId={partyId} currency={currency} defaultDiscount={preferences.discount}
+                key={i} line={l} partyId={partyId} currency={currency} defaultDiscount={preferences.discount} allowAlternateUnits
                 onChange={(n) => setLines((s) => s.map((x, j) => (j === i ? n : x)))}
                 onRemove={() => setLines((s) => (s.length > 1 ? s.filter((_, j) => j !== i) : s))}
               />

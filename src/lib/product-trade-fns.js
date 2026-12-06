@@ -33,3 +33,5 @@ export const getPurchaseSupplierSnapshot=createServerFn({method:"GET"}).middlewa
  const [product,party]=await Promise.all([context.store.entities.Product.get(data.product_id),context.store.entities.Party.get(data.party_id)]);
  return (await import("./product-supplier.server.js")).supplierSnapshot(context.store,product,party);
 });
+
+export const getSalesUnitOptions=createServerFn({method:"GET"}).middleware([permissionRead("orders:create")]).validator(z.object({product_id:id})).handler(async({data,context})=>(await import("./sales-unit.server.js")).salesUnitOptions(context.store,data.product_id));

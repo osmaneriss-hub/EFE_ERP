@@ -2,6 +2,7 @@ import { representativeSnapshot } from "./representatives.server.js";
 import {resolveOrderDiscount} from "./customer-preferences.js";
 import {resolveDeliveryAddress} from "./customer-directory.server.js";
 import {confirmedSalesPrice} from "./product-trade.server.js";
+import {normalizeSalesUnit} from "./sales-unit.server.js";
 import {requireOpenForeignBatch} from "./foreign-valuation-batch.server.js";
 import {requireUnvaluedToday} from "./foreign-valuation.server.js";
 import {billCurrencyLine,confirmDocumentCurrency,currencyLine,currencyTotals,documentCurrency,convertDocumentAmount} from "./document-currency.server.js";
@@ -55,9 +56,11 @@ export async function createOrderImpl(sr, user, input, acceptedQuote = null) {
   const lines = [];
   let net = 0n, vat = 0n;
   for (const supplied of input.lines) {
-    const l={...supplied,discount_rate:resolveOrderDiscount(supplied,party)};
-    const p = pmap.get(l.product_id);
+    const selected={...supplied,discount_rate:resolveOrderDiscount(supplied,party)};
+    const p = pmap.get(selected.product_id);
     if (!p?.is_active) throw new Error("Ürün bulunamadı.");
+    if(acceptedQuote&&selected.unit_id)throw new Error("Tekliften alternatif birim aktarımı desteklenmiyor.");
+    const l=await normalizeSalesUnit(sr,selected,p,currency.currency??"TRY");
     if (typeof l.discount_rate!=="number"||!Number.isFinite(l.discount_rate)||l.discount_rate<0||l.discount_rate>30) throw new Error("İskonto %0–30 arasında olmalıdır.");
     if (user.role !== "admin" && l.discount_rate > 5) reasons.push(`İskonto %5 sınırını aşıyor: ${p.name}`);
     const cost = await avgCost(sr, p);
@@ -65,10 +68,10 @@ export async function createOrderImpl(sr, user, input, acceptedQuote = null) {
     if (cost > 0n && after < cost * 100n) reasons.push(`Maliyet altı satış: ${p.name}`);
     needed.set(p.id, (needed.get(p.id) ?? 0n) + scaled(l.qty, 3));
     const quotedSnapshot=acceptedQuote?.lines.find(row=>row.product_id===p.id)?.price_snapshot;
-    const priceMeta=acceptedQuote ? (quotedSnapshot ? {price_snapshot:quotedSnapshot} : {}) : await confirmedSalesPrice(sr,l,party.id,currency.currency??"TRY",today);
+    const priceMeta=acceptedQuote ? (quotedSnapshot ? {price_snapshot:quotedSnapshot} : {}) : await confirmedSalesPrice(sr,selected,party.id,currency.currency??"TRY",today);
     const a = lineAmounts({ qty: l.qty, unit_price: l.unit_price, discount_rate: l.discount_rate, vat_rate: p.vat_rate });
     const line=currencyLine(lineToRecord({ product_id:p.id, product_name:p.name, qty:l.qty,
-      unit_price:l.unit_price, discount_rate:l.discount_rate, vat_rate:p.vat_rate, ...priceMeta },a),a,currency,"unit_price");
+      unit_price:l.unit_price, discount_rate:l.discount_rate, vat_rate:p.vat_rate, ...priceMeta,...(l.sales_unit_snapshot?{sales_unit_snapshot:l.sales_unit_snapshot}:{}) },a),a,currency,"unit_price");
     net+=scaled(line.line_net,2);vat+=scaled(line.line_vat,2);
     lines.push(line);
   }

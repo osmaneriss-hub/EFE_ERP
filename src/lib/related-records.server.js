@@ -46,6 +46,7 @@ function safeRelated(target,row,scope){
     if(Array.isArray(row.lines)){
       result.lines=row.lines.map(line=>{
         const item=pick(line,["product_name","qty","delivered_qty","unit_price","discount_rate","vat_rate","line_net","line_vat","line_gross"]);
+        if(line.sales_unit_snapshot)item.sales_unit_snapshot=pick(line.sales_unit_snapshot,["unit_id","unit","base_unit","factor","order_qty","order_unit_price"]);
         if(target==="DeliveryNote"&&Array.isArray(line.lots))item.lots=line.lots.map(l=>pick(l,["lot_no","expiry_date","qty"]));
         return item;
       });

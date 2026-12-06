@@ -107,7 +107,7 @@ export async function deliverOrderImpl(sr, orderId, quantities) {
     totalQty += qty;
     lines.push({
       product_id: l.product_id, product_name: l.product_name, order_line_index:index, qty:fmt(qty,3), line_cost_total:fmt(costTotal(qty,cost)),
-      unit_price: l.unit_price, unit_cost: fmt(cost, 6),
+      unit_price: l.unit_price, unit_cost: fmt(cost, 6), ...(l.sales_unit_snapshot?{sales_unit_snapshot:l.sales_unit_snapshot}:{}),
       lots: alloc.map((a) => ({ lot_no: a.lot.lot_no, expiry_date: a.lot.expiry_date || undefined, qty: fmt(a.qtyM, 3) })),
     });
   }

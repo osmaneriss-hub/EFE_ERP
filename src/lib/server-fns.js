@@ -44,7 +44,7 @@ const exchangeFields={
 };
 export const getSalesPricePreview = createServerFn({method:"GET"})
   .middleware([permissionRead(["orders:create","quotes:write"])])
-  .validator(z.object({product_id:id,party_id:id,currency:z.enum(["TRY","USD","EUR","GBP"]),qty:z.number().min(.001).max(1000000)}))
+  .validator(z.object({product_id:id,party_id:id,currency:z.enum(["TRY","USD","EUR","GBP"]),qty:z.number().min(.001).max(1000000),unit_id:z.uuid().optional()}))
   .handler(({data,context})=>salesPricePreview(context.store,data,istanbulToday()));
 const orderCurrency={currency:z.enum(["TRY","USD","EUR","GBP"]).optional(),...exchangeFields};
 
@@ -53,7 +53,7 @@ export const createOrder = createServerFn({ method: "POST" })
   .validator(z.object({
     party_id: id, delivery_address_id:z.uuid().optional(), order_date: date.optional(), promised_date: date.optional(), note: z.string().max(500).optional(),...orderCurrency,
     lines: z.array(z.object({
-      product_id: id, qty: z.number().min(0.001).max(10000000),
+      product_id: id, qty: z.number().min(0.001).max(10000000), unit_id:z.uuid().optional(),
       unit_price: z.number().min(0).max(1000000000), discount_rate: z.number().min(0).max(100).optional(), price_rule_id:id.optional(),
     })).min(1).max(100),
   }))
