@@ -280,3 +280,9 @@ Kod: `523dbd0a731da344a52bca5eb87820c5342a701b`; taban: `f35120e1c53b6ff147c7e3d
 Kod: `b5e5730fb0c99e3bbe4c234d895db1ef80e323a6`; taban: `ac562051ca67d43863d1b70b26e93f088a50f076`.
 
 7 kaynak/test/paket dosyası. Müşteri sevkiyat adresi ve uyumlu ödeme varsayılanı kaynak adayı, 3/3 fixture test ve 2/2 SHA. Ana şartname 25 bölüm iki parçada açıldı. Aday 053; 38/88 paket, 50/446 genel kısmi, kesin 0. Main SHA 6bfaf4d1eb5ef7ba97c6dcf5f39ebfc8644301ce doğrulandı; canlı/ara kurulum yok. SONRAKI_SOHBET_TALIMATI.md bu dalda 404; AGENTS ve mevcut devir esas alındı. Tam store/API/React/derleme/lint/Chrome ve görsel NOT_RUN. Devam: hareket tipi ve banka/hesap altyapısının mevcut sistemle doğrulanması; mali kayıt üretme yok. [Kanıt](audit/evidence/PANORAMA_ASAMA_42_TEST.md).
+
+## Panorama Paket 01 — aşama 43 (6 Aralık 2026)
+
+Kod: `3891b94b80d146157b49a0920bd790bae5ce39c0`; taban: `bfc16acaadb4eec3bb9aeb870404b51235f709c4`.
+
+10 kaynak/model/test/paket dosyası. Hareket tipi ve mevcut banka/POS hesabı taslak bağlantısı. 3/3 fixture, SHA 2/2. Aday 053, 38/88 paket ve 50/446 genel kısmi, kesin 0. Ana şartname A42'de tam açılmıştı; A43'te ilgili bölümleri tekrar incelendi, tamamı yeniden okunmadı. Main SHA 6bfaf4d1eb5ef7ba97c6dcf5f39ebfc8644301ce doğrulandı. Canlı ve ara kurulum yok. Tam store/API/JSX/build/lint/Chrome ve görsel NOT_RUN. Devam: gerçek banka ana verisi-hesap hiyerarşisi, belge üretici rehberi ve sevk tarihi; mali kurallar doğrulanmadan kesin kayıt oluşturma.

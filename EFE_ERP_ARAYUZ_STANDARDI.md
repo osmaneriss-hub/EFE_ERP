@@ -326,3 +326,9 @@ Kompakt çok satırlı kod giriş ve ön izleme/hata paneli; mevcut cari ekstre 
 Kod: `b5e5730fb0c99e3bbe4c234d895db1ef80e323a6`; taban: `ac562051ca67d43863d1b70b26e93f088a50f076`.
 
 Mevcut kompakt başlıkta müşteri kapsamlı sevkiyat adresi seçimi; iptal edilmiş belgede kayıtlı adres metni. Gerçek ekran ve üç çözünürlük NOT_RUN.
+
+## Panorama Paket 01 — aşama 43 (6 Aralık 2026)
+
+Kod: `3891b94b80d146157b49a0920bd790bae5ce39c0`; taban: `bfc16acaadb4eec3bb9aeb870404b51235f709c4`.
+
+Mevcut kompakt formda tanım ve hesap seçimleri; iptal durumunda kayıtlı kod/ad. Gerçek ekran NOT_RUN.

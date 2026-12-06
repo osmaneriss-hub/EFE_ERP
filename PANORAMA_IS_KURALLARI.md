@@ -286,3 +286,9 @@ Yönetici, aynı şirket, kesin metin eşleşmesi, aktif depozito ürünü ve ak
 Kod: `b5e5730fb0c99e3bbe4c234d895db1ef80e323a6`; taban: `ac562051ca67d43863d1b70b26e93f088a50f076`.
 
 Tek işaretli varsayılan adres otomatik gelir; birden fazla varsayılanda seçim gerekir. Müşteri değişiminde önceki adres temizlenir. Sunucu adres kapsamını doğrular; eski taslakta boş adres geçerli. Cash açık hesaba otomatik çevrilmez. Ödeme politikası yalnız öneri seçimini etkiler; kesin ödeme kontrolü ve hareket tipi parametresi açık.
+
+## Panorama Paket 01 — aşama 43 (6 Aralık 2026)
+
+Kod: `3891b94b80d146157b49a0920bd790bae5ce39c0`; taban: `bfc16acaadb4eec3bb9aeb870404b51235f709c4`.
+
+Yeni taslakta etkin hareket tanımı varsa seçim gerekli; mevcut metinli taslakta değişmeden saklama, tanım yoksa taslak metni mümkün. Tanımlı hareket kaldırılmaz; pasif/yanlış tür reddedilir. Havale/DBS bank, kredi kartı pos; etkin TL hesabı, eksik currency mevcut ERP TL varsayımı. Hesap isteğe bağlı ve yalnız planlama. Banka, cari, stok, muhasebe işlemi yok.

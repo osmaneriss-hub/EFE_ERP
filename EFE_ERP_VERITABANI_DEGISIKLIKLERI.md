@@ -393,3 +393,9 @@ Yeni migration ve şema değişikliği yok; aday 053, son bilinen canlı 043.
 Kod: `b5e5730fb0c99e3bbe4c234d895db1ef80e323a6`; taban: `ac562051ca67d43863d1b70b26e93f088a50f076`.
 
 DepositReturnDraft JSON şemasına isteğe bağlı iki string alan; mevcut records yapısı, aday SQLite 053, yeni migration yok. Eski taslaklar için geriye dönük zorunlu alan yok. Tam store doğrulaması NOT_RUN.
+
+## Panorama Paket 01 — aşama 43 (6 Aralık 2026)
+
+Kod: `3891b94b80d146157b49a0920bd790bae5ce39c0`; taban: `bfc16acaadb4eec3bb9aeb870404b51235f709c4`.
+
+CatalogDefinition tür enum genişletildi; DepositReturnDraft JSON şeması beş isteğe bağlı string alan ile genişletildi. Yeni migration yok, aday 053. Tam store/migration NOT_RUN.

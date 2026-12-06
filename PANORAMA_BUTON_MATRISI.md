@@ -289,3 +289,9 @@ Hızlı / Toplu Kod Girişi, Çözümle, Satırları ekle, Kapat; Cari Bakiye / 
 Kod: `b5e5730fb0c99e3bbe4c234d895db1ef80e323a6`; taban: `ac562051ca67d43863d1b70b26e93f088a50f076`.
 
 Mevcut müşteri rehberi seçimi adres ve ödeme varsayılanlarını çağırır; adres seçim listesi, Hesapla ve Kaydet mevcut akışları korunur.
+
+## Panorama Paket 01 — aşama 43 (6 Aralık 2026)
+
+Kod: `3891b94b80d146157b49a0920bd790bae5ce39c0`; taban: `bfc16acaadb4eec3bb9aeb870404b51235f709c4`.
+
+Hareket tipi ve ödeme hesabı seçimleri mevcut form, Hesapla ve Taslağı kaydet akışlarına bağlanır. Ödeme tipi/müşteri değişince hesap temizlenir.
