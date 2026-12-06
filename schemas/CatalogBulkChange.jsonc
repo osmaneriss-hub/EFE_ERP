@@ -45,15 +45,37 @@
           "old"
         ]
       }
+    },
+    "source": {
+      "enum": [
+        "list",
+        "group"
+      ]
     }
   },
   "required": [
-    "group_id",
     "target_entity",
     "field",
     "definition_id",
     "reason",
     "actor_id",
     "changes"
+  ],
+  "anyOf": [
+    {
+      "required": [
+        "group_id"
+      ]
+    },
+    {
+      "required": [
+        "source"
+      ],
+      "properties": {
+        "source": {
+          "const": "list"
+        }
+      }
+    }
   ]
 }

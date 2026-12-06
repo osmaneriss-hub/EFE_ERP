@@ -13,6 +13,7 @@ import CustomerReceivables from "@/components/erp/CustomerReceivables";
 import CustomerStatement from "@/components/erp/CustomerStatement";
 import CustomerDirectory from "@/components/erp/CustomerDirectory";
 import CardAuditPanel from "@/components/erp/CardAuditPanel";
+import MasterListBulk from "@/components/erp/MasterListBulk";
 import GridColumnSettings from "@/components/erp/GridColumnSettings";
 import {normalizeColumnLayout,resolveColumnLayout,ACTION_COLUMN_WIDTH} from "@/lib/grid-column-layout";
 import MasterFilterPanel from "@/components/erp/MasterFilterPanel";
@@ -57,6 +58,9 @@ export function RecordScreen({ title, entity, columns: allColumns, create, actio
   const [hidden,setHidden]=useState([]);
   const [columnLayout,setColumnLayout]=useState(null);
   const [selected,setSelected]=useState(null);
+  const [bulkSelection,setBulkSelection]=useState({scope:null,items:[]});
+  const [bulkOpen,setBulkOpen]=useState(null);
+  const [bulkMessage,setBulkMessage]=useState(null);
   const [size,setSize]=useState(50);
   const [editor, setEditor] = useState(null);
   const [warning, setWarning] = useState("");
@@ -131,9 +135,17 @@ export function RecordScreen({ title, entity, columns: allColumns, create, actio
   const lastPage = Math.max(0, Math.ceil(total / size) - 1);
   const layout=masterGrid?resolveColumnLayout(columns,columnLayout,hidden):null;
   const visibleColumns=layout?.columns??columns.filter(c=>!hidden.includes(c.key));
+  const bulkEnabled=masterGrid&&["Product","Party"].includes(entity)&&!readonly&&permits(user,"system:admin");
   const pinned=key=>Boolean(layout&&Object.hasOwn(layout.offsets,key));
-  const pinStyle=key=>pinned(key)?{position:"sticky",left:layout.offsets[key],zIndex:1}:undefined;
+  const pinStyle=key=>pinned(key)?{position:"sticky",left:layout.offsets[key]+(bulkEnabled?44:0),zIndex:1}:undefined;
   const visible=serverGrid ? items : filterGrid(items,columns,{search,filterKey,filterValue,sortKey:sort.key,descending:sort.descending});
+  const bulkScope=JSON.stringify([viewKey,criteria,currentPage,size,search,filterValue]);
+  const selectedItems=bulkSelection.scope===bulkScope?bulkSelection.items:[];
+  const selectable=bulkEnabled&&!loading&&!query.isFetching&&!query.error?visible.filter(r=>r.id&&r.updated_date):[];
+  const chosen=selectable.filter(r=>selectedItems.some(s=>s.id===r.id&&s.updated_date===r.updated_date));
+  const choose=rows=>setBulkSelection({scope:bulkScope,items:rows.map(r=>({id:r.id,updated_date:r.updated_date}))});
+  const dialog=bulkOpen?.scope===bulkScope?bulkOpen:null;
+  useEffect(()=>{setBulkSelection({scope:null,items:[]});setBulkOpen(null);setBulkMessage(null);},[bulkScope]);
   const detail=visible.find(r=>r.id&&r.id===selected);
   const filterOptions=[...new Set([...items.map(r=>String(r[filterKey]??'')),filterValue].filter(Boolean))].sort((a,b)=>a.localeCompare(b,'tr',{numeric:true}));
   const reset=()=>{setPage(0);setSearch("");setFilterKey("");setFilterValue("");setAdvancedFilters([]);setSort({key:"",descending:false});setHidden([]);};
@@ -172,6 +184,7 @@ export function RecordScreen({ title, entity, columns: allColumns, create, actio
   }
   const cache = useQueryClient();
   const reload = () => cache.invalidateQueries({ predicate: query => query.queryKey[0] !== "auth" });
+  const finishBulk=async result=>{choose([]);setBulkOpen(null);setBulkMessage({scope:bulkScope,text:result.changed+" kart güncellendi. İşlem: "+result.id});await reload();};
 
   async function invoke(action, row) {
     setWarning("");
@@ -194,7 +207,7 @@ export function RecordScreen({ title, entity, columns: allColumns, create, actio
       <div className="flex flex-wrap gap-1">
       {!readonly && (create || Custom) && canWrite && <Button size="sm" onClick={() => setEditor({})}>{create?.label ?? "Yeni kayıt"}</Button>}
       {(entity==="Product"||entity==="Party")&&permits(user,"system:admin")&&<Button asChild variant="outline" size="sm"><Link to="/tanimlar">Ana veri tanımları</Link></Button>}
-      <Button size="sm" variant="outline" onClick={reload}>Yenile</Button>
+      <Button size="sm" variant="outline" onClick={()=>{choose([]);reload();}}>Yenile</Button>
       <Button size="sm" variant="outline" onClick={exportRows} disabled={exporting||loading||!visible.length}>{fullExport?"Sonuçları CSV aktar":serverGrid?"Sayfayı CSV aktar":"CSV / Excel"}</Button>
       <Button size="sm" variant="outline" onClick={()=>window.print()}>{serverGrid?"Sayfayı yazdır":"Yazdır"}</Button>
       </div>
@@ -217,14 +230,17 @@ export function RecordScreen({ title, entity, columns: allColumns, create, actio
       <Button size="sm" variant="ghost" disabled={!chosenView} onClick={deleteView}>Sil</Button>
       <span className="text-muted-foreground ml-auto">Bu tarayıcı · kullanıcı / rol / ekran bazlı</span>
     </div>}
+    {bulkEnabled&&<div className="flex flex-wrap items-center gap-2 rounded border bg-card px-2 py-1 text-xs"><strong>{chosen.length} seçili kart</strong><Button size="sm" variant="outline" disabled={!chosen.length||Boolean(dialog)} onClick={()=>choose([])}>Seçimi temizle</Button><Button size="sm" disabled={!chosen.length||Boolean(dialog)} onClick={()=>{setBulkMessage(null);setBulkOpen({scope:bulkScope,criteria,selection:chosen.map(r=>({id:r.id,updated_date:r.updated_date,code:r.code,name:r.name??r.legal_name}))});}}>Toplu sınıflandır</Button><span className="text-muted-foreground">Yalnız bu sayfadan en çok 100 kart; tüm filtre sonuçları otomatik seçilmez.</span>{bulkMessage?.scope===bulkScope&&<span role="status">{bulkMessage.text}</span>}</div>}
+    {bulkEnabled&&dialog&&<MasterListBulk key={bulkScope} entity={entity} snapshot={dialog} onClose={()=>setBulkOpen(null)} onDone={finishBulk}/>}
     {loading && <p>Yükleniyor…</p>}
     {(warning || query.error) && <p role="alert" className="text-destructive">{warning || query.error.message}</p>}
-    <div className="rounded border min-w-0 overflow-hidden"><Table style={layout?{tableLayout:"fixed",width:layout.totalWidth}:undefined}>
-      {layout&&<colgroup>{visibleColumns.map(c=><col key={c.key} style={{width:layout.widths[c.key]}}/>)}<col style={{width:ACTION_COLUMN_WIDTH}}/></colgroup>}
-      <TableHeader><TableRow>{visibleColumns.map(c=><TableHead className={(c.money?"text-right ":"")+(pinned(c.key)?"bg-secondary border-r ":"")+(layout?"overflow-hidden":"")} style={pinStyle(c.key)} key={c.key}><button className={layout?"max-w-full truncate":undefined} title={c.label} type="button" onClick={()=>{setSort(s=>({key:c.key,descending:s.key===c.key?!s.descending:false}));if(serverGrid)setPage(0);}}>{c.label}{sort.key===c.key?(sort.descending?" ↓":" ↑"):" ↕"}</button></TableHead>)}
+    <div className="rounded border min-w-0 overflow-hidden"><Table style={layout?{tableLayout:"fixed",width:layout.totalWidth+(bulkEnabled?44:0)}:undefined}>
+      {layout&&<colgroup>{bulkEnabled&&<col style={{width:44}}/>}{visibleColumns.map(c=><col key={c.key} style={{width:layout.widths[c.key]}}/>)}<col style={{width:ACTION_COLUMN_WIDTH}}/></colgroup>}
+      <TableHeader><TableRow>{bulkEnabled&&<TableHead className="sticky left-0 z-[2] bg-secondary px-2"><input type="checkbox" aria-label="Görünen sayfayı seç" checked={selectable.length>0&&chosen.length===selectable.length} disabled={!selectable.length||selectable.length>100||Boolean(dialog)} onChange={e=>choose(e.target.checked?selectable:[])}/></TableHead>}{visibleColumns.map(c=><TableHead className={(c.money?"text-right ":"")+(pinned(c.key)?"bg-secondary border-r ":"")+(layout?"overflow-hidden":"")} style={pinStyle(c.key)} key={c.key}><button className={layout?"max-w-full truncate":undefined} title={c.label} type="button" onClick={()=>{setSort(s=>({key:c.key,descending:s.key===c.key?!s.descending:false}));if(serverGrid)setPage(0);}}>{c.label}{sort.key===c.key?(sort.descending?" ↓":" ↑"):" ↕"}</button></TableHead>)}
         <TableHead>İşlemler</TableHead>
       </TableRow></TableHeader>
       <TableBody>{visible.map((row,i)=><TableRow key={row.id??i} data-state={row.id&&row.id===selected?"selected":undefined} className="odd:bg-secondary/20" onDoubleClick={masterGrid&&row.id?e=>{if(!e.target.closest("button,a,input,select,textarea,label"))setSelected(row.id);}:undefined}>
+        {bulkEnabled&&<TableCell className="sticky left-0 z-[2] bg-card px-2"><input type="checkbox" aria-label={(row.code??row.id)+" seç"} checked={chosen.some(r=>r.id===row.id)} disabled={!selectable.some(r=>r.id===row.id)||Boolean(dialog)||(chosen.length>=100&&!chosen.some(r=>r.id===row.id))} onChange={e=>choose(e.target.checked?[...chosen,row]:chosen.filter(r=>r.id!==row.id))}/></TableCell>}
         {visibleColumns.map(c=><TableCell key={c.key} style={pinStyle(c.key)} className={(c.money?"text-right tabular-nums ":"")+"h-8 py-1 whitespace-nowrap "+(pinned(c.key)?"bg-card border-r ":"")+(layout?"overflow-hidden text-ellipsis":"")} title={layout&&row[c.key]!=null?String(row[c.key]):undefined}><Cell column={c} row={row}/></TableCell>)}
         <TableCell className="whitespace-nowrap space-x-1 h-8 py-1">{row.id&&<Button variant="ghost" size="sm" onClick={()=>setSelected(s=>s===row.id?null:row.id)}>Detay</Button>}{!readonly&&updateActions.filter(a=>!a.when||a.when(row)).map(a=><Button key={a.label} variant="outline" size="sm" disabled={busy} onClick={()=>invoke(a,row)}>{a.label}</Button>)}</TableCell>
       </TableRow>)}</TableBody>
