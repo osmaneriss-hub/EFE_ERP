@@ -1,12 +1,46 @@
 {
   "name": "DeliveryNote",
   "type": "object",
-  "description": "Sevk irsaliyesi. Stok \u00e7\u0131k\u0131\u015f\u0131 burada yap\u0131l\u0131r.",
+  "description": "Sevk irsaliyesi. Stok çıkışı burada yapılır.",
   "properties": {
     "delivery_address_snapshot": {
-      "type": ["object", "null"],
+      "type": [
+        "object",
+        "null"
+      ],
       "description": "Sipariş oluşturma anındaki teslimat adresi; cari kart değişikliği geçmiş belgeyi değiştirmez.",
-      "properties": {"id":{"type":["string","null"]},"label":{"type":"string"},"address":{"type":"string"},"country":{"type":"string"},"city":{"type":"string"},"district":{"type":"string"},"neighborhood":{"type":"string"},"postal_code":{"type":"string"},"is_default":{"type":"boolean"}}
+      "properties": {
+        "id": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "label": {
+          "type": "string"
+        },
+        "address": {
+          "type": "string"
+        },
+        "country": {
+          "type": "string"
+        },
+        "city": {
+          "type": "string"
+        },
+        "district": {
+          "type": "string"
+        },
+        "neighborhood": {
+          "type": "string"
+        },
+        "postal_code": {
+          "type": "string"
+        },
+        "is_default": {
+          "type": "boolean"
+        }
+      }
     },
     "doc_no": {
       "type": "string"
@@ -46,7 +80,30 @@
       "items": {
         "type": "object",
         "properties": {
-          "sales_unit_snapshot": {"type":"object","description":"Kaynak siparişte seçilen alternatif birim ve miktar; sevk/fatura miktarı temel birimdir.","properties":{"unit_id":{"type":"string"},"unit":{"type":"string"},"base_unit":{"type":"string"},"factor":{"type":"number"},"order_qty":{"type":"number"},"order_unit_price":{"type":"number"}}},
+          "sales_unit_snapshot": {
+            "type": "object",
+            "description": "Kaynak siparişte seçilen alternatif birim ve miktar; sevk/fatura miktarı temel birimdir.",
+            "properties": {
+              "unit_id": {
+                "type": "string"
+              },
+              "unit": {
+                "type": "string"
+              },
+              "base_unit": {
+                "type": "string"
+              },
+              "factor": {
+                "type": "number"
+              },
+              "order_qty": {
+                "type": "number"
+              },
+              "order_unit_price": {
+                "type": "number"
+              }
+            }
+          },
           "product_id": {
             "type": "string"
           },
@@ -75,6 +132,53 @@
                 },
                 "qty": {
                   "type": "number"
+                }
+              }
+            }
+          },
+          "composition_snapshot": {
+            "type": "object",
+            "description": "Belge anındaki doğrudan ürün ilişkileri; temel birim başına miktar. Gerçek stok/mali hareket değildir.",
+            "properties": {
+              "version": {
+                "const": 1
+              },
+              "base_unit": {
+                "type": "string"
+              },
+              "entries": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "relation_id": {
+                      "type": "string"
+                    },
+                    "component_id": {
+                      "type": "string"
+                    },
+                    "kind": {
+                      "enum": [
+                        "deposit",
+                        "bundle"
+                      ]
+                    },
+                    "qty_per_base": {
+                      "type": "number"
+                    },
+                    "code": {
+                      "type": "string"
+                    },
+                    "name": {
+                      "type": "string"
+                    },
+                    "unit": {
+                      "type": "string"
+                    },
+                    "active": {
+                      "type": "boolean"
+                    }
+                  }
                 }
               }
             }

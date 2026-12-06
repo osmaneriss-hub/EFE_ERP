@@ -166,3 +166,12 @@ test('cheque history and foreign movement links preserve recorded identities',()
  assert.throws(()=>all('Party','p','Cheque',sales),/yetkiniz/);
  assert.throws(()=>all('Party','p','ForeignMovement',other),/bulunamadı/);
 });
+
+test('historical composition data follows line scope and masked permissions',()=>{
+ add('SalesOrder','o31',{party_id:'p',created_by_user_id:'s1',lines:[{product_id:'x',qty:5,composition_snapshot:{version:1,base_unit:'adet',entries:[{relation_id:'r',component_id:'b',kind:'deposit',qty_per_base:2,code:'B',name:'Şişe',unit:'adet',active:true,reason:'private'}]}},{product_id:'y',qty:1,composition_snapshot:{version:1,base_unit:'adet',entries:[{kind:'bundle',qty_per_base:4}]}}]});
+ const full=page(db,admin,{entity:'Product',id:'x',target:'SalesOrder',limit:100}).rows.find(r=>r.id==='o31');
+ assert.equal(full.lines.length,1);
+ assert.deepEqual(full.lines[0].composition_snapshot,{version:1,base_unit:'adet',entries:[{kind:'deposit',qty_per_base:2,code:'B',name:'Şişe',unit:'adet',active:true}]});
+ const masked=page(db,sales,{entity:'Party',id:'p',target:'SalesOrder',limit:100}).rows.find(r=>r.id==='o31');
+ assert(masked);assert(!('lines' in masked));
+});

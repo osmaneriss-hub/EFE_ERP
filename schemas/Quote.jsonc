@@ -1,7 +1,7 @@
 {
   "name": "Quote",
   "type": "object",
-  "description": "Sat\u0131\u015f teklifi. Sipari\u015fe d\u00f6n\u00fc\u015ft\u00fcr\u00fclebilir.",
+  "description": "Satış teklifi. Siparişe dönüştürülebilir.",
   "properties": {
     "doc_no": {
       "type": "string"
@@ -71,6 +71,53 @@
           },
           "line_gross": {
             "type": "number"
+          },
+          "composition_snapshot": {
+            "type": "object",
+            "description": "Belge anındaki doğrudan ürün ilişkileri; temel birim başına miktar. Gerçek stok/mali hareket değildir.",
+            "properties": {
+              "version": {
+                "const": 1
+              },
+              "base_unit": {
+                "type": "string"
+              },
+              "entries": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "relation_id": {
+                      "type": "string"
+                    },
+                    "component_id": {
+                      "type": "string"
+                    },
+                    "kind": {
+                      "enum": [
+                        "deposit",
+                        "bundle"
+                      ]
+                    },
+                    "qty_per_base": {
+                      "type": "number"
+                    },
+                    "code": {
+                      "type": "string"
+                    },
+                    "name": {
+                      "type": "string"
+                    },
+                    "unit": {
+                      "type": "string"
+                    },
+                    "active": {
+                      "type": "boolean"
+                    }
+                  }
+                }
+              }
+            }
           }
         }
       }
@@ -98,7 +145,7 @@
         "object",
         "null"
       ],
-      "description": "Belge d\u00fczenleme an\u0131ndaki temsilci; null eski ve do\u011frulanmam\u0131\u015f kay\u0131t.",
+      "description": "Belge düzenleme anındaki temsilci; null eski ve doğrulanmamış kayıt.",
       "properties": {
         "representative_id": {
           "type": [
