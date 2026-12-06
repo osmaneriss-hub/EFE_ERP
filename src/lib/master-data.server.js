@@ -14,6 +14,11 @@ export async function saveDefinition(store,data,id){
   const c=store.entities.CatalogDefinition;
   const old=id?await c.get(id):null;
   if(old&&old.kind!==data.kind) throw new Error('Tanım türü değiştirilemez.');
+  if(data.kind==="bank_definition"){
+    const code=data.code.trim().toLocaleLowerCase("tr");
+    if((await c.filter({kind:"bank_definition"})).some(r=>r.id!==id&&r.code.trim().toLocaleLowerCase("tr")===code))throw Error("Banka kodu zaten tanımlı.");
+    if(old?.is_active&&!data.is_active&&(await store.entities.CashAccount.filter({bank_id:id,is_active:true})).length)throw Error("Etkin banka/POS hesapları bağlı; önce bağlantıları değiştirin.");
+  }
   const parentKind = Object.hasOwn(categoryParents, data.kind) ? categoryParents[data.kind] : null;
   if (parentKind) {
     if (!data.parent_id || data.parent_id === id) throw new Error("Geçerli üst kategori zorunludur.");

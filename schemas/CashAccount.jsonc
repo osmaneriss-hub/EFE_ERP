@@ -23,6 +23,7 @@
       ],
       "default": "cash"
     },
+    "bank_id":{"type":"string"},
     "iban": {
       "type": "string"
     },

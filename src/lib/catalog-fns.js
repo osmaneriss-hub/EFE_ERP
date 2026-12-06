@@ -52,7 +52,7 @@ const masterEntities = {
     max_stock: z.union([balance,z.literal("")]).optional(), shelf_life_days: z.number().int().min(0).max(10000).default(0),
     is_active: z.boolean().default(true),
   }),
-  CatalogDefinition:z.object({code,name,kind:z.enum(["category","subcategory","product_group","brand","responsible","representative","region","party_group","manufacturer","extra_product_group","segment","chain","deposit_return_movement"]),parent_id:z.union([z.uuid(),z.literal("")]).default(""),is_active:active}),
+  CatalogDefinition:z.object({code,name,kind:z.enum(["category","subcategory","product_group","brand","responsible","representative","region","party_group","manufacturer","extra_product_group","segment","chain","deposit_return_movement","bank_definition"]),parent_id:z.union([z.uuid(),z.literal("")]).default(""),is_active:active}),
   Warehouse: z.object({ code, name, kind: z.enum(["main","returns"]), is_active: z.boolean().default(true) }),
 };
 
