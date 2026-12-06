@@ -282,3 +282,9 @@ A44 mevcut depozito taslağı ilerletildi; 38/88 kısmi, kesin 0; yeni benzersiz
 Kod: `9517ebb5b435e33122de530fcef55ce323784bfd`; taban: `8acb589201c287fa98e5eecb3ba8b62ed5c87cd1`.
 
 Mevcut depozito taslağı ve ana veri tanımları ilerletildi; 38/88 kısmi, kesin 0; yeni benzersiz ekran sayımı yok.
+
+## Panorama Paket 01 — aşama 46 (6 Aralık 2026)
+
+Kod: `6411df0f5937fd80020bb61f0873245a7665d0c4`; taban: `5c4c66a24204be4f9fb9350840eb4582eeacc09a`.
+
+Müşteri hesap ataması ve depozito DBS doğrulaması eklendi; önceki 38/88 kısmi ve kesin 0 sayımı korunur.

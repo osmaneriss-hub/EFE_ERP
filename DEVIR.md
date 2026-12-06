@@ -217,3 +217,9 @@ A44: 11 kaynak/model/test/paket dosyası; üretici kapsamlı ürün seçimi ve s
 Kod: `9517ebb5b435e33122de530fcef55ce323784bfd`; taban: `8acb589201c287fa98e5eecb3ba8b62ed5c87cd1`.
 
 A45: banka ana veri türü ve CashAccount bağlantı paneli, depozito taslak banka hesabı seçimi; 14 kaynak/model/test/paket, 3/3 fixture, 2/2 SHA. Aday 053; canlı ve ara kurulum yok. Tam kabul/görsel NOT_RUN. EFE_ERP_DURUM_DEVIR.md ve audit/evidence/PANORAMA_ASAMA_45_TEST.md.
+
+## Panorama Paket 01 — aşama 46 (6 Aralık 2026)
+
+Kod: `6411df0f5937fd80020bb61f0873245a7665d0c4`; taban: `5c4c66a24204be4f9fb9350840eb4582eeacc09a`.
+
+A46: müşteri banka hesabı atama paneli, gerekçe ve revision, DBS seçili hesap kontrolü. 10 kaynak/model/test/paket, 3/3 hedefli, A45 3/3 tekrar, 2/2 SHA. Aday 053, tam kabul NOT_RUN. Main ve canlı korunur. MD kanıt: audit/evidence/PANORAMA_ASAMA_46_TEST.md.

@@ -386,3 +386,9 @@ manufacturer_id, manufacturer_code, manufacturer_name, shipment_date. İsteğe b
 Kod: `9517ebb5b435e33122de530fcef55ce323784bfd`; taban: `8acb589201c287fa98e5eecb3ba8b62ed5c87cd1`.
 
 CatalogDefinition.kind bank_definition, CashAccount.bank_id; DepositReturnDraft bank_id, bank_code, bank_name. Kanonik kod/ad sunucudan; hesap türü ve banka ilişkisi kontrolü.
+
+## Panorama Paket 01 — aşama 46 (6 Aralık 2026)
+
+Kod: `6411df0f5937fd80020bb61f0873245a7665d0c4`; taban: `5c4c66a24204be4f9fb9350840eb4582eeacc09a`.
+
+CustomerBankAssignment: party_id, account_id, account_code/name, bank_id/name, method, is_active, revision, reason. Şube, müşteri banka hesap numarası ve gerçek DBS sözleşmesi alanları açık.

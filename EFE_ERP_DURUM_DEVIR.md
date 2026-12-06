@@ -298,3 +298,9 @@ Kod: `31dfe4f7a9a7f4f81553e18bb7c24da96c812dc3`; taban: `76460ebbf0c19491b497ce6
 Kod: `9517ebb5b435e33122de530fcef55ce323784bfd`; taban: `8acb589201c287fa98e5eecb3ba8b62ed5c87cd1`.
 
 A45: 14 kaynak/model/test/paket dosyası; banka ana veri türü, mevcut banka/POS hesaplarının bağlantı yönetimi ve depozito taslağında banka bağımlı hesap seçimi. Aday SQLite 053; yeni migration yok. Önceki 38/88 paket ve 50/446 genel kısmi sayımı korunur; kesin 0. 3/3 hedefli fixture test; SHA 2/2. Main 6bfaf4d1eb5ef7ba97c6dcf5f39ebfc8644301ce doğrulandı. Canlı veri/ara kurulum yok. Tam entegrasyon, ekran kabulü ve tüm şartnamenin eksiksiz yeniden okunması bu tur doğrulanmadı (çıktı kesildi). Devam: müşteri-banka hesabı ataması, DBS uygunluğu, ortak ticari belge entegrasyonu; doğrulanmamış mali işleyiş oluşturma.
+
+## Panorama Paket 01 — aşama 46 (6 Aralık 2026)
+
+Kod: `6411df0f5937fd80020bb61f0873245a7665d0c4`; taban: `5c4c66a24204be4f9fb9350840eb4582eeacc09a`.
+
+A46: 10 kaynak/model/test/paket dosyası; müşteri hesap ataması, DBS taslak kontrolü. Hedefli 3/3, A45 tekrar 3/3, SHA 2/2. Önceki 38/88 paket ve 50/446 genel kısmi sayımı değişmedi, kesin 0; yeni ekran sayımı yapılmadı. Aday 053, migration yok. Main 6bfaf4d1eb5ef7ba97c6dcf5f39ebfc8644301ce doğrulandı; canlı/ara kurulum yok. Ana şartname bu tur bütünüyle tekrar okunmadı. Devam: DBS hesap rehberi müşteri filtresi, şube/gerçek sözleşme kuralları, ortak ticari belge başlıkları; tam kabul ve gerçek görsel karşılaştırma.

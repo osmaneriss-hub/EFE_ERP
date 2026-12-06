@@ -371,3 +371,9 @@ Resmi https://yardim.univera.com.tr/Help/tr-TR/DepozitoIade.html 06.12.2026 aç�
 Kod: `9517ebb5b435e33122de530fcef55ce323784bfd`; taban: `8acb589201c287fa98e5eecb3ba8b62ed5c87cd1`.
 
 Resmi https://yardim.univera.com.tr/Help/tr-TR/DepozitoIade.html banka kodu kredi kartı/DBS/havale; banka hesabı DBS/havale için bankaya bağlı. EFE banka ana veri türü ve CashAccount bağlantısı kaynakta eklendi. Banka/POS işlemlerinin tüm işlevleri karşılanmış değildir.
+
+## Panorama Paket 01 — aşama 46 (6 Aralık 2026)
+
+Kod: `6411df0f5937fd80020bb61f0873245a7665d0c4`; taban: `5c4c66a24204be4f9fb9350840eb4582eeacc09a`.
+
+Resmi Müşteri-Hesap https://yardim.univera.com.tr/Help/tr-TR/MusteriHesap.html ve DBS https://yardim.univera.com.tr/Help/tr-TR/DBSTahsilat.html ile DepozitoIade.html incelendi. Müşteriye banka hesabı atama kaynak karşılığı eklendi; şube ve gerçek DBS tahsilat entegrasyonu açık.
