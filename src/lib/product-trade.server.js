@@ -1,4 +1,5 @@
 import {scaled,fmt,divRound,lineAmounts} from './money.server.js';
+import {normalizePhysical} from './product-physical.js';
 const kinds={unit:'ProductUnit',barcode:'ProductBarcode',price:'ProductPrice'};
 async function product(store,id){return store.entities.Product.get(id);}
 async function unitOf(store,p,id){
@@ -36,7 +37,7 @@ export async function saveProductTrade(store,kind,productId,data,id){
       const refs=await Promise.all([store.entities.ProductBarcode.filter({unit_id:id,is_active:true}),store.entities.ProductPrice.filter({unit_id:id,is_active:true})]);
       if(refs.some(r=>r.length))throw new Error('Etkin barkod veya fiyat tarafından kullanılan birim değiştirilemez.');
     }
-    row={...row,unit,factor};
+    row={...row,unit,factor,...normalizePhysical(data,old??{})};
   }else if(kind==='barcode'){
     const barcode=data.barcode.trim();
     if(!/^[0-9A-Za-z._-]{1,64}$/.test(barcode))throw new Error('Barkod biçimi geçersiz.');

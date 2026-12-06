@@ -5,7 +5,8 @@ import {productTrade,productMovementPage,saveProductTrade,previewProductPrice} f
 const id=z.uuid(),ref=z.union([id,z.literal('')]).default(''),currency=z.enum(['TRY','USD','EUR','GBP']);
 const base={product_id:id,id:id.optional()};
 const active=z.boolean().default(true);
-const unit=z.object({unit:z.string().trim().min(1).max(30),factor:z.number(),is_active:active});
+const unit=z.object({unit:z.string().trim().min(1).max(30),factor:z.number(),is_active:active,
+  ...Object.fromEntries(["width_mm","length_mm","height_mm","gross_weight_g","net_weight_g","content_ml"].map(key=>[key,z.union([z.number().int().min(0).max(1e9),z.literal(""),z.null()]).optional()])),packaging_type:z.string().trim().max(80).optional()});
 const barcode=z.object({barcode:z.string().trim().min(1).max(64),unit_id:ref,is_active:active});
 const price=z.object({name:z.string().trim().min(1).max(100),party_id:ref,unit_id:ref,currency,valid_from:z.iso.date(),valid_to:z.iso.date(),min_qty:z.number(),unit_price:z.number(),discount_rate:z.number(),is_active:active});
 export const getProductTrade=createServerFn({method:'GET'}).middleware([permissionRead('system:admin')]).validator(z.object({product_id:id,offset:z.number().int().nonnegative().default(0)})).handler(({data,context})=>productTrade(context.store,data.product_id,()=>productMovementPage(context.db,context.user.company_id,data.product_id,data.offset)));

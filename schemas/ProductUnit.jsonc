@@ -2,6 +2,13 @@
   "title": "ProductUnit",
   "type": "object",
   "properties": {
+    "width_mm": {"type":["integer","null"],"minimum":0,"maximum":1000000000},
+    "length_mm": {"type":["integer","null"],"minimum":0,"maximum":1000000000},
+    "height_mm": {"type":["integer","null"],"minimum":0,"maximum":1000000000},
+    "gross_weight_g": {"type":["integer","null"],"minimum":0,"maximum":1000000000},
+    "net_weight_g": {"type":["integer","null"],"minimum":0,"maximum":1000000000},
+    "content_ml": {"type":["integer","null"],"minimum":0,"maximum":1000000000},
+    "packaging_type":{"type":"string","maxLength":80},
     "product_id": {
       "type": "string"
     },
