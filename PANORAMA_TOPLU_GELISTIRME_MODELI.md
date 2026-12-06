@@ -54,3 +54,7 @@ Kaynak: PANORAMA_TOPLU_IS_LISTESI.md, 446 benzersiz ID, 18 modül. Paketler deng
 | T32 | Yardımcı pencereler | 20 | YRD-001, YRD-002, YRD-003, YRD-004, YRD-005, YRD-006, YRD-007, YRD-008, YRD-009, YRD-010, YRD-011, YRD-012, YRD-013, YRD-014, YRD-015, YRD-016, YRD-017, YRD-018, YRD-019, YRD-020 | AÇIK |
 
 Toplam 32 paket, 446 benzersiz hedef. Son kabul 0/446; yeni geliştirme sayısı tekrar sayılmadı. Gerçek ekran kabulü olmadan TAM yazma.
+
+## B01 — GitHub Actions toplu kabul
+
+CI tanımı commit `94498ea8ebf27e23ee5cc342d8cedf6ebca2a298`, `.github/workflows/panorama-toplu-kabul.yml`. Sadece development/panorama-ilk-toplu kaynak değişiklikleriyle tetiklenen, salt okunur depo erişimli, Ubuntu/Node 22, npm ci ve npm run acceptance; canlı dağıtım ve üretim erişimi yok. Önceki çalışmayı iptal eden concurrency, 25 dakika üst sınır, kabul logu artifact 14 gün. İlk push sorgusunda workflow run dönmedi: CI sonucu NOT_VERIFIED, tam kabul NOT_RUN. İş akışı yapılandırıldı ancak tetiklenme/runner/izinler henüz doğrulanmadı. GitHub Actions kullanımı depo planının runner dakika kotasına tabidir. CI veya gerçek ekran kabulü olmadan TAM yok.

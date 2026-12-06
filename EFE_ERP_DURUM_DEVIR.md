@@ -310,3 +310,7 @@ A46: 10 kaynak/model/test/paket dosyası; müşteri hesap ataması, DBS taslak k
 Kod: `b5e314a8f31f7d12b9080015e80a3d84ae42f48b`; taban: `65a3e16dd15bc92a989d5e41980725efd489490b`.
 
 Yeni çalışma modeli B01: 11 kaynak/test/paket dosyası, 9 mevcut liste rotası ve ortak RecordScreen; 7/7 hedefli, 13/13 SHA. 446 hedef 32 paket, 18 modül. 50/446 önceki doğrudan kısmi ve 38/88 ürün/cari sayımı korunur, kesin TAM 0. Aday 053, main 6bfaf4d1eb5ef7ba97c6dcf5f39ebfc8644301ce doğrulandı; canlı veri/ara kurulum yok. Ana şartnamenin tamamı bu tur yeniden okunmadı; önceki kaynak ve ilgili 3/4 bölümü kullanıldı. Tam kabul/ekran NOT_RUN. Yeni plan PANORAMA_TOPLU_GELISTIRME_MODELI.md.
+
+## B01 — GitHub Actions toplu kabul
+
+CI tanımı commit `94498ea8ebf27e23ee5cc342d8cedf6ebca2a298`, `.github/workflows/panorama-toplu-kabul.yml`. Sadece development/panorama-ilk-toplu kaynak değişiklikleriyle tetiklenen, salt okunur depo erişimli, Ubuntu/Node 22, npm ci ve npm run acceptance; canlı dağıtım ve üretim erişimi yok. Önceki çalışmayı iptal eden concurrency, 25 dakika üst sınır, kabul logu artifact 14 gün. İlk push sorgusunda workflow run dönmedi: CI sonucu NOT_VERIFIED, tam kabul NOT_RUN. İş akışı yapılandırıldı ancak tetiklenme/runner/izinler henüz doğrulanmadı. GitHub Actions kullanımı depo planının runner dakika kotasına tabidir. CI veya gerçek ekran kabulü olmadan TAM yok.
