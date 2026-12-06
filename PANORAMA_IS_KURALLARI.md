@@ -88,3 +88,10 @@ Admin yetkisi ve şirket kapsamlı store; kendi kendine muadil, aynı yönlü te
 Kod commitleri: `e82a3e8709e972a89d45666367c16b3239333c0f`, `582d2d1f35c0c538c47dc16e29da68578f5d34b6`.
 
 Admin master yazma, admin tedarikçi kartı, purchase:create yalnız ilgili ürün/tedarikçi tercih okuması. Şirket kapsamı ve iki unique index. Net ağırlık brütten fazla olamaz; boş ölçü null, sıfır ayrı değer, eksik boyutlarda hacim bilinmiyor. Aynı tedarikçide kod tekil (büyük/küçük harf duyarlı), ürün/tedarikçi çifti tekil. Mevcut temel birim kullanılır; birim değişirse eski bağlantı uygun değil. Tahmini termin teyit edilen teslim tarihine yazılmaz. Tedarikçi kodu yeni siparişte snapshot; eski belgeler yeniden yazılmaz. Mevcut fiyat, bütçe, stok ve muhasebe kuralları değişmedi.
+
+
+## Panorama ilk toplu görev — aşama 12 (6 Aralık 2026)
+
+Kod commitleri: `c89b4983a972b9965d3018d93911efd9b0bc7ba3`, `1dc24c9a2313d4765e8ab95c0dd7b300a907a83c`.
+
+Mevcut admin kapsamı ve şirket izolasyonu korunur. Alternatif birim ambalaj ölçüleri temel birimden otomatik türetilmez. Net/brüt kontrolü normalizePhysical ile ortak; mevcut fiyat/barkod bağlantılı birim çevrim değişikliği kontrolü korunur. Denetim yalnız seçili kart ve izinli ana veri türleri, önceki/sonraki ilişkilerden silinen kayıt da dahil; cursor sayfa sınırı 50, şirketli kullanıcı adı join; tanımlı kişisel alanlar maskeli, ham JSON yanıtlanmaz. Gerekçe yoksa boş; otomatik gerekçe uydurulmaz. Denetim işlemi yazmaz. Tüm alanlar maskelenmiş iddiası yok; metin alanları mevcut iş verisidir.

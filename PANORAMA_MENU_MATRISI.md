@@ -432,3 +432,10 @@ Mevcut /urunler ProductTrade altında dört ilişkili görünüm. Reçete ve ted
 Kod commitleri: `e82a3e8709e972a89d45666367c16b3239333c0f`, `582d2d1f35c0c538c47dc16e29da68578f5d34b6`.
 
 Mevcut /urunler kartında fiziksel özellikler ve tedarikçi ürün tanımları; alış siparişi ve fatura detayları mevcut rotalarda. Yeni menü yok.
+
+
+## Panorama ilk toplu görev — aşama 12 (6 Aralık 2026)
+
+Kod commitleri: `c89b4983a972b9965d3018d93911efd9b0bc7ba3`, `1dc24c9a2313d4765e8ab95c0dd7b300a907a83c`.
+
+Mevcut /urunler ve /cariler seçili kartı altında denetim geçmişi; alternatif birim yönetimi ProductTrade içinde. Mevcut bağımsız denetim ekranı korunur. Yeni rota yok.

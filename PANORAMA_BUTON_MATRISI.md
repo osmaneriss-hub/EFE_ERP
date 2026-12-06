@@ -91,3 +91,10 @@ Muadil Yeni/Düzenle/Kaydet/pasifleştir; her görünüm Yenile, sayfalama, İzl
 Kod commitleri: `e82a3e8709e972a89d45666367c16b3239333c0f`, `582d2d1f35c0c538c47dc16e29da68578f5d34b6`.
 
 Mevcut Düzenle/Kaydet ile fiziksel alanlar; tedarikçi Yeni/Düzenle/İzle/Kaydet, etkin/pasif, Yenile ve sayfalama. Muadil formunda eksik boolean seçenekleri düzeltildi. Alış satırında tedarikçi kodu ve tahmini termin okunur.
+
+
+## Panorama ilk toplu görev — aşama 12 (6 Aralık 2026)
+
+Kod commitleri: `c89b4983a972b9965d3018d93911efd9b0bc7ba3`, `1dc24c9a2313d4765e8ab95c0dd7b300a907a83c`.
+
+Birim mevcut Yeni/Düzenle/Kaydet, denetim Geçmişi aç, işlem türü filtresi, Yenile, Önceki/Sonraki, İzle/Kapat. Denetim görünümü salt okunur; silme veya düzeltme yapmaz.

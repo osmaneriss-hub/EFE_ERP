@@ -126,3 +126,10 @@ Kod commit: `17afa7de6f485fe5ae486650e48dc2c1e553f990`.
 Kod commitleri: `e82a3e8709e972a89d45666367c16b3239333c0f`, `582d2d1f35c0c538c47dc16e29da68578f5d34b6`.
 
 Kompakt fiziksel özellikler form ve kart özeti, tedarikçi ürün tanım tablosu, alış belge kalem detayları. Yeni tedarikçi tablosu istemci sayfalı; store bütün ilgili model satırlarını okuyabilir. Büyük veri performansı, çözünürlük ve Chrome kabulü ölçülmedi.
+
+
+## Panorama ilk toplu görev — aşama 12 (6 Aralık 2026)
+
+Kod commitleri: `c89b4983a972b9965d3018d93911efd9b0bc7ba3`, `1dc24c9a2313d4765e8ab95c0dd7b300a907a83c`.
+
+Kompakt ProductTrade birim tablosu ve CardAuditPanel; şirket/kullanıcı/rol/kart ve cursor kapsamlı query key; eski/yeni alan farkları İzle ayrıntısında. Gerçek çözünürlük testleri yapılmadı.

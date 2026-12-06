@@ -79,3 +79,10 @@ Temel 13c043a83108f30f5edc0923ccb7973e11550f19; kod 17afa7de6f485fe5ae486650e48d
 Kod commitleri: `e82a3e8709e972a89d45666367c16b3239333c0f`, `582d2d1f35c0c538c47dc16e29da68578f5d34b6`.
 
 Temel 7bbb0333e9e8bbec98a5f26b618c0358ce230987; kod e82a3e8709e972a89d45666367c16b3239333c0f ve 582d2d1f35c0c538c47dc16e29da68578f5d34b6. Fiziksel ürün alanları, tedarikçi ürün master ve alış snapshot adaylandı. 6/6 gerçek hedefli birim PASS + 1 bağımsız SQLite indeks kontrolü; SHA 5/5. Tam ERP kabul NOT_RUN. Aday 046, canlı son bilinen 043; Main ve canlı veri korunur, ara kurulum yok. Kesin ekran kabulü 0/446. Kararlar: temel birim ölçüsü, mm/g/ml, hacim ve içerik ayrı; tedarikçi kodu tekil ve termin tahmini; depozito için sahte mali işlem yok. Kalan: depozito, ürün tipi/vergi, alternatif birim fiziksel alanı, denetim geçmişi, tam ERP ve ekran kabulü.
+
+
+## Panorama ilk toplu görev — aşama 12 (6 Aralık 2026)
+
+Kod commitleri: `c89b4983a972b9965d3018d93911efd9b0bc7ba3`, `1dc24c9a2313d4765e8ab95c0dd7b300a907a83c`.
+
+Temel b6748da13001c2dc7a54dcc7bf641f89a6ba1c65; kod c89b4983a972b9965d3018d93911efd9b0bc7ba3 ve 1dc24c9a2313d4765e8ab95c0dd7b300a907a83c. 11 farklı kod/model/test/paket dosyası, 11 zorunlu MD ve ayrı audit/evidence kanıtı. 5/5 hedefli gerçek test (3 SQLite, 2 fixture domain); SHA 6/6. Tam ERP kabul NOT_RUN. Aday 046, canlı son bilinen 043. Main/canlı veri korunur; ara kurulum yok. Kesin ekran kabulü 0/446. Kararlar: admin-only kart denetimi, seçili ilişkili ana veri, tanımlı kişisel alanlar maskeli, mevcut audit verisi; bağımsız alternatif birim fiziksel özellikleri. Açık: paket hiyerarşisi, depozito mali/stock/iade, vergi/ürün tipi, eksik ekranlar, gerçek Panorama/ERP görselleri ve tüm kabul. Kurulum bilgisi: mevcut işletme ortamına işlem yapılmadı; toplu izole kabul ve kullanıcı onayı olmadan kurulum yok.

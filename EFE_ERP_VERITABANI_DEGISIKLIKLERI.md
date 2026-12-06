@@ -195,3 +195,10 @@ Kod commit: `17afa7de6f485fe5ae486650e48dc2c1e553f990`.
 Kod commitleri: `e82a3e8709e972a89d45666367c16b3239333c0f`, `582d2d1f35c0c538c47dc16e29da68578f5d34b6`.
 
 Yeni aday 046_product_suppliers.sql; ProductSupplier kayıt modeli ve iki unique index. Fiziksel alanlar mevcut records JSON üzerinde, ayrı SQL sütunu yok. 001–045 korunur. İzole 046 indeks kontrolü geçti; canlı DB ve tam migration zinciri uygulanmadı. Son bilinen canlı 043.
+
+
+## Panorama ilk toplu görev — aşama 12 (6 Aralık 2026)
+
+Kod commitleri: `c89b4983a972b9965d3018d93911efd9b0bc7ba3`, `1dc24c9a2313d4765e8ab95c0dd7b300a907a83c`.
+
+Yeni migration yok; aday SQLite 046 korunur, canlı son bilinen 043. ProductUnit fiziksel alanları mevcut records JSON. Mevcut audit_log ve 040 şirket/cursor indeksi kullanılır; büyük veri performansı ölçülmedi. Canlı veri açılmadı.

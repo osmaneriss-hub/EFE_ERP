@@ -133,3 +133,10 @@ URN-012_MUADIL_URUNLER, URN-013_RECETE, URN-014_DEPOZITO_ILISKILERI, URN-015_TED
 Kod commitleri: `e82a3e8709e972a89d45666367c16b3239333c0f`, `582d2d1f35c0c538c47dc16e29da68578f5d34b6`.
 
 Ana şartname ve AGENTS.md güncel dalda doğrulandı. URN-003, URN-006, URN-014, URN-015 önceki tasarım kayıtları ve şartname bölüm 7 üzerinden kapsamlandı. Resmi Panorama görüntüsü ve çalışan ERP ekranı karşılaştırılmadı.
+
+
+## Panorama ilk toplu görev — aşama 12 (6 Aralık 2026)
+
+Kod commitleri: `c89b4983a972b9965d3018d93911efd9b0bc7ba3`, `1dc24c9a2313d4765e8ab95c0dd7b300a907a83c`.
+
+Güncel AGENTS.md başlığı ve tek bağlayıcı 25 bölümlük şartname tamamı okundu; tasarım dalı c1c0af3 URN-003/004/020 ve CRM-026 YERLESIM.json kayıtları incelendi. Yeni resmi Panorama görüntüsü ve çalışan ERP ekranı doğrulanmadı.

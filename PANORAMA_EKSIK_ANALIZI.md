@@ -157,3 +157,16 @@ Kod commitleri: `e82a3e8709e972a89d45666367c16b3239333c0f`, `582d2d1f35c0c538c47
 | URN-006 Vergiler | Ayrıntılı vergi ve ticari özellikler | Mevcut işlev korunur | Vergi motoru ve ürün tipi iş kuralları |
 
 Depozito ve ürün tipleri için gerçek stok/iade/mali iş akışı açık. Alternatif birim ölçüleri ve denetim geçmişi, tüm ekran kabulü açık.
+
+
+## Panorama ilk toplu görev — aşama 12 (6 Aralık 2026)
+
+Kod commitleri: `c89b4983a972b9965d3018d93911efd9b0bc7ba3`, `1dc24c9a2313d4765e8ab95c0dd7b300a907a83c`.
+
+| Ekran | Panorama tasarım hedefi | Aday geliştirme | Açık fark |
+|---|---|---|---|
+| URN-004 Birimler ve barkodlar | Ana/alternatif birim, çevrim, barkod, ağırlık, paket/koli/palet | Alternatif birim başına bağımsız en/boy/yükseklik, brüt/net ağırlık, net içerik, ambalaj ve hesaplanan dış hacim; mevcut çevrim ve barkod bağlantıları korunur | Paket/koli/palet hiyerarşisinin ayrı ilişkileri, alternatif birimli satış/sevk ve kaynak belge testleri, gerçek görsel kabul |
+| URN-020 Denetim geçmişi | Tarih/saat, kullanıcı, işlem, eski/yeni değer, gerekçe | Gerçek audit_log, seçili ürün ve izinli bağlantılı ana veri, işlem filtresi, 50 satır cursor, alan farkları ve mevcut gerekçe | Tüm alanların açıklama rehberi, tarih filtresi, tüm işlem türleri, tam yetki/HTTP ve gerçek görsel kabul |
+| CRM-026 İşlem geçmişi | Tarih/saat, kullanıcı, işlem, eski/yeni değer, gerekçe | Mevcut cari/adres/kişi ve seçili ticari tanım geçmişi, özel kişisel alanların değerleri maskeli | Tüm ticari hareketler ayrı sekmelerde, tüm alanlar ve gerçek ekran kabulü |
+
+Paket/koli/palet hiyerarşisi, alternatif birim satış/alış entegrasyonu, depozito ve vergi/ürün tipi kuralları, denetim alan etiketleri/performans/görsel kabul açık.
