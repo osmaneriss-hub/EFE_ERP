@@ -321,3 +321,9 @@ Kod commit: `76055d22ea60fcfbfed405cbe32833b56115486a`. Önceki teslim: `a93a65e
 Kod: `bdc5427e1866ea9e47426b4228937f1c53617dd9`; taban: `51734de8461e6df476c73d67c3644a36f6c729c6`.
 
 18/18 hedefli test, SHA 9/9. Açık POS/diğer belge yolları, otomatik mali/stok, gerçek belge zinciri, şema, API ve ekran kabulü.
+
+## Panorama Paket 01 — aşama 32 (6 Aralık 2026)
+
+Kod: `d4746c248dfa6cc0ff4959fce726708ca7c04d2c`; taban: `5bbfbdf83e2b30b5dec29af216949bde8d8776db`.
+
+4/4 gerçek SQLite + companyStore test, SHA 7/7. Açık: gerçek Panorama depozito iade faturası, depo/lot/seri, fiziksel hareket düzeltmesi, mali depozito ve cari/muhasebe entegrasyonu, diğer kanallar, tam UI ve migration.

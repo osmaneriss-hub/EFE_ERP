@@ -133,3 +133,9 @@ development/panorama-ilk-toplu. 7 kaynak/test dosyası; 17/17 hedefli test, SHA 
 Kod: `bdc5427e1866ea9e47426b4228937f1c53617dd9`; taban: `51734de8461e6df476c73d67c3644a36f6c729c6`.
 
 Aşama 31 ek: 7 dosya, 18/18 hedefli, SHA 9/9. Mevcut dalın snapshot biçimi korunarak beş şema ve teklif görünümü. 11 zorunlu MD + paket/liste/devir/ek kanıt. Aday 048; main/canlı korunur, ara kurulum yok.
+
+## Panorama Paket 01 — aşama 32 (6 Aralık 2026)
+
+Kod: `d4746c248dfa6cc0ff4959fce726708ca7c04d2c`; taban: `5bbfbdf83e2b30b5dec29af216949bde8d8776db`.
+
+Aşama 32: 9 dosya, 4/4 gerçek SQLite/companyStore, SHA 7/7, aday 049. Fiziksel ambalaj emanet kaydı; 11 zorunlu MD + paket/liste/devir/kanıt. Tam kabul açık. Main/canlı korunur; ara kurulum yok.

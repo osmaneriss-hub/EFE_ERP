@@ -327,3 +327,9 @@ SQL migration yok; aday 048, son bilinen canlı 043. Mevcut belge JSON kalemleri
 Kod: `bdc5427e1866ea9e47426b4228937f1c53617dd9`; taban: `51734de8461e6df476c73d67c3644a36f6c729c6`.
 
 Yeni SQL migration yok; aday 048, son bilinen canlı 043. Beş JSON belge modeline mevcut snapshot şeması; model/store kabulü NOT_RUN.
+
+## Panorama Paket 01 — aşama 32 (6 Aralık 2026)
+
+Kod: `d4746c248dfa6cc0ff4959fce726708ca7c04d2c`; taban: `5bbfbdf83e2b30b5dec29af216949bde8d8776db`.
+
+049_deposit_custody.sql yeni unique company/request ve company/party indeksleri, DepositCustody store allowlist/JSON model. Minimal gerçek SQLite migration testi PASS; tam zincir NOT_RUN. Aday 049, canlı son bilinen 043.

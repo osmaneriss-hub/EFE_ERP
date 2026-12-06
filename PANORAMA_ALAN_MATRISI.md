@@ -302,3 +302,9 @@ composition_snapshot v1: temel birim, ilişki ve bileşen kimliği, kod/ad, biri
 Kod: `bdc5427e1866ea9e47426b4228937f1c53617dd9`; taban: `51734de8461e6df476c73d67c3644a36f6c729c6`.
 
 Quote, SalesOrder, DeliveryNote, SalesInvoice, SalesReturn JSON modelleri: composition_snapshot {version:1,base_unit,entries}; ilişki/bileşen kimliği, tür, temel birim başına oran, kod/ad/birim/active. Mevcut kayıt biçimi korunur.
+
+## Panorama Paket 01 — aşama 32 (6 Aralık 2026)
+
+Kod: `d4746c248dfa6cc0ff4959fce726708ca7c04d2c`; taban: `5bbfbdf83e2b30b5dec29af216949bde8d8776db`.
+
+DepositCustody: party_id, invoice_id/no, line_index, component_id, kod/ad/birim, issue/return, qty, reason, request_id, movement_date, actor_id. Kaynak maksimum, verilen, geri alınan, açık, kalan teslim; ürün ve birim bazında bakiye.

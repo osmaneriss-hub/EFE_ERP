@@ -220,3 +220,9 @@ Yeni teklif ve sipariş sunucuda doğrudan etkin ilişkileri yakalar; kabul edil
 Kod: `bdc5427e1866ea9e47426b4228937f1c53617dd9`; taban: `51734de8461e6df476c73d67c3644a36f6c729c6`.
 
 Dalın sürüm-1 snapshot biçimi korunur. Tek seviyeli oran; stok ve mali hareket değil. SQLite sorgu testi izinli satır ve maskeli rolü doğrular, iç id/gerekçe projeksiyona girmez. Gerçek yazma NOT_RUN.
+
+## Panorama Paket 01 — aşama 32 (6 Aralık 2026)
+
+Kod: `d4746c248dfa6cc0ff4959fce726708ca7c04d2c`; taban: `5bbfbdf83e2b30b5dec29af216949bde8d8776db`.
+
+Yönetici, şirket store, kesin fatura/satır/depozito bileşeni; kümülatif teslim kaynaktaki tam sayı üst sınırını aşamaz. Açık emanet üstünde iade yok. İptalde yeni teslim engeli, mevcut emanet korunur. Eski kayıt tahmini yok. Seri takipli bileşen yeni teslimi engellenir. İstek id unique ve içerik kontrolü, gerekçe, audit. Stok/mali işlem yok. Hatalı teyit ters kaydı ayrı açık.

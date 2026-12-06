@@ -214,3 +214,9 @@ Kod commit: `76055d22ea60fcfbfed405cbe32833b56115486a`. Önceki teslim: `a93a65e
 Kod: `bdc5427e1866ea9e47426b4228937f1c53617dd9`; taban: `51734de8461e6df476c73d67c3644a36f6c729c6`.
 
 Mevcut dal 51734de8 Aşama 31 teslimiyle ilerlediği için alternatif kaynak adayı üzerine yazılmadı. 7 ek dosya: beş belge şeması, teklif detay JSX, yeni gerçek SQLite projeksiyon testi. 18/18 (15 SQLite, 3 fixture), SHA 9/9. Aday 048; 38/88 paket, 50/446 genel kısmi, kesin 0. Karar: mevcut sürüm-1 nesne biçimi, tek seviyeli oran ve salt okunur görünüm korunur; eski veri değiştirilmez. Geçici SHA uyuşmazlığı ve GraphQL hatası sonrası güncel dal esas alındı. Tam 25 bölüm metni incelendi. Gerçek yazma/rollback/HTTP/Chrome/build/lint, mali/stok işlemi, POS ve Panorama görseli NOT_RUN. Main/canlı korunur; ara kurulum yok. [Ek kanıt](audit/evidence/PANORAMA_ASAMA_31_EK_TEST.md).
+
+## Panorama Paket 01 — aşama 32 (6 Aralık 2026)
+
+Kod: `d4746c248dfa6cc0ff4959fce726708ca7c04d2c`; taban: `5bbfbdf83e2b30b5dec29af216949bde8d8776db`.
+
+9 kaynak/model/migration/test/paket dosyası; yönetici cari ambalaj emanet takibi, elle teyitli teslim/geri alma ve kaynak fatura/satır bağlantısı; 4/4 gerçek SQLite companyStore, SHA 7/7. Aday 049, canlı son bilinen 043; 38/88 paket, 50/446 genel kısmi, 0 kesin. Karar: fiziksel emanet ayrı, tam sayı, kaynak üst sınırı, iptal sonrası mevcut emanet korunur, seri takipli yeni teslim yok, geçmiş tahmin yok, stok ve mali işlem yok. Hatalı teyit ters kayıt, gerçek depozito iade faturası/depo/seri/muhasebe, API/Chrome/build/lint/tam migration ve görsel NOT_RUN. Resmi DepozitoIade.html incelendi; görsel karşılaştırılmadı. İlk SHA uyuşmazlığı test öncesi düzeltildi. Şartname yeniden açıldı, tam metin okuma doğrulanmadı. Main/canlı korunur, ara kurulum yok. Devam: denetimli hareket düzeltme ve kaynaklı depozito stok/mali belge entegrasyonu. [Kanıt](audit/evidence/PANORAMA_ASAMA_32_TEST.md).

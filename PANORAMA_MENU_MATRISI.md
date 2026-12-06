@@ -564,3 +564,9 @@ Mevcut satış siparişi, irsaliye, fatura ve iade detaylarına belge bileşen t
 Kod: `bdc5427e1866ea9e47426b4228937f1c53617dd9`; taban: `51734de8461e6df476c73d67c3644a36f6c729c6`.
 
 Mevcut belge ayrıntılarında teklif için de tarihsel ilişki görünümü adaylandı; yeni menü/rota yok.
+
+## Panorama Paket 01 — aşama 32 (6 Aralık 2026)
+
+Kod: `d4746c248dfa6cc0ff4959fce726708ca7c04d2c`; taban: `5bbfbdf83e2b30b5dec29af216949bde8d8776db`.
+
+Mevcut cari kartı /cariler içinde yönetici için Depozito / ambalaj takibi sekmesi. Panorama ayrı depozito iade faturası menüsü henüz yok.

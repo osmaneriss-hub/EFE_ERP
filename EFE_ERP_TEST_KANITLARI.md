@@ -596,3 +596,9 @@ Kod commit: `76055d22ea60fcfbfed405cbe32833b56115486a`. Önceki teslim: `a93a65e
 Kod: `bdc5427e1866ea9e47426b4228937f1c53617dd9`; taban: `51734de8461e6df476c73d67c3644a36f6c729c6`.
 
 18/18 (15 gerçek SQLite + 3 fixture), SHA 9/9, NODE_EXIT=0. [Ek kanıt](audit/evidence/PANORAMA_ASAMA_31_EK_TEST.md). İlk geçici dizin SHA uyuşmazlığı ve GitHub yazım hatası sonrası dalın mevcut teslimi korunarak ayrı aday oluşturuldu.
+
+## Panorama Paket 01 — aşama 32 (6 Aralık 2026)
+
+Kod: `d4746c248dfa6cc0ff4959fce726708ca7c04d2c`; taban: `5bbfbdf83e2b30b5dec29af216949bde8d8776db`.
+
+4/4 gerçek SQLite ve companyStore yazma/audit/rollback testi; SHA 7/7, NODE_EXIT=0. [Kanıt](audit/evidence/PANORAMA_ASAMA_32_TEST.md). İlk seri dosyası SHA uyuşmazlığı test öncesi düzeltildi. Gerçek API/UI/full migration NOT_RUN.
