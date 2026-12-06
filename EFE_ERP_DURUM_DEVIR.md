@@ -166,3 +166,9 @@ Kod commit: `4149fb21b0a7665cca9de870e520ce2d0ee83dc3`. Önceki teslim: `4d5e61c
 Kod commit: `6ce04b829fadd57e00d88e3f90a932d50b6d5495`. Önceki teslim: `f2984e3ea1131a687e88c8bfa16fcaecd465961d`.
 
 9 kaynak/model/test dosyası; TL/döviz tedarikçi ödemesi kaynak kimliği ve çift yönlü fatura/kasa gezinmesi. 13/13 hedefli test, SHA 6/6, NODE_EXIT=0. 50/446 kısmi, 38/88 paket, kesin 0. Aday 047. Karar: invoice_id ayrı metadata, source_id mevcut tekillik mantığında kalır; kesin cari/fatura/kaynak/yön sorgusu, eski ödeme tahmini eşleştirme yok; ekstre hesabı değiştirilmedi. Gerçek ödeme yazma/rollback/idempotency, muhasebe ve ekstre mutabakatı, tam ERP, tarayıcı ve görsel NOT_RUN. Main/canlı korunur, ara kurulum yok. Devam: çek/senet ve döviz bağlantıları, ödeme entegrasyon kabulü ve kart kapsamı. [Kanıt](audit/evidence/PANORAMA_ASAMA_24_TEST.md).
+
+## Panorama Paket 01 — aşama 25 (6 Aralık 2026)
+
+Kod commit: `fcd39fba079cd7b07b2931934c86583cc1a9ce16`. Önceki teslim: `077174d0d8a9bf30b0efd129c4bfe219b9197dc8`.
+
+5 kaynak/test dosyası. Cari çek/senet ve döviz sekmeleri, tarihsel ciro-fatura bağlantısı, çek fiş/kasa, iki yönlü döviz-kasa sorgusu ve yeni çek tahsil/ödeme party_id aktarımı. 14/14 SQLite, SHA 6/6, NODE_EXIT=0. 50/446 kısmi, 38/88 paket, kesin 0. Aday 047. Karar: ters cirolar tarihsel ilişkide kalır, güncel risk sayılmaz; döviz bağı iki yönlü kimlik gerektirir; eski veriler değişmez. Gerçek mali yazma/rollback/mutabakat, tarayıcı, build/lint, Panorama görselleri NOT_RUN. Şartname yeniden açıldı, ilgili bölümler incelendi, tamamının yeniden okunduğu doğrulanmadı. Main/canlı korunur, ara kurulum yok. Devam: ödeme/ciro entegrasyon kabulü, risk/ekstre ve kart sekmeleri. [Kanıt](audit/evidence/PANORAMA_ASAMA_25_TEST.md).

@@ -254,3 +254,9 @@ Kasa ilişkili kayıt kolonları: belge, tarih, cari, hesap, yön, tutar, mahsup
 Kod commit: `6ce04b829fadd57e00d88e3f90a932d50b6d5495`. Önceki teslim: `f2984e3ea1131a687e88c8bfa16fcaecd465961d`.
 
 CashMovement için opsiyonel party_id ve purchase_invoice_id model alanı. Yeni TL/döviz tedarikçi ödemelerinde fatura ve cari kimliği ayrı saklanacak; işlem source_id kimliği değiştirilmez. Kayıtlı tutar ve döviz mahsup hesapları korunur.
+
+## Panorama Paket 01 — aşama 25 (6 Aralık 2026)
+
+Kod commit: `fcd39fba079cd7b07b2931934c86583cc1a9ce16`. Önceki teslim: `077174d0d8a9bf30b0efd129c4bfe219b9197dc8`.
+
+Çek/senet: belge, cari, durum, tür, yön, banka, vade, TL tutarı. Döviz: belge, tarih, hesap, yön, döviz türü/tutarı, kur, TL karşılığı ve referans. Mevcut kayıtlı alanlar. Yeni çek tahsil/ödeme kaydında cari kimliği aktarılır.

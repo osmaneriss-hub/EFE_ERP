@@ -548,3 +548,9 @@ Kod commit: `4149fb21b0a7665cca9de870e520ce2d0ee83dc3`. Önceki teslim: `4d5e61c
 Kod commit: `6ce04b829fadd57e00d88e3f90a932d50b6d5495`. Önceki teslim: `f2984e3ea1131a687e88c8bfa16fcaecd465961d`.
 
 13/13 hedefli test, SHA 6/6, NODE_EXIT=0. [Kanıt](audit/evidence/PANORAMA_ASAMA_24_TEST.md). Gerçek sorgu ve yardımcı fonksiyon test edildi; yeni ödeme yazma, mutabakat, model, HTTP, build/lint, Chrome NOT_RUN.
+
+## Panorama Paket 01 — aşama 25 (6 Aralık 2026)
+
+Kod commit: `fcd39fba079cd7b07b2931934c86583cc1a9ce16`. Önceki teslim: `077174d0d8a9bf30b0efd129c4bfe219b9197dc8`.
+
+14/14 gerçek SQLite sorgu testi; SHA 6/6, NODE_EXIT=0. [Kanıt](audit/evidence/PANORAMA_ASAMA_25_TEST.md). 13 regresyon + 1 yeni birleşik test. Gerçek mali yazma, mutabakat, HTTP, build/lint, Chrome NOT_RUN.

@@ -239,3 +239,9 @@ Mevcut ürün/müşteri ve finansal kayıt bağlantı referansları korunur. Yen
 Kod commit: `6ce04b829fadd57e00d88e3f90a932d50b6d5495`. Önceki teslim: `f2984e3ea1131a687e88c8bfa16fcaecd465961d`.
 
 Mevcut finans/ödeme ve cari kart referansları korunur. Şartname §14, §19, §20 ve §22 kapsamında kaynak fatura bağlantısı. Bu tur yeni resmi yardım görseli veya karşılaştırma yok.
+
+## Panorama Paket 01 — aşama 25 (6 Aralık 2026)
+
+Kod commit: `fcd39fba079cd7b07b2931934c86583cc1a9ce16`. Önceki teslim: `077174d0d8a9bf30b0efd129c4bfe219b9197dc8`.
+
+Mevcut cari, çek/senet ve döviz referansları korunur; §8, §14, §19, §20, §22 ilgili kapsam. Bu tur yeni resmi görsel karşılaştırması yok.

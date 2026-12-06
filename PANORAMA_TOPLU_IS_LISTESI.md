@@ -532,3 +532,9 @@ Aşama 23 mevcut kısmi hedefleri ilerletti. Yeni benzersiz ekran sayılmadı: 5
 Kod commit: `6ce04b829fadd57e00d88e3f90a932d50b6d5495`. Önceki teslim: `f2984e3ea1131a687e88c8bfa16fcaecd465961d`.
 
 Aşama 24 mevcut kısmi hedeflerde ilerleme; yeni benzersiz ekran yok. 50/446 kısmi, 38/88 paket kısmi, 0 kesin.
+
+## Panorama Paket 01 — aşama 25 (6 Aralık 2026)
+
+Kod commit: `fcd39fba079cd7b07b2931934c86583cc1a9ce16`. Önceki teslim: `077174d0d8a9bf30b0efd129c4bfe219b9197dc8`.
+
+Aşama 25 mevcut kısmi hedefleri ilerletir, yeni benzersiz ekran sayılmadı. 50/446 genel, 38/88 paket kısmi, kesin 0.

@@ -212,3 +212,9 @@ Mevcut kompakt ilişki tablosuna cari, mahsup, kaynak ve referans kolonları. Ki
 Kod commit: `6ce04b829fadd57e00d88e3f90a932d50b6d5495`. Önceki teslim: `f2984e3ea1131a687e88c8bfa16fcaecd465961d`.
 
 Mevcut kompakt belge tablosu; alış faturası ödeme sekmesinde kimliksiz eski kayıtların kapsam dışında kaldığı açıklanır. Kasa kaynağı ödeme değilse alış faturası sekmesi sunulmaz. Görsel ve üç çözünürlük NOT_RUN.
+
+## Panorama Paket 01 — aşama 25 (6 Aralık 2026)
+
+Kod commit: `fcd39fba079cd7b07b2931934c86583cc1a9ce16`. Önceki teslim: `077174d0d8a9bf30b0efd129c4bfe219b9197dc8`.
+
+Mevcut kompakt ilişki tablosuna çek ve döviz kolonları, tarihsel bağ ve kapsam açıklamaları. Görsel ve üç çözünürlük NOT_RUN.

@@ -150,3 +150,9 @@ Kod commit: `4149fb21b0a7665cca9de870e520ce2d0ee83dc3`. Önceki teslim: `4d5e61c
 Kod commit: `6ce04b829fadd57e00d88e3f90a932d50b6d5495`. Önceki teslim: `f2984e3ea1131a687e88c8bfa16fcaecd465961d`.
 
 Mevcut cari ve alış belgesi zinciri için yeni ödeme kaynak kimliği ve çift yönlü sorgu. 13/13 hedefli test; gerçek yazma, eski ödeme, çek/senet ve görsel açık. 38/88 kısmi, kesin 0.
+
+## Panorama Paket 01 — aşama 25 (6 Aralık 2026)
+
+Kod commit: `fcd39fba079cd7b07b2931934c86583cc1a9ce16`. Önceki teslim: `077174d0d8a9bf30b0efd129c4bfe219b9197dc8`.
+
+Mevcut cari ve alış belgesi ilişkilerine çek/senet ve döviz kapsamı. 14/14 hedefli test; gerçek mali kayıt ve görsel kabul açık. 38/88 kısmi, kesin 0.

@@ -172,3 +172,9 @@ Satış iadesi → kaynak fatura aynı cari/şirket; satış iade ve ters kayıt
 Kod commit: `6ce04b829fadd57e00d88e3f90a932d50b6d5495`. Önceki teslim: `f2984e3ea1131a687e88c8bfa16fcaecd465961d`.
 
 Yeni tedarikçi ödemelerinde ortak purchasePaymentContext yardımcısı cari/fatura kimliğini zorunlu kılar. recordCash yalnız purchase_payment kaynağında yeni invoice id alanını saklar; TL kasa id ve döviz hareket id üzerinden muhasebe fişi tekillik mantığı değişmez. Sorgu kesin şirket, cari, fatura, source=purchase_payment ve direction=out koşullarını kullanır. Eski kimliksiz ödemeler tahminle bağlanmaz. Ekstre ve hesaplama değiştirilmedi. Gerçek yazma zinciri NOT_RUN.
+
+## Panorama Paket 01 — aşama 25 (6 Aralık 2026)
+
+Kod commit: `fcd39fba079cd7b07b2931934c86583cc1a9ce16`. Önceki teslim: `077174d0d8a9bf30b0efd129c4bfe219b9197dc8`.
+
+Çek/cari: kayıtlı cari veya ciro geçmişi. Fatura–çek: aynı şirket, fatura ve ciro cari kimliği; eski tekil ciro alanı yalnız geçmiş yoksa. Ciro ters kayıtları tarihsel bağ olarak kalır; risk toplamı değildir. Fiş kaynak anahtarı kayıtlı ciro sayısına göre kurulur. Döviz–kasa: iki yönlü kesin id ve kaynak türü; cari kaydı kasadaki party_id ile. Çek tahsil/ödeme party_id aktarımı eklenir, muhasebe hesapları değişmez.

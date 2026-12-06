@@ -273,3 +273,9 @@ Kod commit: `4149fb21b0a7665cca9de870e520ce2d0ee83dc3`. Önceki teslim: `4d5e61c
 Kod commit: `6ce04b829fadd57e00d88e3f90a932d50b6d5495`. Önceki teslim: `f2984e3ea1131a687e88c8bfa16fcaecd465961d`.
 
 13/13 hedefli SQLite/yardımcı fonksiyon testi. Açık: gerçek TL/döviz ödeme transaction, rollback/idempotency, geçmiş ödeme mutabakatı, ekstre tarihsel eşleştirme, çek/senet, tam tarayıcı ve Panorama kabulü.
+
+## Panorama Paket 01 — aşama 25 (6 Aralık 2026)
+
+Kod commit: `fcd39fba079cd7b07b2931934c86583cc1a9ce16`. Önceki teslim: `077174d0d8a9bf30b0efd129c4bfe219b9197dc8`.
+
+14/14 gerçek SQLite sorgu testi, SHA 6/6. Açık: gerçek mali yazma ve rollback, eski kayıtların mutabakatı, ayrıntılı ciro olayları görünümü, risk/ekstre, tam ödeme ve ekran kabulü.
