@@ -24,3 +24,5 @@ export const getDepositDraftTrade=createServerFn({method:"GET"}).middleware([per
  const [{depositDraftTrade},{salesPricePreview}]=await Promise.all([import("./deposit-draft-trade.js"),import("./product-trade.server.js")]);
  return depositDraftTrade(store,user,data,salesPricePreview);
 });
+
+export const getReturnWarehouseProducts=createServerFn({method:"GET"}).middleware([permissionRead("system:admin")]).validator(z.object({warehouse_id:id,existing_product_ids:z.array(id).max(200),line_count:z.number().int().min(0).max(200)})).handler(async({data,context:{store,user}})=>(await import("./deposit-return-warehouse.server.js")).returnWarehouseProducts(store,user,data));

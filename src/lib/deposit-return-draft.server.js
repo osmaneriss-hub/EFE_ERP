@@ -2,18 +2,14 @@ import {verifyDraftPrice} from "./deposit-draft-trade.js";
 import {draftLineAmounts,draftTotals} from "./deposit-draft-amounts.js";
 import {isDepositProduct} from "./product-types.js";
 
-const validDate=value=>typeof value==="string"&&/^\d{4}-\d{2}-\d{2}$/.test(value)&&Number.isFinite(Date.parse(value))&&new Date(Date.parse(value)).toISOString().slice(0,10)===value;
+import {draftDueDate} from "./deposit-draft-dates.js";
+export {draftDueDate} from "./deposit-draft-dates.js";
+
 const text=(value,max,required=false)=>{
  if(typeof value!=="string"||value.trim().length>max||(required&&!value.trim()))throw Error("Belge alanı geçersiz.");
  return value.trim();
 };
 function authorize(user){if(user?.role!=="admin"||!user.company_id)throw Error("Yetki gerekli.");}
-export function draftDueDate(date,days){
- if(!validDate(date)||!Number.isSafeInteger(days)||days<0||days>3650)throw Error("Tarih veya vade geçersiz.");
- const result=new Date(Date.parse(date)+days*86400000).toISOString().slice(0,10);
- if(!validDate(result))throw Error("Vade tarihi geçersiz.");
- return result;
-}
 export async function saveDepositReturnDraft(store,user,input,{preview=false,pricePreview}={}){
  authorize(user);
  const c=store.entities.DepositReturnDraft;
