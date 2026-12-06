@@ -1,6 +1,7 @@
 import {publicComposition} from "./composition-snapshot.server.js";
 import { permits } from "./permissions.js";
 import { relatedTargets } from "./related-records.js";
+import {sharedRecordGridFields} from "./shared-record-grid.js";
 import { salesGridScope, salesGridFields } from "./sales-grid.js";
 
 const dateFields={SalesOrder:"order_date",DeliveryNote:"delivery_date",SalesInvoice:"invoice_date",SalesReturn:"return_date",Collection:"collection_date",PurchaseOrder:"order_date",PurchaseInvoice:"invoice_date",PurchaseReturn:"return_date",StockMovement:"movement_date",CashMovement:"movement_date",JournalEntry:"entry_date",Cheque:"due_date",ForeignMovement:"movement_date"};
@@ -133,7 +134,7 @@ export function relatedRecordPage(db,user,{entity,id,target,offset=0,limit=50}){
   if(!Number.isSafeInteger(offset)||offset<0||!Number.isInteger(limit)||limit<1||limit>100)throw new Error("Sayfalama geçersiz.");
   const anchor=sourceRecord(db,user,entity,id);
   const [condition,bindings]=relation(entity,id,anchor,target);
-  const scope=Object.hasOwn(salesGridFields,target)?salesGridScope(user,target):null;
+  const scope=Object.hasOwn(salesGridFields,target)&&!Object.hasOwn(sharedRecordGridFields,target)?salesGridScope(user,target):null;
   const where=["company_id=?","entity=?",condition];
   const params=[user.company_id,target,...bindings];
   if(scope?.own){where.push(extract("created_by_user_id")+"=?");params.push(user.id);}

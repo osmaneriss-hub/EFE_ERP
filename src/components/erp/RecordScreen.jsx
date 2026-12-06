@@ -77,7 +77,9 @@ export function RecordScreen({ title, entity, columns: allColumns, create, actio
     catch{columns=[];}
   }
   if(masterGrid){try{const {fields}=masterGridScope(user,entity);columns=allColumns.filter(c=>Object.hasOwn(fields,c.key));}catch{columns=[];}}
-  const masterFields=masterGrid?Object.fromEntries(columns.map(c=>[c.key,masterGridFields[entity][c.key]])):undefined;
+  const purchaseGrid = !read && Object.hasOwn(purchaseGridFields, entity);
+  const filterProfile=masterGrid?masterGridFields[entity]:!pageReader&&salesGrid?salesGridFields[entity]:!pageReader&&purchaseGrid?purchaseGridFields[entity]:null;
+  const masterFields=filterProfile?Object.fromEntries(columns.filter(c=>Object.hasOwn(filterProfile,c.key)).map(c=>[c.key,filterProfile[c.key]])):undefined;
   const viewKey=gridViewKey(user,`${entity??""}:${title}`);
   const [viewState,setViewState]=useState({key:null,items:[]});
   const [viewName,setViewName]=useState("");
@@ -85,7 +87,7 @@ export function RecordScreen({ title, entity, columns: allColumns, create, actio
   const savedViews=viewState.key===viewKey?viewState.items:[];
   useEffect(()=>{
     let items=[];
-    try{if(viewKey)items=parseGridViews(window.localStorage.getItem(viewKey),columns,masterFields,{layout:true});}catch{/* Storage may be disabled. */}
+    try{if(viewKey)items=parseGridViews(window.localStorage.getItem(viewKey),columns,masterFields,{layout:true,defaultLayout:masterGrid});}catch{/* Storage may be disabled. */}
     setViewState({key:viewKey,items});setChosenView("");setViewName("");
     setSearch("");setFilterKey("");setFilterValue("");setAdvancedFilters([]);setSort({key:"",descending:false});setHidden([]);setColumnLayout(null);setPage(0);setSize(50);setSelected(null);
     // The storage scope changes only with user, role or screen, not column array identity.
@@ -100,18 +102,18 @@ export function RecordScreen({ title, entity, columns: allColumns, create, actio
     const previous=savedViews.find(v=>v.name===name);
     if(previous&&!window.confirm(name+" görünümü güncellensin mi?"))return;
     if(!previous&&savedViews.length>=20){setWarning("En fazla 20 görünüm kaydedilebilir.");return;}
-    const view=normalizeGridView({search,filterKey,filterValue,sortKey:sort.key,descending:sort.descending,hidden,size,filters:advancedFilters,columnLayout},columns,masterFields,{layout:true});
+    const view=normalizeGridView({search,filterKey,filterValue,sortKey:sort.key,descending:sort.descending,hidden,size,filters:advancedFilters,columnLayout},columns,masterFields,{layout:true,defaultLayout:masterGrid});
     storeViews([...savedViews.filter(v=>v.name!==name),{name,view}]);setChosenView(name);
   }
   function applyView(name){
     setChosenView(name);const entry=savedViews.find(v=>v.name===name);if(!entry)return;
-    const v=normalizeGridView(entry.view,columns,masterFields,{layout:true});setAdvancedFilters(v.filters??[]);setViewName(name);setSearch(v.search);setFilterKey(v.filterKey);setFilterValue(v.filterValue);
+    const v=normalizeGridView(entry.view,columns,masterFields,{layout:true,defaultLayout:masterGrid});setAdvancedFilters(v.filters??[]);setViewName(name);setSearch(v.search);setFilterKey(v.filterKey);setFilterValue(v.filterValue);
     setSort({key:v.sortKey,descending:v.descending});setHidden(v.hidden);setColumnLayout(v.columnLayout??null);setSize(v.size);setPage(0);setSelected(null);
   }
   function deleteView(){if(chosenView&&window.confirm("Kayıtlı görünüm silinsin mi?")){storeViews(savedViews.filter(v=>v.name!==chosenView));setChosenView("");setViewName("");}}
   const canWrite = permits(user, writePermission ?? create?.permission ?? "system:admin");
   const updateActions = actions.filter(action => permits(user, action.permission ?? writePermission ?? "system:admin"));
-  const purchaseGrid = !read && Object.hasOwn(purchaseGridFields, entity);
+
   const serverGrid = Boolean(pageReader || purchaseGrid || salesGrid || masterGrid);
   const fullExport=purchaseGrid||salesGrid||masterGrid;
   const [delayedText, setDelayedText] = useState({ search: "", filterValue: "" });
@@ -121,7 +123,7 @@ export function RecordScreen({ title, entity, columns: allColumns, create, actio
     return () => clearTimeout(timer);
   }, [serverGrid, search, filterValue]);
   const waitingForText = serverGrid && (search !== delayedText.search || filterValue !== delayedText.filterValue);
-  const criteria = { entity, ...delayedText, filterKey, sortKey: sort.key, descending: sort.descending, ...(masterGrid?{filters:advancedFilters}:{}) };
+  const criteria = { entity, ...delayedText, filterKey, sortKey: sort.key, descending: sort.descending, ...(masterFields?{filters:advancedFilters}:{}) };
   const grid = useQuery({
     queryKey: ["purchase-grid", user?.company_id, user?.id, user?.role, criteria, page, size],
     queryFn: () => (pageReader??(masterGrid?listMasterGrid:salesGrid?listSalesGrid:listPurchaseGrid))({ data: { ...criteria, offset: page * size, limit: size } }),
@@ -223,7 +225,7 @@ export function RecordScreen({ title, entity, columns: allColumns, create, actio
       <Button size="sm" variant="ghost" onClick={reset}>Temizle</Button>
       <span className="ml-auto text-muted-foreground">{fullExport?"CSV tüm eşleşmeleri içerir":serverGrid?"CSV mevcut sayfayı içerir":read?"Tüm yüklenen sonuç":"Arama, filtre ve sıralama mevcut sayfada"}</span>
     </div>
-    {masterGrid&&columns.length>0&&<MasterFilterPanel key={JSON.stringify([viewKey,advancedFilters])} columns={columns} fields={masterFields} applied={advancedFilters} onApply={filters=>{setAdvancedFilters(filters);setPage(0);setSelected(null);}}/>}
+    {masterFields&&Object.keys(masterFields).length>0&&<MasterFilterPanel key={JSON.stringify([viewKey,advancedFilters])} columns={columns.filter(c=>Object.hasOwn(masterFields,c.key))} fields={masterFields} applied={advancedFilters} onApply={filters=>{setAdvancedFilters(filters);setPage(0);setSelected(null);}}/>}
     {viewKey&&<div className="flex flex-wrap items-center gap-1 rounded border bg-card px-2 py-1 text-xs">
       <span className="font-medium">Kayıtlı görünümler</span>
       <select aria-label="Kayıtlı görünüm" className="h-7 rounded border bg-card px-2" value={chosenView} onChange={e=>applyView(e.target.value)}><option value="">Görünüm seç</option>{savedViews.map(v=><option key={v.name}>{v.name}</option>)}</select>

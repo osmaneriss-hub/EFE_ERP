@@ -56,7 +56,6 @@ export const Route = createFileRoute("/api/purchase-export")({
         db.close();db=null;
         return new Response("Erişim yetkisi gerekli.",{status:403,headers});
       }
-      if(!master&&criteria.filters?.length)throw new Error("Çoklu filtre yalnız ana veri listelerinde kullanılabilir.");
       if(purchase)validatePurchaseColumns(criteria.entity,columns);
       const fields=purchase?purchaseGridFields[criteria.entity]:master?masterGridScope(user,criteria.entity).fields:salesGridScope(user,criteria.entity).fields;
       if(!purchase&&(new Set(columns.map(c=>c.key)).size!==columns.length||columns.some(c=>!Object.hasOwn(fields,c.key))))throw new Error("CSV sütunları geçersiz.");

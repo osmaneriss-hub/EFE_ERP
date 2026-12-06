@@ -120,6 +120,7 @@ export const listPurchaseGrid = createServerFn({ method: "GET" })
   .middleware([permissionRead("purchase:read")])
   .validator(z.object({
     entity: z.enum(Object.keys(purchaseGridFields)),
+    filters:z.array(z.object({field:z.string().max(60),operator:z.enum(["eq","contains","gte","lte"]),value:z.string().trim().min(1).max(150)})).max(5).optional(),
     search: z.string().max(200).default(""),
     filterKey: z.string().max(40).default(""),
     filterValue: z.string().max(200).default(""),
@@ -172,7 +173,7 @@ export const listDefinitionOptions=createServerFn({method:"GET"}).middleware([pe
 export const listSalesGrid=createServerFn({method:"GET"})
   .middleware([requireUser])
   .validator(z.object({
-    entity:z.enum(Object.keys(salesGridFields)),search:z.string().max(200).default(""),
+    entity:z.enum(Object.keys(salesGridFields)),filters:z.array(z.object({field:z.string().max(60),operator:z.enum(["eq","contains","gte","lte"]),value:z.string().trim().min(1).max(150)})).max(5).optional(),search:z.string().max(200).default(""),
     filterKey:z.string().max(40).default(""),filterValue:z.string().max(200).default(""),
     sortKey:z.string().max(40).default(""),descending:z.boolean().default(false),
     limit:z.number().int().min(1).max(500).default(50),

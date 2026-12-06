@@ -1,3 +1,4 @@
+import {validateGroupFilters} from "./catalog-groups.js";
 import {booleanGridText} from "./shared-record-grid.js";
 import { purchaseGridFields } from "./purchase-grid.js";
 import { STATUS_LABEL, METHOD_LABEL } from "./format.js";
@@ -45,6 +46,17 @@ function recordQuery(db,company,criteria,fields,restriction,bindings=[]) {
     params.push(...columns.map(() => filter));
   }
 
+  for(const {field,operator,value} of validateGroupFilters(entity,criteria.filters??[],fields,{allowEmpty:true})){
+    if(operator==="gte"||operator==="lte"){
+      const column=json(field);
+      where.push(`(typeof(${column}) IN ('integer','real') AND ${column}${operator==="gte"?">=":"<="}?)`);
+      params.push(Number(value));
+    }else{
+      const columns=texts(field);
+      where.push("("+columns.map(c=>operator==="contains"?includes(c):`efe_grid_text(${c}) = ?`).join(" OR ")+")");
+      params.push(...columns.map(()=>normalize(value)));
+    }
+  }
   const scope = where.join(" AND ");
   const value = sortKey && json(sortKey);
   const direction = descending ? "DESC" : "ASC";

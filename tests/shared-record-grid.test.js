@@ -47,3 +47,33 @@ test("DBS guide excludes other customers, transfer assignments and stale bank bi
  assert.deepEqual(await customerDbsChoices(store,user,"p",choices),{banks:[{id:"b"}],accounts:[{id:"a",bank_id:"b"}]});
  assert.deepEqual(await customerDbsChoices(store,user,"",choices),{banks:[],accounts:[]});
 });
+
+
+test("compound filters use the same company scope and complete export as the list",async()=>{
+ const db=dbFixture();try{
+  const filters=[{field:"name",operator:"contains",value:"depo"},{field:"is_active",operator:"eq",value:"Evet"}];
+  const query={...criteria,filters};
+  assert.equal(readSalesGrid(db,user,query).total,1100);
+  const next=salesExportBatches(db,user,query);
+  assert.equal(next(2048).length,1100);assert.equal(next(2048).length,0);
+  assert.throws(()=>readSalesGrid(db,user,{...criteria,filters:[{field:"private_field",operator:"eq",value:"x"}]}),/koşulu/);
+  assert.throws(()=>readSalesGrid(db,user,{...criteria,filters:[{field:"is_active",operator:"gte",value:"0"}]}),/Sayısal/);
+ }finally{db.close();}
+});
+test("numeric range, text, status, ownership and restricted fields apply to commercial documents",async()=>{
+ const db=dbFixture();try{
+  const insert=db.prepare("INSERT INTO records VALUES(?,?,?,?,?,?)");
+  for(const [company,id,owner,gross,status] of [["a","one","u",150,"draft"],["a","two","u",250,"draft"],["a","other","someone",180,"draft"],["b","foreign","u",160,"draft"],["a","posted","u",160,"posted"]])insert.run(company,"SalesOrder",id,"2026-01-01","2026-01-01",JSON.stringify({doc_no:id,party_name:"IŞIK",created_by_user_id:owner,total_gross:gross,status,foreign_gross:999}));
+  const c={...criteria,entity:"SalesOrder",filters:[{field:"party_name",operator:"contains",value:"ışık"},{field:"total_gross",operator:"gte",value:"100"},{field:"total_gross",operator:"lte",value:"200"},{field:"status",operator:"eq",value:"Taslak"}]};
+  const actor={...user,role:"sales"};
+  const p=readSalesGrid(db,actor,c);assert.equal(p.total,1);assert.equal(p.rows[0].id,"one");assert.equal(p.rows[0].foreign_gross,undefined);
+  assert.equal(salesExportBatches(db,actor,c)(2048).length,1);
+  assert.throws(()=>readSalesGrid(db,actor,{...c,filters:[{field:"foreign_gross",operator:"eq",value:"999"}]}),/koşulu/);
+  assert.throws(()=>salesExportBatches(db,actor,{...c,filters:[{field:"foreign_gross",operator:"eq",value:"999"}]}),/koşulu/);
+ }finally{db.close();}
+});
+test("document saved filter keeps conditions without forcing a default fixed layout",()=>{
+ const columns=[{key:"doc_no"}],fields={doc_no:"text"};
+ const v=normalizeGridView({filters:[{field:"doc_no",operator:"contains",value:"A"}]},columns,fields,{layout:true,defaultLayout:false});
+ assert.equal(v.columnLayout,null);assert.equal(v.filters.length,1);
+});
