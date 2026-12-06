@@ -320,3 +320,7 @@ CI tanımı commit `94498ea8ebf27e23ee5cc342d8cedf6ebca2a298`, `.github/workflow
 Taban: `157b49928b7535ddf6517312e4967260242bc6c5`; onarım: `c4a46e24123406cc0f5f938ea407c738814b05f6`; kaynak: `e6b5d0bacc1dc7290edda1e0dfdd3b65fbdb6353`.
 
 B02 kabul onarımı ve ortak filtre: 6 onarım dosyası, 7 ortak filtre/regresyon dosyası. 16 ek profil; 3 yeni test adayı. Gerçek ilk CI hataları kayıt altına alındı; onarım tekrar sonucu ve yeni filtre kabulü henüz doğrulanmadı. Main 6bfaf4d1eb5ef7ba97c6dcf5f39ebfc8644301ce korunuyor; aday 053, canlı/ara kurulum yok. 25 bölüm şartname bu tur tamamen okundu. Önceki 50/446 ve 38/88 doğrudan kısmi, TAM 0. Sonraki: CI sonucunu incele, kalan hataları düzelt, T01/T02 modül paketi.
+
+## B02 — onarımın gerçek kabul sonucu (7 Aralık 2026)
+
+Onarım commit c4a46e24123406cc0f5f938ea407c738814b05f6: GitHub Actions run 47701697012, job 146246961963. Gerçek job logu doğrulandı: 322 test, 322 PASS, 0 FAIL, 0 SKIP; lint PASS; üretim derlemesi PASS; HTTP 1/1 PASS. 25 önceki test hatası ve 5 lint hatası yeniden çalıştırmada giderilmiş olarak doğrulandı. https://github.com/osmaneriss-hub/EFE_ERP/actions/runs/47701697012 . Bu sonuç onarım commitine aittir; sonraki 16 profil filtre genişletmesi ve 3 yeni test için aynı PASS iddia edilmez. Yeni kaynak/devir commit 84c55bf1ab8cdfc5d4903866ece7ffabe30cdaeb CI sorgusu: [{"id":47701985417,"status":"in_progress","conclusion":null}]. Görsel kabul NOT_RUN. Ana dal/canlı korunur.
