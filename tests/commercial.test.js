@@ -4368,3 +4368,28 @@ test("Panorama ilişkili kayıtlar: gerçek ID, kısmi sevk, tahsilat, şirket v
   await assert.rejects(page("Party",party.id,"SalesOrder",outsider),/bulunamadı/);
   const invoiceRow=(await page("Collection",collection.id,"SalesInvoice")).rows[0];assert(!("billing_party" in invoiceRow));assert(!("unit_cost" in invoiceRow.lines[0]));
 });
+
+test("Panorama cari mali sekmeleri: tek cari kapsamı ve yaşlandırma mutabakatı",async t=>{
+  const {party,user,write,read}=await setup(t);
+  const {customerReceivables,receivablesOverview}=await import("../src/lib/receivables.server.js");
+  const another=await write(sr=>sr.entities.Party.create({code:"RISK-OTHER",legal_name:"Diğer müşteri",party_type:"customer",is_active:true}));
+  await write(async sr=>{
+    await sr.entities.Party.update(party.id,{credit_limit:500});
+    await sr.entities.SalesInvoice.create({party_id:party.id,doc_no:"RISK-1",status:"posted",invoice_date:"2026-10-01",due_date:"2026-11-20",total_gross:120,paid_amount:30,returned_amount:20,refunded_amount:5});
+    await sr.entities.SalesInvoice.create({party_id:party.id,doc_no:"RISK-2",status:"posted",invoice_date:"2026-11-01",due_date:"invalid",total_gross:30});
+    await sr.entities.SalesInvoice.create({party_id:another.id,doc_no:"RISK-PRIVATE",status:"posted",total_gross:900});
+    await sr.entities.SalesOrder.create({party_id:party.id,status:"approved",total_gross:100});
+  });
+  const day="2026-12-06";
+  const scoped=await read(sr=>customerReceivables(sr,party.id,day));
+  const overview=await read(sr=>receivablesOverview(sr,day));
+  assert.deepEqual(scoped.summary,overview.rows.find(r=>r.id===party.id));
+  assert.equal(scoped.summary.open,105);assert.equal(scoped.summary.risk,205);assert.equal(scoped.summary.available,295);
+  assert.equal(scoped.details.length,2);assert(scoped.details.every(r=>r.party_id===party.id));
+  assert.equal(scoped.aging.reduce((n,r)=>n+r.open,0),105);
+  assert.deepEqual(scoped.aging.find(r=>r.bucket==="d30"),{bucket:"d30",count:1,debit:125,credit:50,open:75});
+  assert.equal(scoped.aging.find(r=>r.bucket==="unknown").open,30);
+  assert.equal(scoped.issues.length,1);
+  const other=await user("b","admin","risk-scope@b.test");
+  await assert.rejects(read(sr=>customerReceivables(sr,party.id,day),other),/bulunamadı/);
+});

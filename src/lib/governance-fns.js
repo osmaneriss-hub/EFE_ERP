@@ -158,6 +158,10 @@ export const getSalesAnalysis=createServerFn({method:"GET"}).middleware([permiss
 export const getReceivablesOverview=createServerFn({method:'GET'}).middleware([permissionRead('reports:read')])
   .handler(async({context:{store}})=>(await import('./receivables.server.js')).receivablesOverview(store));
 
+export const getCustomerReceivables=createServerFn({method:'GET'}).middleware([permissionRead('reports:read')])
+  .validator(z.object({party_id:z.uuid()}))
+  .handler(async({data,context:{store}})=>(await import('./receivables.server.js')).customerReceivables(store,data.party_id));
+
 export const getProcurementOverview=createServerFn({method:'GET'}).middleware([permissionRead('purchase:read')])
   .validator(dateRange).handler(async({data,context:{store}})=>(await import('./procurement-overview.server.js')).procurementOverview(store,data));
 

@@ -9,6 +9,7 @@ import EntityFormDialog from "@/components/EntityFormDialog";
 import { formatTRY, METHOD_LABEL } from "@/lib/format";
 import DocumentDetails from "@/components/erp/DocumentDetails";
 import RelatedRecords from "@/components/erp/RelatedRecords";
+import CustomerReceivables from "@/components/erp/CustomerReceivables";
 import { listPurchaseGrid, listSalesGrid, listRecords } from "@/lib/catalog-fns";
 import { purchaseGridFields } from "@/lib/purchase-grid";
 import { salesGridFields, salesGridScope } from "@/lib/sales-grid";
@@ -212,6 +213,7 @@ export function RecordScreen({ title, entity, columns: allColumns, create, actio
     {detail&&<div className="rounded border"><div className="flex items-center justify-between bg-secondary px-3 py-1"><strong className="text-sm">Seçili kayıt · {detail.code??detail.doc_no??detail.name??"Detay"}</strong><Button size="sm" variant="ghost" onClick={()=>setSelected(null)}>Kapat</Button></div><dl className="grid gap-x-4 gap-y-1 p-3 sm:grid-cols-2 xl:grid-cols-3 text-xs">{columns.map(c=><div key={c.key} className="flex justify-between gap-2 border-b py-1"><dt className="text-muted-foreground">{c.label}</dt><dd><Cell column={c} row={detail}/></dd></div>)}</dl></div>}
     {detail&&<DocumentDetails entity={entity} row={detail}/>}
     {detail&&<RelatedRecords entity={entity} row={detail}/> }
+    {detail&&entity==="Party"&&<CustomerReceivables row={detail}/> }
     {detail&&DetailComponent&&permits(user,"system:admin")&&<DetailComponent key={detail.id} row={detail}/> }
     {!read&&<div className="flex flex-wrap items-center gap-2 text-xs"><Button size="sm" variant="outline" disabled={loading||currentPage===0} onClick={()=>setPage(currentPage-1)}>Önceki</Button><span>Sayfa {currentPage+1}{serverGrid?` / ${lastPage+1}`:""}</span><Button size="sm" variant="outline" disabled={loading||(serverGrid?currentPage>=lastPage:items.length<size)} onClick={()=>setPage(currentPage+1)}>Sonraki</Button><select aria-label="Sayfa boyutu" className="rounded border bg-card p-1" value={size} onChange={e=>{setSize(Number(e.target.value));setPage(0);}}>{[25,50,100,250,500].map(n=><option key={n} value={n}>{n} / sayfa</option>)}</select></div>}
     {!readonly && Custom && <Custom open={Boolean(editor && !editor.action)} onOpenChange={v => { if (!v) setEditor(null); }} onDone={reload} />}

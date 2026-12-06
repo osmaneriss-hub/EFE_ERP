@@ -2,10 +2,11 @@ import {fmt,scaled} from './money.server.js';
 import {istanbulToday} from './stock.server.js';
 
 // Güncel belge bakiyeleri; geçmiş dönem veya 120 hesap mutabakatı değildir.
-export async function receivablesOverview(sr, today=istanbulToday()) {
+export async function receivablesOverview(sr, today=istanbulToday(), partyId=null) {
+  const scope=partyId?{party_id:partyId}:{};
   const [parties,defs,invoices,orders]=await Promise.all([
-    sr.entities.Party.filter(),sr.entities.CatalogDefinition.filter(),sr.entities.SalesInvoice.filter({status:{$in:['posted','cancelled']}}),
-    sr.entities.SalesOrder.filter({status:{$in:['approved','pending_approval','partially_delivered','delivered']}}),
+    partyId?sr.entities.Party.get(partyId).then(p=>[p]):sr.entities.Party.filter(),sr.entities.CatalogDefinition.filter(),sr.entities.SalesInvoice.filter({...scope,status:{$in:['posted','cancelled']}}),
+    sr.entities.SalesOrder.filter({...scope,status:{$in:['approved','pending_approval','partially_delivered','delivered']}}),
   ]);
   const partyMap=new Map(parties.map(p=>[p.id,p])),defMap=new Map(defs.map(d=>[d.id,d.name]));
   const rows=new Map(), invoiced=new Map(),details=[],issues=[];
@@ -41,4 +42,18 @@ export async function receivablesOverview(sr, today=istanbulToday()) {
     return {...r,...Object.fromEntries(buckets.map(k=>[k,fmt(r[k])])),limit:fmt(r.limit),orders:fmt(r.orders),open:fmt(open),overdue:fmt(overdue),risk:fmt(risk),available:r.limit>0n?fmt(r.limit-risk):null};
   }).sort((a,b)=>b.risk-a.risk||a.name.localeCompare(b.name,'tr'));
   return {date:today,rows:result,details:details.sort((a,b)=>(b.days??-Infinity)-(a.days??-Infinity)||a.doc_no.localeCompare(b.doc_no)),issues};
+}
+
+export async function customerReceivables(sr,partyId,today=istanbulToday()){
+  if(typeof partyId!=="string"||!partyId)throw new Error("Cari seçilmelidir.");
+  const report=await receivablesOverview(sr,today,partyId);
+  const summary=report.rows.find(row=>row.id===partyId)??null;
+  const buckets=["not_due","d30","d60","d90","d90p","unknown"];
+  const aging=buckets.map(bucket=>{
+    const docs=report.details.filter(d=>d.bucket===bucket);
+    const sum=key=>docs.reduce((total,doc)=>total+scaled(doc[key],2),0n);
+    const debit=sum("gross")+sum("refunded"),credit=sum("paid")+sum("returned");
+    return {bucket,count:docs.length,debit:fmt(debit),credit:fmt(credit),open:fmt(debit-credit)};
+  });
+  return {date:report.date,summary,details:report.details,issues:report.issues,aging};
 }
