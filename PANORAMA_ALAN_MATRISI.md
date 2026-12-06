@@ -296,3 +296,9 @@ ProductComposition: product_id, component_id, kind=deposit/bundle, qty (temel ü
 Kod commit: `76055d22ea60fcfbfed405cbe32833b56115486a`. Önceki teslim: `a93a65eb6a070c5eb72db2d1d5000ec3c72286f3`.
 
 composition_snapshot v1: temel birim, ilişki ve bileşen kimliği, kod/ad, birim, tür, temel birim başına oran, bileşen etkinliği. İzinli ilişki yanıtı iç kimlikleri/gerekçeyi sunmaz. Eski alan yoksa belirsiz, boş yeni entries ise kayıt anında ilişki yok.
+
+## Panorama Paket 01 — aşama 31 ek doğrulama (6 Aralık 2026)
+
+Kod: `bdc5427e1866ea9e47426b4228937f1c53617dd9`; taban: `51734de8461e6df476c73d67c3644a36f6c729c6`.
+
+Quote, SalesOrder, DeliveryNote, SalesInvoice, SalesReturn JSON modelleri: composition_snapshot {version:1,base_unit,entries}; ilişki/bileşen kimliği, tür, temel birim başına oran, kod/ad/birim/active. Mevcut kayıt biçimi korunur.

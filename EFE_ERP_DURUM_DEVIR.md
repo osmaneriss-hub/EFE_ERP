@@ -208,3 +208,9 @@ Kod commit: `8c6a6dc95f412e81b3c05a2256b40f284baa5aa3`. Önceki teslim: `d2e9279
 Kod commit: `76055d22ea60fcfbfed405cbe32833b56115486a`. Önceki teslim: `a93a65eb6a070c5eb72db2d1d5000ec3c72286f3`.
 
 7 kaynak/test/paket dosyası; teklif/sipariş/sevk/fatura/iade için doğrudan bileşen tanımı tarihsel snapshot kaynak adayı. 17/17 hedefli test, SHA 9/9. Aday 048, 38/88 paket, 50/446 genel kısmi, kesin 0. Kararlar: oran temel birim başına, tek seviye, etkin ilişki/pasif bileşen bilgisi, eski kayda geriye dönük tanım yok, otomatik stok/mali hareket yok. POS/bağımsız yollar, gerçek belge yazma, tam migration, HTTP/Chrome/build/lint ve Panorama görseli NOT_RUN. İlk SHA metin hatası düzeltildi. Şartname başlıkları ve §1–6 metni kontrol edildi, tamamı bu tur yeniden okunmadı. Main/canlı korunur, ara kurulum yok. Devam: gerçek ERP entegrasyon testleri, depozito fiziksel ve mali işlem kuralları, karma koli operasyonu. [Kanıt](audit/evidence/PANORAMA_ASAMA_31_TEST.md).
+
+## Panorama Paket 01 — aşama 31 ek doğrulama (6 Aralık 2026)
+
+Kod: `bdc5427e1866ea9e47426b4228937f1c53617dd9`; taban: `51734de8461e6df476c73d67c3644a36f6c729c6`.
+
+Mevcut dal 51734de8 Aşama 31 teslimiyle ilerlediği için alternatif kaynak adayı üzerine yazılmadı. 7 ek dosya: beş belge şeması, teklif detay JSX, yeni gerçek SQLite projeksiyon testi. 18/18 (15 SQLite, 3 fixture), SHA 9/9. Aday 048; 38/88 paket, 50/446 genel kısmi, kesin 0. Karar: mevcut sürüm-1 nesne biçimi, tek seviyeli oran ve salt okunur görünüm korunur; eski veri değiştirilmez. Geçici SHA uyuşmazlığı ve GraphQL hatası sonrası güncel dal esas alındı. Tam 25 bölüm metni incelendi. Gerçek yazma/rollback/HTTP/Chrome/build/lint, mali/stok işlemi, POS ve Panorama görseli NOT_RUN. Main/canlı korunur; ara kurulum yok. [Ek kanıt](audit/evidence/PANORAMA_ASAMA_31_EK_TEST.md).

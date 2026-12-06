@@ -214,3 +214,9 @@ Yönetici API, şirket kapsamlı store; aynı ürün yasak, mükerrer üçlü ya
 Kod commit: `76055d22ea60fcfbfed405cbe32833b56115486a`. Önceki teslim: `a93a65eb6a070c5eb72db2d1d5000ec3c72286f3`.
 
 Yeni teklif ve sipariş sunucuda doğrudan etkin ilişkileri yakalar; kabul edilmiş tekliften sipariş, sevk ve iade kaynak oranları kopyalar, mevcut fatura spread yolunu korur. Eski snapshot'sız belgeye güncel oran eklenmez. Pasif bileşen bilgisi görünür. Temel miktar başına oran, fiziksel/mali hareket değil; fiyat/vergi/stok aritmetiği değiştirilmedi. POS ve diğer bağımsız yollar kapsam dışı.
+
+## Panorama Paket 01 — aşama 31 ek doğrulama (6 Aralık 2026)
+
+Kod: `bdc5427e1866ea9e47426b4228937f1c53617dd9`; taban: `51734de8461e6df476c73d67c3644a36f6c729c6`.
+
+Dalın sürüm-1 snapshot biçimi korunur. Tek seviyeli oran; stok ve mali hareket değil. SQLite sorgu testi izinli satır ve maskeli rolü doğrular, iç id/gerekçe projeksiyona girmez. Gerçek yazma NOT_RUN.

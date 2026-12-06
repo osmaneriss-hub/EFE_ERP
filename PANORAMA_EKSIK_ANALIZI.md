@@ -315,3 +315,9 @@ Kod commit: `8c6a6dc95f412e81b3c05a2256b40f284baa5aa3`. Önceki teslim: `d2e9279
 Kod commit: `76055d22ea60fcfbfed405cbe32833b56115486a`. Önceki teslim: `a93a65eb6a070c5eb72db2d1d5000ec3c72286f3`.
 
 17/17 hedefli test (3 fixture + 14 SQLite regresyon), SHA 9/9. Açık: gerçek belge yazma/rollback, otomatik depozito/karma koli stok ve finans, POS ve diğer yollar, tam ekran kabulü.
+
+## Panorama Paket 01 — aşama 31 ek doğrulama (6 Aralık 2026)
+
+Kod: `bdc5427e1866ea9e47426b4228937f1c53617dd9`; taban: `51734de8461e6df476c73d67c3644a36f6c729c6`.
+
+18/18 hedefli test, SHA 9/9. Açık POS/diğer belge yolları, otomatik mali/stok, gerçek belge zinciri, şema, API ve ekran kabulü.

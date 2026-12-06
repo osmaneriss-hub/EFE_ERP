@@ -453,3 +453,9 @@ Mevcut kısmi ürün kartı kapsamı ilerletildi; yeni benzersiz ekran sayılmad
 Kod commit: `76055d22ea60fcfbfed405cbe32833b56115486a`. Önceki teslim: `a93a65eb6a070c5eb72db2d1d5000ec3c72286f3`.
 
 Mevcut ürün ve ticari belge ilişkisi ilerletildi; yeni benzersiz ekran sayılmadı. 38/88 paket, 50/446 genel kısmi, kesin 0.
+
+## Panorama Paket 01 — aşama 31 ek doğrulama (6 Aralık 2026)
+
+Kod: `bdc5427e1866ea9e47426b4228937f1c53617dd9`; taban: `51734de8461e6df476c73d67c3644a36f6c729c6`.
+
+Önceden kısmi ekranlarda ek doğrulama. 38/88 paket, 50/446 genel kısmi; kesin 0.

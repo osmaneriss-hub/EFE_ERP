@@ -127,3 +127,9 @@ development/panorama-ilk-toplu. 9 kaynak/model/migration/test dosyası, 3/3 hede
 Kod commit: `76055d22ea60fcfbfed405cbe32833b56115486a`. Önceki teslim: `a93a65eb6a070c5eb72db2d1d5000ec3c72286f3`.
 
 development/panorama-ilk-toplu. 7 kaynak/test dosyası; 17/17 hedefli test, SHA 9/9. Belge bileşen snapshot; aday 048. 11 zorunlu MD + paket, toplu liste, devir ve kanıt. Tam ERP ve görsel NOT_RUN; main/canlı korunur, ara kurulum yok.
+
+## Panorama Paket 01 — aşama 31 ek doğrulama (6 Aralık 2026)
+
+Kod: `bdc5427e1866ea9e47426b4228937f1c53617dd9`; taban: `51734de8461e6df476c73d67c3644a36f6c729c6`.
+
+Aşama 31 ek: 7 dosya, 18/18 hedefli, SHA 9/9. Mevcut dalın snapshot biçimi korunarak beş şema ve teklif görünümü. 11 zorunlu MD + paket/liste/devir/ek kanıt. Aday 048; main/canlı korunur, ara kurulum yok.

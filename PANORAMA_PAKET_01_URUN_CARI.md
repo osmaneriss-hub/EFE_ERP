@@ -192,3 +192,9 @@ Kod commit: `8c6a6dc95f412e81b3c05a2256b40f284baa5aa3`. Önceki teslim: `d2e9279
 Kod commit: `76055d22ea60fcfbfed405cbe32833b56115486a`. Önceki teslim: `a93a65eb6a070c5eb72db2d1d5000ec3c72286f3`.
 
 Ürün kartı depozito/karma koli bağlantılarının tarihsel belge bilgisi adaylandı. 3 yeni fixture ve 14 önceki SQLite sorgu testi PASS. Fiili stok/mali işlem ve gerçek ekran kabulü açık. 38/88 kısmi.
+
+## Panorama Paket 01 — aşama 31 ek doğrulama (6 Aralık 2026)
+
+Kod: `bdc5427e1866ea9e47426b4228937f1c53617dd9`; taban: `51734de8461e6df476c73d67c3644a36f6c729c6`.
+
+Mevcut ürün bağlantıları için belge şeması ve izinli sorgu ek testi. 18/18 hedefli; kesin kabul yok, 38/88 kısmi.
