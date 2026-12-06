@@ -51,7 +51,7 @@ export const Route = createFileRoute("/api/purchase-export")({
         return new Response("Erişim yetkisi gerekli.",{status:user?403:401,headers});
       }
       const {columns,...criteria}=input.parse(await readPayload(request));
-      if((criteria.report_from!==undefined||criteria.report_to!==undefined)&&!["ProductMovementReport","ProductPeriodReport"].includes(criteria.entity))throw Error("Rapor tarih kapsamı geçersiz.");
+      if((criteria.report_from!==undefined||criteria.report_to!==undefined)&&!["ProductMovementReport","ProductPeriodReport","ProductInvoiceSummaryReport","ProductInvoiceLineReport"].includes(criteria.entity))throw Error("Rapor tarih kapsamı geçersiz.");
       if(criteria.organization_kind&&criteria.entity!=="OrganizationUnit")throw Error("Organizasyon kapsamı geçersiz.");
       if(criteria.product_type_scope!==undefined&&criteria.entity!=="Product")throw Error("Ürün tipi kapsamı geçersiz.");
       if((criteria.definition_kind&&criteria.entity!=="CatalogDefinition")||(criteria.product_definition_id&&criteria.entity!=="Product"))throw Error("Ürün tanım kapsamı geçersiz.");

@@ -10,6 +10,8 @@ export const masterGridFields={
  ProductUnit:{...text("product_code product_name unit contained_name packaging_type"),...number("factor contained_count width_mm length_mm height_mm gross_weight_g net_weight_g content_ml"),...flag("is_active")},
  ProductPrice:{...text("product_code product_name name party_name unit_name currency valid_from valid_to"),...number("min_qty unit_price discount_rate"),...flag("is_active")},
  ProductAlternative:{...text("product_code product_name alternative_code alternative_name alternative_unit note"),...flag("is_active")},
+ ProductInvoiceSummaryReport:{...text("period_from period_to code name unit category_name brand_name data_status"),...number("sales_qty purchase_qty sales_net purchase_net sales_cost gross_profit margin_pct sales_lines purchase_lines missing_sales_cost missing_amount_count missing_qty_count"),...flag("is_active")},
+ ProductInvoiceLineReport:{...text("period_from period_to invoice_date invoice_kind doc_no product_code product_name current_unit party_name representative_name representative_status currency"),...number("qty line_net line_vat line_gross sales_cost gross_profit margin_pct")},
  ProductPeriodReport:{...text("period_from period_to code name unit product_type category_name brand_name data_status"),...number("opening_qty incoming_qty outgoing_qty closing_qty opening_cost period_cost_delta closing_cost missing_cost_count undated_count period_movement_count"),...flag("is_active")},
  ProductStockReport:{...text("code name unit product_type category_name brand_name last_movement_date stock_status"),...number("physical_qty min_stock max_stock safety_stock movement_count"),...flag("is_active")},
  ProductMovementReport:{...text("product_code product_name current_product_name current_unit movement_date movement_type warehouse_name location_code doc_type doc_no lot_no serial_no expiry_date"),...number("qty unit_cost total_cost")},
@@ -30,6 +32,6 @@ export function masterGridScope(user,entity){
  if(!Object.hasOwn(masterGridFields,entity)||!permits(user,...[recordPermissions[entity]].flat()))throw new Error("Ana veri erişim yetkisi gerekli.");
  const admin=permits(user,"system:admin"),financial=permits(user,"ledger:read","cash:read","purchase:read");
  const fields=masterGridFields[entity];
- if(["ProductBarcode","ProductUnit","ProductPrice","ProductAlternative","ProductComposition","ProductAttributeDefinition","ProductAttributeValue","ProductStockReport","ProductMovementReport","ProductPeriodReport"].includes(entity)&&!admin)throw Error("Ana veri erişim yetkisi gerekli.");
+ if(["ProductBarcode","ProductUnit","ProductPrice","ProductAlternative","ProductComposition","ProductAttributeDefinition","ProductAttributeValue","ProductStockReport","ProductMovementReport","ProductPeriodReport","ProductInvoiceSummaryReport","ProductInvoiceLineReport"].includes(entity)&&!admin)throw Error("Ana veri erişim yetkisi gerekli.");
  return {fields:admin||financial?fields:Object.fromEntries(publicKeys[entity].map(k=>[k,fields[k]])),activeOnly:!admin&&!financial,admin};
 }

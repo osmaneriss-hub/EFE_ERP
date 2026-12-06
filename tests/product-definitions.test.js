@@ -175,3 +175,28 @@ test("period stock report reconciles signed quantities and recorded costs, flags
   assert.throws(()=>readMasterGrid(db,{...a,role:"accounting"},c),/yetkisi/);
  });
 });
+
+test("invoice product reports preserve recorded TL, snapshot representative, explicit missing costs and posted scope",async t=>{
+ const {product,write,read}=await fixture(t);
+ const x=await product("P"),y=await product("Q"),foreign=await product("SECRET",{},b);
+ const line=(p,qty,net,cost)=>({product_id:p.id,product_name:p.name,qty,line_net:net,line_vat:net*.2,line_gross:net*1.2,...(cost===undefined?{}:{line_cost_total:cost})});
+ const invoice=(s,entity,doc_no,invoice_date,status,lines,patch={})=>s.entities[entity].create({doc_no,invoice_date,status,lines,party_name:"Belge cari",...patch});
+ await write(s=>invoice(s,"SalesInvoice","S1","2026-12-01","posted",[line(x,2,100,60),line(y,1,50,undefined)],{currency:"USD",representative_snapshot:{representative_id:"r",representative_name:"Eski temsilci",captured_on:"2026-12-01"}}));
+ await write(s=>invoice(s,"PurchaseInvoice","A1","2026-12-02","posted",[line(x,3,90)]));
+ await write(s=>invoice(s,"SalesInvoice","S2","2026-12-02","cancelled",[line(x,100,5000,3000)]));
+ await write(s=>invoice(s,"SalesInvoice","S3","2026-12-03","posted",[line(x,100,5000,3000)]));
+ await write(s=>invoice(s,"SalesInvoice","F1","2026-12-01","posted",[line(foreign,999,999,1)]),b);
+ await read(db=>{
+  const c={...criteria,entity:"ProductInvoiceSummaryReport",report_from:"2026-12-01",report_to:"2026-12-02"};
+  const page=readMasterGrid(db,a,c);assert.equal(page.total,2);
+  const row=page.rows.find(r=>r.id===x.id);assert.deepEqual([row.sales_qty,row.purchase_qty,row.sales_net,row.purchase_net,row.sales_cost,row.gross_profit,row.margin_pct],[2,3,100,90,60,40,40]);
+  const unknown=page.rows.find(r=>r.id===y.id);assert.equal(unknown.sales_net,50);assert.equal(unknown.gross_profit,null);assert.equal(unknown.missing_sales_cost,1);
+  const details={...c,entity:"ProductInvoiceLineReport",sortKey:"doc_no"};
+  assert.equal(readMasterGrid(db,a,details).total,3);
+  const selected={...details,filters:[{field:"representative_name",operator:"eq",value:"Eski temsilci"},{field:"product_code",operator:"eq",value:"P"}]};
+  const exp=masterExportBatches(db,a,selected)(2048);assert.equal(exp.length,1);assert.equal(exp[0].currency,"USD");assert.equal(exp[0].line_net,100);assert.equal(exp[0].gross_profit,40);
+  assert.equal(readMasterGrid(db,b,details).rows[0].doc_no,"F1");
+  assert.throws(()=>readMasterGrid(db,{...a,role:"sales"},details),/yetkisi/);
+  assert.throws(()=>readMasterGrid(db,a,{...details,report_to:undefined}),/tarih/);
+ });
+});

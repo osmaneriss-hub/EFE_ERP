@@ -1,3 +1,4 @@
+import {invoiceReportSource} from "./product-invoice-report.server.js";
 import {periodStockJoin,periodStockProjection,registerPeriodStockFunctions,validReportDate} from "./product-period-report.server.js";
 import {productTypes} from "./product-types.js";
 import {productDefinitionKinds,productDefinitionFields} from "./product-definition-model.js";
@@ -28,10 +29,11 @@ function query(db,user,criteria){
   const value=periodReport&&Object.hasOwn(periodProjection,key)?periodProjection[key]:stockReport&&Object.hasOwn(stockProjection,key)?stockProjection[key]:movementReport&&Object.hasOwn(movementProjection,key)?movementProjection[key]:child&&Object.hasOwn(childProjection,key)?childProjection[key]:entity==="Product"&&key==="distributor_name"?`(SELECT json_extract(d.data,'$.name') FROM records d WHERE d.company_id=r.company_id AND d.entity='OrganizationUnit' AND json_extract(d.data,'$.kind')='distributor' AND d.id=json_extract(r.data,'$.distributor_id'))`:link?`(SELECT json_extract(d.data,'$.name') FROM records d WHERE d.company_id=r.company_id AND d.entity='CatalogDefinition' AND d.id=json_extract(r.data,'$.${link}'))`:`json_extract(r.data,'$.${key}')`;
   return value+" AS "+quote(key);
  });
+ const invoiceReport=["ProductInvoiceSummaryReport","ProductInvoiceLineReport"].includes(entity);
  const fixed=[],fixedParams=[];
- if(periodReport&&(!criteria.report_from||!criteria.report_to))throw Error("Dönem raporu için iki tarih gerekli.");
+ if((periodReport||invoiceReport)&&(!criteria.report_from||!criteria.report_to))throw Error("Dönem raporu için iki tarih gerekli.");
  if(criteria.report_from!==undefined||criteria.report_to!==undefined){
-  if(!(movementReport||periodReport)||!admin)throw Error("Rapor tarih kapsamı geçersiz.");
+  if(!(movementReport||periodReport||invoiceReport)||!admin)throw Error("Rapor tarih kapsamı geçersiz.");
   const from=criteria.report_from,to=criteria.report_to;
   if((from!==undefined&&!validReportDate(from))||(to!==undefined&&!validReportDate(to))||(from&&to&&from>to))throw Error("Rapor tarih aralığı geçersiz.");
   if(movementReport&&from){fixed.push("json_extract(r.data,'$.movement_date')>=?");fixedParams.push(from);}
@@ -49,8 +51,9 @@ function query(db,user,criteria){
   fixed.push("json_extract(r.data,'$."+productDefinitionFields[def.kind]+"')=?");fixedParams.push(criteria.product_definition_id);
  }
  const join=periodReport?periodStockJoin:stockReport?" LEFT JOIN (SELECT json_extract(data,'$.product_id') product_id,sum(CAST(round(coalesce(json_extract(data,'$.qty'),0)*1000) AS INTEGER)) qty_m,count(*) n,max(json_extract(data,'$.movement_date')) last_date FROM records WHERE company_id=? AND entity='StockMovement' GROUP BY json_extract(data,'$.product_id')) m ON m.product_id=r.id":"";
- const base=`SELECT r.id,r.created_date,r.updated_date,${projection.join(",")}${admin?",r.data AS raw":""} FROM records r${join} WHERE r.company_id=? AND r.entity=?${activeOnly?" AND json_extract(r.data,'$.is_active')=1":""}${fixed.length?" AND "+fixed.join(" AND "):""}`;
- const where=[],params=[...(periodReport?[criteria.report_from,criteria.report_to,criteria.report_from,criteria.report_to,user.company_id]:stockReport?[user.company_id]:[]),user.company_id,sourceEntity,...fixedParams];
+ const invoiceSource=invoiceReport?invoiceReportSource(db,user,criteria):null;
+ const base=invoiceSource?invoiceSource.sql:`SELECT r.id,r.created_date,r.updated_date,${projection.join(",")}${admin?",r.data AS raw":""} FROM records r${join} WHERE r.company_id=? AND r.entity=?${activeOnly?" AND json_extract(r.data,'$.is_active')=1":""}${fixed.length?" AND "+fixed.join(" AND "):""}`;
+ const where=[],params=invoiceSource?invoiceSource.params:[...(periodReport?[criteria.report_from,criteria.report_to,criteria.report_from,criteria.report_to,user.company_id]:stockReport?[user.company_id]:[]),user.company_id,sourceEntity,...fixedParams];
  const term=fold(search.trim()),filter=fold(filterValue.trim());
  const expressions=key=>fields[key]==="boolean"?[`efe_master_fold(${quote(key)})`,`CASE ${quote(key)} WHEN 1 THEN 'evet' WHEN 0 THEN 'hayır' ELSE '' END`]:[`efe_master_fold(${quote(key)})`];
  if(term){const terms=Object.keys(fields).flatMap(expressions);where.push("("+terms.map(c=>"instr("+c+",?)>0").join(" OR ")+")");params.push(...terms.map(()=>term));}
