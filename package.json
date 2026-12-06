@@ -15,7 +15,7 @@
     "backup": "node scripts/backup.js",
     "test:http": "EFE_HTTP_TEST=1 node --test tests/http.test.js",
     "restore": "node scripts/restore.js",
-    "test:local": "node --test tests/backup.test.js tests/commercial.test.js tests/erp.test.js tests/receivable-aging.test.js tests/customer-preferences.test.js tests/product-inventory-summary.test.js tests/product-links.test.js tests/product-physical.test.js tests/product-supplier.test.js tests/card-audit.test.js",
+    "test:local": "node --test tests/backup.test.js tests/commercial.test.js tests/erp.test.js tests/receivable-aging.test.js tests/customer-preferences.test.js tests/product-inventory-summary.test.js tests/product-links.test.js tests/product-physical.test.js tests/product-supplier.test.js tests/card-audit.test.js tests/product-unit-physical.test.js",
     "acceptance": "node scripts/acceptance.js"
   },
   "dependencies": {
