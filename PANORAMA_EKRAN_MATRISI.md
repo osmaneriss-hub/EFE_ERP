@@ -259,3 +259,17 @@ Kod commit: `31ee99fe0a759a969d6844ca65bc767b5afa8933`.
 | URN-003/006 Genel/vergi | Kimlik, ek birim bilgileri ve ayrıntılı vergi | Önceki alanlar ve fiyat/barkod motoru korundu | Diğer alanlar ve vergi işlem kuralları açık |
 
 Tüm ekranlar KISMİ/DOĞRULANAMADI. TAM kabul yok.
+
+
+## Panorama ilk toplu görev — aşama 10 (6 Aralık 2026)
+
+Kod commit: `17afa7de6f485fe5ae486650e48dc2c1e553f990`.
+
+| Ekran | Panorama tasarım hedefi | Aday geliştirme | Açık fark |
+|---|---|---|---|
+| URN-012 Muadiller | Ürün kodu, ad, eşdeğer kod, birim, durum | Yönlü, aynı temel birimde muadil tanımı, etkin/pasif, açıklama ve İzle | Onay/teknik uygunluk ve otomatik ikame politikası, gerçek ekran kabulü |
+| URN-013 Reçete | Revizyon, bileşen, miktar, birim, fire | Mevcut BillOfMaterials revizyonu, çıktı miktarı, bileşen ve alt reçete kimliği | Fire, çok seviyeli açılım, kaynak reçete kartına geçiş ve görsel kabul |
+| URN-015 Tedarikçiler | Tedarikçi, ürün kodu, birim, termin, durum | Kesin alış faturalarından tedarikçi geçmişi ve mevcut sözleşme satırları, termin, fiyat revizyonu, kalan taahhüt | Ayrı tedarikçi ürün kodu/birimi, onaylı tedarikçi ana verisi, kaynak kart navigasyonu ve görsel kabul |
+| URN-014 Depozito | Depozito kodu, ürün, birim, miktar, tutar | Bu turda değiştirilmedi | Depozito stok, iade ve muhasebe iş kuralları |
+
+Tüm ekranlar KISMİ veya EKSİK. TAM kabul yok.

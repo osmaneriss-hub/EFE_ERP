@@ -181,3 +181,10 @@ Yeni 044_customer_directory.sql (aday): mevcut records JSON üzerinde müşteri 
 Kod commit: `31ee99fe0a759a969d6844ca65bc767b5afa8933`.
 
 Yeni SQL migration yok. Aday şema 044 korunur; canlı DB son bilinen 043. Veri değişikliği yok.
+
+
+## Panorama ilk toplu görev — aşama 10 (6 Aralık 2026)
+
+Kod commit: `17afa7de6f485fe5ae486650e48dc2c1e553f990`.
+
+045_product_alternatives.sql yeni aday kısmi unique index, ProductAlternative kayıt modeli. 001–044 korunur. 045 izole sentetik records tablosunda test edildi, gerçek tüm migration zinciri ve canlı DB'de uygulanmadı. Canlı son bilinen 043.

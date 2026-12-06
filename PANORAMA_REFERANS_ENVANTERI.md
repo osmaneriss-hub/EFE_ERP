@@ -119,3 +119,10 @@ CRM-005_ADRESLER ve CRM-006_YETKILI_KISILER tasarım YERLESIM.json kaynakları c
 Kod commit: `31ee99fe0a759a969d6844ca65bc767b5afa8933`.
 
 URN-003/006/007/008/011/017 tasarım YERLESIM.json kayıtları c1c0af3 üzerinden incelendi; gerçek resmi Panorama görüntüsü ve çalışan ekran görseli karşılaştırılmadı.
+
+
+## Panorama ilk toplu görev — aşama 10 (6 Aralık 2026)
+
+Kod commit: `17afa7de6f485fe5ae486650e48dc2c1e553f990`.
+
+URN-012_MUADIL_URUNLER, URN-013_RECETE, URN-014_DEPOZITO_ILISKILERI, URN-015_TEDARIKCILER tasarım YERLESIM.json dosyaları c1c0af3 üzerinden incelendi. Resmi Panorama görüntüsü ve çalışan ekran karşılaştırması yok.

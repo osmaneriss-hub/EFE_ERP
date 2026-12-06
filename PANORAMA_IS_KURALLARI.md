@@ -74,3 +74,10 @@ Admin yazma ve okuma, orders:create yalnız etkin müşterinin etkin teslimat ad
 Kod commit: `31ee99fe0a759a969d6844ca65bc767b5afa8933`.
 
 Admin-only ProductTrade kapsamı korunur. stockLotsRaw availability, avgCost ve sabit nokta money motoru kullanılır. Bloke ve SKT geçmiş dilimleri çifte sayılmaz. Rezervasyon sadece ürün düzeyinde ve kısmi sevk sonrası kalan miktar. Negatif serbest stok gizlenmez. Yeni stok/muhasebe yazma işlemi yok.
+
+
+## Panorama ilk toplu görev — aşama 10 (6 Aralık 2026)
+
+Kod commit: `17afa7de6f485fe5ae486650e48dc2c1e553f990`.
+
+Admin yetkisi ve şirket kapsamlı store; kendi kendine muadil, aynı yönlü tekrar, farklı birimle etkin tanım engellenir. Mevcut ürün sonradan pasif veya farklı birimdeyse uygun değil olarak gösterilir. Yönlü tanım; otomatik ikame yok. Sözleşme kalan taahhüdü mevcut listPurchaseContracts motorundan alınır, satın alma işlemi otomatik oluşmaz. Depozito iş akışı değiştirilmedi.

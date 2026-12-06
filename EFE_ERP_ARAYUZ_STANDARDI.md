@@ -112,3 +112,10 @@ Ortak RecordScreen seçili cari altında kompakt sekmeler, tablolar, düzenleme 
 Kod commit: `31ee99fe0a759a969d6844ca65bc767b5afa8933`.
 
 Kompakt ürün içi stok, seri/lot ve maliyet tabloları; geçmiş sorguları sunucu tarafı 50 satır. ProductTrade sorgu anahtarı şirket/kullanıcı/rol/ürün kapsamlı. Depo toplamı için mevcut store tüm ilgili hareketleri okur; yüksek hacim performansı ölçülmedi.
+
+
+## Panorama ilk toplu görev — aşama 10 (6 Aralık 2026)
+
+Kod commit: `17afa7de6f485fe5ae486650e48dc2c1e553f990`.
+
+Ürün kartında kompakt tablolar; mevcut ProductTrade cache kapsamı korunur. Dört yeni görünüm 50 satırlı istemci sayfalaması; API şirket kapsamındaki ilgili kayıtları ve mevcut sözleşme hesabını topluca okur. Büyük veri sunucu sayfalaması/perf açık. Bileşen kardeş key değerleri ayrıldı.

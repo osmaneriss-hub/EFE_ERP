@@ -77,3 +77,10 @@ Adres/kişi tablosu, Yeni, Düzenle/İzle, Kaydet, Kapat, Yenile, sayfalama ve p
 Kod commit: `31ee99fe0a759a969d6844ca65bc767b5afa8933`.
 
 Yeni üç görünüm, Yenile, arama/temizle, önceki/sonraki, İzle/Kapat; İzle hareket özetidir, kaynak belge kartı değildir. Mevcut ticari tanım ve fiyat simülasyonu korunur.
+
+
+## Panorama ilk toplu görev — aşama 10 (6 Aralık 2026)
+
+Kod commit: `17afa7de6f485fe5ae486650e48dc2c1e553f990`.
+
+Muadil Yeni/Düzenle/Kaydet/pasifleştir; her görünüm Yenile, sayfalama, İzle/Kapat. İzle ilgili satır özetidir, tam kaynak belge açılışı değildir. Diğer sekmeler salt okunur.

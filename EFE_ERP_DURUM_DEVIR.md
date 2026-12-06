@@ -65,3 +65,10 @@ Temel b0fa110264606fa149f70a06d4cffec41a041ad2; kod 28e58273375047f9772c48b12c05
 Kod commit: `31ee99fe0a759a969d6844ca65bc767b5afa8933`.
 
 Temel 88570e7152e6e35e74b4f743200ac1bb505e1a2c; kod 31ee99fe0a759a969d6844ca65bc767b5afa8933. 7 kod/test/paket dosyası, 11 zorunlu MD. URN stok/seri/maliyet görünümleri adaylandı. SHA 3/3, birim test 4/4 PASS; gerçek API/SQL/ERP/Chrome kabulü NOT_RUN. Kararlar: admin erişimi korunur; depo başına rezervasyon uydurulmaz; maliyet TL hareket kaydı olarak gösterilir. Aday 044, canlı 043; Main ve canlı veriler korunur, ara kurulum yok. Kesin ekran kabulü 0/446. Kalan ürün ve müşteri sekmeleri, işlem motoru bağlantıları ve gerçek ekran karşılaştırmaları açık.
+
+
+## Panorama ilk toplu görev — aşama 10 (6 Aralık 2026)
+
+Kod commit: `17afa7de6f485fe5ae486650e48dc2c1e553f990`.
+
+Temel 13c043a83108f30f5edc0923ccb7973e11550f19; kod 17afa7de6f485fe5ae486650e48dc2c1e553f990, devir commitinde ayrıca React kardeş key düzeltmesi. 9 farklı kod/model/test/migration dosyası ve 11 zorunlu MD ile hedefli kanıt dosyası. Muadil, reçete, tedarikçi geçmişi/sözleşme görünümleri adaylandı. 3/3 gerçek fixture birim testi, 1 SQLite indeks kontrolü, SHA 3/3. Tam ERP ve görsel kabul NOT_RUN. Aday SQLite 045; canlı son bilinen 043. Main ve canlı DB korunur, ara kurulum yok. Kesin ekran kabulü 0/446. Kararlar: yönlü muadil, aynı temel birim, admin erişimi, otomatik ikame yok; tedarikçi geçmişi onaylı tedarikçi listesi değildir. Kalan: depozito, ürün fiziksel/ticari alanları, fire/çok seviyeli reçete, tedarikçi ana veri ilişkileri, tam ERP ve gerçek ekran kabulü.

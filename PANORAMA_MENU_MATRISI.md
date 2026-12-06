@@ -418,3 +418,10 @@ Mevcut /cariler altında adres/kişi sekmeleri, /siparisler altında adres seçi
 Kod commit: `31ee99fe0a759a969d6844ca65bc767b5afa8933`.
 
 Mevcut /urunler ve ProductTrade paneli korunur; depo stokları, seri/lot ve maliyet görünümü kart içinde. Yeni bağımsız menü yok.
+
+
+## Panorama ilk toplu görev — aşama 10 (6 Aralık 2026)
+
+Kod commit: `17afa7de6f485fe5ae486650e48dc2c1e553f990`.
+
+Mevcut /urunler ProductTrade altında dört ilişkili görünüm. Reçete ve tedarikçi sözleşmesi mevcut modüllerde yönetilmeye devam eder; yeni bağımsız rota yok.

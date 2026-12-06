@@ -156,3 +156,10 @@ Yeni PartyAddress ve PartyContact kayıtları; party_id, adres adı/açık adres
 Kod commit: `31ee99fe0a759a969d6844ca65bc767b5afa8933`.
 
 Depo/raf gruplama stockLotsRaw ile mevcut kayıtlardan; lot bazında held ve expiry_date; fiziki, negatif, bloke, SKT geçmiş, satışa uygun; toplam rezervasyon, serbest stok. Seri/lot ve maliyet kolonları gerçek StockMovement alanları. Kayıtlı TL maliyeti, kaynak döviz değildir.
+
+
+## Panorama ilk toplu görev — aşama 10 (6 Aralık 2026)
+
+Kod commit: `17afa7de6f485fe5ae486650e48dc2c1e553f990`.
+
+ProductAlternative: product_id, alternative_id, is_active, note. Muadil ürünün güncel kod/ad/birim ve uygunluğu hesaplanır. BOM ve tedarikçi sözleşmeleri mevcut gerçek veri modelinden okunur; tedarikçi geçmişi posted alış faturası bazında, aynı fatura çift sayılmaz. Fire ve tedarikçi ürün kodu uydurulmaz.
