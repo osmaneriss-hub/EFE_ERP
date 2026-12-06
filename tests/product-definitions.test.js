@@ -206,7 +206,7 @@ test("product reports reconcile sales invoices, returns, reversals, cancellation
  const party=await write(s=>s.entities.Party.create({code:"M1",legal_name:"Müşteri 1",party_type:"customer",is_active:true}));
  const supplier=await write(s=>s.entities.Party.create({code:"T1",legal_name:"Tedarikçi 1",party_type:"supplier",is_active:true}));
  const p=await product("P"),q=await product("Q"),r=await product("R"),n=await product("N");
- const sale=await write(s=>s.entities.SalesInvoice.create({doc_no:"S-1",invoice_date:"2026-12-01",status:"posted",party_id:party.id,party_name:party.legal_name,
+ const sale=await write(s=>s.entities.SalesInvoice.create({doc_no:"S-1",invoice_date:"2026-12-01",due_date:"2026-12-31",status:"posted",party_id:party.id,party_name:party.legal_name,
   representative_snapshot:{representative_id:"rep-1",representative_name:"Temsilci A",captured_on:"2026-12-01"},
   lines:[{product_id:p.id,product_name:p.name,qty:2,line_net:100,line_vat:20,line_gross:120,line_cost_total:60,unit_cost:30}]}));
  await write(s=>s.entities.SalesReturn.create({doc_no:"SR-1",return_date:"2026-12-02",invoice_id:sale.id,invoice_no:sale.doc_no,party_id:party.id,party_name:party.legal_name,status:"posted",
@@ -216,11 +216,11 @@ test("product reports reconcile sales invoices, returns, reversals, cancellation
  await write(s=>s.entities.SalesInvoice.create({doc_no:"S-CANCEL",invoice_date:"2026-12-01",cancel_date:"2026-12-02",status:"cancelled",party_id:party.id,party_name:party.legal_name,
   representative_snapshot:{representative_id:"rep-1",representative_name:"Temsilci A",captured_on:"2026-12-01"},
   lines:[{product_id:q.id,product_name:q.name,qty:4,line_net:200,line_vat:40,line_gross:240,line_cost_total:120}]}));
- await write(s=>s.entities.SalesInvoice.create({doc_no:"S-UNKNOWN",invoice_date:"2026-12-01",status:"cancelled",party_id:party.id,party_name:party.legal_name,
+ await write(s=>s.entities.SalesInvoice.create({doc_no:"S-UNKNOWN",invoice_date:"2026-12-01",due_date:"2026-12-31",status:"cancelled",party_id:party.id,party_name:party.legal_name,
   lines:[{product_id:r.id,product_name:r.name,qty:3,line_net:90,line_vat:18,line_gross:108,line_cost_total:45}]}));
- await write(s=>s.entities.SalesInvoice.create({doc_no:"S-NOCOST",invoice_date:"2026-12-01",status:"posted",party_id:party.id,party_name:party.legal_name,
+ await write(s=>s.entities.SalesInvoice.create({doc_no:"S-NOCOST",invoice_date:"2026-12-01",due_date:"2026-12-31",status:"posted",party_id:party.id,party_name:party.legal_name,
   lines:[{product_id:n.id,product_name:n.name,qty:1,line_net:20,line_vat:4,line_gross:24,unit_cost:5}]}));
- const purchase=await write(s=>s.entities.PurchaseInvoice.create({doc_no:"A-1",invoice_date:"2026-12-01",status:"posted",party_id:supplier.id,party_name:supplier.legal_name,
+ const purchase=await write(s=>s.entities.PurchaseInvoice.create({doc_no:"A-1",invoice_date:"2026-12-01",due_date:"2026-12-31",status:"posted",party_id:supplier.id,party_name:supplier.legal_name,
   lines:[{product_id:p.id,product_name:p.name,qty:5,line_net:100,line_vat:20,line_gross:120}]}));
  await write(s=>s.entities.PurchaseReturn.create({doc_no:"AR-1",return_date:"2026-12-02",invoice_id:purchase.id,invoice_no:purchase.doc_no,party_id:supplier.id,party_name:supplier.legal_name,
   line_index:0,qty:1,total_net:20,total_vat:4,total_gross:24,stock_cost:20,status:"posted"}));
@@ -248,7 +248,7 @@ test("customer and representative product reports preserve source assignment and
  const {product,write,read}=await fixture(t);
  const party=await write(s=>s.entities.Party.create({code:"M2",legal_name:"Müşteri 2",party_type:"customer",is_active:true}));
  const p=await product("PX");
- const invoice=await write(s=>s.entities.SalesInvoice.create({doc_no:"S-GROUP",invoice_date:"2026-12-01",status:"posted",party_id:party.id,party_name:party.legal_name,
+ const invoice=await write(s=>s.entities.SalesInvoice.create({doc_no:"S-GROUP",invoice_date:"2026-12-01",due_date:"2026-12-31",status:"posted",party_id:party.id,party_name:party.legal_name,
   representative_snapshot:{representative_id:"rep-old",representative_name:"Eski Temsilci",captured_on:"2026-12-01"},
   lines:[{product_id:p.id,product_name:p.name,qty:3,line_net:90,line_vat:18,line_gross:108,line_cost_total:45}]}));
  await write(s=>s.entities.SalesReturn.create({doc_no:"SR-GROUP",return_date:"2026-12-02",invoice_id:invoice.id,invoice_no:invoice.doc_no,party_id:party.id,party_name:party.legal_name,status:"posted",
