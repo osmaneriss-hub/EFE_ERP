@@ -520,3 +520,9 @@ Aşama 21 kart bağlamını iyileştirir; benzersiz alt ekran eşleştirmesi yen
 Kod commit: `5b9473ae25771681887434f1640b8a6ca8a5fed3`. Önceki teslim: `e399045912c79c5cbe9451678c4bea0f8eaac9c4`.
 
 Aşama 22 mevcut kısmi kart/bağlantı işlevlerini ilerletti. Yeni benzersiz ekran sayılmadı: 50/446 kısmi, 38/88 paket kısmi, 0 kesin.
+
+## Panorama Paket 01 — aşama 23 (6 Aralık 2026)
+
+Kod commit: `4149fb21b0a7665cca9de870e520ce2d0ee83dc3`. Önceki teslim: `4d5e61cebc609ec3334926bc9b2df6f9f786e5c2`.
+
+Aşama 23 mevcut kısmi hedefleri ilerletti. Yeni benzersiz ekran sayılmadı: 50/446 kısmi, 38/88 paket kısmi, 0 kesin.

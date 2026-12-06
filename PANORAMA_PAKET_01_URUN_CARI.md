@@ -138,3 +138,9 @@ URN-002/CRM-002 ayrı izinli bağlı belge sekmeleri ve ürün alış/satış ka
 Kod commit: `5b9473ae25771681887434f1640b8a6ca8a5fed3`. Önceki teslim: `e399045912c79c5cbe9451678c4bea0f8eaac9c4`.
 
 Mevcut ürün/cari belge sekmelerinde alış iadeleri ve belge zinciri kaynak adayları. 11/11 SQLite, 5/5 SHA. 38/88 kısmi, 0 kesin. Gerçek kart gezinmesi, bağımsız sekmeler, tam işlem ve görsel kabulü açık.
+
+## Panorama Paket 01 — aşama 23 (6 Aralık 2026)
+
+Kod commit: `4149fb21b0a7665cca9de870e520ce2d0ee83dc3`. Önceki teslim: `4d5e61cebc609ec3334926bc9b2df6f9f786e5c2`.
+
+Ürün/cari ilişkili kayıtlar ve cari kasa sekmesi; iade geri ödeme, alış fatura ve kasa fişi kaynak bağları. 12/12 sorgu testi. 38/88 kısmi, 0 kesin; eski kimliksiz ödeme ve tam ekran kabulü açık.

@@ -227,3 +227,9 @@ Resmi ürün ve müşteri yardım metinleri yeniden incelendi: https://yardim.un
 Kod commit: `5b9473ae25771681887434f1640b8a6ca8a5fed3`. Önceki teslim: `e399045912c79c5cbe9451678c4bea0f8eaac9c4`.
 
 Mevcut ürün/müşteri, alış siparişi, alış faturası ve alış iadesi hedef referansları korunur. Bu tur yeni resmi ekran görseli veya tam Panorama iş akışı doğrulaması yok. Şartname §4, §5, §7, §8, §20 ve §22 bağlantılı kayıt kapsamı; kesin eşdeğerlik DOĞRULANAMADI.
+
+## Panorama Paket 01 — aşama 23 (6 Aralık 2026)
+
+Kod commit: `4149fb21b0a7665cca9de870e520ce2d0ee83dc3`. Önceki teslim: `4d5e61cebc609ec3334926bc9b2df6f9f786e5c2`.
+
+Mevcut ürün/müşteri ve finansal kayıt bağlantı referansları korunur. Yeni resmi görsel veya Panorama iş akışı karşılaştırması bu tur yapılmadı. Şartname §8, §14, §15, §19–22 kapsamı; eşdeğerlik DOĞRULANAMADI.

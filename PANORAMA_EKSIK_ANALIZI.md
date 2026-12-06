@@ -261,3 +261,9 @@ Belge sekme ayrımı ve ürün kalem bağlamı geliştirildi. 10/10 gerçek SQLi
 Kod commit: `5b9473ae25771681887434f1640b8a6ca8a5fed3`. Önceki teslim: `e399045912c79c5cbe9451678c4bea0f8eaac9c4`.
 
 Bağlı belge salt okunur gezinmesi ve alış iadesi kaynak satırı sorgusu adaylandı. 11/11 gerçek SQLite, 5/5 SHA. Ürün aidiyeti belirsiz eski iadelerin görünümü, diğer kaynak zincirleri, gerçek performans ve tarayıcı, tam entegrasyon ve Panorama eşdeğerliği açık.
+
+## Panorama Paket 01 — aşama 23 (6 Aralık 2026)
+
+Kod commit: `4149fb21b0a7665cca9de870e520ce2d0ee83dc3`. Önceki teslim: `4d5e61cebc609ec3334926bc9b2df6f9f786e5c2`.
+
+12/12 hedefli SQLite sorgu testi. Açık: eski TL tedarikçi ödemesi kimlik zinciri (payPurchaseInvoiceImpl party_id ve kesin fatura id saklamıyor), döviz ve çek/senet bağlantıları, tam muhasebe mutabakatı, gerçek ekran kabulü. Bu tur yeni ödeme yazma veya geçmiş veri düzeltmesi yapılmadı.

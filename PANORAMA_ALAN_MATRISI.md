@@ -242,3 +242,9 @@ Kod commit: `50a5ab93d428e8d576fd8c847198e35257670e61`. Önceki teslim: `f7a7930
 Kod commit: `5b9473ae25771681887434f1640b8a6ca8a5fed3`. Önceki teslim: `e399045912c79c5cbe9451678c4bea0f8eaac9c4`.
 
 Alış iadesi görünümünde belge, cari, durum, iade tarihi, kaynak fatura, miktar, brüt TL, iade alacağı ve geri alınan tutar. Kayıtlı değerler kullanılır, yeniden hesaplanmaz. Ürün aidiyeti PurchaseReturn.invoice_id + line_index ve PurchaseInvoice.lines.product_id üzerinden çözülür.
+
+## Panorama Paket 01 — aşama 23 (6 Aralık 2026)
+
+Kod commit: `4149fb21b0a7665cca9de870e520ce2d0ee83dc3`. Önceki teslim: `4d5e61cebc609ec3334926bc9b2df6f9f786e5c2`.
+
+Kasa ilişkili kayıt kolonları: belge, tarih, cari, hesap, yön, tutar, mahsup, kaynak türü, referans. Kimlik eşleştirmesi party_id ve kayıtlı source/source_id üzerinden. Kayıtlı tutarlar yeniden hesaplanmaz. Eski kimliksiz TL ödemeleri açık.

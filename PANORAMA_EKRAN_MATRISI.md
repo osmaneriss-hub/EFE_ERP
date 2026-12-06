@@ -399,3 +399,9 @@ URN-002/CRM-002 kart bağlamı: ayrı izinli belge sekmeleri; ürün alış/sat�
 Kod commit: `5b9473ae25771681887434f1640b8a6ca8a5fed3`. Önceki teslim: `e399045912c79c5cbe9451678c4bea0f8eaac9c4`.
 
 Ürün/cari ilişkili belge görünümü ile alış siparişi, faturası, iadesi ve muhasebe fişi kaynak bağlantıları güçlendirildi. 0 yeni benzersiz hedef sayıldı: 38/88, 50/446 kısmi; 0 kesin. Tarayıcı/görsel kabul açık.
+
+## Panorama Paket 01 — aşama 23 (6 Aralık 2026)
+
+Kod commit: `4149fb21b0a7665cca9de870e520ce2d0ee83dc3`. Önceki teslim: `4d5e61cebc609ec3334926bc9b2df6f9f786e5c2`.
+
+Mevcut kısmi ürün/cari ve belge ekranlarının kaynak ilişkileri ilerletildi; ayrı yeni ekran sayılmadı. 38/88 paket kısmi, 50/446 genel kısmi, kesin 0. Görsel/tarayıcı kabul açık.

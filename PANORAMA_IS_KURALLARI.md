@@ -160,3 +160,9 @@ Mevcut ilgili belge sunucu izinleri, şirket kapsamı ve satış sahiplik maskes
 Kod commit: `5b9473ae25771681887434f1640b8a6ca8a5fed3`. Önceki teslim: `e399045912c79c5cbe9451678c4bea0f8eaac9c4`.
 
 Alış siparişi ↔ fatura ve fatura ↔ iade bağı belge id + aynı şirket + aynı cari. Ürün iadesi ayrıca geçerli integer satır indeksi ve kaynak fatura kaleminin product_id eşleşmesi. İade muhasebe fişi source=purchase_return ve source_id eşleşmesiyle. Finansal işlem veya tutar değişikliği yok. İade alacağı geri ödeme fiş zinciri bu tur eklenmedi. İzin ve şirket kontrolü her alt sorguda tekrar yapılır.
+
+## Panorama Paket 01 — aşama 23 (6 Aralık 2026)
+
+Kod commit: `4149fb21b0a7665cca9de870e520ce2d0ee83dc3`. Önceki teslim: `4d5e61cebc609ec3334926bc9b2df6f9f786e5c2`.
+
+Satış iadesi → kaynak fatura aynı cari/şirket; satış iade ve ters kayıt fişleri kesin source/source_id; satış iade geri ödeme ve tahsilatı, alış iadesi geri ödemesi aynı cari/şirket ve kayıtlı kaynak anahtarı; parçalı ödeme anahtarında yalnız boş olmayan sayısal ek. Kasa hareketi → fiş: kayıtlı source_id veya kasa id, manual→cash. Alış faturası → purchase_invoice fişi. Cari kasa sekmesi kesin party_id ile; kimliksiz eski ödemeler tahminle bağlanmaz. Ekstre ve mali yazma kuralları değiştirilmedi.

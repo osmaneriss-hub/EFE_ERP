@@ -154,3 +154,9 @@ Kod commit: `50a5ab93d428e8d576fd8c847198e35257670e61`. Önceki teslim: `f7a7930
 Kod commit: `5b9473ae25771681887434f1640b8a6ca8a5fed3`. Önceki teslim: `e399045912c79c5cbe9451678c4bea0f8eaac9c4`.
 
 4 kaynak/test dosyası. Aşama 21 teslim e3990459 doğrulandı; Aşama 22 alış siparişi–fatura–iade–fiş bağı ve bağlı belge gezinmesi. 11/11 gerçek SQLite, SHA 5/5, NODE_EXIT=0. Kısmi 50/446 ve 38/88; kesin 0. Aday 047. Kararlar: salt okunur, iki ek gezinme seviyesi, alt belge kendi kapsamı, ürün iadesi kesin fatura satırı, cari ve şirket bağı. İlk shell pipeline çıkış anomalisi doğrudan tekrar ile giderildi. Yeni gerçek görsel/resmi görsel karşılaştırması, tam ERP/HTTP/Chrome/build/lint/performans NOT_RUN. Main/canlı korunur, ara kurulum yok. Devam: diğer kart ve hareket bağları, gerçek transaction kabulü, tam ekranlar. [Kanıt](audit/evidence/PANORAMA_ASAMA_22_TEST.md).
+
+## Panorama Paket 01 — aşama 23 (6 Aralık 2026)
+
+Kod commit: `4149fb21b0a7665cca9de870e520ce2d0ee83dc3`. Önceki teslim: `4d5e61cebc609ec3334926bc9b2df6f9f786e5c2`.
+
+4 kaynak/test dosyası. Cari kasa hareketleri ve iade/fatura/fiş kaynak bağlantıları. 12/12 SQLite, SHA 5/5, NODE_EXIT=0. Kısmi 50/446, 38/88 paket; kesin 0. Aday 047. Kararlar: salt okunur, kesin cari ve kaynak anahtarı, eski kimliksiz ödemeler tahminle bağlanmaz, ekstre hesabı değiştirilmez. Açık eski TL ödeme kimliği, döviz/çek/senet ilişkileri, mali mutabakat ve tam ERP kabulü. Şartname başlıkları/ilgili kod kontrol edildi; tüm şartname metni bu tur yeniden okunmadı. Gerçek ekran ve Panorama görseli karşılaştırması NOT_RUN. Main/canlı korunur; ara kurulum yok. [Kanıt](audit/evidence/PANORAMA_ASAMA_23_TEST.md).

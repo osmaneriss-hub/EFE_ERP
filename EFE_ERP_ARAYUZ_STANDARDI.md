@@ -200,3 +200,9 @@ Ayrı kart sekmeleri mevcut kompakt CardWorkspace üzerinden; seçili ürün sat
 Kod commit: `5b9473ae25771681887434f1640b8a6ca8a5fed3`. Önceki teslim: `e399045912c79c5cbe9451678c4bea0f8eaac9c4`.
 
 Mevcut kompakt ilişkili belge paneli, iki ek derinlikte aç/kapat; alt belge bağlamı açıkça belirtilir. Ürün filtresi alt belgeye aktarılmaz. Gerçek ekran görüntüsü 0, üç çözünürlük NOT_RUN.
+
+## Panorama Paket 01 — aşama 23 (6 Aralık 2026)
+
+Kod commit: `4149fb21b0a7665cca9de870e520ce2d0ee83dc3`. Önceki teslim: `4d5e61cebc609ec3334926bc9b2df6f9f786e5c2`.
+
+Mevcut kompakt ilişki tablosuna cari, mahsup, kaynak ve referans kolonları. Kimliksiz eski ödeme kapsamı ekranda açıklanır. Gerçek EFE görüntüsü 0, resmi karşılaştırma ve üç çözünürlük NOT_RUN.

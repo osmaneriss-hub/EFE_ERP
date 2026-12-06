@@ -163,3 +163,9 @@ Kod commit: `50a5ab93d428e8d576fd8c847198e35257670e61`. Önceki teslim: `f7a7930
 Kod commit: `5b9473ae25771681887434f1640b8a6ca8a5fed3`. Önceki teslim: `e399045912c79c5cbe9451678c4bea0f8eaac9c4`.
 
 Bağlı belgeleri aç/kapat, iki ek seviye salt okunur gezinme, mevcut İzle/Kapat ve sayfalama. Ürün/cari alış iadesi sekmesi rol izinleriyle açılır. UI test NOT_RUN. Ayrı düzenleme rotası yok.
+
+## Panorama Paket 01 — aşama 23 (6 Aralık 2026)
+
+Kod commit: `4149fb21b0a7665cca9de870e520ce2d0ee83dc3`. Önceki teslim: `4d5e61cebc609ec3334926bc9b2df6f9f786e5c2`.
+
+Mevcut ilişkili kayıt İzle, Bağlı belgeleri aç/kapat ve sayfalama üzerinden kasa ve muhasebe bağlantıları. İzinler korunur. Yeni para hareketi oluşturan buton yok. Tarayıcı NOT_RUN.
