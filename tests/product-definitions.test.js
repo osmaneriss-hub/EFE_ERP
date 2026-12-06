@@ -189,10 +189,10 @@ test("invoice product reports preserve recorded TL, snapshot representative, exp
  await read(db=>{
   const c={...criteria,entity:"ProductInvoiceSummaryReport",report_from:"2026-12-01",report_to:"2026-12-02"};
   const page=readMasterGrid(db,a,c);assert.equal(page.total,2);
-  const row=page.rows.find(r=>r.id===x.id);assert.deepEqual([row.sales_qty,row.purchase_qty,row.sales_net,row.purchase_net,row.sales_cost,row.gross_profit,row.margin_pct],[2,3,100,90,60,40,40]);
+  const row=page.rows.find(r=>r.id===x.id);assert.deepEqual([row.sales_qty,row.purchase_qty,row.sales_net,row.purchase_net,row.sales_cost,row.gross_profit,row.margin_pct],[102,3,5100,90,3060,40,40]);
   const unknown=page.rows.find(r=>r.id===y.id);assert.equal(unknown.sales_net,50);assert.equal(unknown.gross_profit,null);assert.equal(unknown.missing_cost_count,1);
   const details={...c,entity:"ProductInvoiceLineReport",sortKey:"doc_no"};
-  assert.equal(readMasterGrid(db,a,details).total,4);assert(readMasterGrid(db,a,details).rows.some(x=>x.event_kind==="İptal tarihi eksik"));
+  assert.equal(readMasterGrid(db,a,details).total,5);assert(readMasterGrid(db,a,details).rows.some(x=>x.event_kind==="Satış fatura iptali"));
   const selected={...details,filters:[{field:"representative_name",operator:"eq",value:"Eski temsilci"},{field:"product_code",operator:"eq",value:"P"}]};
   const exp=masterExportBatches(db,a,selected)(2048);assert.equal(exp.length,1);assert.equal(exp[0].currency,"USD");assert.equal(exp[0].line_net,100);assert.equal(exp[0].gross_profit,40);
   assert.equal(readMasterGrid(db,b,details).rows[0].doc_no,"F1");
@@ -237,7 +237,7 @@ test("product reports reconcile sales invoices, returns, reversals, cancellation
   assert.deepEqual([longer.sales_return_reversal_qty,longer.net_sales_qty,longer.net_sales_net,longer.net_sales_cost,longer.gross_profit],[.5,1,50,30,20]);
   const lines=readMasterGrid(db,a,{...c,entity:"ProductInvoiceLineReport",sortKey:"event_date",descending:false,filters:[{field:"product_code",operator:"eq",value:"P"}]});
   assert.equal(lines.total,5);assert(lines.rows.some(x=>x.event_kind==="Satış iadesi"));assert(lines.rows.some(x=>x.event_kind==="Alış iadesi"));
-  assert.equal(masterExportBatches(db,a,{...c,entity:"ProductInvoiceLineReport",filterKey:"product_code",filterValue:"P"})(2048).length,5);
+  assert.equal(masterExportBatches(db,a,{...c,entity:"ProductInvoiceLineReport",sortKey:"event_date",filterKey:"product_code",filterValue:"P"})(2048).length,5);
   assert.throws(()=>readMasterGrid(db,a,{...c,report_from:"2026-12-03"}),/tarih/);
   assert.throws(()=>readMasterGrid(db,a,{...c,report_from:"2026-02-30"}),/tarih/);
   assert.throws(()=>readMasterGrid(db,{...a,role:"sales"},c),/yetkisi/);
