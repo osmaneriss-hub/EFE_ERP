@@ -429,3 +429,9 @@ Mevcut kısmi cari mali bilgiler, risk, açık fatura ve yaşlandırma işlevler
 Kod commit: `04233a46253d045e54f8b7eb985ca81823163e1b`. Önceki teslim: `90e1261ff0228dfeab7d2490c25d58b1d01979a2`.
 
 Mevcut kısmi cari ekstre işlevi ilerletildi; yeni benzersiz ekran sayılmadı. 38/88 paket, 50/446 genel kısmi, kesin 0.
+
+## Panorama Paket 01 — aşama 28 (6 Aralık 2026)
+
+Kod commit: `5365ba8d26eef2704787777df878799d920349c4`. Önceki teslim: `33f7c7c5b1f74a41e0dab9e844957536e8a6220e`.
+
+Mevcut cari kartı hedefi ilerletildi, yeni benzersiz ekran sayılmadı. 38/88 paket ve 50/446 genel kısmi, kesin 0. Gerçek ekran kabulü açık.

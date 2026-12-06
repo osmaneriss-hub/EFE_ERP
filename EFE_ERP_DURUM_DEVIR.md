@@ -184,3 +184,9 @@ Kod commit: `6f4fd191bb356607489ccf377a5c0f2e21d4b0f9`. Önceki teslim: `a4cbf70
 Kod commit: `04233a46253d045e54f8b7eb985ca81823163e1b`. Önceki teslim: `90e1261ff0228dfeab7d2490c25d58b1d01979a2`.
 
 6 kaynak/test/paket dosyası; ekstre tedarikçi ödeme kimliği, eski referans ayrımı, mutabakat uyarısı ve kesin kaynak gezinmesi. 4/4 gerçek birim testi (fixture store), SHA 2/2. Aday 047; 38/88 paket, 50/446 genel kısmi, kesin 0. Karar: eski tekil belge referansı mevcut bakiye uyumu için doğrulanmamış olarak dahil kalır, çelişkili/belirsiz ödeme hariç; eski veriye yazılmaz, rapor tutarı değişebilir. Gerçek store/SQL, mali mutabakat, UI/HTTP/CSV/build/lint/Chrome ve Panorama görselleri NOT_RUN. Main/canlı korunur; ara kurulum yok. Devam: tedarikçi açık borç ve yaşlandırma, gerçek store/mali ve görsel kabul. [Kanıt](audit/evidence/PANORAMA_ASAMA_27_TEST.md).
+
+## Panorama Paket 01 — aşama 28 (6 Aralık 2026)
+
+Kod commit: `5365ba8d26eef2704787777df878799d920349c4`. Önceki teslim: `33f7c7c5b1f74a41e0dab9e844957536e8a6220e`.
+
+6 kaynak/test/paket dosyası; tedarikçi açık borç, vade ve bekleyen iade alacağı sekmesi, CSV, bağlı faturalar. 3/3 fixture birim testi, 4/4 SHA. Aday 047, 38/88 paket ve 50/446 genel kısmi, kesin 0. Karar: cari tip supplier/both, purchase:read, mevcut ödeme formülü, pozitif borç ve iade alacağı ayrı; eski fallback korunur, veri değiştirilmez. Gerçek ERP store/SQL, HTTP, UI/CSV, build/lint, Chrome, 320 mutabakatı ve Panorama görseli NOT_RUN. Şartname başlıkları/ilgili bölümler kontrol edildi, tamamı yeniden okunmadı. Main/canlı korunur, ara kurulum yok. Devam: gerçek entegrasyon kabulü, ürün kartı eksik sekmeleri ve mali mutabakat. [Kanıt](audit/evidence/PANORAMA_ASAMA_28_TEST.md).

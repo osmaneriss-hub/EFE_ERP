@@ -566,3 +566,9 @@ Kod commit: `6f4fd191bb356607489ccf377a5c0f2e21d4b0f9`. Önceki teslim: `a4cbf70
 Kod commit: `04233a46253d045e54f8b7eb985ca81823163e1b`. Önceki teslim: `90e1261ff0228dfeab7d2490c25d58b1d01979a2`.
 
 4/4 Node birim testi, fixture store; SHA 2/2, NODE_EXIT=0. [Kanıt](audit/evidence/PANORAMA_ASAMA_27_TEST.md). Gerçek ERP store, SQLite, HTTP, CSV, build/lint/Chrome, mali mutabakat NOT_RUN.
+
+## Panorama Paket 01 — aşama 28 (6 Aralık 2026)
+
+Kod commit: `5365ba8d26eef2704787777df878799d920349c4`. Önceki teslim: `33f7c7c5b1f74a41e0dab9e844957536e8a6220e`.
+
+3/3 Node birim testi (fixture), 4/4 GitHub blob SHA, NODE_EXIT=0. [Kanıt](audit/evidence/PANORAMA_ASAMA_28_TEST.md). Gerçek store/SQL/HTTP/Chrome/build/lint NOT_RUN.

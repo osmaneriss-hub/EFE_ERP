@@ -297,3 +297,9 @@ Yeni SQL migration yok, aday 047, son bilinen canlı 043. Yeni kalıcı alan yok
 Kod commit: `04233a46253d045e54f8b7eb985ca81823163e1b`. Önceki teslim: `90e1261ff0228dfeab7d2490c25d58b1d01979a2`.
 
 Yeni SQL migration yok; aday SQLite 047, son bilinen canlı 043. Salt okunur rapor değişikliği; eski veri ve mali kayıtlar değiştirilmedi.
+
+## Panorama Paket 01 — aşama 28 (6 Aralık 2026)
+
+Kod commit: `5365ba8d26eef2704787777df878799d920349c4`. Önceki teslim: `33f7c7c5b1f74a41e0dab9e844957536e8a6220e`.
+
+Yeni SQL migration yok; aday 047, son bilinen canlı 043. Mevcut PurchaseInvoice alanları salt okunur.

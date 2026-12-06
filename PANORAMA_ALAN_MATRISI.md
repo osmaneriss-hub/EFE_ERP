@@ -272,3 +272,9 @@ Açık fatura brüt, tahsil, iade, geri ödeme, kalan TL alanları ortak kuruş 
 Kod commit: `04233a46253d045e54f8b7eb985ca81823163e1b`. Önceki teslim: `90e1261ff0228dfeab7d2490c25d58b1d01979a2`.
 
 Ekstre ödeme link_status: exact veya legacy_reference; kesin kayıt için source_entity ve source_id. paymentWarnings legacy/unresolved sayaçları tüm geçmişe aittir. CSV teknik durum kodu içerir.
+
+## Panorama Paket 01 — aşama 28 (6 Aralık 2026)
+
+Kod commit: `5365ba8d26eef2704787777df878799d920349c4`. Önceki teslim: `33f7c7c5b1f74a41e0dab9e844957536e8a6220e`.
+
+Fatura, tarih, vade, döviz, brüt TL, ödeme, iade, iade alacağı, geri alınan, açık borç, bekleyen geri ödeme. Toplam açık ve gecikmiş borç ile iade alacağı ayrı.

@@ -534,3 +534,9 @@ Mevcut cari mali panel ve alacak risk merkezi korunur; açık fatura detayına b
 Kod commit: `04233a46253d045e54f8b7eb985ca81823163e1b`. Önceki teslim: `90e1261ff0228dfeab7d2490c25d58b1d01979a2`.
 
 Mevcut cari kartı ve bağımsız cari ekstre raporuna ödeme bağı durumu ve mutabakat uyarısı. Yeni menü/rota yok.
+
+## Panorama Paket 01 — aşama 28 (6 Aralık 2026)
+
+Kod commit: `5365ba8d26eef2704787777df878799d920349c4`. Önceki teslim: `33f7c7c5b1f74a41e0dab9e844957536e8a6220e`.
+
+Mevcut cari kartı tedarikçi ve çift tip kayıtlarında Tedarikçi açık borç / vade sekmesi; yeni menü/rota yok.

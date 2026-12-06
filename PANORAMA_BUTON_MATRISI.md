@@ -193,3 +193,9 @@ Mevcut vade filtresi, İzle, sayfalama; filtreli tüm açık faturaları CSV akt
 Kod commit: `04233a46253d045e54f8b7eb985ca81823163e1b`. Önceki teslim: `90e1261ff0228dfeab7d2490c25d58b1d01979a2`.
 
 Mevcut İzle, dönem filtresi ve CSV korunur; kesin ödeme satırının detayından ilgili kasa belgesi bağlantıları açılabilir. Gerçek UI NOT_RUN.
+
+## Panorama Paket 01 — aşama 28 (6 Aralık 2026)
+
+Kod commit: `5365ba8d26eef2704787777df878799d920349c4`. Önceki teslim: `33f7c7c5b1f74a41e0dab9e844957536e8a6220e`.
+
+Yenile, vade dilimi ve iade alacağı filtresi, filtreli CSV, 50 satır sayfalama, İzle ve bağlı belge gezinmesi. UI NOT_RUN.
