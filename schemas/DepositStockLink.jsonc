@@ -60,6 +60,12 @@
     "invoice_line_index": {
       "type": "integer",
       "minimum": 0
+    },
+    "return_id": {
+      "type": "string"
+    },
+    "source_issue_link_id": {
+      "type": "string"
     }
   },
   "required": [
