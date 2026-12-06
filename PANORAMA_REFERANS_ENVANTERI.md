@@ -112,3 +112,10 @@ Ana şartname 25 bölüm bütünü okundu. Önceki CRM-004/SAT-004/FIN-009 tasar
 Kod commitleri: `28e58273375047f9772c48b12c05629b0cf884f1`, `3ac5ec1d7ef1e9ce6b3e99fd2edd1c9aea786f06`.
 
 CRM-005_ADRESLER ve CRM-006_YETKILI_KISILER tasarım YERLESIM.json kaynakları c1c0af3 dalından incelendi. Yeni resmi Panorama veya çalışan uygulama görüntüsü elde edilmedi.
+
+
+## Panorama ilk toplu görev — aşama 9 (6 Aralık 2026)
+
+Kod commit: `31ee99fe0a759a969d6844ca65bc767b5afa8933`.
+
+URN-003/006/007/008/011/017 tasarım YERLESIM.json kayıtları c1c0af3 üzerinden incelendi; gerçek resmi Panorama görüntüsü ve çalışan ekran görseli karşılaştırılmadı.

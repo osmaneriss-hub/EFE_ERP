@@ -113,3 +113,18 @@ Kod commitleri: `28e58273375047f9772c48b12c05629b0cf884f1`, `3ac5ec1d7ef1e9ce6b3
 | SAT-006/008 İrsaliye/fatura | Adres ve kaynak belge sürekliliği | Sipariş adres kopyasının sevk ve iki faturalanma yoluna aktarılması; ilgili belge detayında gösterim | Gerçek işlem zinciri kabulü; e-irsaliye XML ve sevk operasyonlarının tam eşlemesi |
 
 CRM-005/006 tam karşılaştırma ve diğer müşteri sekmeleri, adres türü, lojistik kuralları, e-irsaliye ve tam işlem kabulü açık.
+
+
+## Panorama ilk toplu görev — aşama 9 (6 Aralık 2026)
+
+Kod commit: `31ee99fe0a759a969d6844ca65bc767b5afa8933`.
+
+| Ekran | Tasarım referansı | Aday geliştirme | Açık fark |
+|---|---|---|---|
+| URN-007 Depo bazlı stok | Depo, raf, birim, fiziki, rezerve, kullanılabilir | Gerçek lot bakiyelerinden depo/raf özetleri, bloke ve SKT geçmiş, etkin ana depo satışa uygun miktar, negatif lot; ürün toplamında açık sipariş rezervasyonu ve serbest stok | Depo/raf bazında rezervasyon tahsisi mevcut motorda yok; uydurulmadı. Görsel ve gerçek store kabulü açık |
+| URN-008 Stok hareketleri | Tarih, belge, tür, depo, birim, giren, çıkan, kalan | Mevcut stok hareketi sekmesi korundu, kullanıcı kapsamlı cache | Hareket başına kalan, giren/çıkan ayrı kolonlar, gerçek kaynak belge geçişleri |
+| URN-011 Seri/lot | Tarih, belge, depo, seri, lot, SKT, miktar | Ürün/şirket kapsamlı sorgu, seri/lot/raf/tarih/miktar, arama, sayfalama ve İzle | Kaynak belge açma ve gerçek ekran/SQL entegrasyon testi |
+| URN-017 Maliyet geçmişi | Tarih, kaynak belge, depo, birim maliyet, döviz | Kayıtlı hareket maliyeti TL ve güncel avgCost; sorgu, arama ve sayfalama | Kaynak döviz ve tarihsel ağırlıklı ortalama; mali mutabakat ve görsel kabul |
+| URN-003/006 Genel/vergi | Kimlik, ek birim bilgileri ve ayrıntılı vergi | Önceki alanlar ve fiyat/barkod motoru korundu | Diğer alanlar ve vergi işlem kuralları açık |
+
+URN-002'nin 18 sekmesinin tamamı, gerçek kaynak belge navigasyonu, depo rezervasyonu, vergi/ambalaj/ürün türleri, görsel kabul açık.

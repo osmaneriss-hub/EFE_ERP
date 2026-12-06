@@ -105,3 +105,10 @@ Cari kartında Ödeme ve iskonto form grubu, sipariş ve manuel TL tahsilat ekra
 Kod commitleri: `28e58273375047f9772c48b12c05629b0cf884f1`, `3ac5ec1d7ef1e9ce6b3e99fd2edd1c9aea786f06`.
 
 Ortak RecordScreen seçili cari altında kompakt sekmeler, tablolar, düzenleme formu; siparişte teslimat adresi seçimi. Listeler 50 satırlı istemci sayfalama; tüm cari kayıtları okunur. 1366/1440/1920 görsel kabulü açık.
+
+
+## Panorama ilk toplu görev — aşama 9 (6 Aralık 2026)
+
+Kod commit: `31ee99fe0a759a969d6844ca65bc767b5afa8933`.
+
+Kompakt ürün içi stok, seri/lot ve maliyet tabloları; geçmiş sorguları sunucu tarafı 50 satır. ProductTrade sorgu anahtarı şirket/kullanıcı/rol/ürün kapsamlı. Depo toplamı için mevcut store tüm ilgili hareketleri okur; yüksek hacim performansı ölçülmedi.

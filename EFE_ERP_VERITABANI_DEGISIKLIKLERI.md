@@ -174,3 +174,10 @@ SQLite 043; records JSON alanları. Yeni SQL migration yok. Eski eksik tercihler
 Kod commitleri: `28e58273375047f9772c48b12c05629b0cf884f1`, `3ac5ec1d7ef1e9ce6b3e99fd2edd1c9aea786f06`.
 
 Yeni 044_customer_directory.sql (aday): mevcut records JSON üzerinde müşteri bağlamı indeksi ve iki kısmi unique index. PartyAddress ve PartyContact kayıt türleri, yeni şema belgeleri, satış belge snapshot şemaları. Önceki 001–043 migration korunur; canlı DB açılmadı ve 044 uygulanmadı. İzole fixture records üzerinde 044 SQL çalıştı.
+
+
+## Panorama ilk toplu görev — aşama 9 (6 Aralık 2026)
+
+Kod commit: `31ee99fe0a759a969d6844ca65bc767b5afa8933`.
+
+Yeni SQL migration yok. Aday şema 044 korunur; canlı DB son bilinen 043. Veri değişikliği yok.

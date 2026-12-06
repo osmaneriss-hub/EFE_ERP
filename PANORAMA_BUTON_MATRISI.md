@@ -70,3 +70,10 @@ Mevcut Düzenle/Kaydet, müşteri seçimi, liste fiyatı uygula ve tahsilat yön
 Kod commitleri: `28e58273375047f9772c48b12c05629b0cf884f1`, `3ac5ec1d7ef1e9ce6b3e99fd2edd1c9aea786f06`.
 
 Adres/kişi tablosu, Yeni, Düzenle/İzle, Kaydet, Kapat, Yenile, sayfalama ve pasifleştirme. Fiziksel silme yok. Sipariş adres rehberi etkin adresleri listeler.
+
+
+## Panorama ilk toplu görev — aşama 9 (6 Aralık 2026)
+
+Kod commit: `31ee99fe0a759a969d6844ca65bc767b5afa8933`.
+
+Yeni üç görünüm, Yenile, arama/temizle, önceki/sonraki, İzle/Kapat; İzle hareket özetidir, kaynak belge kartı değildir. Mevcut ticari tanım ve fiyat simülasyonu korunur.

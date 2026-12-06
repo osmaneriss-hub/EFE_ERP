@@ -411,3 +411,10 @@ Mevcut /cariler, /siparisler, /tahsilatlar kullanılır; yeni menü yok.
 Kod commitleri: `28e58273375047f9772c48b12c05629b0cf884f1`, `3ac5ec1d7ef1e9ce6b3e99fd2edd1c9aea786f06`.
 
 Mevcut /cariler altında adres/kişi sekmeleri, /siparisler altında adres seçimi; bağımsız menü oluşturulmadı. İrsaliye/fatura detayları mevcut rotalarda.
+
+
+## Panorama ilk toplu görev — aşama 9 (6 Aralık 2026)
+
+Kod commit: `31ee99fe0a759a969d6844ca65bc767b5afa8933`.
+
+Mevcut /urunler ve ProductTrade paneli korunur; depo stokları, seri/lot ve maliyet görünümü kart içinde. Yeni bağımsız menü yok.

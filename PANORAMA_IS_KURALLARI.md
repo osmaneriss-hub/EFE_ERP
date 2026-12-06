@@ -67,3 +67,10 @@ Standart iskonto varsayılandır, zorunlu minimum değildir. Açık 0 veya liste
 Kod commitleri: `28e58273375047f9772c48b12c05629b0cf884f1`, `3ac5ec1d7ef1e9ce6b3e99fd2edd1c9aea786f06`.
 
 Admin yazma ve okuma, orders:create yalnız etkin müşterinin etkin teslimat adresi seçenekleri; şirket store kapsamı, cari sahipliği, bir etkin varsayılan adres ve bir etkin birincil kişi. Adres pasif olunca varsayılan kaldırılır. Varsayılan yoksa mevcut fatura adresi kullanılır, o da yoksa null; geçmiş belge yeniden hesaplanmaz. İzinli sipariş/irsaliye/fatura detaylarında belge adresi gösterilir; yetkili kişi bilgisi ayrı kalır. Finans yazma motoru ve vergi fatura adresi değişmedi.
+
+
+## Panorama ilk toplu görev — aşama 9 (6 Aralık 2026)
+
+Kod commit: `31ee99fe0a759a969d6844ca65bc767b5afa8933`.
+
+Admin-only ProductTrade kapsamı korunur. stockLotsRaw availability, avgCost ve sabit nokta money motoru kullanılır. Bloke ve SKT geçmiş dilimleri çifte sayılmaz. Rezervasyon sadece ürün düzeyinde ve kısmi sevk sonrası kalan miktar. Negatif serbest stok gizlenmez. Yeni stok/muhasebe yazma işlemi yok.

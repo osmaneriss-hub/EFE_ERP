@@ -58,3 +58,10 @@ Temel 96084617971c9ac94120ff22abe6a9dded87bdff; kod f8387b1536b0ef202bd72b5f9509
 Kod commitleri: `28e58273375047f9772c48b12c05629b0cf884f1`, `3ac5ec1d7ef1e9ce6b3e99fd2edd1c9aea786f06`.
 
 Temel b0fa110264606fa149f70a06d4cffec41a041ad2; kod 28e58273375047f9772c48b12c05629b0cf884f1 ve 3ac5ec1d7ef1e9ce6b3e99fd2edd1c9aea786f06. 21 farklı kod/model/test/migration dosyası, 11 zorunlu MD. Yeni 044 aday migration, canlı şema 043 son bilinen durum. İzole gerçek SQLite 6/6 PASS, SHA 2/2; tam ERP kabul NOT_RUN. Kesin ekran kabulü 0/446. Main ve canlı DB korunur, ara kurulum yok. Tasarım tercihleri: adres/kişiler ayrı kayıt türleri, admin yönetimi, etkin tek varsayılan/birincil, fatura adresi fallback ve geçmiş belge kopyası. Açık: adres türleri, ürün kartı sekmeleri, müşteri risk/ödeme kuralları, tüm ekranlar ve gerçek görseller, tam regression ve migration kabulü.
+
+
+## Panorama ilk toplu görev — aşama 9 (6 Aralık 2026)
+
+Kod commit: `31ee99fe0a759a969d6844ca65bc767b5afa8933`.
+
+Temel 88570e7152e6e35e74b4f743200ac1bb505e1a2c; kod 31ee99fe0a759a969d6844ca65bc767b5afa8933. 7 kod/test/paket dosyası, 11 zorunlu MD. URN stok/seri/maliyet görünümleri adaylandı. SHA 3/3, birim test 4/4 PASS; gerçek API/SQL/ERP/Chrome kabulü NOT_RUN. Kararlar: admin erişimi korunur; depo başına rezervasyon uydurulmaz; maliyet TL hareket kaydı olarak gösterilir. Aday 044, canlı 043; Main ve canlı veriler korunur, ara kurulum yok. Kesin ekran kabulü 0/446. Kalan ürün ve müşteri sekmeleri, işlem motoru bağlantıları ve gerçek ekran karşılaştırmaları açık.

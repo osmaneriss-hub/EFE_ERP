@@ -149,3 +149,10 @@ Party: default_currency (TRY/USD/EUR/GBP veya boş), default_payment_method (cas
 Kod commitleri: `28e58273375047f9772c48b12c05629b0cf884f1`, `3ac5ec1d7ef1e9ce6b3e99fd2edd1c9aea786f06`.
 
 Yeni PartyAddress ve PartyContact kayıtları; party_id, adres adı/açık adres/ülke/il/ilçe/posta kodu/varsayılan/aktiflik, kişi ad/görev/telefon/e-posta/birincil/aktiflik. SatışOrder/DeliveryNote/SalesInvoice delivery_address_snapshot şemaları güncellendi. Adres tipi henüz ayrı alan değil; tüm adresler teslimat adresidir.
+
+
+## Panorama ilk toplu görev — aşama 9 (6 Aralık 2026)
+
+Kod commit: `31ee99fe0a759a969d6844ca65bc767b5afa8933`.
+
+Depo/raf gruplama stockLotsRaw ile mevcut kayıtlardan; lot bazında held ve expiry_date; fiziki, negatif, bloke, SKT geçmiş, satışa uygun; toplam rezervasyon, serbest stok. Seri/lot ve maliyet kolonları gerçek StockMovement alanları. Kayıtlı TL maliyeti, kaynak döviz değildir.

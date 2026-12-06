@@ -190,3 +190,31 @@ ok 6 - validation and active-only options
 # duration_ms 101.274231
 ```
 Bu gerçek hedefli test sadece doğrulanan domain kaynak dosyası ve 044 SQL'i, gerçek SQLite indeksleri, fixture store ve sentetik veriler kapsamındadır; gerçek ERP companyStore/audit/auth/transaction, tüm migration zinciri ve sipariş→irsaliye→fatura testi çalıştırılmadı. commercial.test.js gerçek store ve işlem zinciri entegrasyon senaryosu yazıldı, NOT_RUN. Önceki iki hedefli test dosyası test:local komutuna eklendi. Tam checkout/Node 22.22+/bağımlılık, lint/build/HTTP/Chrome ve görsel kabul NOT_RUN.
+
+
+## Panorama ilk toplu görev — aşama 9 (6 Aralık 2026)
+
+Kod commit: `31ee99fe0a759a969d6844ca65bc767b5afa8933`.
+
+Gerçek çalışma: Node v22.16.0, geçici ES module dizininde üç GitHub dosyası birebir kopyalanıp git hash-object ile doğrulandı; SHA farkı olursa komut durur.
+- src/lib/product-inventory-summary.js abbf6ef7dfabb61f78454b717a3e3c93a66cc621
+- tests/product-inventory-summary.test.js 8a3e5579a68291fbee2741d4dd1793bcf1a6ae0b
+- src/lib/money.server.js 41a87a605f2b955d204f711c778cabe3d71b1580
+
+Komut: node --test tests/product-inventory-summary.test.js
+```
+ok 1 - physical, held, expired and eligible stock are distinct
+ok 2 - partial shipment reservation only once at product level
+ok 3 - negative lots and shortage remain visible
+ok 4 - expiry boundary, foreign product and missing warehouse
+1..4
+# tests 4
+# suites 0
+# pass 4
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 106.206392
+```
+Bunlar yalnız saf stok özeti ve sabit nokta hesaplama birim testleri; sentetik lot/sipariş girdileri kullanılır. productInventoryView gerçek store entegrasyonu, productTracePage SQL sorgusu, API/rol, mali mutabakat, tam regresyon/lint/build/HTTP/Chrome NOT_RUN. Yeni test test:local listesine eklendi ancak test:local çalıştırılmadı.
