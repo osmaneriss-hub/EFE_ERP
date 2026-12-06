@@ -136,3 +136,33 @@ test('purchase payment context preserves distinct invoice and cash posting ident
  assert.throws(()=>all('PurchaseInvoice','pi22','CashMovement',{company_id:'a',id:'buyer',role:'procurement'}),/yetkiniz/);
  assert.throws(()=>all('CashMovement','pay24a','PurchaseInvoice',other),/bulunamadı/);
 });
+
+test('cheque history and foreign movement links preserve recorded identities',()=>{
+ add('Cheque','ch25',{direction:'received',kind:'cheque',party_id:'customer',endorsements:[{invoice_id:'pi22',party_id:'p',reversal_date:'2026-12-01'},{invoice_id:'pi22',party_id:'p'}]});
+ add('Cheque','ch25legacy',{direction:'received',kind:'cheque',endorsed_invoice_id:'pi22',endorsed_to_id:'p'});
+ add('Cheque','ch25wrong',{direction:'received',kind:'cheque',endorsements:[{invoice_id:'pi22',party_id:'other'}]});
+ add('Cheque','ch25empty',{direction:'received',kind:'cheque',endorsements:[],endorsed_invoice_id:'pi22',endorsed_to_id:'p'});
+ add('Cheque','ch25foreign',{direction:'received',kind:'cheque',party_id:'p'},'b');
+ add('CashMovement','ch25cash',{source:'cheque',source_id:'ch25-collect'});
+ add('JournalEntry','ch25j',{source:'cheque',source_id:'ch25-endorse-2'});
+ add('JournalEntry','ch25r',{source:'cheque',source_id:'ch25-endorsement-reversal'});
+ add('JournalEntry','ch25bad',{source:'cheque',source_id:'ch25-endorse-3'});
+ add('ForeignMovement','fx25',{cash_movement_id:'fx25cash',currency:'EUR',foreign_amount:10,amount:500});
+ add('CashMovement','fx25cash',{source:'purchase_payment',source_id:'fx25',party_id:'p',direction:'out'});
+ add('ForeignMovement','fx25wrong',{cash_movement_id:'fx25cash'});
+ add('ForeignMovement','fx25other',{cash_movement_id:'fx25cash'},'b');
+ const all=(entity,id,target,user=admin)=>page(db,user,{entity,id,target,limit:100});
+ const ids=result=>result.rows.map(r=>r.id).sort();
+ assert.deepEqual(ids(all('Party','p','Cheque')),['ch25','ch25legacy']);
+ assert.deepEqual(ids(all('PurchaseInvoice','pi22','Cheque')),['ch25','ch25legacy']);
+ assert.deepEqual(ids(all('Cheque','ch25','PurchaseInvoice')),['pi22']);
+ assert.equal(all('Cheque','ch25wrong','PurchaseInvoice').total,0);
+ assert.deepEqual(ids(all('Cheque','ch25','CashMovement')),['ch25cash']);
+ assert.deepEqual(ids(all('Cheque','ch25','JournalEntry')),['ch25j','ch25r']);
+ assert.deepEqual(ids(all('Party','p','ForeignMovement')),['fx25']);
+ assert.deepEqual(ids(all('ForeignMovement','fx25','CashMovement')),['fx25cash']);
+ assert.equal(all('ForeignMovement','fx25wrong','CashMovement').total,0);
+ assert.deepEqual(ids(all('CashMovement','fx25cash','ForeignMovement')),['fx25']);
+ assert.throws(()=>all('Party','p','Cheque',sales),/yetkiniz/);
+ assert.throws(()=>all('Party','p','ForeignMovement',other),/bulunamadı/);
+});

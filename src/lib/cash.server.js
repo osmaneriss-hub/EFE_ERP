@@ -154,7 +154,7 @@ export async function chequeActionImpl(sr, { id, action, cash_account_id, invoic
     const acc = await sr.entities.CashAccount.get(cash_account_id);
     await recordCash(sr, {
       account_id: acc.id, direction: "in", amount, date: today, counter_code: account_code,
-      description: `${ch.doc_no} tahsilatı - ${ch.party_name || ""}`, party_name: ch.party_name,
+      description: `${ch.doc_no} tahsilatı - ${ch.party_name || ""}`, party_name: ch.party_name, party_id: ch.party_id,
       source: "cheque", source_id: `${ch.id}-collect`, ref_no: ch.doc_no,
     });
     await sr.entities.Cheque.update(id, { status: "collected" });
@@ -175,7 +175,7 @@ export async function chequeActionImpl(sr, { id, action, cash_account_id, invoic
     const acc = await sr.entities.CashAccount.get(cash_account_id);
     await recordCash(sr, {
       account_id: acc.id, direction: "out", amount, date: today, counter_code: account_code,
-      description: `${ch.doc_no} ödemesi - ${ch.party_name || ""}`, party_name: ch.party_name,
+      description: `${ch.doc_no} ödemesi - ${ch.party_name || ""}`, party_name: ch.party_name, party_id: ch.party_id,
       source: "cheque", source_id: `${ch.id}-pay`, ref_no: ch.doc_no,
     });
     await sr.entities.Cheque.update(id, { status: "paid" });

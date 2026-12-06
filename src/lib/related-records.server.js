@@ -2,8 +2,8 @@ import { permits } from "./permissions.js";
 import { relatedTargets } from "./related-records.js";
 import { salesGridScope, salesGridFields } from "./sales-grid.js";
 
-const dateFields={SalesOrder:"order_date",DeliveryNote:"delivery_date",SalesInvoice:"invoice_date",SalesReturn:"return_date",Collection:"collection_date",PurchaseOrder:"order_date",PurchaseInvoice:"invoice_date",PurchaseReturn:"return_date",StockMovement:"movement_date",CashMovement:"movement_date",JournalEntry:"entry_date"};
-const summaries={SalesReturn:["doc_no","party_name","status","total_gross","return_date"],PurchaseOrder:["doc_no","party_name","status","total_gross","order_date"],PurchaseInvoice:["doc_no","party_name","status","total_gross","invoice_date"],PurchaseReturn:["doc_no","invoice_no","party_name","status","return_date","qty","total_gross","refund_due_amount","refunded_amount"],StockMovement:["doc_no","product_name","movement_date","warehouse_name","lot_no","serial_no","qty","movement_type"],CashMovement:["doc_no","movement_date","account_name","direction","amount","ref_no","source","party_name","applied_amount"],JournalEntry:["doc_no","entry_date","status","total_debit","total_credit","description"]};
+const dateFields={SalesOrder:"order_date",DeliveryNote:"delivery_date",SalesInvoice:"invoice_date",SalesReturn:"return_date",Collection:"collection_date",PurchaseOrder:"order_date",PurchaseInvoice:"invoice_date",PurchaseReturn:"return_date",StockMovement:"movement_date",CashMovement:"movement_date",JournalEntry:"entry_date",Cheque:"due_date",ForeignMovement:"movement_date"};
+const summaries={SalesReturn:["doc_no","party_name","status","total_gross","return_date"],PurchaseOrder:["doc_no","party_name","status","total_gross","order_date"],PurchaseInvoice:["doc_no","party_name","status","total_gross","invoice_date"],PurchaseReturn:["doc_no","invoice_no","party_name","status","return_date","qty","total_gross","refund_due_amount","refunded_amount"],StockMovement:["doc_no","product_name","movement_date","warehouse_name","lot_no","serial_no","qty","movement_type"],CashMovement:["doc_no","movement_date","account_name","direction","amount","ref_no","source","party_name","applied_amount"],Cheque:["doc_no","direction","kind","party_name","bank_name","amount","due_date","status"],ForeignMovement:["doc_no","movement_date","account_name","direction","currency","foreign_amount","exchange_rate","amount","reference"],JournalEntry:["doc_no","entry_date","status","total_debit","total_credit","description"]};
 const pick=(row,keys)=>Object.fromEntries(keys.filter(key=>Object.hasOwn(row,key)).map(key=>[key,row[key]]));
 const extract=key=>`json_extract(data,'$.${key}')`;
 const member=(array,key)=>`EXISTS(SELECT 1 FROM json_each(records.data,'$.${array}') AS member WHERE json_extract(member.value,'$.${key}')=?)`;
@@ -20,7 +20,38 @@ function sourceRecord(db,user,entity,id){
   return row;
 }
 function relation(entity,id,row,target){
+  if(entity==="Party"&&target==="Cheque"){
+    return [`(${extract("party_id")}=? OR EXISTS(SELECT 1 FROM json_each(records.data,'$.endorsements') e WHERE json_extract(e.value,'$.party_id')=?) OR (json_type(data,'$.endorsements') IS NULL AND ${extract("endorsed_to_id")}=? AND ${extract("endorsed_invoice_id")} IS NOT NULL))`,[id,id,id]];
+  }
+  if(entity==="Party"&&target==="ForeignMovement"){
+    return [`EXISTS(SELECT 1 FROM records cash WHERE cash.company_id=records.company_id AND cash.entity='CashMovement' AND cash.id=json_extract(records.data,'$.cash_movement_id') AND json_extract(cash.data,'$.source_id')=records.id AND json_extract(cash.data,'$.source') IN ('foreign_cash','foreign_collection','purchase_payment') AND json_extract(cash.data,'$.party_id')=?)`,[id]];
+  }
   if(entity==="Party")return [extract("party_id")+"=?",[id]];
+  if(entity==="PurchaseInvoice"&&target==="Cheque"){
+    return [`${extract("direction")}='received' AND ${extract("kind")}='cheque' AND (EXISTS(SELECT 1 FROM json_each(records.data,'$.endorsements') e WHERE json_extract(e.value,'$.invoice_id')=? AND json_extract(e.value,'$.party_id')=?) OR (json_type(data,'$.endorsements') IS NULL AND ${extract("endorsed_invoice_id")}=? AND ${extract("endorsed_to_id")}=?))`,[id,row.party_id??null,id,row.party_id??null]];
+  }
+  if(entity==="Cheque"&&target==="PurchaseInvoice"){
+    if(row.direction!=="received"||row.kind!=="cheque")return ["1=0",[]];
+    const history=Array.isArray(row.endorsements)?row.endorsements:row.endorsements==null?[{invoice_id:row.endorsed_invoice_id,party_id:row.endorsed_to_id}]:[];
+    const pairs=history.filter(e=>typeof e?.invoice_id==="string"&&e.invoice_id&&typeof e.party_id==="string"&&e.party_id);
+    return [`EXISTS(SELECT 1 FROM json_each(?) e WHERE json_extract(e.value,'$.invoice_id')=records.id AND json_extract(e.value,'$.party_id')=${extract("party_id")})`,[JSON.stringify(pairs)]];
+  }
+  if(entity==="Cheque"&&target==="CashMovement"){
+    return [`${extract("source")}='cheque' AND ${extract("source_id")} IN (?,?)`,[id+"-collect",id+"-pay"]];
+  }
+  if(entity==="Cheque"&&target==="JournalEntry"){
+    const history=Array.isArray(row.endorsements)?row.endorsements:row.endorsed_invoice_id?[{}]:[];
+    const ids=[id,id+"-collect",id+"-pay",id+"-bounce"];
+    history.forEach((_,i)=>{ids.push(id+"-endorse"+(i?"-"+(i+1):""),id+"-endorsement-reversal"+(i?"-"+(i+1):""));});
+    return [`${extract("source")}='cheque' AND ${extract("source_id")} IN (SELECT value FROM json_each(?))`,[JSON.stringify(ids)]];
+  }
+  if(entity==="ForeignMovement"&&target==="CashMovement"){
+    return [`id=? AND ${extract("source_id")}=? AND ${extract("source")} IN ('foreign_cash','foreign_collection','purchase_payment')`,[row.cash_movement_id??null,id]];
+  }
+  if(entity==="CashMovement"&&target==="ForeignMovement"){
+    if(!["foreign_cash","foreign_collection","purchase_payment"].includes(row.source)||!row.source_id)return ["1=0",[]];
+    return [`id=? AND ${extract("cash_movement_id")}=?`,[row.source_id,id]];
+  }
   if(entity==="Product"){
     if(target==="PurchaseReturn")return [`EXISTS(SELECT 1 FROM records AS invoice JOIN json_each(invoice.data,'$.lines') AS line
       WHERE invoice.company_id=records.company_id AND invoice.entity='PurchaseInvoice'

@@ -20,6 +20,8 @@ const cols={
   PurchaseReturn:[...common,["return_date","Tarih"],["invoice_no","Kaynak fatura"],["qty","Miktar"],["total_gross","Brüt TL"],["refund_due_amount","İade alacağı"],["refunded_amount","Geri alınan"]],
   StockMovement:[["doc_no","Belge"],["movement_date","Tarih"],["warehouse_name","Depo"],["lot_no","Lot"],["serial_no","Seri"],["qty","Miktar"],["movement_type","Tür"]],
   CashMovement:[["doc_no","Belge"],["movement_date","Tarih"],["party_name","Cari"],["account_name","Hesap"],["direction","Yön"],["amount","Tutar"],["applied_amount","Mahsup"],["source","Kaynak türü"],["ref_no","Referans"]],
+  Cheque:[...common,["kind","Tür"],["direction","Yön"],["bank_name","Banka"],["due_date","Vade"],["amount","Tutar TL"]],
+  ForeignMovement:[["doc_no","Belge"],["movement_date","Tarih"],["account_name","Banka hesabı"],["direction","Yön"],["currency","Döviz"],["foreign_amount","Döviz tutarı"],["exchange_rate","Kur"],["amount","TL karşılığı"],["reference","Referans"]],
   JournalEntry:[["doc_no","Fiş"],["entry_date","Tarih"],["status","Durum"],["total_debit","Borç"],["total_credit","Alacak"],["description","Açıklama"]],
 };
 const money=new Set(["total_gross","paid_amount","amount","unallocated","total_debit","total_credit","refund_due_amount","refunded_amount","applied_amount"]);
@@ -52,6 +54,8 @@ function RelatedPanel({entity,row,user,targets,depth}){
     {entity==="Product"&&!["StockMovement","PurchaseReturn"].includes(tab)&&<p className="px-2 py-1 text-muted-foreground">Liste tutarları belgenin tamamına aittir. İzle bölümünde yalnız bu ürüne ait izinli kalemler gösterilir.</p>}
     {entity==="PurchaseInvoice"&&tab==="CashMovement"&&<p className="px-2 py-1 text-muted-foreground">Yalnız kaynak fatura ve cari kimliği birlikte kayıtlı tedarikçi ödemeleri. Eski kimliksiz ödemeler bu listede gösterilmez.</p>}
     {entity==="Party"&&tab==="CashMovement"&&<p className="px-2 py-1 text-muted-foreground">Yalnız kayıtlı cari kimliğiyle bağlı kasa/banka hareketleri. Eski kimliksiz ödemeler burada tahminle eşleştirilmez; ticari ekstre ayrı kapsamdır.</p>}
+    {tab==="Cheque"&&<p className="px-2 py-1 text-muted-foreground">Kayıtlı çek/senet ve geçmiş ciro bağları; ters kayıt dahil. Bu liste güncel risk veya açık borç toplamı değildir.</p>}
+    {entity==="Party"&&tab==="ForeignMovement"&&<p className="px-2 py-1 text-muted-foreground">Cari kimliği kayıtlı kasa hareketiyle çift yönlü doğrulanmış döviz kayıtları.</p>}
     {query.isPending&&<p className="p-2">Yükleniyor…</p>}
     {query.error&&<p className="p-2 text-destructive" role="alert">{query.error.message}</p>}
     {result&&<><div className="overflow-x-auto"><table className="w-full text-left"><thead className="bg-muted"><tr>{cols[tab].map(([k,label])=><th key={k} className="whitespace-nowrap border-b px-2 py-1">{label}</th>)}<th>İşlem</th></tr></thead>
