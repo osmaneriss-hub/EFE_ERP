@@ -46,6 +46,7 @@
       "items": {
         "type": "object",
         "properties": {
+          "supplier_product_snapshot":{"type":"object","properties":{"id":{"type":"string"},"supplier_code":{"type":"string"},"unit":{"type":"string"},"lead_days":{"type":"integer"}}},
           "product_id": {
             "type": "string"
           },

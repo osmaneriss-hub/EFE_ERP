@@ -1,5 +1,7 @@
 import { formatQty, formatTRY } from "@/lib/format";
 const configs = {
+  PurchaseOrder: {title:"Alış siparişi kalemleri",fields:[["product_name","Ürün"],["supplier_product_snapshot","Tedarikçi kodu / termin"],["qty","Miktar"],["received_qty","Teslim alınan"],["unit_cost","Birim maliyet"],["vat_rate","KDV %"],["line_gross","Brüt tutar"]]},
+  PurchaseInvoice: {title:"Alış faturası kalemleri",fields:[["product_name","Ürün"],["supplier_product_snapshot","Tedarikçi kodu / termin"],["qty","Miktar"],["unit_cost","Birim maliyet"],["vat_rate","KDV %"],["line_gross","Brüt tutar"]]},
   SalesOrder: { title: "Sipariş kalemleri", fields: [["product_name","Ürün"],["qty","Sipariş miktarı"],["delivered_qty","Kayıtlı sevk miktarı"],["unit_price","Birim fiyat"],["discount_rate","İskonto %"],["vat_rate","KDV %"],["line_gross","Brüt tutar"]] },
   DeliveryNote: { title: "Sevk kalemleri", fields: [["product_name","Ürün"],["qty","Sevk miktarı"],["lots","Lot / SKT / miktar"]] },
   SalesInvoice: { title: "Fatura kalemleri", fields: [["product_name","Ürün"],["qty","Miktar"],["unit_price","Birim fiyat"],["discount_rate","İskonto %"],["vat_rate","KDV %"],["line_net","Matrah"],["line_vat","KDV"],["line_gross","Brüt tutar"]] },
@@ -8,6 +10,7 @@ const configs = {
 function display(value,key) {
   if(value==null||value==="")return "—";
   if(key==="lots")return Array.isArray(value)?value.map(l=>[l.lot_no,l.expiry_date,l.qty==null?null:formatQty(l.qty)].filter(v=>v!=null&&v!=="").join(" / ")).join("; ")||"—":"—";
+  if(key==="supplier_product_snapshot")return [value.supplier_code,value.unit,value.lead_days==null?null:`${value.lead_days} gün (tahmini)`].filter(v=>v!=null&&v!=="").join(" / ")||"—";
   if(key==="amount")return formatTRY(value);
   if(typeof value==="number")return formatQty(value);
   return typeof value==="string"?value:"—";

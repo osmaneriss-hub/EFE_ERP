@@ -1,4 +1,5 @@
 import {useState} from 'react';
+import {packageVolumeLitres} from '@/lib/product-physical';
 import {useAuth} from '@/lib/AuthContext';
 import ProductInventoryPanel from './ProductInventoryPanel';
 import ProductLinksPanel from './ProductLinksPanel';
@@ -43,6 +44,7 @@ export default function ProductTrade({row}){
       <span>Hareket bakiyesi: {format(movementBalance)} {product.unit}</span>
     </nav>}
     {result&&<div className="grid gap-1 border-t bg-secondary/40 p-2"><div className="flex items-center justify-between"><strong>Fiyat simülasyonu sonucu</strong><Button size="sm" variant="ghost" onClick={()=>setResult(null)}>Kapat</Button></div><span>Temel miktar: {format(result.base_qty)} {product.unit}</span>{result.price?<div className="grid gap-1 sm:grid-cols-3"><span>Liste: {result.price.name}</span><span>Fiyat: {format(result.price.unit_price)} {result.price.currency}</span><span>İskonto: %{format(result.price.discount_rate)}</span><span>Matrah: {format(result.price.net)}</span><span>KDV: {format(result.price.vat)}</span><strong>Toplam: {format(result.price.gross)} {result.price.currency}</strong></div>:<span>Uygun etkin fiyat bulunamadı.</span>}</div>}
+    <div className="border-t px-2 py-1.5"><strong>Fiziksel özellikler · temel birim</strong><dl className="grid gap-x-4 gap-y-1 sm:grid-cols-2 xl:grid-cols-4">{[['En (mm)',row.width_mm],['Boy (mm)',row.length_mm],['Yükseklik (mm)',row.height_mm],['Brüt ağırlık (g)',row.gross_weight_g],['Net ağırlık (g)',row.net_weight_g],['Net içerik (ml)',row.content_ml],['Dış ölçü hacmi (L)',packageVolumeLitres(row)],['Ambalaj',row.packaging_type]].map(([label,value])=><div key={label} className="flex justify-between gap-2 border-b"><dt>{label}</dt><dd>{value==null||value===''?'—':typeof value==='number'?value.toLocaleString('tr-TR',{maximumFractionDigits:6}):value}</dd></div>)}</dl></div>
     <ProductInventoryPanel key={JSON.stringify(scope)} productId={product.id}/>
     <ProductLinksPanel key={JSON.stringify([...scope,"links"])} productId={product.id}/>
     <p className="border-t px-2 py-1.5 text-muted-foreground">Fiyat simülasyonu bilgilendirme amaçlıdır. Sipariş, fatura, stok ve muhasebe kayıtlarına otomatik uygulanmaz.</p>
