@@ -4,7 +4,7 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { useQuery } from "@tanstack/react-query";
-import { listDefinitionOptions,listRecords,listMasterGrid } from "@/lib/catalog-fns";
+import { listDefinitionOptions,listRecords,listMasterGrid,listSalesGrid } from "@/lib/catalog-fns";
 import NativeSelect from "@/components/NativeSelect";
 import {useAuth} from "@/lib/AuthContext";
 
@@ -15,20 +15,20 @@ export function ReferenceSelect({ id, field, value, onChange, name }) {
   const [page, setPage] = useState(0);
   const [selected, setSelected] = useState(null);
   const [search,setSearch]=useState("");
-  const master=["Party","Product"].includes(field.entity);
+  const master=["Party","Product"].includes(field.entity),organization=field.entity==="OrganizationUnit",paged=master||organization;
   const query = useQuery({
-    queryKey:["reference-options",user?.company_id,user?.id,user?.role,field.entity,page,master?search:""],
-    queryFn:()=>master?listMasterGrid({data:{entity:field.entity,limit:referencePageSize,offset:page*referencePageSize,search}}):listRecords({data:{entity:field.entity,limit:referencePageSize+1,offset:page*referencePageSize}}),
+    queryKey:["reference-options",user?.company_id,user?.id,user?.role,field.entity,page,paged?search:""],
+    queryFn:()=>organization?listSalesGrid({data:{entity:field.entity,limit:referencePageSize,offset:page*referencePageSize,search}}):master?listMasterGrid({data:{entity:field.entity,limit:referencePageSize,offset:page*referencePageSize,search}}):listRecords({data:{entity:field.entity,limit:referencePageSize+1,offset:page*referencePageSize}}),
   });
-  const rows = master?(query.data?.rows??[]):query.data??[];
-  const shownPage=master?Math.floor((query.data?.offset??page*referencePageSize)/referencePageSize):page;
+  const rows = paged?(query.data?.rows??[]):query.data??[];
+  const shownPage=paged?Math.floor((query.data?.offset??page*referencePageSize)/referencePageSize):page;
   const options = rows.slice(0,referencePageSize).filter(r=>(field.includeInactive || r.is_active!==false) && (!field.accept || field.accept(r)))
     .map(r=>({value:r.id,label:[r.code,r.legal_name||r.name||r.doc_no].filter(Boolean).join(" · ")||r.id}));
   if (value && !options.some(option=>option.value===value)) {
     options.unshift(selected?.value===value ? selected : {value,label:value});
   }
   return <>
-    {master&&<Input className="h-8" aria-label={field.label+" ara"} placeholder="Kod veya ad" value={search} maxLength={150} onChange={e=>{setSearch(e.target.value);setPage(0);}}/>}
+    {paged&&<Input className="h-8" aria-label={field.label+" ara"} placeholder="Kod veya ad" value={search} maxLength={150} onChange={e=>{setSearch(e.target.value);setPage(0);}}/>}
     <NativeSelect id={id} name={name} value={value} required={field.required} options={options}
       onChange={next=>{
         setSelected(options.find(option=>option.value===next) ?? null);
@@ -37,7 +37,7 @@ export function ReferenceSelect({ id, field, value, onChange, name }) {
     <div className="mt-1 flex items-center gap-2" role="group" aria-label={field.label+" sayfaları"}>
       <Button type="button" variant="outline" size="sm" disabled={shownPage===0} onClick={()=>setPage(shownPage-1)}>Önceki</Button>
       <span className="text-xs" role="status">Sayfa {shownPage+1}{query.isPending && " · Yükleniyor"}</span>
-      <Button type="button" variant="outline" size="sm" disabled={master?(shownPage+1)*referencePageSize>=(query.data?.total??0):rows.length<=referencePageSize}
+      <Button type="button" variant="outline" size="sm" disabled={paged?(shownPage+1)*referencePageSize>=(query.data?.total??0):rows.length<=referencePageSize}
         onClick={()=>setPage(shownPage+1)}>Sonraki</Button>
     </div>
     {query.error && <p role="alert" className="text-xs text-destructive">{query.error.message}</p>}

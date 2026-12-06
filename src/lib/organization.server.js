@@ -34,7 +34,9 @@ export async function saveOrganization(store,user,input){
   data[field]=value.trim();
  }
  if(data.task_mail_result&&!["success","failure","all"].includes(data.task_mail_result))throw Error("Görev sonucu tercihi geçersiz.");
- return old?c.update(old.id,data):c.create(data);
+ const result=old?await c.update(old.id,data):await c.create(data);
+ if(old&&old.name!==name){for(const child of await c.filter({parent_id:old.id}))await c.update(child.id,{parent_name:name,revision:child.revision+1,reason:"Üst organizasyon adı güncellendi."});}
+ return result;
 }
 export function organizationTree(db,user,{kind="",parent_id="",offset=0}={}){
  admin(user);

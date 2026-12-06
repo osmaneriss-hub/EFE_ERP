@@ -31,8 +31,10 @@ test("organization types, hierarchy, revisions, duplicate codes and isolation in
  await assert.rejects(save(input("store","S"),{...admin,role:"sales"}),/Yetki/);
  const p=await read(db=>organizationTree(db,admin,{parent_id:branch.id}));assert.equal(p.rows[0].id,dist.id);
  const roots=await read(db=>organizationTree(db,admin,{}));assert.equal(roots.total,1);
- const updated=await save(input("distributor","D1",{id:dist.id,revision:1,parent_id:branch.id,is_active:false}));assert.equal(updated.revision,2);
- const a=await read(db=>cardAuditPage(db,"a",{entity:"OrganizationUnit",record_id:dist.id}));assert.equal(a.rows.length,2);assert.equal(a.rows[0].reason,"Sentetik test");
+ const renamed=await save(input("branch","B1",{id:branch.id,revision:1,name:"Yeni şube"}));assert.equal(renamed.revision,2);
+ await assert.rejects(save(input("distributor","D1",{id:dist.id,revision:1,parent_id:branch.id,is_active:false})),/sürümü/);
+ const updated=await save(input("distributor","D1",{id:dist.id,revision:2,parent_id:branch.id,is_active:false}));assert.equal(updated.revision,3);assert.equal(updated.parent_name,"Yeni şube");
+ const a=await read(db=>cardAuditPage(db,"a",{entity:"OrganizationUnit",record_id:dist.id}));assert.equal(a.rows.length,3);assert.equal(a.rows[0].reason,"Sentetik test");
 });
 test("bank branches use real bank definition, per-bank code and deactivation protection",async t=>{
  const {save,write}=await fixture(t);

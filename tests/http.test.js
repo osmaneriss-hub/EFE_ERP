@@ -41,7 +41,7 @@ test("Üretim derlemesi: HTTP oturum, yetki, tekrar, izolasyon ve kaynak denetim
     new Promise((_,reject)=>{const timer=setTimeout(()=>reject(new Error("Yerel test sunucusu başlatılamadı. "+serverLog)),5000);timer.unref();}),
   ]);
 
-  const appCode = readdirSync(".output/server/_ssr").filter(n=>/^(session|catalog|server|supplier-rfq|commercial|workspace|governance|workforce|budget|picking|marketplace|accounts-admin|capacity|operations)-fns-.+\.mjs$/.test(n))
+  const appCode = readdirSync(".output/server/_ssr").filter(n=>/^(session|catalog|server|supplier-rfq|commercial|workspace|governance|workforce|budget|picking|marketplace|accounts-admin|capacity|operations|organization)-fns-.+\.mjs$/.test(n))
     .map(n=>readFileSync(join(".output/server/_ssr",n),"utf8")).join("\n");
   function rpcId(name) {
     const match=new RegExp('id: "([a-f0-9]+)",\\s+name: "'+name+'"').exec(appCode);
@@ -72,6 +72,21 @@ test("Üretim derlemesi: HTTP oturum, yetki, tekrar, izolasyon ve kaynak denetim
   const sales=await login("sales@a.test");
   const other=await login("admin@b.test");
   const dealer=await login("dealer@a.test");
+  const orgData={kind:"branch",code:"HTTP-ORG",name:"Sentetik şube",is_active:true,reason:"HTTP kabul testi"};
+  assert.equal((await rpc("putOrganization",{data:orgData,cookie:sales})).status,403);
+  const orgResponse=await rpc("putOrganization",{data:orgData,cookie:admin});
+  assert.equal(orgResponse.status,200);
+  const orgRow=fromCrossJSON(await orgResponse.json(),{refs:new Map()}).result;
+  assert.equal(orgRow.code,"HTTP-ORG");
+  const orgRead=await rpc("getOrganizationTree",{method:"GET",data:{parent_id:""},cookie:admin});
+  assert.equal(orgRead.status,200);
+  assert.equal(fromCrossJSON(await orgRead.json(),{refs:new Map()}).result.total,1);
+  const orgOther=await rpc("getOrganizationTree",{method:"GET",data:{parent_id:""},cookie:other});
+  assert.equal(orgOther.status,200);
+  assert.equal(fromCrossJSON(await orgOther.json(),{refs:new Map()}).result.total,0);
+  assert.equal((await rpc("getOrganizationTree",{method:"GET",data:{parent_id:""},cookie:dealer})).status,403);
+  t.diagnostic("B03 organizasyon HTTP şirket ve rol izolasyonu.");
+
   const cashBudgetInput={method:"GET",data:"2020-01"};
   assert.equal((await rpc("getCashBudget",cashBudgetInput)).status,401);
   assert.equal((await rpc("getCashBudget",{...cashBudgetInput,cookie:dealer})).status,403);
