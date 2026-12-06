@@ -240,3 +240,9 @@ Bağımsız depozito taslak ekranı adaylandı; ürün rehberi ve cari referans�
 Kod: `a2c32e036b50e5a882a65f556deb8b3da1a474a3`; taban: `7f76d9449e1a593fac633178d9ee2d582e06ce1e`.
 
 Bağımsız depozito taslak ekranında alternatif birim ve TL ön hesap; 12/12 hedefli test. Kesin fatura ve gerçek ekran kabulü açık.
+
+## Panorama Paket 01 — aşama 39 (6 Aralık 2026)
+
+Kod: `01f10d3eacf9a1aaabbd7de4fb0cd3a679ea0eb3`; taban: `6311b13bb042c3be92d799ea80202d70d2e77e84`.
+
+Depozito taslak satırında fiziksel stok ve fiyat önerisi; gerçek entegrasyon ve kesin fatura açık.

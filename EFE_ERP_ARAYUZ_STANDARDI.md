@@ -302,3 +302,9 @@ Mevcut ortak Button/React Query/AppShell düzeninde kompakt taslak listesi, 2–
 Kod: `a2c32e036b50e5a882a65f556deb8b3da1a474a3`; taban: `7f76d9449e1a593fac633178d9ee2d582e06ce1e`.
 
 Mevcut kompakt satır tablosu 18 kolon, birim rehberi, brüt/iskonto/matrah/KDV/toplam paneli; veri değişince ön hesap temizlenir. Gerçek üç çözünürlük NOT_RUN.
+
+## Panorama Paket 01 — aşama 39 (6 Aralık 2026)
+
+Kod: `01f10d3eacf9a1aaabbd7de4fb0cd3a679ea0eb3`; taban: `6311b13bb042c3be92d799ea80202d70d2e77e84`.
+
+Kompakt satır tablosunda Depo miktarı ve Fiyat rehberi kolonları; seçilen birim ve yaklaşık dönüşüm gösterimi. Görsel kabul NOT_RUN.

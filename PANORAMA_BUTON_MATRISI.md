@@ -265,3 +265,9 @@ Yeni, Yenile, arama, sayfalama, Düzenle/İzle, ürün/kod/barkod rehberi, satı
 Kod: `a2c32e036b50e5a882a65f556deb8b3da1a474a3`; taban: `7f76d9449e1a593fac633178d9ee2d582e06ce1e`.
 
 Hesapla salt okunur API, alternatif birim rehberi, birim fiyat ve iskonto alanları, sonuç paneli. Birim değişiminde fiyat temizlenir; eski katsayı yenilenebilir. Gerçek UI NOT_RUN.
+
+## Panorama Paket 01 — aşama 39 (6 Aralık 2026)
+
+Kod: `01f10d3eacf9a1aaabbd7de4fb0cd3a679ea0eb3`; taban: `6311b13bb042c3be92d799ea80202d70d2e77e84`.
+
+Sorgula, Uygula, Manuel fiyat; fiyat veya birim değişikliğinde kural bağlantısı temizleme. UI NOT_RUN.

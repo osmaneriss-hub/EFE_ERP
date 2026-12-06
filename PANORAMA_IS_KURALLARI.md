@@ -262,3 +262,9 @@ Yönetici ve şirket store; aktif müşteri/temsilci/depozito ürünü ve depo k
 Kod: `a2c32e036b50e5a882a65f556deb8b3da1a474a3`; taban: `7f76d9449e1a593fac633178d9ee2d582e06ce1e`.
 
 Mevcut EFE sabit nokta ve yuvarlama, TL/elle fiyat/tek oranlı iskonto/kart KDV ön hesabı. Aktif aynı ürün birimi, güncel katsayı, kayıpsız 3 ondalık temel miktar, seri tam sayı. Eksik fiyat toplamı engeller, eksik KDV fiyatlı satır hata. Ön hesap kayıt yapmaz; kayıt yeniden hesaplar. DI/DS ve özel mali kurallar uygulanmaz.
+
+## Panorama Paket 01 — aşama 39 (6 Aralık 2026)
+
+Kod: `01f10d3eacf9a1aaabbd7de4fb0cd3a679ea0eb3`; taban: `6311b13bb042c3be92d799ea80202d70d2e77e84`.
+
+Fiziksel stok toplamı, sabit nokta dönüşümü; negatif bakiye korunur. Mevcut salesPricePreview TL önerisi, seçili kural kayıt/ön hesapta tekrar doğrulanır. Kesin iade bedeli değil; stok/mali kayıt yok.

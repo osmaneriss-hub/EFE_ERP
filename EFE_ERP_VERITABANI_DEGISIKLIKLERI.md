@@ -369,3 +369,9 @@ Kod: `74a6d68caec6e8046f4a0fcd2cf704e90772c98a`; taban: `950fcc31356f4f7f4614d6c
 Kod: `a2c32e036b50e5a882a65f556deb8b3da1a474a3`; taban: `7f76d9449e1a593fac633178d9ee2d582e06ce1e`.
 
 JSON model opsiyonel hesaplama alanları; yeni SQL migration yok, aday 053, canlı son bilinen 043. Eski kayıtlar toplu değiştirilmedi; gerçek store NOT_RUN.
+
+## Panorama Paket 01 — aşama 39 (6 Aralık 2026)
+
+Kod: `01f10d3eacf9a1aaabbd7de4fb0cd3a679ea0eb3`; taban: `6311b13bb042c3be92d799ea80202d70d2e77e84`.
+
+Opsiyonel price_rule_id/price_snapshot JSON alanı; SQL migration yok, aday 053. Canlı veri değişmedi.

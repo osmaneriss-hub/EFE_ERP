@@ -638,3 +638,9 @@ Kod: `74a6d68caec6e8046f4a0fcd2cf704e90772c98a`; taban: `950fcc31356f4f7f4614d6c
 Kod: `a2c32e036b50e5a882a65f556deb8b3da1a474a3`; taban: `7f76d9449e1a593fac633178d9ee2d582e06ce1e`.
 
 12/12 hedefli test (4 yeni+8 regresyon), SHA 9/9, NODE_EXIT=0. [Kanıt](audit/evidence/PANORAMA_ASAMA_38_TEST.md). Gerçek SQLite önceki sorgu/migration, yeni fixture/saf hesaplama. Tam ERP kabulü yok.
+
+## Panorama Paket 01 — aşama 39 (6 Aralık 2026)
+
+Kod: `01f10d3eacf9a1aaabbd7de4fb0cd3a679ea0eb3`; taban: `6311b13bb042c3be92d799ea80202d70d2e77e84`.
+
+16/16 Node testleri (4 yeni + 12 regresyon), SHA 11/11. İlk dış araç durum uyuşmazlığı sonrası temiz tekrar exit 0. [Kanıt](audit/evidence/PANORAMA_ASAMA_39_TEST.md). Gerçek entegrasyon NOT_RUN.
