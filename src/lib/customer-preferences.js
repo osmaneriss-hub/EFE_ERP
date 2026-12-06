@@ -18,3 +18,23 @@ export function resolveOrderDiscount(line,party){
   if(line.price_rule_id)throw new Error("Liste fiyatı için iskonto açıkça belirtilmelidir.");
   return customerPreferences(party).discount;
 }
+
+export const collectionPolicyFields={cash:"allow_tl_cash",bank_transfer:"allow_tl_bank_transfer",card:"allow_tl_card"};
+export function allowedCollectionMethods(party){
+  return collectionMethods.filter(method=>party?.[collectionPolicyFields[method]]!==false);
+}
+export function validateCollectionPolicy(party){
+  for(const field of Object.values(collectionPolicyFields)){
+    if(party[field]!==undefined&&typeof party[field]!=="boolean")throw new Error("TL tahsilat izni doğru/yanlış olmalıdır.");
+  }
+  if(party.default_payment_method&&!allowedCollectionMethods(party).includes(party.default_payment_method)){
+    throw new Error("Varsayılan TL tahsilat yöntemi izinli olmalıdır; tercihi değiştirin veya temizleyin.");
+  }
+}
+export function collectionPreference(party){
+  const allowed=allowedCollectionMethods(party),preferred=customerPreferences(party).method;
+  return {allowed,method:allowed.includes(preferred)?preferred:allowed[0]??null};
+}
+export function assertCollectionMethod(party,method){
+  if(!collectionMethods.includes(method)||!allowedCollectionMethods(party).includes(method))throw new Error("Müşteri için bu TL tahsilat yöntemi izinli değil.");
+}

@@ -1,5 +1,5 @@
 import { fmt, scaled } from "./money.server.js";
-import {validateCustomerPreferences} from "./customer-preferences.js";
+import {validateCustomerPreferences,validateCollectionPolicy} from "./customer-preferences.js";
 import {normalizePhysical} from "./product-physical.js";
 import { stockLotsRaw } from "./stock.server.js";
 
@@ -53,7 +53,7 @@ export async function saveCatalogMaster(store,entity,data,id){
   const old=id?await collection.get(id):{};
   const merged={...old,...data};
   if (entity === "Product") stockThresholds(merged);
-  if(entity==="Party")validateCustomerPreferences(data);
+  if(entity==="Party"){validateCustomerPreferences(data);validateCollectionPolicy(merged);}
   for(const [field,kind] of Object.entries(masterLinks[entity]??{})){
     if(!merged[field]) continue;
     const def=await store.entities.CatalogDefinition.get(merged[field]);

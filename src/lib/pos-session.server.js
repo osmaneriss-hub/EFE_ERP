@@ -1,3 +1,4 @@
+import {assertCollectionMethod} from "./customer-preferences.js";
 import { defaultCashAccount } from "./cash.server.js";
 import { posSale } from "./commercial.server.js";
 import { createCollectionImpl } from "./finance.server.js";
@@ -37,6 +38,9 @@ export async function checkoutPos(store,actor,{session_id,party_id,lines,cash,ca
   const session=await requireSession(store,actor,session_id);
   const cashAmount=cents(cash), cardAmount=cents(card);
   if (!cashAmount&&!cardAmount) throw new Error("En az bir ödeme tutarı gerekli.");
+  const party=await store.entities.Party.get(party_id);
+  if(cashAmount>0n)assertCollectionMethod(party,"cash");
+  if(cardAmount>0n)assertCollectionMethod(party,"card");
   const order=await posSale(store,actor,{party_id,lines});
   if (order.status!=="approved") throw new Error("Sipariş onay gerektiriyor. Kasa satışı tamamlanmadı.");
   if (cashAmount+cardAmount!==scaled(order.total_gross,2)) throw new Error("Ödeme toplamı satış tutarıyla eşit olmalıdır.");

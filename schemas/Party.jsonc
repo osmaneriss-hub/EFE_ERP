@@ -45,6 +45,9 @@
     },
     "default_currency": {"type":"string","enum":["","TRY","USD","EUR","GBP"]},
     "default_payment_method": {"type":"string","enum":["","cash","bank_transfer","card"]},
+    "allow_tl_cash":{"type":"boolean","default":true},
+    "allow_tl_bank_transfer":{"type":"boolean","default":true},
+    "allow_tl_card":{"type":"boolean","default":true},
     "default_discount_rate": {
       "type": "number",
       "minimum":0,

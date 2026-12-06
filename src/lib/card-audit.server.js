@@ -7,7 +7,7 @@ const fields={
  ProductAlternative:["product_id","alternative_id","is_active","note"],
  ProductSupplier:["product_id","party_id","supplier_code","unit","lead_days","is_active"],
  BillOfMaterials:["product_id","revision","output_qty","lines"],
- Party:["code","legal_name","short_name","party_type","is_active","payment_term_days","credit_limit","default_currency","default_payment_method","default_discount_rate","party_group_id","representative_id","region_id"],
+ Party:["code","legal_name","short_name","party_type","is_active","payment_term_days","credit_limit","default_currency","default_payment_method","allow_tl_cash","allow_tl_bank_transfer","allow_tl_card","default_discount_rate","party_group_id","representative_id","region_id"],
  PartyAddress:["party_id","label","country","city","district","is_default","is_active"],
  PartyContact:["party_id","title","is_primary","is_active"],
  RepresentativePlan:["party_id","representative_id","valid_from","valid_to","is_active"],

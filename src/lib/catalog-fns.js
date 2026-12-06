@@ -1,5 +1,5 @@
 import { purchaseGridFields } from "./purchase-grid.js";
-import { customerCurrencies, collectionMethods, customerPreferences } from "./customer-preferences.js";
+import { customerCurrencies, collectionMethods, collectionPreference } from "./customer-preferences.js";
 import { readPurchaseGrid, readSalesGrid } from "./purchase-grid.server.js";
 import { salesGridFields } from "./sales-grid.js";
 import { createServerFn } from "@tanstack/react-start";
@@ -31,6 +31,7 @@ const masterEntities = {
     credit_limit: balance.default(0), payment_term_days: z.number().int().min(0).max(365).default(30),
     default_currency:z.union([z.enum(customerCurrencies),z.literal("")]).optional(),
     default_payment_method:z.union([z.enum(collectionMethods),z.literal("")]).optional(),
+    allow_tl_cash:z.boolean().optional(),allow_tl_bank_transfer:z.boolean().optional(),allow_tl_card:z.boolean().optional(),
     default_discount_rate:z.number().min(0).max(30).optional(),
     is_active: z.boolean().default(true),
   }),
@@ -180,5 +181,5 @@ export const getCollectionPreference=createServerFn({method:"GET"}).middleware([
   .handler(async({data,context})=>{
     const party=await context.store.entities.Party.get(data.party_id);
     if(!party.is_active||party.party_type==="supplier")throw new Error("Etkin müşteri seçilmelidir.");
-    return {method:customerPreferences(party).method};
+    return collectionPreference(party);
   });

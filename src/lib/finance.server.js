@@ -1,3 +1,4 @@
+import {assertCollectionMethod} from "./customer-preferences.js";
 import { splitSerialReceipt } from "./stock-serial.server.js";
 import { warehouseLocation } from "./location.server.js";
 import { scaled, fmt } from "./money.server.js";
@@ -17,6 +18,7 @@ export async function createCollectionImpl(sr, input, account) {
   const total = left;
   if (total <= 0n) throw new Error("Tahsilat tutarı pozitif olmalıdır.");
   if (!party.is_active || party.party_type === "supplier") throw new Error("Etkin müşteri seçilmelidir.");
+  assertCollectionMethod(party,input.method);
   const invs = items(await sr.entities.SalesInvoice.filter({ party_id: party.id, status: "posted" }, { sort: "due_date" }));
   const eligible=invs.filter(invoice=>!invoice.currency);
   const available = new Map(eligible.map(invoice => [invoice.id, invoice]));

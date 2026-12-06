@@ -4491,3 +4491,16 @@ test("Panorama alternatif birim: gerçek store kısmi sevk, fatura, iade, tahsil
  const journal=await read(sr=>sr.entities.JournalEntry.filter({source_id:{$in:[a.id,b.id,ret.id,collection.id]}}));
  assert.equal(journal.length,4);assert(journal.every(j=>j.total_debit===j.total_credit));
 });
+
+test("Panorama cari TL tahsilat izni: reddedilen kayıt mali hareket üretmez",async t=>{
+ const {party,write,read}=await setup(t);
+ const {createCollectionImpl}=await import("../src/lib/finance.server.js");
+ await write(sr=>sr.entities.Party.update(party.id,{allow_tl_cash:false,allow_tl_card:false}));
+ const before=await read(async sr=>({collections:(await sr.entities.Collection.filter()).length,cash:(await sr.entities.CashMovement.filter()).length,journal:(await sr.entities.JournalEntry.filter()).length}));
+ await assert.rejects(write(sr=>createCollectionImpl(sr,{party_id:party.id,amount:10,method:"cash"})),/izinli değil/);
+ await assert.rejects(write(sr=>createCollectionImpl(sr,{party_id:party.id,amount:10,method:"card"})),/izinli değil/);
+ const after=await read(async sr=>({collections:(await sr.entities.Collection.filter()).length,cash:(await sr.entities.CashMovement.filter()).length,journal:(await sr.entities.JournalEntry.filter()).length}));
+ assert.deepEqual(after,before);
+ const allowed=await write(sr=>createCollectionImpl(sr,{party_id:party.id,amount:10,method:"bank_transfer"}));
+ assert.equal(allowed.unallocated,10);assert.equal(allowed.method,"bank_transfer");
+});
