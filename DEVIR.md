@@ -181,3 +181,9 @@ Aşama 38: 7 dosya, 12/12 hedefli test, SHA 9/9, aday 053. Birim ve TL ön hesap
 Kod: `01f10d3eacf9a1aaabbd7de4fb0cd3a679ea0eb3`; taban: `6311b13bb042c3be92d799ea80202d70d2e77e84`.
 
 Aşama 39: 7 dosya, 16/16 hedefli test, SHA 11/11, aday 053. Fiziksel stok ve TL fiyat rehberi. 11 zorunlu MD + paket/liste/devir/kanıt. Tam kabul açık; ara kurulum yok.
+
+## Panorama Paket 01 — aşama 40 (6 Aralık 2026)
+
+Kod: `691fbfad25def895bdc47aa7521b81239d080da8`; taban: `00db297d306e8f7388b3076af58fde926d841ab0`.
+
+A40: 7 dosya, 19/19 hedefli, SHA 14/14, aday 053. Vade ve iade depo ürünleri. 11 zorunlu MD + paket/liste/devir/kanıt. Tam kabul açık; ara kurulum yok.

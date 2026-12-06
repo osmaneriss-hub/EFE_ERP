@@ -268,3 +268,9 @@ Mevcut EFE sabit nokta ve yuvarlama, TL/elle fiyat/tek oranlı iskonto/kart KDV 
 Kod: `01f10d3eacf9a1aaabbd7de4fb0cd3a679ea0eb3`; taban: `6311b13bb042c3be92d799ea80202d70d2e77e84`.
 
 Fiziksel stok toplamı, sabit nokta dönüşümü; negatif bakiye korunur. Mevcut salesPricePreview TL önerisi, seçili kural kayıt/ön hesapta tekrar doğrulanır. Kesin iade bedeli değil; stok/mali kayıt yok.
+
+## Panorama Paket 01 — aşama 40 (6 Aralık 2026)
+
+Kod: `691fbfad25def895bdc47aa7521b81239d080da8`; taban: `00db297d306e8f7388b3076af58fde926d841ab0`.
+
+Etkin returns depo, aynı şirket store ve yönetici; aktif depozito ürünleri, pozitif net fiziksel miktar, mevcut ürünü tekrar eklememe, uygunsuz stok uyarısı, 200 satır sınırında tümünü reddetme. Vade 0–3650 gün, geçersiz tarih reddi. Stok/mali yazma yok.

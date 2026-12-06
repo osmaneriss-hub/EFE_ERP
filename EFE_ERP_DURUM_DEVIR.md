@@ -262,3 +262,9 @@ Kod: `a2c32e036b50e5a882a65f556deb8b3da1a474a3`; taban: `7f76d9449e1a593fac63317
 Kod: `01f10d3eacf9a1aaabbd7de4fb0cd3a679ea0eb3`; taban: `6311b13bb042c3be92d799ea80202d70d2e77e84`.
 
 7 kaynak/model/test/paket dosyası. Depo fiziksel miktarı ve birim dönüşümü, mevcut TL satış fiyat kriteri önerisi, kayıt anında fiyat doğrulaması ve snapshot. 16/16 hedefli, SHA 11/11. Aday 053; önceki 38/88 paket, 50/446 genel, 0 kesin. Karar: sorgu anı fiziksel bakiye, açık sorgu ve fiyat seçimi, manuel fiyat mümkün; kesin iade bedeli/stock/mali kayıt değildir. Yeni testlerde store ve fiyat motoru fixture; gerçek fiyat motoru, HTTP/Chrome/build/tam migration ve görsel NOT_RUN. Ana şartname bu tur tamamen tekrar okunmadı. Main/canlı korunur; ara kurulum yok. Devam: iade deposu ürünleri, vade çift yönü ve doğrulanmış ticari belge alanları. [Kanıt](audit/evidence/PANORAMA_ASAMA_39_TEST.md).
+
+## Panorama Paket 01 — aşama 40 (6 Aralık 2026)
+
+Kod: `691fbfad25def895bdc47aa7521b81239d080da8`; taban: `00db297d306e8f7388b3076af58fde926d841ab0`.
+
+7 kaynak/test/paket dosyası. A39 dal teslimi doğrulandı; A40 çift yönlü vade, iade depo ürünleri sorgu ve toplu taslak ekleme. 19/19 hedefli, SHA 14/14. Aday 053; önceki 38/88 paket, 50/446 genel, 0 kesin. Karar: yalnız etkin iade deposu ve pozitif aktif depozito ürünleri, tekrar ekleme yok, 200 satır sınırında tüm ekleme reddi, uygunsuz miktar uyarısı, fiyat/DI/DS bilinmiyor, teyit zorunlu; stok veya mali işlem yok. Depo değişiminde satır manuel kontrolü, gerçek store/API/UI/build/tam migration ve görsel NOT_RUN. Ana şartname 25 bölüm açıldı. Main/canlı korunur; ara kurulum yok. Devam: hızlı giriş, toplu kod/barkod ve cari bakiye bağlantıları. [Kanıt](audit/evidence/PANORAMA_ASAMA_40_TEST.md).

@@ -335,3 +335,9 @@ DepozitoIade.html yeniden açıldı: birim, fiyat, temel miktar, iskonto, KDV, H
 Kod: `01f10d3eacf9a1aaabbd7de4fb0cd3a679ea0eb3`; taban: `6311b13bb042c3be92d799ea80202d70d2e77e84`.
 
 Resmi DepozitoIade.html yeniden açıldı; Depo Mik. ve seçili birim fiyatı doğrulandı. Gerçek Panorama görseliyle karşılaştırma yapılmadı.
+
+## Panorama Paket 01 — aşama 40 (6 Aralık 2026)
+
+Kod: `691fbfad25def895bdc47aa7521b81239d080da8`; taban: `00db297d306e8f7388b3076af58fde926d841ab0`.
+
+DepozitoIade.html 06.12.2026 yeniden açıldı: çift yönlü vade ve İade Depo Ürünleri. Uygulama kısmi; gerçek görsel karşılaştırma yok.

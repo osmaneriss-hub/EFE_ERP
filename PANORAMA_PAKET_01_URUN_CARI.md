@@ -246,3 +246,9 @@ Bağımsız depozito taslak ekranında alternatif birim ve TL ön hesap; 12/12 h
 Kod: `01f10d3eacf9a1aaabbd7de4fb0cd3a679ea0eb3`; taban: `6311b13bb042c3be92d799ea80202d70d2e77e84`.
 
 Depozito taslak satırında fiziksel stok ve fiyat önerisi; gerçek entegrasyon ve kesin fatura açık.
+
+## Panorama Paket 01 — aşama 40 (6 Aralık 2026)
+
+Kod: `691fbfad25def895bdc47aa7521b81239d080da8`; taban: `00db297d306e8f7388b3076af58fde926d841ab0`.
+
+Bağımsız depozito taslağında çift yönlü vade ve iade deposundan ürün ekleme; 19/19 hedefli test, kesin kabul yok.

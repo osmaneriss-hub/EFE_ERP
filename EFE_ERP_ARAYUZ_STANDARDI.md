@@ -308,3 +308,9 @@ Mevcut kompakt satır tablosu 18 kolon, birim rehberi, brüt/iskonto/matrah/KDV/
 Kod: `01f10d3eacf9a1aaabbd7de4fb0cd3a679ea0eb3`; taban: `6311b13bb042c3be92d799ea80202d70d2e77e84`.
 
 Kompakt satır tablosunda Depo miktarı ve Fiyat rehberi kolonları; seçilen birim ve yaklaşık dönüşüm gösterimi. Görsel kabul NOT_RUN.
+
+## Panorama Paket 01 — aşama 40 (6 Aralık 2026)
+
+Kod: `691fbfad25def895bdc47aa7521b81239d080da8`; taban: `00db297d306e8f7388b3076af58fde926d841ab0`.
+
+Mevcut kompakt taslak ekranı; tarih alanı ve toplu ürün ekleme aracı, uyarı alanı. Üç çözünürlük NOT_RUN.

@@ -350,3 +350,9 @@ DepositReturnDraft opsiyonel satır unit_id, unit_factor, base_unit/base_qty, cu
 Kod: `01f10d3eacf9a1aaabbd7de4fb0cd3a679ea0eb3`; taban: `6311b13bb042c3be92d799ea80202d70d2e77e84`.
 
 Satır depo miktarı (sorgu anı, temel ve seçili birim), fiyat kuralı kimliği ve tarih/cari/birim/miktar/fiyat/iskonto snapshot. Stok bakiyesi kalıcı saklanmaz.
+
+## Panorama Paket 01 — aşama 40 (6 Aralık 2026)
+
+Kod: `691fbfad25def895bdc47aa7521b81239d080da8`; taban: `00db297d306e8f7388b3076af58fde926d841ab0`.
+
+Vade tarihi düzenlenebilir; vade günü/tarih dönüşümü ortak modül. İade depo ürünleri: ürün kimliği, kod/ad, temel miktar/birim, uyarılar; fiyat ve DI/DS bilinmiyor.

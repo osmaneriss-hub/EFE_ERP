@@ -369,3 +369,9 @@ Kod: `a2c32e036b50e5a882a65f556deb8b3da1a474a3`; taban: `7f76d9449e1a593fac63317
 Kod: `01f10d3eacf9a1aaabbd7de4fb0cd3a679ea0eb3`; taban: `6311b13bb042c3be92d799ea80202d70d2e77e84`.
 
 16/16 hedefli test; yeni 4 fixture, gerçek fiyat motoru/store ve HTTP, gerçek ekran/DI-DS/mali işlemler açık.
+
+## Panorama Paket 01 — aşama 40 (6 Aralık 2026)
+
+Kod: `691fbfad25def895bdc47aa7521b81239d080da8`; taban: `00db297d306e8f7388b3076af58fde926d841ab0`.
+
+19/19 hedefli test, SHA 14/14. Açık: gerçek store/API/UI, seri/lot, stok/mali kesinleştirme, DI/DS, depo değişiminde manuel satır kontrolü, Panorama tam kabul.

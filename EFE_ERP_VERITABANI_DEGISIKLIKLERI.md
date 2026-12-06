@@ -375,3 +375,9 @@ JSON model opsiyonel hesaplama alanları; yeni SQL migration yok, aday 053, canl
 Kod: `01f10d3eacf9a1aaabbd7de4fb0cd3a679ea0eb3`; taban: `6311b13bb042c3be92d799ea80202d70d2e77e84`.
 
 Opsiyonel price_rule_id/price_snapshot JSON alanı; SQL migration yok, aday 053. Canlı veri değişmedi.
+
+## Panorama Paket 01 — aşama 40 (6 Aralık 2026)
+
+Kod: `691fbfad25def895bdc47aa7521b81239d080da8`; taban: `00db297d306e8f7388b3076af58fde926d841ab0`.
+
+Yeni migration ve şema değişikliği yok; aday 053, canlı son bilinen 043. Eski kayıtlar değiştirilmedi.

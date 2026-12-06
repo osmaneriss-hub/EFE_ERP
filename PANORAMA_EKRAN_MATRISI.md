@@ -507,3 +507,9 @@ Mevcut kısmi depozito iade taslağı ilerletildi; önceki sayım 38/88 paket, 5
 Kod: `01f10d3eacf9a1aaabbd7de4fb0cd3a679ea0eb3`; taban: `6311b13bb042c3be92d799ea80202d70d2e77e84`.
 
 Mevcut kısmi ekran ilerletildi; önceki 38/88 paket, 50/446 genel, kesin 0; yeni sayım yok.
+
+## Panorama Paket 01 — aşama 40 (6 Aralık 2026)
+
+Kod: `691fbfad25def895bdc47aa7521b81239d080da8`; taban: `00db297d306e8f7388b3076af58fde926d841ab0`.
+
+Mevcut kısmi ekran ilerledi. Önceki 38/88 paket, 50/446 genel kısmi; kesin 0. Yeni sayım yapılmadı.
