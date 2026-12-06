@@ -6,7 +6,7 @@ import { join } from "node:path";
 import { DatabaseSync } from "node:sqlite";
 import { openDatabase } from "../src/lib/database.server.js";
 import { createBackup,restoreBackup,verifySqlite } from "../src/lib/backup.server.js";
-const CURRENT_SCHEMA=53;
+const CURRENT_SCHEMA=54;
 function fixture(t, version){
   const dir=mkdtempSync(join(tmpdir(),"efe-safe-backup-"));
   t.after(()=>rmSync(dir,{recursive:true,force:true}));
@@ -444,4 +444,33 @@ test("042 e-belge yedeği 043 arama indekslerine geçer ve asıl XML geri yükle
     assert.equal(upgraded.prepare("SELECT data FROM records WHERE id='draft'").get().data,data);
     assert.equal(verifySqlite(original).schemaVersion,42);
   } finally {upgraded.close();}
+});
+
+test("053 → 054 upgrade preserves old records and audit and enforces attribute uniqueness within company",async t=>{
+  const {dir,source,db}=fixture(t,53);
+  const insert=(connection,company,entity,id,data)=>connection.prepare("INSERT INTO records VALUES(?,?,?,?,?,?)").run(company,entity,id,"2026-12-01","2026-12-01",JSON.stringify(data));
+  insert(db,"demo","Product","legacy",{code:"P-053",name:"Eski ürün",unit:"adet",is_active:true});
+  db.exec("INSERT INTO audit_log(company_id,entity,record_id,action,created_date) VALUES('demo','Product','legacy','create','2026-12-01')");
+  const before=db.prepare("SELECT * FROM records").all(),audit=db.prepare("SELECT * FROM audit_log").all();
+  const saved=join(dir,"r053.sqlite"),candidate=join(dir,"r054.sqlite");
+  assert.equal((await createBackup(source,saved)).schemaVersion,53);
+  await restoreBackup(saved,candidate);
+  const upgraded=openDatabase(candidate);
+  try{
+    assert.equal(verifySqlite(candidate).schemaVersion,54);
+    assert.deepEqual(upgraded.prepare("SELECT * FROM records").all(),before);
+    assert.deepEqual(upgraded.prepare("SELECT * FROM audit_log").all(),audit);
+    const def={code:"COLOR",name:"Renk",value_type:"choice",options_text:"Mavi",is_active:true,reason:"Sentetik tanım"};
+    insert(upgraded,"demo","ProductAttributeDefinition","d1",def);
+    assert.throws(()=>insert(upgraded,"demo","ProductAttributeDefinition","d2",def),/UNIQUE/);
+    const value={product_id:"legacy",definition_id:"d1",value_type:"choice",value_text:"Mavi",is_active:true,reason:"Sentetik değer"};
+    insert(upgraded,"demo","ProductAttributeValue","v1",value);
+    assert.throws(()=>insert(upgraded,"demo","ProductAttributeValue","v2",value),/UNIQUE/);
+    upgraded.prepare("INSERT INTO companies VALUES(?,?)").run("other","Diğer şirket");
+    insert(upgraded,"other","ProductAttributeDefinition","d3",def);
+    insert(upgraded,"other","ProductAttributeValue","v3",value);
+    assert.equal(verifySqlite(saved).schemaVersion,53);
+    assert.equal(db.prepare("PRAGMA user_version").get().user_version,53);
+    assert.deepEqual(db.prepare("SELECT * FROM records").all(),before);
+  }finally{upgraded.close();}
 });

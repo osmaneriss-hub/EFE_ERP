@@ -117,7 +117,7 @@ test("typed product attributes persist, reject invalid types and preserve audit 
   const page=await productAttributePage(db,companyStore(db,a),a,{product_id:p.id});assert.equal(page.total,6);assert.equal(page.rows.find(x=>x.code==="NUM").current.is_active,false);
   assert.equal(page.rows.find(x=>x.code==="FLAG").current.value_boolean,false);assert.equal(page.rows.find(x=>x.code==="TEXT").current.value_text,"örnek");
   const q={...criteria,entity:"ProductAttributeValue",sortKey:"attribute_code",filters:[{field:"value_number",operator:"gte",value:"14"}]};assert.equal(readMasterGrid(db,a,q).total,1);assert.equal(masterExportBatches(db,a,q)(2048)[0].value_number,15);
-  assert.equal(readMasterGrid(db,b,{...criteria,entity:"ProductAttributeValue"}).total,0);
+  assert.equal(readMasterGrid(db,b,{...criteria,entity:"ProductAttributeValue",sortKey:"attribute_code"}).total,0);
   assert.throws(()=>readMasterGrid(db,{...a,role:"sales"},q),/yetkisi/);
   assert.ok(cardAuditPage(db,"a",{entity:"Product",record_id:p.id}).rows.some(x=>x.entity==="ProductAttributeValue"&&x.changes.some(c=>c.field==="value_number")));
   assert.equal(db.prepare("PRAGMA user_version").get().user_version,54);
