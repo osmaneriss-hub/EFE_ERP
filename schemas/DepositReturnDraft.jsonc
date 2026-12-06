@@ -5,6 +5,8 @@
     "doc_no": {
       "type": "string"
     },
+    "delivery_address_id": {"type":"string"},
+    "delivery_address_text": {"type":"string"},
     "party_id": {
       "type": "string"
     },

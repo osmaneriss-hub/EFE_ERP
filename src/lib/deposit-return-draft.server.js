@@ -1,3 +1,4 @@
+import {deliverySnapshot} from "./deposit-draft-header.js";
 import {verifyDraftPrice} from "./deposit-draft-trade.js";
 import {draftLineAmounts,draftTotals} from "./deposit-draft-amounts.js";
 import {isDepositProduct} from "./product-types.js";
@@ -33,7 +34,8 @@ export async function saveDepositReturnDraft(store,user,input,{preview=false,pri
   if(!["DI","DS",""] .includes(row.record_type))throw Error("Kayıt tipi geçersiz.");
   lines.push({product_id:p.id,product_code:p.code,product_name:p.name,...amounts,...priceMeta,record_type:row.record_type,description:text(row.description??"",240),special_code:text(row.special_code??"",80),serial_required:!!p.serial_required});
  }
- const data={party_id:party.id,party_name:party.legal_name,warehouse_id:warehouse.id,warehouse_name:warehouse.name,representative_id:rep.id,representative_name:rep.name,movement_type,return_date:input.return_date,payment_term_days:input.payment_term_days,due_date,payment_type:input.payment_type,matbu_no,special_code,description,lines,totals:draftTotals(lines),status:"draft",revision:(old?.revision??0)+1};
+ const address=await deliverySnapshot(store,party,input.delivery_address_id);
+ const data={...address,party_id:party.id,party_name:party.legal_name,warehouse_id:warehouse.id,warehouse_name:warehouse.name,representative_id:rep.id,representative_name:rep.name,movement_type,return_date:input.return_date,payment_term_days:input.payment_term_days,due_date,payment_type:input.payment_type,matbu_no,special_code,description,lines,totals:draftTotals(lines),status:"draft",revision:(old?.revision??0)+1};
  if(preview)return data;
  if(old)return c.update(old.id,data);
  const seq=(await c.filter()).reduce((max,r)=>Math.max(max,r.draft_sequence??0),0)+1;
