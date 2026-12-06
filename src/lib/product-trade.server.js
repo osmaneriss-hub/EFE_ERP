@@ -1,5 +1,6 @@
 import {scaled,fmt,divRound,lineAmounts} from './money.server.js';
 import {normalizePhysical} from './product-physical.js';
+import {normalizePackageHierarchy} from './product-package-hierarchy.js';
 const kinds={unit:'ProductUnit',barcode:'ProductBarcode',price:'ProductPrice'};
 async function product(store,id){return store.entities.Product.get(id);}
 async function unitOf(store,p,id){
@@ -38,6 +39,8 @@ export async function saveProductTrade(store,kind,productId,data,id){
       if(refs.some(r=>r.length))throw new Error('Etkin barkod veya fiyat tarafından kullanılan birim değiştirilemez.');
     }
     row={...row,unit,factor,...normalizePhysical(data,old??{})};
+    const units=await c.filter({product_id:p.id});
+    row={...row,...normalizePackageHierarchy(data,old,units,row)};
   }else if(kind==='barcode'){
     const barcode=data.barcode.trim();
     if(!/^[0-9A-Za-z._-]{1,64}$/.test(barcode))throw new Error('Barkod biçimi geçersiz.');

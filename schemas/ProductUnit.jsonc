@@ -9,6 +9,8 @@
     "net_weight_g": {"type":["integer","null"],"minimum":0,"maximum":1000000000},
     "content_ml": {"type":["integer","null"],"minimum":0,"maximum":1000000000},
     "packaging_type":{"type":"string","maxLength":80},
+    "contained_unit_id": {"type":"string","description":"Boş = temel birim; aksi halde aynı ürünün alternatif birim kimliği"},
+    "contained_count": {"type":["integer","null"],"minimum":1,"maximum":1000000},
     "product_id": {
       "type": "string"
     },
