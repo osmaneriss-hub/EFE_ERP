@@ -182,3 +182,9 @@ Ortak kompakt açılır filtre paneli; aktif koşul sayısı ve AND açıklamas�
 Kod commit: `900ab40edbef5d33efeaa0f3fc85811f2353cf73`. Önceki teslim: `721f3e36d8314cbaf7c4b3a6d3ee0acea792cee7`.
 
 88–360px kullanıcı ayarlı kolon genişliği, varsayılan ad/unvan 240px, diğerleri 144px, işlem kolonu 240px; sabit kolonlar 2/480px. Sürükle/bırak ve klavye erişilebilir sıra düğmeleri; yatay kaydırma ve sticky aday. 1366×768, 1440×900, 1920×1080 kabul NOT_RUN. Tasarım tercihleri görsel eşdeğerlik kanıtı değildir.
+
+## Panorama Paket 01 — aşama 20 (6 Aralık 2026)
+
+Kod commit: `446405b95c43e206007b8764884a9c2464ffa6eb`. Önceki teslim: `afe0e004b2226cac5656e8a11ebef291be2a96d3`.
+
+Seçim kolonu 44 px, sola sabit; diğer sabit kolon offset'i uyarlanır. Ön inceleme listesi ve mevcut tanım rehberi kullanılır. Kapsam ve seçim adedi görünür. Üç çözünürlük ve gerçek görsel NOT_RUN.

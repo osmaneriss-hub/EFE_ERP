@@ -209,3 +209,9 @@ URN-001 ve CRM-001 için mevcut referanslar korunuyor: https://yardim.univera.co
 Kod commit: `900ab40edbef5d33efeaa0f3fc85811f2353cf73`. Önceki teslim: `721f3e36d8314cbaf7c4b3a6d3ee0acea792cee7`.
 
 URN-001 ve CRM-001 liste → kart ilişkisi tasarım dalındaki REFERANS.md ve EFE_ERP_EKRAN_BAGLANTI_HARITASI.md üzerinden doğrulandı; resmi URL'ler korunuyor. Yeni referans görüntüsü alınmadı. Panorama işlev ve bağlam eşdeğerliği hedef, kesin kabul değil.
+
+## Panorama Paket 01 — aşama 20 (6 Aralık 2026)
+
+Kod commit: `446405b95c43e206007b8764884a9c2464ffa6eb`. Önceki teslim: `afe0e004b2226cac5656e8a11ebef291be2a96d3`.
+
+URN-001/CRM-001 mevcut ürün ve müşteri referansları ile liste-toplu işlem hedefi; yeni resmi görsel doğrulaması yok. Resmi yardım URL'leri mevcut envanterde korunur. §4, §7, §8 ve §19 uyarınca çalışma.

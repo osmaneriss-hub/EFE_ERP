@@ -136,3 +136,9 @@ Kod commit: `b5c2e31098d16e58c9a54535bfdb2dde97f33e22`. Önceki teslim: `0f29cd0
 Kod commit: `900ab40edbef5d33efeaa0f3fc85811f2353cf73`. Önceki teslim: `721f3e36d8314cbaf7c4b3a6d3ee0acea792cee7`.
 
 6 kaynak/test dosyası (2 JSX, 2 JS kaynak, 1 test, package.json); ortak kolon düzeni, kayıtlı görünüm, CSV kolon sırası ve gerçek satır id ile detay adaylandı. 8/8 hedefli test, SHA 8/8. 0 kesin, 50/446 kısmi, 38/88 paket kısmi; aday 047. Kullanıcı yeniden belirtti: Panorama ekran doluluğu, işleyişi ve bağlamları birlikte karşılanır; görünüm tek başına yeterli değil. Kararlar: yalnız ana veri listeleri; genişlik 88–360px, en fazla 2 sabit sütun/480px, yerel kayıtlı görünüm. Yeni gerçek ekran ve resmi görsel karşılaştırması yok; tam uygulama ve tarayıcı NOT_RUN. Main/canlı veri korunur, ara kurulum yok. Sonraki: çoklu seçim, gerçek toplu işlemler ve kart/sekme/bağlı belge bağlamları; kabul ve görsel. [Kanıt](audit/evidence/PANORAMA_ASAMA_19_TEST.md).
+
+## Panorama Paket 01 — aşama 20 (6 Aralık 2026)
+
+Kod commit: `446405b95c43e206007b8764884a9c2464ffa6eb`. Önceki teslim: `afe0e004b2226cac5656e8a11ebef291be2a96d3`.
+
+7 kaynak/model/test/paket dosyası: ürün ve cari listeleri çoklu seçim, ön inceleme, sürüm/filtre kontrollü toplu sınıflandırma, denetim metadata ve kaynak modeli. 2/2 hedefli test, SHA 6/6. 0 kesin, 50/446 kısmi, 38/88 paket kısmi. Aday 047; son bilinen canlı 043. Kararlar: yönetici, görünür sayfa, 1–100 kart, yalnız sınıflandırma allowlist, güncel updated_date, gerekçe, eski dinamik grup akışı korunur. İlk marker uyuşmazlığı yazmadan durdu ve düzeltildi. Gerçek store/rollback, cari test, HTTP/build/lint/Chrome, Panorama ve ERP görselleri NOT_RUN. Main/canlı korunur; ara kurulum yok. Sonraki: gerçek transaction kabulü, kart/sekme ve belge bağlantıları ile kalan toplu işlem kapsamı. [Kanıt](audit/evidence/PANORAMA_ASAMA_20_TEST.md).

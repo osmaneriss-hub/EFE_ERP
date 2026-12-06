@@ -224,3 +224,9 @@ Yeni kalıcı kart alanı yok. Filtre isteği: filters[] {field,operator,value};
 Kod commit: `900ab40edbef5d33efeaa0f3fc85811f2353cf73`. Önceki teslim: `721f3e36d8314cbaf7c4b3a6d3ee0acea792cee7`.
 
 Kalıcı alan veya API şeması değişmedi. Yerel görünüm columnLayout {order,widths,pins} saklar; yalnız izinli mevcut kolon anahtarları; px 88–360, en çok 2 sabit kolon ve toplam 480px. CSV görünür kolonların sırasını kullanır. Yetkisi değişmiş kolonlar düşer.
+
+## Panorama Paket 01 — aşama 20 (6 Aralık 2026)
+
+Kod commit: `446405b95c43e206007b8764884a9c2464ffa6eb`. Önceki teslim: `afe0e004b2226cac5656e8a11ebef291be2a96d3`.
+
+Seçim verisi id + updated_date; criteria mevcut filtre/sıralama; alan allowlist: ürün marka/üretici/ek grup/sorumlu/temsilci; cari grup/segment/zincir/bölge/temsilci. CatalogBulkChange source=list ve group_id opsiyonel (eski grup kaydı korunur), yeni SQL migration yok. Gerekçe 5–240 karakter.

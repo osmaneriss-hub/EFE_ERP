@@ -55,3 +55,9 @@ Mevcut geliştirme dalı development/panorama-ilk-toplu. Kaynak 7 dosya; 5/5 hed
 Kod commit: `900ab40edbef5d33efeaa0f3fc85811f2353cf73`. Önceki teslim: `721f3e36d8314cbaf7c4b3a6d3ee0acea792cee7`.
 
 Mevcut development/panorama-ilk-toplu dalında 6 kaynak/test dosyası, 8/8 hedefli test, 8/8 SHA. Ortak kolon düzeni ve gerçek detay id bağlamı adaylandı. 11 zorunlu MD + paket, toplu liste, devir ve kanıt güncellendi. Main/canlı korunur, aday 047, ara kurulum yok. Tam kabul ve görüntü NOT_RUN. Ayrıntı EFE_ERP_DURUM_DEVIR.md ve audit/evidence/PANORAMA_ASAMA_19_TEST.md.
+
+## Panorama Paket 01 — aşama 20 (6 Aralık 2026)
+
+Kod commit: `446405b95c43e206007b8764884a9c2464ffa6eb`. Önceki teslim: `afe0e004b2226cac5656e8a11ebef291be2a96d3`.
+
+development/panorama-ilk-toplu dalı. 7 kaynak/model/test dosyası, 2/2 hedefli test ve SHA 6/6. Seçili ürün/cari toplu sınıflandırma. 11 zorunlu MD + paket, toplu liste, devir ve kanıt güncellendi. Aday 047, main/canlı korunur, ara kurulum yok. Tam kabul ve gerçek görüntü NOT_RUN. Ayrıntı EFE_ERP_DURUM_DEVIR.md ve audit/evidence/PANORAMA_ASAMA_20_TEST.md.

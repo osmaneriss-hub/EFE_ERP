@@ -145,3 +145,9 @@ Gelişmiş filtre paneli: Koşul ekle, Kaldır, Uygula, Koşulları temizle; ala
 Kod commit: `900ab40edbef5d33efeaa0f3fc85811f2353cf73`. Önceki teslim: `721f3e36d8314cbaf7c4b3a6d3ee0acea792cee7`.
 
 Sütunlar panelinde sürükle/bırak ve yukarı/aşağı, genişlik sayı alanı, gizle/göster, sola sabitle ve varsayılan düzen. Kayıtlı görünüm Kaydet/Uygula düzeni taşır. Satır çift tıklaması mevcut detay seçimini açar (etkileşimli elemanlar hariç). Tarayıcı NOT_RUN. Çoklu seçim ve toplu işlem açık.
+
+## Panorama Paket 01 — aşama 20 (6 Aralık 2026)
+
+Kod commit: `446405b95c43e206007b8764884a9c2464ffa6eb`. Önceki teslim: `afe0e004b2226cac5656e8a11ebef291be2a96d3`.
+
+Satır/sayfa checkbox, seçim sayısı, seçimi temizle, toplu sınıflandır, seçili kayıt ön incelemesi, tanım ve gerekçe seç, uygula. En çok 100 kart; 100 üstü sayfada tek tek seçim. Gerçek tarayıcı NOT_RUN.

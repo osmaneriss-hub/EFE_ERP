@@ -518,3 +518,9 @@ Kod commit: `b5c2e31098d16e58c9a54535bfdb2dde97f33e22`. Önceki teslim: `0f29cd0
 Kod commit: `900ab40edbef5d33efeaa0f3fc85811f2353cf73`. Önceki teslim: `721f3e36d8314cbaf7c4b3a6d3ee0acea792cee7`.
 
 8/8 hedefli test, GitHub blob SHA 8/8. 3 yeni JS testi + 5 önceki regresyon, 4 gerçek SQLite. [Ayrıntılı kanıt](audit/evidence/PANORAMA_ASAMA_19_TEST.md). JSX/Chrome/HTTP/build/lint NOT_RUN; gerçek ERP görüntüsü 0.
+
+## Panorama Paket 01 — aşama 20 (6 Aralık 2026)
+
+Kod commit: `446405b95c43e206007b8764884a9c2464ffa6eb`. Önceki teslim: `afe0e004b2226cac5656e8a11ebef291be2a96d3`.
+
+2/2 hedefli gerçek SQLite + fixture test; GitHub blob SHA 6/6. [Kanıt](audit/evidence/PANORAMA_ASAMA_20_TEST.md). Önceki testler yeniden çalıştırılmadı. Gerçek ERP store/transaction, API, build/lint/Chrome ve görsel NOT_RUN.

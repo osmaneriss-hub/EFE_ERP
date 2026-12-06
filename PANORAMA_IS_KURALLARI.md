@@ -142,3 +142,9 @@ Uygulanmış 0–5 koşul AND; arama ve mevcut tekil filtre ile AND; sayım, say
 Kod commit: `900ab40edbef5d33efeaa0f3fc85811f2353cf73`. Önceki teslim: `721f3e36d8314cbaf7c4b3a6d3ee0acea792cee7`.
 
 Kolon ayarı erişim hakkı vermez. İzinli kolonlar üzerinden yeniden normalizasyon; rol/şirket/ekran bazlı yerel görünüm; sabit kolonlar solda, diğerleri sıra ile; görünür kolonlar aynı sırayla CSV'ye gider. En fazla 2 sabit kolon, 480px toplam. Satır çift tıklama gerçek id bağlamını kullanır, mevcut düzenleme ve detay eylemleri korunur. Yeni veri yazma yok.
+
+## Panorama Paket 01 — aşama 20 (6 Aralık 2026)
+
+Kod commit: `446405b95c43e206007b8764884a9c2464ffa6eb`. Önceki teslim: `afe0e004b2226cac5656e8a11ebef291be2a96d3`.
+
+Yalnız system:admin; şirket/filtre kapsamı gerçek SQL ile, updated_date ve tanım türü/etkinliği yazmadan önce denetlenir. Mükerrer ve no-op reddedilir; batch ile mevcut saveCatalogMaster ve adminWrite akışı kullanılır. Gerçek transaction/rollback/idempotency ve audit entegrasyonu NOT_RUN. Her sayfa ve filtre bağlamı değişince seçim temizlenir. Otomatik bütün filtre sonuçlarına yazma yok.

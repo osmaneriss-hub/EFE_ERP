@@ -243,3 +243,9 @@ Kod commit: `b5c2e31098d16e58c9a54535bfdb2dde97f33e22`. Önceki teslim: `0f29cd0
 Kod commit: `900ab40edbef5d33efeaa0f3fc85811f2353cf73`. Önceki teslim: `721f3e36d8314cbaf7c4b3a6d3ee0acea792cee7`.
 
 Ortak ana veri kolon düzeni ve liste → seçili detay bağlamı kaynak düzeyinde adaylandı. 8/8 hedefli test; gerçek tarayıcı, üç çözünürlük, resmi görüntü ve tüm Panorama işleyişi kabulü açık. Çoklu seçim, toplu işlem, sağ tık, gruplama/alt toplam ve tam kart/sekme/bağlı belge navigasyonu açık.
+
+## Panorama Paket 01 — aşama 20 (6 Aralık 2026)
+
+Kod commit: `446405b95c43e206007b8764884a9c2464ffa6eb`. Önceki teslim: `afe0e004b2226cac5656e8a11ebef291be2a96d3`.
+
+Çoklu seçim ve seçili sınıflandırma adaylandı. 2/2 hedefli gerçek SQLite + fixture yazma testi. Açık: cari senaryo, gerçek yazma/rollback, diğer toplu işlem türleri, sağ tık, gruplama/alt toplam, gerçek kart navigasyonu, tam görsel ve ekran kabulü.
