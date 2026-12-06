@@ -123,3 +123,10 @@ Fixture geçici yeni SQLite, ayrı loopback port, rastgele parola, şirket kapsa
 Kod commit: `ce49d1e075d77e4d4c306ae028682e1af8cb4eec`.
 
 CRM-004 mali bilgiler: nakit/havale/kart TL tahsilat izinleri ve varsayılan uyumluluğu. FIN-009 manuel tahsilat: yalnız izinli yöntemler, sunucu kontrolü. FIN-013 POS: ödeme tutarı pozitif olan yöntemler sipariş açılmadan doğrulanır. CRM-026: üç izin alanı denetim görünümünde. CRM-002 cari kartta düzenleme. Tümü KISMİ, gerçek ekran kabulü yok. Döviz, çek/senet ve iade yöntemleri bu politika kapsamı dışında; eski kayıtlarda varsayılan izinli. Tüm izinler kapatılabilir (varsayılan boş olmalı). Mevcut iade ve eski mali belge değiştirilmez. Merkezi createCollectionImpl kontrolü dağıtımdan önce; POS ön kontrolü belge öncesi.
+
+
+## Panorama toplu paket 01 — aşama 17 (6 Aralık 2026)
+
+Kod commit: `c1388067c671ef2ebce4e5b472a8432a9fd7741e`.
+
+Şirket/rol kapsamlı grid, yetkili kolonlar, 2048 parçalı CSV. Grup koşulları AND, 1–5; sayısal aralık ve metin eşleşmeleri. Etkin grup ve uygun etkin ana veri, seçili üyelik yazmada yeniden kontrol; gerekçeli tek transaction mevcut adminWrite ile. Otomatik fiyat/kampanya hedefleme yok. Fatura/diğer adres teslimat seçilemez; eski adresler teslimat; mali fatura adresi değişmez. Müşteriye özel fiyat mevcut ProductPrice ve aynı fiyat kuralları, müşteri/ürün sahipliği kontrolü.

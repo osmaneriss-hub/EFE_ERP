@@ -362,3 +362,10 @@ Kod commit: `ce49d1e075d77e4d4c306ae028682e1af8cb4eec`.
 
 CRM-004 mali bilgiler: nakit/havale/kart TL tahsilat izinleri ve varsayılan uyumluluğu. FIN-009 manuel tahsilat: yalnız izinli yöntemler, sunucu kontrolü. FIN-013 POS: ödeme tutarı pozitif olan yöntemler sipariş açılmadan doğrulanır. CRM-026: üç izin alanı denetim görünümünde. CRM-002 cari kartta düzenleme. Tümü KISMİ, gerçek ekran kabulü yok. Döviz, çek/senet ve iade yöntemleri bu politika kapsamı dışında; eski kayıtlarda varsayılan izinli. Tüm izinler kapatılabilir (varsayılan boş olmalı).
 Sayım: 39/446 doğrudan kısmi; 0 kesin; 407 diğer. Tam satır listesi PANORAMA_TOPLU_IS_LISTESI.md.
+
+
+## Panorama toplu paket 01 — aşama 17 (6 Aralık 2026)
+
+Kod commit: `c1388067c671ef2ebce4e5b472a8432a9fd7741e`.
+
+Toplu paket 45 URN +43 CRM. 38/88 birikimli kısmi, 50 diğer. Yeni 11 hedef: URN-001, URN-024, URN-027, URN-028, URN-044, CRM-001, CRM-003, CRM-008, CRM-030, CRM-031, CRM-032. 50/446 genel birikimli kısmi, 0 kesin. 88 satır ve kalan iş PANORAMA_PAKET_01_URUN_CARI.md.

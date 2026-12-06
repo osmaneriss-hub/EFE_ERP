@@ -126,3 +126,10 @@ Detay butonu, ekran belirteci, liste/detay yakalama. Kaynak işlev butonları de
 Kod commit: `ce49d1e075d77e4d4c306ae028682e1af8cb4eec`.
 
 Cari düzenleme/Kaydet; izinli tahsilat yöntemleri seçimde, tamamı kapalıysa Kaydet devre dışı. POS sunucuda reddeder; POS formunda yöntem görünür kalabilir.
+
+
+## Panorama toplu paket 01 — aşama 17 (6 Aralık 2026)
+
+Kod commit: `c1388067c671ef2ebce4e5b472a8432a9fd7741e`.
+
+Arama, tam filtre, sıralama, CSV, Yeni/Düzenle, koşul ekle/kaldır, canlı üyeleri izle, seçili kartları güncelle, toplu işlem geçmişi, fiyat düzenleme ve adres türü; 50 satır UI seçimi, API en çok 100 kart. Toplu otomatik tüm üyeler yok.

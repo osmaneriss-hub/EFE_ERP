@@ -1,12 +1,12 @@
-# EFE ERP — 446 ekran hedefi, toplu ilerleme ve iş listesi
+# EFE ERP — 446 ekran hedefi, toplu iş listesi ve ilerleme
 
-6 Aralık 2026. Kod commit: `ce49d1e075d77e4d4c306ae028682e1af8cb4eec`; tasarım katalog commit: `c1c0af3fd59a7df7cd21afb9a06656381db9ed8e`. Sayım 446 benzersiz tasarım kimliğinin tasarım matrisi üzerinden, aşama 1–16 doğrudan değişiklikleriyle eşleştirilmesidir. Yalnız belirgin kaynak değişikliği sayıldı; aşama 16 FIN-013 POS ön kontrolü yeni sayılan hedef. Ortak kodun dolaylı etkileri, korunmuş mevcut işlevler ve ekran yakalama betiği yeni ekran geliştirmesi sayılmadı. Rota eşleşmesi ilk tasarım kataloğuna aittir ve tam işlev kanıtı değildir. 39 kısmi geliştirme hedefi, 154 diğer aday rota eşleşmesi, 253 ilk rota eşleşmesi yok. Kesin TAM 0; 446 kabul açık. 407 hedef doğrudan yeni geliştirme sayımına dahil değil; bunların sıfırdan yazılması gerektiği iddia edilmez. Geliştirme kapsamı %8,74; tamamlanma oranı değildir. 275 menü, 2972 alan, 3304 kolon, 3776 aksiyon, 97 sekme, 586 kural, 20 yardımcı pencere tasarım kayıtlarıdır; bağımsız eksik iş sayısı değildir. Resmi Panorama kapsamının tümü ayrıca doğrulanmalıdır.
+6 Aralık 2026. Kod commit: `c1388067c671ef2ebce4e5b472a8432a9fd7741e`; tasarım katalog commit: `c1c0af3fd59a7df7cd21afb9a06656381db9ed8e`. Aşama 1–17, yalnız doğrudan belirgin geliştirme kayıtları sayılır; aynı ortak bileşenin dolaylı etkileri ve mevcut korunmuş işlevler ayrı yeni ekran sayılmaz. Aşama 17: 11 yeni doğrudan hedef; toplam 50 kısmi hedef (38 ürün/cari, 12 diğer). 396 hedef bu yeni geliştirme sayımında değil; sıfırdan yazılacak ekran sayısı değildir. 193 ilk aday rota, 253 ilk rota eşleşmesi yok (tasarım anındaki katalog, güncel doğrulanmış rota sayısı değildir). Kesin TAM 0/446, %11,21 yalnız geliştirme kapsamı. 275 menü, 2972 alan, 3304 kolon, 3776 aksiyon, 97 sekme, 586 kural, 20 yardımcı pencere hedef envanteri; bağımsız eksik sayısı değildir.
 
 | Modül | Hedef | Kısmi geliştirme | Diğer | İlk rota eşleşmesi |
 |---|---:|---:|---:|---:|
 | Organizasyon | 17 | 0 | 17 | 6 |
-| Ürünler | 45 | 13 | 32 | 30 |
-| Müşteriler ve cariler | 43 | 14 | 29 | 31 |
+| Ürünler | 45 | 18 | 27 | 30 |
+| Müşteriler ve cariler | 43 | 20 | 23 | 31 |
 | Satış organizasyonu | 20 | 0 | 20 | 9 |
 | Satış | 24 | 7 | 17 | 11 |
 | Satın alma | 18 | 2 | 16 | 13 |
@@ -22,11 +22,11 @@
 | Raporlama ve sistem | 61 | 0 | 61 | 15 |
 | Mobil saha satış | 21 | 0 | 21 | 0 |
 | Yardımcı pencereler | 20 | 0 | 20 | 0 |
-| Toplam | 446 | 39 | 407 | 193 |
+| Toplam | 446 | 50 | 396 | 193 |
 
-## Ekran bazında tam iş listesi
+## Tüm ekranların listesi
 
-Her ekran için kalan ortak iş: mevcut kod/rota/API/model/alan/aksiyon ve resmi referansı doğrula, eksikleri tamamla, 20 kabul maddesini uygula, gerçek ERP ve resmi referans görselini eşleştir. Aşağıdaki linkler tasarım referans dosyalarıdır, çalışan ekran değildir.
+Tasarım bağlantıları gerçek uygulama görüntüsü değildir. Tüm ekranlarda 20 maddeli kabul, veri/API/model/iş kuralı, gerçek ekran ve resmi Panorama karşılaştırması açık.
 
 | ID | Modül | Ekran | İlk aday rota | Geliştirme izi | Kesin kabul |
 |---|---|---|---|---|---|
@@ -47,10 +47,10 @@ Her ekran için kalan ortak iş: mevcut kod/rota/API/model/alan/aksiyon ve resmi
 | [ORG-015](https://github.com/osmaneriss-hub/EFE_ERP/blob/c1c0af3fd59a7df7cd21afb9a06656381db9ed8e/PANORAMA_TASARIM/01_ORGANIZASYON/ORG-015_DEPOLAR/REFERANS.md) | Organizasyon | Depolar | /depolar | Yeni doğrudan geliştirme kaydı yok; inceleme açık | AÇIK |
 | [ORG-016](https://github.com/osmaneriss-hub/EFE_ERP/blob/c1c0af3fd59a7df7cd21afb9a06656381db9ed8e/PANORAMA_TASARIM/01_ORGANIZASYON/ORG-016_MAGAZALAR/REFERANS.md) | Organizasyon | Mağazalar | EKSİK | Yeni doğrudan geliştirme kaydı yok; inceleme açık | AÇIK |
 | [ORG-017](https://github.com/osmaneriss-hub/EFE_ERP/blob/c1c0af3fd59a7df7cd21afb9a06656381db9ed8e/PANORAMA_TASARIM/01_ORGANIZASYON/ORG-017_ORGANIZASYON_PARAMETRELERI/REFERANS.md) | Organizasyon | Organizasyon parametreleri | EKSİK | Yeni doğrudan geliştirme kaydı yok; inceleme açık | AÇIK |
-| [URN-001](https://github.com/osmaneriss-hub/EFE_ERP/blob/c1c0af3fd59a7df7cd21afb9a06656381db9ed8e/PANORAMA_TASARIM/02_URUNLER/URN-001_URUN_KARTLARI/REFERANS.md) | Ürünler | Ürün kartları | /urunler | Yeni doğrudan geliştirme kaydı yok; inceleme açık | AÇIK |
-| [URN-002](https://github.com/osmaneriss-hub/EFE_ERP/blob/c1c0af3fd59a7df7cd21afb9a06656381db9ed8e/PANORAMA_TASARIM/02_URUNLER/URN-002_URUN_KARTI/REFERANS.md) | Ürünler | Ürün kartı | /urunler | 1–2, 4–12: kart temsilcisi/kısa ad/ilişkiler | AÇIK |
-| [URN-003](https://github.com/osmaneriss-hub/EFE_ERP/blob/c1c0af3fd59a7df7cd21afb9a06656381db9ed8e/PANORAMA_TASARIM/02_URUNLER/URN-003_GENEL_BILGILER/REFERANS.md) | Ürünler | Genel bilgiler | /urunler | 11: fiziksel özellikler | AÇIK |
-| [URN-004](https://github.com/osmaneriss-hub/EFE_ERP/blob/c1c0af3fd59a7df7cd21afb9a06656381db9ed8e/PANORAMA_TASARIM/02_URUNLER/URN-004_BIRIMLER_VE_BARKODLAR/REFERANS.md) | Ürünler | Birimler ve barkodlar | /urunler | 12–13: alternatif birim ölçüleri ve satış | AÇIK |
+| [URN-001](https://github.com/osmaneriss-hub/EFE_ERP/blob/c1c0af3fd59a7df7cd21afb9a06656381db9ed8e/PANORAMA_TASARIM/02_URUNLER/URN-001_URUN_KARTLARI/REFERANS.md) | Ürünler | Ürün kartları | /urunler | 17: tüm ürün listesinde arama/filtre/sıralama, tam CSV akışı | AÇIK |
+| [URN-002](https://github.com/osmaneriss-hub/EFE_ERP/blob/c1c0af3fd59a7df7cd21afb9a06656381db9ed8e/PANORAMA_TASARIM/02_URUNLER/URN-002_URUN_KARTI/REFERANS.md) | Ürünler | Ürün kartı | /urunler | 1–2, 4–12: kart temsilcisi/kısa ad/ilişkiler; 17: ortak çalışma sekmeleri ve sınıflandırma | AÇIK |
+| [URN-003](https://github.com/osmaneriss-hub/EFE_ERP/blob/c1c0af3fd59a7df7cd21afb9a06656381db9ed8e/PANORAMA_TASARIM/02_URUNLER/URN-003_GENEL_BILGILER/REFERANS.md) | Ürünler | Genel bilgiler | /urunler | 11: fiziksel özellikler; 17: üretici ve ek grup | AÇIK |
+| [URN-004](https://github.com/osmaneriss-hub/EFE_ERP/blob/c1c0af3fd59a7df7cd21afb9a06656381db9ed8e/PANORAMA_TASARIM/02_URUNLER/URN-004_BIRIMLER_VE_BARKODLAR/REFERANS.md) | Ürünler | Birimler ve barkodlar | /urunler | 12–13: alternatif birim ölçüleri ve satış; 17: ticari kart ve rehber kapsamı | AÇIK |
 | [URN-005](https://github.com/osmaneriss-hub/EFE_ERP/blob/c1c0af3fd59a7df7cd21afb9a06656381db9ed8e/PANORAMA_TASARIM/02_URUNLER/URN-005_FIYATLAR/REFERANS.md) | Ürünler | Fiyatlar | /urunler | Yeni doğrudan geliştirme kaydı yok; inceleme açık | AÇIK |
 | [URN-006](https://github.com/osmaneriss-hub/EFE_ERP/blob/c1c0af3fd59a7df7cd21afb9a06656381db9ed8e/PANORAMA_TASARIM/02_URUNLER/URN-006_VERGILER/REFERANS.md) | Ürünler | Vergiler | /urunler | Yeni doğrudan geliştirme kaydı yok; inceleme açık | AÇIK |
 | [URN-007](https://github.com/osmaneriss-hub/EFE_ERP/blob/c1c0af3fd59a7df7cd21afb9a06656381db9ed8e/PANORAMA_TASARIM/02_URUNLER/URN-007_DEPO_BAZLI_STOKLAR/REFERANS.md) | Ürünler | Depo bazlı stoklar | /urunler | 9: depo stokları | AÇIK |
@@ -66,15 +66,15 @@ Her ekran için kalan ortak iş: mevcut kod/rota/API/model/alan/aksiyon ve resmi
 | [URN-017](https://github.com/osmaneriss-hub/EFE_ERP/blob/c1c0af3fd59a7df7cd21afb9a06656381db9ed8e/PANORAMA_TASARIM/02_URUNLER/URN-017_MALIYET_GECMISI/REFERANS.md) | Ürünler | Maliyet geçmişi | /urunler | 9: maliyet geçmişi | AÇIK |
 | [URN-018](https://github.com/osmaneriss-hub/EFE_ERP/blob/c1c0af3fd59a7df7cd21afb9a06656381db9ed8e/PANORAMA_TASARIM/02_URUNLER/URN-018_EK_ALANLAR/REFERANS.md) | Ürünler | Ek alanlar | /urunler | Yeni doğrudan geliştirme kaydı yok; inceleme açık | AÇIK |
 | [URN-019](https://github.com/osmaneriss-hub/EFE_ERP/blob/c1c0af3fd59a7df7cd21afb9a06656381db9ed8e/PANORAMA_TASARIM/02_URUNLER/URN-019_DOSYALAR/REFERANS.md) | Ürünler | Dosyalar | /urunler | Yeni doğrudan geliştirme kaydı yok; inceleme açık | AÇIK |
-| [URN-020](https://github.com/osmaneriss-hub/EFE_ERP/blob/c1c0af3fd59a7df7cd21afb9a06656381db9ed8e/PANORAMA_TASARIM/02_URUNLER/URN-020_DENETIM_GECMISI/REFERANS.md) | Ürünler | Denetim geçmişi | /urunler | 12: denetim | AÇIK |
+| [URN-020](https://github.com/osmaneriss-hub/EFE_ERP/blob/c1c0af3fd59a7df7cd21afb9a06656381db9ed8e/PANORAMA_TASARIM/02_URUNLER/URN-020_DENETIM_GECMISI/REFERANS.md) | Ürünler | Denetim geçmişi | /urunler | 12: denetim; 17: toplu değişiklik kimliği ve gerekçe | AÇIK |
 | [URN-021](https://github.com/osmaneriss-hub/EFE_ERP/blob/c1c0af3fd59a7df7cd21afb9a06656381db9ed8e/PANORAMA_TASARIM/02_URUNLER/URN-021_URUN_KATEGORILERI/REFERANS.md) | Ürünler | Ürün kategorileri | /tanimlar | Yeni doğrudan geliştirme kaydı yok; inceleme açık | AÇIK |
 | [URN-022](https://github.com/osmaneriss-hub/EFE_ERP/blob/c1c0af3fd59a7df7cd21afb9a06656381db9ed8e/PANORAMA_TASARIM/02_URUNLER/URN-022_ALT_KATEGORILER/REFERANS.md) | Ürünler | Alt kategoriler | /tanimlar | Yeni doğrudan geliştirme kaydı yok; inceleme açık | AÇIK |
 | [URN-023](https://github.com/osmaneriss-hub/EFE_ERP/blob/c1c0af3fd59a7df7cd21afb9a06656381db9ed8e/PANORAMA_TASARIM/02_URUNLER/URN-023_MARKALAR/REFERANS.md) | Ürünler | Markalar | /tanimlar | Yeni doğrudan geliştirme kaydı yok; inceleme açık | AÇIK |
-| [URN-024](https://github.com/osmaneriss-hub/EFE_ERP/blob/c1c0af3fd59a7df7cd21afb9a06656381db9ed8e/PANORAMA_TASARIM/02_URUNLER/URN-024_URETICILER/REFERANS.md) | Ürünler | Üreticiler | EKSİK | Yeni doğrudan geliştirme kaydı yok; inceleme açık | AÇIK |
+| [URN-024](https://github.com/osmaneriss-hub/EFE_ERP/blob/c1c0af3fd59a7df7cd21afb9a06656381db9ed8e/PANORAMA_TASARIM/02_URUNLER/URN-024_URETICILER/REFERANS.md) | Ürünler | Üreticiler | EKSİK | 17: üretici tanımı, ürün bağlantısı ve filtre | AÇIK |
 | [URN-025](https://github.com/osmaneriss-hub/EFE_ERP/blob/c1c0af3fd59a7df7cd21afb9a06656381db9ed8e/PANORAMA_TASARIM/02_URUNLER/URN-025_URUN_GRUPLARI/REFERANS.md) | Ürünler | Ürün grupları | /tanimlar | Yeni doğrudan geliştirme kaydı yok; inceleme açık | AÇIK |
 | [URN-026](https://github.com/osmaneriss-hub/EFE_ERP/blob/c1c0af3fd59a7df7cd21afb9a06656381db9ed8e/PANORAMA_TASARIM/02_URUNLER/URN-026_URUN_GRUPLARI_ISLEM_KARTI/REFERANS.md) | Ürünler | Ürün grupları işlem kartı | /tanimlar | Yeni doğrudan geliştirme kaydı yok; inceleme açık | AÇIK |
-| [URN-027](https://github.com/osmaneriss-hub/EFE_ERP/blob/c1c0af3fd59a7df7cd21afb9a06656381db9ed8e/PANORAMA_TASARIM/02_URUNLER/URN-027_EK_URUN_GRUPLARI/REFERANS.md) | Ürünler | Ek ürün grupları | EKSİK | Yeni doğrudan geliştirme kaydı yok; inceleme açık | AÇIK |
-| [URN-028](https://github.com/osmaneriss-hub/EFE_ERP/blob/c1c0af3fd59a7df7cd21afb9a06656381db9ed8e/PANORAMA_TASARIM/02_URUNLER/URN-028_DINAMIK_GRUPLAR/REFERANS.md) | Ürünler | Dinamik gruplar | EKSİK | Yeni doğrudan geliştirme kaydı yok; inceleme açık | AÇIK |
+| [URN-027](https://github.com/osmaneriss-hub/EFE_ERP/blob/c1c0af3fd59a7df7cd21afb9a06656381db9ed8e/PANORAMA_TASARIM/02_URUNLER/URN-027_EK_URUN_GRUPLARI/REFERANS.md) | Ürünler | Ek ürün grupları | EKSİK | 17: ek ürün grubu ve kart bağlantısı | AÇIK |
+| [URN-028](https://github.com/osmaneriss-hub/EFE_ERP/blob/c1c0af3fd59a7df7cd21afb9a06656381db9ed8e/PANORAMA_TASARIM/02_URUNLER/URN-028_DINAMIK_GRUPLAR/REFERANS.md) | Ürünler | Dinamik gruplar | EKSİK | 17: kalıcı dinamik ürün grubu, 1–5 koşul ve canlı üyeler | AÇIK |
 | [URN-029](https://github.com/osmaneriss-hub/EFE_ERP/blob/c1c0af3fd59a7df7cd21afb9a06656381db9ed8e/PANORAMA_TASARIM/02_URUNLER/URN-029_SEVIYELI_URUN_GRUPLARI/REFERANS.md) | Ürünler | Seviyeli ürün grupları | EKSİK | Yeni doğrudan geliştirme kaydı yok; inceleme açık | AÇIK |
 | [URN-030](https://github.com/osmaneriss-hub/EFE_ERP/blob/c1c0af3fd59a7df7cd21afb9a06656381db9ed8e/PANORAMA_TASARIM/02_URUNLER/URN-030_BIRIMLER/REFERANS.md) | Ürünler | Birimler | /urunler | Yeni doğrudan geliştirme kaydı yok; inceleme açık | AÇIK |
 | [URN-031](https://github.com/osmaneriss-hub/EFE_ERP/blob/c1c0af3fd59a7df7cd21afb9a06656381db9ed8e/PANORAMA_TASARIM/02_URUNLER/URN-031_BARKODLAR/REFERANS.md) | Ürünler | Barkodlar | /urunler | Yeni doğrudan geliştirme kaydı yok; inceleme açık | AÇIK |
@@ -90,16 +90,16 @@ Her ekran için kalan ortak iş: mevcut kod/rota/API/model/alan/aksiyon ve resmi
 | [URN-041](https://github.com/osmaneriss-hub/EFE_ERP/blob/c1c0af3fd59a7df7cd21afb9a06656381db9ed8e/PANORAMA_TASARIM/02_URUNLER/URN-041_URUN_FIYATLARI/REFERANS.md) | Ürünler | Ürün fiyatları | /urunler | Yeni doğrudan geliştirme kaydı yok; inceleme açık | AÇIK |
 | [URN-042](https://github.com/osmaneriss-hub/EFE_ERP/blob/c1c0af3fd59a7df7cd21afb9a06656381db9ed8e/PANORAMA_TASARIM/02_URUNLER/URN-042_URUN_FIYATLARI_ISLEM_KARTI/REFERANS.md) | Ürünler | Ürün fiyatları işlem kartı | /urunler | Yeni doğrudan geliştirme kaydı yok; inceleme açık | AÇIK |
 | [URN-043](https://github.com/osmaneriss-hub/EFE_ERP/blob/c1c0af3fd59a7df7cd21afb9a06656381db9ed8e/PANORAMA_TASARIM/02_URUNLER/URN-043_URUN_HAREKETLERI/REFERANS.md) | Ürünler | Ürün hareketleri | /urunler | Yeni doğrudan geliştirme kaydı yok; inceleme açık | AÇIK |
-| [URN-044](https://github.com/osmaneriss-hub/EFE_ERP/blob/c1c0af3fd59a7df7cd21afb9a06656381db9ed8e/PANORAMA_TASARIM/02_URUNLER/URN-044_TOPLU_URUN_GUNCELLEME/REFERANS.md) | Ürünler | Toplu ürün güncelleme | EKSİK | Yeni doğrudan geliştirme kaydı yok; inceleme açık | AÇIK |
+| [URN-044](https://github.com/osmaneriss-hub/EFE_ERP/blob/c1c0af3fd59a7df7cd21afb9a06656381db9ed8e/PANORAMA_TASARIM/02_URUNLER/URN-044_TOPLU_URUN_GUNCELLEME/REFERANS.md) | Ürünler | Toplu ürün güncelleme | EKSİK | 17: seçili ürünlerin gerekçeli toplu sınıflandırılması | AÇIK |
 | [URN-045](https://github.com/osmaneriss-hub/EFE_ERP/blob/c1c0af3fd59a7df7cd21afb9a06656381db9ed8e/PANORAMA_TASARIM/02_URUNLER/URN-045_URUN_RAPORLARI/REFERANS.md) | Ürünler | Ürün raporları | EKSİK | Yeni doğrudan geliştirme kaydı yok; inceleme açık | AÇIK |
-| [CRM-001](https://github.com/osmaneriss-hub/EFE_ERP/blob/c1c0af3fd59a7df7cd21afb9a06656381db9ed8e/PANORAMA_TASARIM/03_MUSTERILER/CRM-001_MUSTERI_KARTLARI/REFERANS.md) | Müşteriler ve cariler | Müşteri kartları | /cariler | Yeni doğrudan geliştirme kaydı yok; inceleme açık | AÇIK |
-| [CRM-002](https://github.com/osmaneriss-hub/EFE_ERP/blob/c1c0af3fd59a7df7cd21afb9a06656381db9ed8e/PANORAMA_TASARIM/03_MUSTERILER/CRM-002_MUSTERI_KARTI/REFERANS.md) | Müşteriler ve cariler | Müşteri kartı | /cariler | 2, 4–8, 12, 16: kart ilişkileri, mali/iletişim ve TL izinleri | AÇIK |
-| [CRM-003](https://github.com/osmaneriss-hub/EFE_ERP/blob/c1c0af3fd59a7df7cd21afb9a06656381db9ed8e/PANORAMA_TASARIM/03_MUSTERILER/CRM-003_GENEL_BILGILER/REFERANS.md) | Müşteriler ve cariler | Genel bilgiler | /cariler | Yeni doğrudan geliştirme kaydı yok; inceleme açık | AÇIK |
+| [CRM-001](https://github.com/osmaneriss-hub/EFE_ERP/blob/c1c0af3fd59a7df7cd21afb9a06656381db9ed8e/PANORAMA_TASARIM/03_MUSTERILER/CRM-001_MUSTERI_KARTLARI/REFERANS.md) | Müşteriler ve cariler | Müşteri kartları | /cariler | 17: tüm cari listesinde arama/filtre/sıralama ve tam CSV | AÇIK |
+| [CRM-002](https://github.com/osmaneriss-hub/EFE_ERP/blob/c1c0af3fd59a7df7cd21afb9a06656381db9ed8e/PANORAMA_TASARIM/03_MUSTERILER/CRM-002_MUSTERI_KARTI/REFERANS.md) | Müşteriler ve cariler | Müşteri kartı | /cariler | 2, 4–8, 12, 16: kart ilişkileri, mali/iletişim ve TL izinleri; 17: ortak çalışma sekmeleri, özel fiyatlar ve sınıflandırma | AÇIK |
+| [CRM-003](https://github.com/osmaneriss-hub/EFE_ERP/blob/c1c0af3fd59a7df7cd21afb9a06656381db9ed8e/PANORAMA_TASARIM/03_MUSTERILER/CRM-003_GENEL_BILGILER/REFERANS.md) | Müşteriler ve cariler | Genel bilgiler | /cariler | 17: segment ve zincir bağlantıları, genel kart altyapısı | AÇIK |
 | [CRM-004](https://github.com/osmaneriss-hub/EFE_ERP/blob/c1c0af3fd59a7df7cd21afb9a06656381db9ed8e/PANORAMA_TASARIM/03_MUSTERILER/CRM-004_MALI_BILGILER/REFERANS.md) | Müşteriler ve cariler | Mali bilgiler | /cariler | 5–7, 16: mali özet/tercihler/TL tahsilat izinleri | AÇIK |
-| [CRM-005](https://github.com/osmaneriss-hub/EFE_ERP/blob/c1c0af3fd59a7df7cd21afb9a06656381db9ed8e/PANORAMA_TASARIM/03_MUSTERILER/CRM-005_ADRESLER/REFERANS.md) | Müşteriler ve cariler | Adresler | /cariler | 8: adresler | AÇIK |
+| [CRM-005](https://github.com/osmaneriss-hub/EFE_ERP/blob/c1c0af3fd59a7df7cd21afb9a06656381db9ed8e/PANORAMA_TASARIM/03_MUSTERILER/CRM-005_ADRESLER/REFERANS.md) | Müşteriler ve cariler | Adresler | /cariler | 8: adresler; 17: adres türü ve mahalle, teslimat doğrulaması | AÇIK |
 | [CRM-006](https://github.com/osmaneriss-hub/EFE_ERP/blob/c1c0af3fd59a7df7cd21afb9a06656381db9ed8e/PANORAMA_TASARIM/03_MUSTERILER/CRM-006_YETKILI_KISILER/REFERANS.md) | Müşteriler ve cariler | Yetkili kişiler | /cariler | 8: kişiler | AÇIK |
 | [CRM-007](https://github.com/osmaneriss-hub/EFE_ERP/blob/c1c0af3fd59a7df7cd21afb9a06656381db9ed8e/PANORAMA_TASARIM/03_MUSTERILER/CRM-007_SATIS_KRITERLERI/REFERANS.md) | Müşteriler ve cariler | Satış kriterleri | /cariler | Yeni doğrudan geliştirme kaydı yok; inceleme açık | AÇIK |
-| [CRM-008](https://github.com/osmaneriss-hub/EFE_ERP/blob/c1c0af3fd59a7df7cd21afb9a06656381db9ed8e/PANORAMA_TASARIM/03_MUSTERILER/CRM-008_OZEL_FIYATLAR/REFERANS.md) | Müşteriler ve cariler | Özel fiyatlar | /cariler | Yeni doğrudan geliştirme kaydı yok; inceleme açık | AÇIK |
+| [CRM-008](https://github.com/osmaneriss-hub/EFE_ERP/blob/c1c0af3fd59a7df7cd21afb9a06656381db9ed8e/PANORAMA_TASARIM/03_MUSTERILER/CRM-008_OZEL_FIYATLAR/REFERANS.md) | Müşteriler ve cariler | Özel fiyatlar | /cariler | 17: müşteriye özel fiyatların aynı ProductPrice motorunda yönetimi | AÇIK |
 | [CRM-009](https://github.com/osmaneriss-hub/EFE_ERP/blob/c1c0af3fd59a7df7cd21afb9a06656381db9ed8e/PANORAMA_TASARIM/03_MUSTERILER/CRM-009_KAMPANYALAR/REFERANS.md) | Müşteriler ve cariler | Kampanyalar | /cariler | Yeni doğrudan geliştirme kaydı yok; inceleme açık | AÇIK |
 | [CRM-010](https://github.com/osmaneriss-hub/EFE_ERP/blob/c1c0af3fd59a7df7cd21afb9a06656381db9ed8e/PANORAMA_TASARIM/03_MUSTERILER/CRM-010_SIPARISLER/REFERANS.md) | Müşteriler ve cariler | Siparişler | /cariler | 4: siparişler | AÇIK |
 | [CRM-011](https://github.com/osmaneriss-hub/EFE_ERP/blob/c1c0af3fd59a7df7cd21afb9a06656381db9ed8e/PANORAMA_TASARIM/03_MUSTERILER/CRM-011_IRSALIYELER/REFERANS.md) | Müşteriler ve cariler | İrsaliyeler | /cariler | 4: irsaliyeler | AÇIK |
@@ -117,13 +117,13 @@ Her ekran için kalan ortak iş: mevcut kod/rota/API/model/alan/aksiyon ve resmi
 | [CRM-023](https://github.com/osmaneriss-hub/EFE_ERP/blob/c1c0af3fd59a7df7cd21afb9a06656381db9ed8e/PANORAMA_TASARIM/03_MUSTERILER/CRM-023_DEMIRBAS_VE_DEPOZITOLAR/REFERANS.md) | Müşteriler ve cariler | Demirbaş ve depozitolar | /cariler | Yeni doğrudan geliştirme kaydı yok; inceleme açık | AÇIK |
 | [CRM-024](https://github.com/osmaneriss-hub/EFE_ERP/blob/c1c0af3fd59a7df7cd21afb9a06656381db9ed8e/PANORAMA_TASARIM/03_MUSTERILER/CRM-024_EK_ALANLAR/REFERANS.md) | Müşteriler ve cariler | Ek alanlar | /cariler | Yeni doğrudan geliştirme kaydı yok; inceleme açık | AÇIK |
 | [CRM-025](https://github.com/osmaneriss-hub/EFE_ERP/blob/c1c0af3fd59a7df7cd21afb9a06656381db9ed8e/PANORAMA_TASARIM/03_MUSTERILER/CRM-025_DOSYALAR/REFERANS.md) | Müşteriler ve cariler | Dosyalar | /cariler | Yeni doğrudan geliştirme kaydı yok; inceleme açık | AÇIK |
-| [CRM-026](https://github.com/osmaneriss-hub/EFE_ERP/blob/c1c0af3fd59a7df7cd21afb9a06656381db9ed8e/PANORAMA_TASARIM/03_MUSTERILER/CRM-026_ISLEM_GECMISI/REFERANS.md) | Müşteriler ve cariler | İşlem geçmişi | /cariler | 12, 16: denetim ve TL izinleri izi | AÇIK |
+| [CRM-026](https://github.com/osmaneriss-hub/EFE_ERP/blob/c1c0af3fd59a7df7cd21afb9a06656381db9ed8e/PANORAMA_TASARIM/03_MUSTERILER/CRM-026_ISLEM_GECMISI/REFERANS.md) | Müşteriler ve cariler | İşlem geçmişi | /cariler | 12, 16: denetim ve TL izinleri izi; 17: toplu işlem kimliği ve gerekçe | AÇIK |
 | [CRM-027](https://github.com/osmaneriss-hub/EFE_ERP/blob/c1c0af3fd59a7df7cd21afb9a06656381db9ed8e/PANORAMA_TASARIM/03_MUSTERILER/CRM-027_TEDARIKCI_KARTLARI/REFERANS.md) | Müşteriler ve cariler | Tedarikçi kartları | /cariler | Yeni doğrudan geliştirme kaydı yok; inceleme açık | AÇIK |
 | [CRM-028](https://github.com/osmaneriss-hub/EFE_ERP/blob/c1c0af3fd59a7df7cd21afb9a06656381db9ed8e/PANORAMA_TASARIM/03_MUSTERILER/CRM-028_POTANSIYEL_MUSTERILER/REFERANS.md) | Müşteriler ve cariler | Potansiyel müşteriler | EKSİK | Yeni doğrudan geliştirme kaydı yok; inceleme açık | AÇIK |
 | [CRM-029](https://github.com/osmaneriss-hub/EFE_ERP/blob/c1c0af3fd59a7df7cd21afb9a06656381db9ed8e/PANORAMA_TASARIM/03_MUSTERILER/CRM-029_MUSTERI_GRUPLARI/REFERANS.md) | Müşteriler ve cariler | Müşteri grupları | /tanimlar | Yeni doğrudan geliştirme kaydı yok; inceleme açık | AÇIK |
-| [CRM-030](https://github.com/osmaneriss-hub/EFE_ERP/blob/c1c0af3fd59a7df7cd21afb9a06656381db9ed8e/PANORAMA_TASARIM/03_MUSTERILER/CRM-030_DINAMIK_MUSTERI_GRUPLARI/REFERANS.md) | Müşteriler ve cariler | Dinamik müşteri grupları | EKSİK | Yeni doğrudan geliştirme kaydı yok; inceleme açık | AÇIK |
-| [CRM-031](https://github.com/osmaneriss-hub/EFE_ERP/blob/c1c0af3fd59a7df7cd21afb9a06656381db9ed8e/PANORAMA_TASARIM/03_MUSTERILER/CRM-031_MUSTERI_SEGMENTLERI/REFERANS.md) | Müşteriler ve cariler | Müşteri segmentleri | EKSİK | Yeni doğrudan geliştirme kaydı yok; inceleme açık | AÇIK |
-| [CRM-032](https://github.com/osmaneriss-hub/EFE_ERP/blob/c1c0af3fd59a7df7cd21afb9a06656381db9ed8e/PANORAMA_TASARIM/03_MUSTERILER/CRM-032_ZINCIR_MUSTERI_TANIMLARI/REFERANS.md) | Müşteriler ve cariler | Zincir müşteri tanımları | EKSİK | Yeni doğrudan geliştirme kaydı yok; inceleme açık | AÇIK |
+| [CRM-030](https://github.com/osmaneriss-hub/EFE_ERP/blob/c1c0af3fd59a7df7cd21afb9a06656381db9ed8e/PANORAMA_TASARIM/03_MUSTERILER/CRM-030_DINAMIK_MUSTERI_GRUPLARI/REFERANS.md) | Müşteriler ve cariler | Dinamik müşteri grupları | EKSİK | 17: kalıcı dinamik cari grupları ve canlı üyelik | AÇIK |
+| [CRM-031](https://github.com/osmaneriss-hub/EFE_ERP/blob/c1c0af3fd59a7df7cd21afb9a06656381db9ed8e/PANORAMA_TASARIM/03_MUSTERILER/CRM-031_MUSTERI_SEGMENTLERI/REFERANS.md) | Müşteriler ve cariler | Müşteri segmentleri | EKSİK | 17: müşteri segment tanımı ve kart bağlantısı | AÇIK |
+| [CRM-032](https://github.com/osmaneriss-hub/EFE_ERP/blob/c1c0af3fd59a7df7cd21afb9a06656381db9ed8e/PANORAMA_TASARIM/03_MUSTERILER/CRM-032_ZINCIR_MUSTERI_TANIMLARI/REFERANS.md) | Müşteriler ve cariler | Zincir müşteri tanımları | EKSİK | 17: zincir müşteri grubu ve kart bağlantısı | AÇIK |
 | [CRM-033](https://github.com/osmaneriss-hub/EFE_ERP/blob/c1c0af3fd59a7df7cd21afb9a06656381db9ed8e/PANORAMA_TASARIM/03_MUSTERILER/CRM-033_MUSTERI_MAGAZALARI/REFERANS.md) | Müşteriler ve cariler | Müşteri mağazaları | EKSİK | Yeni doğrudan geliştirme kaydı yok; inceleme açık | AÇIK |
 | [CRM-034](https://github.com/osmaneriss-hub/EFE_ERP/blob/c1c0af3fd59a7df7cd21afb9a06656381db9ed8e/PANORAMA_TASARIM/03_MUSTERILER/CRM-034_TESLIMAT_ADRESLERI/REFERANS.md) | Müşteriler ve cariler | Teslimat adresleri | EKSİK | Yeni doğrudan geliştirme kaydı yok; inceleme açık | AÇIK |
 | [CRM-035](https://github.com/osmaneriss-hub/EFE_ERP/blob/c1c0af3fd59a7df7cd21afb9a06656381db9ed8e/PANORAMA_TASARIM/03_MUSTERILER/CRM-035_MUSTERI_SOZLESMELERI/REFERANS.md) | Müşteriler ve cariler | Müşteri sözleşmeleri | EKSİK | Yeni doğrudan geliştirme kaydı yok; inceleme açık | AÇIK |
@@ -158,11 +158,11 @@ Her ekran için kalan ortak iş: mevcut kod/rota/API/model/alan/aksiyon ve resmi
 | [SAT-001](https://github.com/osmaneriss-hub/EFE_ERP/blob/c1c0af3fd59a7df7cd21afb9a06656381db9ed8e/PANORAMA_TASARIM/05_SATIS/SAT-001_SATIS_TEKLIFLERI/REFERANS.md) | Satış | Satış teklifleri | /teklifler | Yeni doğrudan geliştirme kaydı yok; inceleme açık | AÇIK |
 | [SAT-002](https://github.com/osmaneriss-hub/EFE_ERP/blob/c1c0af3fd59a7df7cd21afb9a06656381db9ed8e/PANORAMA_TASARIM/05_SATIS/SAT-002_SATIS_TEKLIFLERI_BELGE_KARTI/REFERANS.md) | Satış | Satış teklifleri belge kartı | /teklifler | Yeni doğrudan geliştirme kaydı yok; inceleme açık | AÇIK |
 | [SAT-003](https://github.com/osmaneriss-hub/EFE_ERP/blob/c1c0af3fd59a7df7cd21afb9a06656381db9ed8e/PANORAMA_TASARIM/05_SATIS/SAT-003_SATIS_SIPARISLERI/REFERANS.md) | Satış | Satış siparişleri | /siparisler | 2–3: liste/filtre/CSV | AÇIK |
-| [SAT-004](https://github.com/osmaneriss-hub/EFE_ERP/blob/c1c0af3fd59a7df7cd21afb9a06656381db9ed8e/PANORAMA_TASARIM/05_SATIS/SAT-004_SATIS_SIPARISLERI_BELGE_KARTI/REFERANS.md) | Satış | Satış siparişleri belge kartı | /siparisler | 2,4,7–8,13: adres/tercih/alternatif birim | AÇIK |
+| [SAT-004](https://github.com/osmaneriss-hub/EFE_ERP/blob/c1c0af3fd59a7df7cd21afb9a06656381db9ed8e/PANORAMA_TASARIM/05_SATIS/SAT-004_SATIS_SIPARISLERI_BELGE_KARTI/REFERANS.md) | Satış | Satış siparişleri belge kartı | /siparisler | 2,4,7–8,13: adres/tercih/alternatif birim; 17: teslimat adresinde mahalle | AÇIK |
 | [SAT-005](https://github.com/osmaneriss-hub/EFE_ERP/blob/c1c0af3fd59a7df7cd21afb9a06656381db9ed8e/PANORAMA_TASARIM/05_SATIS/SAT-005_SATIS_IRSALIYELERI/REFERANS.md) | Satış | Satış irsaliyeleri | /irsaliye | 2–3: liste/filtre/CSV | AÇIK |
-| [SAT-006](https://github.com/osmaneriss-hub/EFE_ERP/blob/c1c0af3fd59a7df7cd21afb9a06656381db9ed8e/PANORAMA_TASARIM/05_SATIS/SAT-006_SATIS_IRSALIYELERI_BELGE_KARTI/REFERANS.md) | Satış | Satış irsaliyeleri belge kartı | /irsaliye | 2,4,8,13: ilişki/adres/birim | AÇIK |
+| [SAT-006](https://github.com/osmaneriss-hub/EFE_ERP/blob/c1c0af3fd59a7df7cd21afb9a06656381db9ed8e/PANORAMA_TASARIM/05_SATIS/SAT-006_SATIS_IRSALIYELERI_BELGE_KARTI/REFERANS.md) | Satış | Satış irsaliyeleri belge kartı | /irsaliye | 2,4,8,13: ilişki/adres/birim; 17: teslimat mahalle kopyasının şeması ve görünümü | AÇIK |
 | [SAT-007](https://github.com/osmaneriss-hub/EFE_ERP/blob/c1c0af3fd59a7df7cd21afb9a06656381db9ed8e/PANORAMA_TASARIM/05_SATIS/SAT-007_SATIS_FATURALARI/REFERANS.md) | Satış | Satış faturaları | /faturalar | 2–3: liste/filtre/CSV | AÇIK |
-| [SAT-008](https://github.com/osmaneriss-hub/EFE_ERP/blob/c1c0af3fd59a7df7cd21afb9a06656381db9ed8e/PANORAMA_TASARIM/05_SATIS/SAT-008_SATIS_FATURALARI_BELGE_KARTI/REFERANS.md) | Satış | Satış faturaları belge kartı | /faturalar | 2,4,8,13–14: ilişkiler ve kısmi tutarlar | AÇIK |
+| [SAT-008](https://github.com/osmaneriss-hub/EFE_ERP/blob/c1c0af3fd59a7df7cd21afb9a06656381db9ed8e/PANORAMA_TASARIM/05_SATIS/SAT-008_SATIS_FATURALARI_BELGE_KARTI/REFERANS.md) | Satış | Satış faturaları belge kartı | /faturalar | 2,4,8,13–14: ilişkiler ve kısmi tutarlar; 17: teslimat mahalle kopyasının şeması ve görünümü | AÇIK |
 | [SAT-009](https://github.com/osmaneriss-hub/EFE_ERP/blob/c1c0af3fd59a7df7cd21afb9a06656381db9ed8e/PANORAMA_TASARIM/05_SATIS/SAT-009_SATIS_IADELERI/REFERANS.md) | Satış | Satış iadeleri | /iadeler | Yeni doğrudan geliştirme kaydı yok; inceleme açık | AÇIK |
 | [SAT-010](https://github.com/osmaneriss-hub/EFE_ERP/blob/c1c0af3fd59a7df7cd21afb9a06656381db9ed8e/PANORAMA_TASARIM/05_SATIS/SAT-010_SATIS_IADELERI_BELGE_KARTI/REFERANS.md) | Satış | Satış iadeleri belge kartı | /iadeler | 14: iade birim ve tutar | AÇIK |
 | [SAT-011](https://github.com/osmaneriss-hub/EFE_ERP/blob/c1c0af3fd59a7df7cd21afb9a06656381db9ed8e/PANORAMA_TASARIM/05_SATIS/SAT-011_SAGLAM_IADELER/REFERANS.md) | Satış | Sağlam iadeler | EKSİK | Yeni doğrudan geliştirme kaydı yok; inceleme açık | AÇIK |
@@ -477,12 +477,16 @@ Her ekran için kalan ortak iş: mevcut kod/rota/API/model/alan/aksiyon ve resmi
 | [MUH-024](https://github.com/osmaneriss-hub/EFE_ERP/blob/c1c0af3fd59a7df7cd21afb9a06656381db9ed8e/PANORAMA_TASARIM/11_MUHASEBE/MUH-024_DOVIZ_DEGERLEME/REFERANS.md) | Muhasebe | Döviz değerleme | /muhasebe/doviz-degerleme | Yeni doğrudan geliştirme kaydı yok; inceleme açık | AÇIK |
 | [MUH-025](https://github.com/osmaneriss-hub/EFE_ERP/blob/c1c0af3fd59a7df7cd21afb9a06656381db9ed8e/PANORAMA_TASARIM/11_MUHASEBE/MUH-025_KDV_KAPANISI/REFERANS.md) | Muhasebe | KDV kapanışı | /muhasebe/kdv-kapanisi | Yeni doğrudan geliştirme kaydı yok; inceleme açık | AÇIK |
 
-## Toplu çalışma sırası (uygulama kararı, şartnameyi değiştirmez)
+## Kullanıcının toplu paket sırası
 
-1. İlk ürün/cari/satış/finans paketinin gerçek iş zinciri, ekran ve regresyon kabulü; ödeme politikası, vade/risk, depozito ve birim/vergi açıkları.
-2. Satış organizasyonu, fiyat/iskonto/kampanya ve ürün/müşteri portföyleri; tüm kanallarda kurallar.
-3. Satın alma, stok/depo ve lojistik, teslim/iade bağlantıları.
-4. Finans, muhasebe, e-dönüşüm ve bütçe; kaynak belge ve mali mutabakat.
-5. Organizasyon, üretim, iş akışı, rapor/sistem, mobil ve yardımcı pencereler; ortak masaüstü kabuğu ve son bütünleşik kabul.
+| Paket | Ekran |
+|---|---:|
+| Ürünler ve müşteriler | 88 |
+| Satış organizasyonu, satış ve kampanyalar | 65 |
+| Satın alma, stok/depo ve lojistik | 66 |
+| Finans, muhasebe, bütçe ve e-dönüşüm | 81 |
+| Organizasyon, üretim, iş akışı | 44 |
+| Raporlama, sistem, mobil ve yardımcı pencereler | 102 |
+| Toplam | 446 |
 
-Her teslimde 11 MD, gerçek test kanıtları, görsel durum ve güncel benzersiz ekran sayısı. Main/canlı veri korunur, ara kurulum yok.
+İlk paket ayrıntıları [PANORAMA_PAKET_01_URUN_CARI.md](PANORAMA_PAKET_01_URUN_CARI.md). Her teslimde 11 MD, gerçek test kanıtları, görsel durum, benzersiz ekran sayısı. Main/canlı korunur, ara kurulum yok.

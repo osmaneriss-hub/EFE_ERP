@@ -205,3 +205,10 @@ Sentetik test ürün, alternatif birim, adres, kişi, sipariş, iki sevk ve fatu
 Kod commit: `ce49d1e075d77e4d4c306ae028682e1af8cb4eec`.
 
 Party allow_tl_cash, allow_tl_bank_transfer, allow_tl_card opsiyonel boolean. Varsayılan true; eksik eski alanlar izinli. API getCollectionPreference allowed ve method döndürür.
+
+
+## Panorama toplu paket 01 — aşama 17 (6 Aralık 2026)
+
+Kod commit: `c1388067c671ef2ebce4e5b472a8432a9fd7741e`.
+
+Product manufacturer_id/extra_product_group_id; Party segment_id/chain_id; tanım türleri manufacturer, extra_product_group, segment, chain; PartyAddress address_type/neighborhood; belge adres kopyası neighborhood; CatalogDynamicGroup target_entity/code/name/is_active/filters, CatalogBulkChange field/definition_id/changes/reason/actor, kart batch/reason izi. Mevcut fiyat kayıtları yeniden kullanılır.

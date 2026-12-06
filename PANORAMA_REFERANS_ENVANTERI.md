@@ -190,3 +190,10 @@ Kod commit: `0d5bc1d0fa95292197063388020966291f98f911`.
 Kod commit: `ce49d1e075d77e4d4c306ae028682e1af8cb4eec`.
 
 Mevcut CRM-004/FIN-009 tasarım hedefleri; yeni resmi ekran referansı doğrulanmadı. 446 ekran iş listesi PANORAMA_TOPLU_IS_LISTESI.md.
+
+
+## Panorama toplu paket 01 — aşama 17 (6 Aralık 2026)
+
+Kod commit: `c1388067c671ef2ebce4e5b472a8432a9fd7741e`.
+
+88 hedefin ayrıntılı iş listesi PANORAMA_PAKET_01_URUN_CARI.md. Önceki resmi ürün/müşteri referansları korunur; yeni resmi ekran görüntüsü doğrulanmadı.

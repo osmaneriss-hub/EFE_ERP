@@ -467,3 +467,10 @@ Mevcut yedi rota; yeni menü yok. Ekran aracı ayrı izole kabul süreci.
 Kod commit: `ce49d1e075d77e4d4c306ae028682e1af8cb4eec`.
 
 Mevcut /cariler, /tahsilatlar, /pos. Yeni rota yok.
+
+
+## Panorama toplu paket 01 — aşama 17 (6 Aralık 2026)
+
+Kod commit: `c1388067c671ef2ebce4e5b472a8432a9fd7741e`.
+
+Mevcut /urunler, /cariler, /tanimlar. Dinamik grup ve toplu işlem paneli /tanimlar altında. Yeni bağımsız rota yok; önceki rota ve yetkiler korunur.

@@ -117,3 +117,10 @@ Temel 923aa81bff5c90eeae9118d320923df8ac8c0f23; kod 0d5bc1d0fa952921970633880209
 Kod commit: `ce49d1e075d77e4d4c306ae028682e1af8cb4eec`.
 
 Kod ce49d1e075d77e4d4c306ae028682e1af8cb4eec; 11 kaynak/test/model dosyası. 7/7 hedefli test, SHA 2/2. 446 ekran, 39 kısmi, 407 diğer, 0 kesin. Tam iş listesi PANORAMA_TOPLU_IS_LISTESI.md. Aday 046, canlı son bilinen 043. Main/canlı korunur, ara kurulum yok. Karar: TL kapsamı, varsayılan izinli eski veriler, POS ön kontrol, tüm izinler kapatılabilir. Gerçek ERP entegrasyon/ekran ve resmi karşılaştırma açık.
+
+
+## Panorama toplu paket 01 — aşama 17 (6 Aralık 2026)
+
+Kod commit: `c1388067c671ef2ebce4e5b472a8432a9fd7741e`.
+
+Paket 01 (88 hedef) tek toplu geliştirme teslimi. Önceki a69eea60771b39010008d131bdaec3e0d012b59c; kod c1388067c671ef2ebce4e5b472a8432a9fd7741e. 42 farklı kod/model/migration/test dosyası, dört kod commit, 11 zorunlu MD ve ayrı kanıt/paket/446 iş listesi. 9/9 hedefli test + 047 indeks kontrolü, SHA 15/15. 38/88 kısmi, 50/446 genel, kesin 0. Aday SQLite 047, canlı son bilinen 043. Ana dal ve canlı veri korunur, ara kurulum yok. Kararlar: 1–5 AND koşulu, sınıflandırmada seçili kayıt ve gerekçe (API 100), otomatik tüm grup güncelleme veya kampanya yok; fiyat aynı motor, fatura adresi mali kopyayı değiştirmez. Açık gerçek transaction/HTTP/build/lint/Chrome ve görsel kabul; 88 ekran kapanmadı. Bir sonraki geliştirme aynı paket açık işleri üzerinden.

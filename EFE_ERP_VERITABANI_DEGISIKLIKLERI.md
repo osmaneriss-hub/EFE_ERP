@@ -230,3 +230,10 @@ Yeni migration yok. Aday 046, canlı son bilinen 043. Fixture yeni geçici DB, k
 Kod commit: `ce49d1e075d77e4d4c306ae028682e1af8cb4eec`.
 
 Yeni migration yok; aday SQLite 046. Üç opsiyonel JSON alanı, şema güncellendi. Canlı DB açılmadı.
+
+
+## Panorama toplu paket 01 — aşama 17 (6 Aralık 2026)
+
+Kod commit: `c1388067c671ef2ebce4e5b472a8432a9fd7741e`.
+
+047_catalog_dynamic_groups.sql: iki yeni kayıt türü, grup kodu benzersizliği şirket/hedef türü/kod; işlem geçmişi indeksi. Diğer alanlar mevcut JSON, geçmiş migration 001–046 korunur. İzole 047 indeks PASS; tüm zincir/canlı NOT_RUN.

@@ -224,3 +224,10 @@ Tam kabul ve Panorama karşılaştırması açık.
 Kod commit: `ce49d1e075d77e4d4c306ae028682e1af8cb4eec`.
 
 407 yeni doğrudan iş kaydı olmayan hedef + 39 kısmi; tüm 446 kabul açık. Tam liste PANORAMA_TOPLU_IS_LISTESI.md. Ödeme hesabı, FX, çek/senet, risk, POS yöntemi form görünümü, depozito açık.
+
+
+## Panorama toplu paket 01 — aşama 17 (6 Aralık 2026)
+
+Kod commit: `c1388067c671ef2ebce4e5b472a8432a9fd7741e`.
+
+88 ekran için açık işler PANORAMA_PAKET_01_URUN_CARI.md. Kalan 50 hedef ve 38 kısmi ekranın kabulü açık; ürün tipi, vergi, depozito, kampanya/portföy, hiyerarşi, ek alan/dosya, raporlar ve tam kart/işlem/test kapsamı. 396 diğer genel hedef sıfırdan yazılacak sayısı değildir.

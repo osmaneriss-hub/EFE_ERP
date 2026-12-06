@@ -163,3 +163,10 @@ Kod commit: `0d5bc1d0fa95292197063388020966291f98f911`.
 Kod commit: `ce49d1e075d77e4d4c306ae028682e1af8cb4eec`.
 
 Kompakt cari ödeme izin grubu ve manuel tahsilat seçimi. Gerçek ekran görüntüsü NOT_RUN.
+
+
+## Panorama toplu paket 01 — aşama 17 (6 Aralık 2026)
+
+Kod commit: `c1388067c671ef2ebce4e5b472a8432a9fd7741e`.
+
+Ortak kart çalışma alanı rol/kart kapsamlı; ziyaret edilen sekme state'i korunacak şekilde gizlenir, ilk sekme dışında lazy mount. Kompakt grid, arama rehberleri ve grup çalışma paneli; tam 18/24 hedef sekme, çoklu filtre ve üç çözünürlük kabulü henüz yok. Ekran PNG 0.
