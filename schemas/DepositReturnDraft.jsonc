@@ -1,0 +1,127 @@
+{
+  "name": "DepositReturnDraft",
+  "type": "object",
+  "properties": {
+    "doc_no": {
+      "type": "string"
+    },
+    "party_id": {
+      "type": "string"
+    },
+    "party_name": {
+      "type": "string"
+    },
+    "warehouse_id": {
+      "type": "string"
+    },
+    "warehouse_name": {
+      "type": "string"
+    },
+    "representative_id": {
+      "type": "string"
+    },
+    "representative_name": {
+      "type": "string"
+    },
+    "movement_type": {
+      "type": "string"
+    },
+    "return_date": {
+      "type": "string"
+    },
+    "due_date": {
+      "type": "string"
+    },
+    "payment_type": {
+      "type": "string"
+    },
+    "matbu_no": {
+      "type": "string"
+    },
+    "special_code": {
+      "type": "string"
+    },
+    "description": {
+      "type": "string"
+    },
+    "created_by_user_id": {
+      "type": "string"
+    },
+    "cancel_reason": {
+      "type": "string"
+    },
+    "cancelled_by_user_id": {
+      "type": "string"
+    },
+    "payment_term_days": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "draft_sequence": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "revision": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "status": {
+      "enum": [
+        "draft",
+        "cancelled"
+      ]
+    },
+    "lines": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "product_id": {
+            "type": "string"
+          },
+          "product_code": {
+            "type": "string"
+          },
+          "product_name": {
+            "type": "string"
+          },
+          "qty": {
+            "type": "number"
+          },
+          "unit": {
+            "type": "string"
+          },
+          "record_type": {
+            "enum": [
+              "DI",
+              "DS",
+              ""
+            ]
+          },
+          "description": {
+            "type": "string"
+          },
+          "special_code": {
+            "type": "string"
+          },
+          "serial_required": {
+            "type": "boolean"
+          }
+        }
+      }
+    }
+  },
+  "required": [
+    "doc_no",
+    "party_id",
+    "warehouse_id",
+    "representative_id",
+    "movement_type",
+    "return_date",
+    "payment_term_days",
+    "due_date",
+    "status",
+    "revision",
+    "lines"
+  ]
+}
