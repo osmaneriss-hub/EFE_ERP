@@ -616,3 +616,9 @@ Yeni benzersiz hedef sayılmadı; 50/446 genel ve 38/88 paket kısmi, kesin 0. D
 Kod: `74a6d68caec6e8046f4a0fcd2cf704e90772c98a`; taban: `950fcc31356f4f7f4614d6c3b531a9c851ae4d1d`.
 
 Aşama 37 bağımsız taslak rotası ekler. Yeni hedef eşleştirmesi/sayımı yeniden yapılmadı; önceki 50/446 genel, 38/88 paket kısmi, kesin 0.
+
+## Panorama Paket 01 — aşama 38 (6 Aralık 2026)
+
+Kod: `a2c32e036b50e5a882a65f556deb8b3da1a474a3`; taban: `7f76d9449e1a593fac633178d9ee2d582e06ce1e`.
+
+Mevcut kısmi hedef ilerletildi, yeni hedef sayımı yok: önceki 50/446 genel, 38/88 paket, kesin 0.

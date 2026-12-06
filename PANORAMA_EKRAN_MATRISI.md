@@ -495,3 +495,9 @@ Kod: `4055da9688f5858c7ad95223cac576ef9a2ebd9e`; taban: `e84db0ac861fd7c4695009d
 Kod: `74a6d68caec6e8046f4a0fcd2cf704e90772c98a`; taban: `950fcc31356f4f7f4614d6c3b531a9c851ae4d1d`.
 
 Bağımsız depozito iade taslak listesi/başlık/satır ekranı adaylandı, KISMİ. Mevcut envanter eşleştirmesi yeniden sayılmadı: önceki 38/88 paket, 50/446 genel kısmi, kesin 0; yeni ekran hedef kimliği kesinleştirilmeli.
+
+## Panorama Paket 01 — aşama 38 (6 Aralık 2026)
+
+Kod: `a2c32e036b50e5a882a65f556deb8b3da1a474a3`; taban: `7f76d9449e1a593fac633178d9ee2d582e06ce1e`.
+
+Mevcut kısmi depozito iade taslağı ilerletildi; önceki sayım 38/88 paket, 50/446 genel kısmi, kesin 0. Yeni sayım yapılmadı.

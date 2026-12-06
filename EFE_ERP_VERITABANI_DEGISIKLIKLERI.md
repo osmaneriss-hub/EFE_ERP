@@ -363,3 +363,9 @@ Product JSON modeline opsiyonel product_type. Yeni SQL migration yok; aday 052, 
 Kod: `74a6d68caec6e8046f4a0fcd2cf704e90772c98a`; taban: `950fcc31356f4f7f4614d6c3b531a9c851ae4d1d`.
 
 053_deposit_return_draft.sql şirket/doc_no unique, taslak fiziksel silme engeli; DepositReturnDraft allowlist/JSON model. Minimal SQLite PASS; tam migration/geri yükleme NOT_RUN. Aday 053, canlı son bilinen 043.
+
+## Panorama Paket 01 — aşama 38 (6 Aralık 2026)
+
+Kod: `a2c32e036b50e5a882a65f556deb8b3da1a474a3`; taban: `7f76d9449e1a593fac633178d9ee2d582e06ce1e`.
+
+JSON model opsiyonel hesaplama alanları; yeni SQL migration yok, aday 053, canlı son bilinen 043. Eski kayıtlar toplu değiştirilmedi; gerçek store NOT_RUN.

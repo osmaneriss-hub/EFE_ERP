@@ -357,3 +357,9 @@ Kod: `4055da9688f5858c7ad95223cac576ef9a2ebd9e`; taban: `e84db0ac861fd7c4695009d
 Kod: `74a6d68caec6e8046f4a0fcd2cf704e90772c98a`; taban: `950fcc31356f4f7f4614d6c3b531a9c851ae4d1d`.
 
 8/8 hedefli test, SHA 6/6. Açık: gerçek store/API/UI/tam migration, mali ve stok kesinleştirme, DI/DS anlamı, gerçek fiyat/vergi/iskonto, alternatif birim ve seri/lot, kota/promosyon, iade depo, banka/adres ve ekran kabulü.
+
+## Panorama Paket 01 — aşama 38 (6 Aralık 2026)
+
+Kod: `a2c32e036b50e5a882a65f556deb8b3da1a474a3`; taban: `7f76d9449e1a593fac633178d9ee2d582e06ce1e`.
+
+12/12 hedefli test, SHA 9/9. Açık: fiyat rehberi, çoklu/dip iskonto, muafiyet/özel vergiler, döviz, DI/DS, stok/lot/seri ve kesin mali işlem, gerçek store/HTTP/UI/build.

@@ -338,3 +338,9 @@ Product.product_type opsiyonel 17 seçim; boş/bilinmeyen korunur. Depozito rehb
 Kod: `74a6d68caec6e8046f4a0fcd2cf704e90772c98a`; taban: `950fcc31356f4f7f4614d6c3b531a9c851ae4d1d`.
 
 DepositReturnDraft: DIT taslak numarası, cari/temsilci/depo kimliği ve adları, hareket tipi, işlem tarihi, vade günü/tarihi, ödeme tipi, matbu no, özel kod, açıklama, satır ürün kod/ad/temel birim/miktar/DI-DS-belirsiz/özel kod/not, revision, durum, iptal gerekçesi. Fiyat/vergi ve diğer mali alanlar açık.
+
+## Panorama Paket 01 — aşama 38 (6 Aralık 2026)
+
+Kod: `a2c32e036b50e5a882a65f556deb8b3da1a474a3`; taban: `7f76d9449e1a593fac633178d9ee2d582e06ce1e`.
+
+DepositReturnDraft opsiyonel satır unit_id, unit_factor, base_unit/base_qty, currency=TRY, unit_price, discount_rate, vat_rate, brüt/iskonto/net/KDV/toplam ve belge totals. Eksik fiyat null.

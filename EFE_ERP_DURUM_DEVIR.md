@@ -250,3 +250,9 @@ Kod: `4055da9688f5858c7ad95223cac576ef9a2ebd9e`; taban: `e84db0ac861fd7c4695009d
 Kod: `74a6d68caec6e8046f4a0fcd2cf704e90772c98a`; taban: `950fcc31356f4f7f4614d6c3b531a9c851ae4d1d`.
 
 11 kaynak/model/migration/test/paket dosyası. Bağımsız depozito iade taslak menüsü, liste, başlık, ürün rehberi, satır, kayıt/düzenleme/iptal altyapısı. 8/8 hedefli test (4 yeni + 4 önceki), SHA 6/6. Aday 053; önceki sayım 38/88 paket, 50/446 genel kısmi; yeni ekran hedef kimliği sayımı yeniden yapılmadı, kesin 0. Karar: DIT taslak no, yalnız yönetici, temel birim, serbest hareket tipi, DI/DS anlamı tahmin edilmez; 1–200 satır/0–3650 vade günü; kesin mali/stok kaydı yok. Gerçek store/audit/API/UI, tam migration, build/lint/Chrome, performans ve görsel NOT_RUN. Şartname 25 bölüm okundu. Main/canlı korunur, ara kurulum yok. Devam: bağımsız belge fiyat/vergi/iskonto, birim, depo ve mali kuralları doğrulaması ve tam entegrasyon. [Kanıt](audit/evidence/PANORAMA_ASAMA_37_TEST.md).
+
+## Panorama Paket 01 — aşama 38 (6 Aralık 2026)
+
+Kod: `a2c32e036b50e5a882a65f556deb8b3da1a474a3`; taban: `7f76d9449e1a593fac633178d9ee2d582e06ce1e`.
+
+7 kaynak/model/test/paket dosyası. Birim dönüşümü ve TL fiyat/tek oranlı iskonto/kart KDV taslak hesabı, Hesapla salt okunur API ve sonuç tablosu. 12/12 hedefli test (4 yeni+8 önceki), SHA 9/9. Aday 053; önceki sayım 38/88 paket, 50/446 genel kısmi, kesin 0. Karar: varsayımsal TL ön hesap, elle fiyat, tek oran, ürün kartı KDV, eksik fiyat null; gerçek vergi/muhasebe değildir. Çoklu/dip iskonto, muafiyet, DI/DS, özel vergiler, otomatik fiyat, döviz, stok/lot/seri, gerçek mali kayıt, gerçek store/API/build/lint/Chrome ve Panorama görseli NOT_RUN. Ana şartname 25 bölüm okundu. Main/canlı korunur, ara kurulum yok. Devam: fiyat rehberi, stok/depo bilgisi, vergi ve iskonto kuralları doğrulaması. [Kanıt](audit/evidence/PANORAMA_ASAMA_38_TEST.md).

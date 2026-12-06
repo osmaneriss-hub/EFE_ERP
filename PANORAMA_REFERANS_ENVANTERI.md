@@ -323,3 +323,9 @@ Urun.html ve DepozitoIade.html 06.12.2026 yeniden incelendi. Ürün 12 tür; şa
 Kod: `74a6d68caec6e8046f4a0fcd2cf704e90772c98a`; taban: `950fcc31356f4f7f4614d6c3b531a9c851ae4d1d`.
 
 DepozitoIade.html 06.12.2026 yeniden incelendi: bağımsız liste/başlık/satır/sonuç ve rehberler. Taslak karşılığı KISMİ, gerçek fatura işlemi değildir. Resmi ekran görüntüsü karşılaştırması yapılmadı.
+
+## Panorama Paket 01 — aşama 38 (6 Aralık 2026)
+
+Kod: `a2c32e036b50e5a882a65f556deb8b3da1a474a3`; taban: `7f76d9449e1a593fac633178d9ee2d582e06ce1e`.
+
+DepozitoIade.html yeniden açıldı: birim, fiyat, temel miktar, iskonto, KDV, Hesapla ve sonuç alanları. Kılavuzdaki brüt tanımı tutarsız; EFE ön hesabı mevcut lineAmounts kuralıdır, eşdeğerlik iddia edilmez.

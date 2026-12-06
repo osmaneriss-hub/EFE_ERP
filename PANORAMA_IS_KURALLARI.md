@@ -256,3 +256,9 @@ Tür sınıflandırması otomatik stok/mali işlem oluşturmaz. Eski türü tahm
 Kod: `74a6d68caec6e8046f4a0fcd2cf704e90772c98a`; taban: `950fcc31356f4f7f4614d6c3b531a9c851ae4d1d`.
 
 Yönetici ve şirket store; aktif müşteri/temsilci/depozito ürünü ve depo kontrolü, tarih/vade, üç ondalık miktar ve seri takipli tam sayı, DI/DS yalnız kod olarak; bağımsız taslak, sürüm kontrolü, gerekçeli iptal ve silme engeli. Hareket tipi geçici metin, 1–200 satır ve 0–3650 vade günü geliştirici sınırı. Mali/stok kayıt yok.
+
+## Panorama Paket 01 — aşama 38 (6 Aralık 2026)
+
+Kod: `a2c32e036b50e5a882a65f556deb8b3da1a474a3`; taban: `7f76d9449e1a593fac633178d9ee2d582e06ce1e`.
+
+Mevcut EFE sabit nokta ve yuvarlama, TL/elle fiyat/tek oranlı iskonto/kart KDV ön hesabı. Aktif aynı ürün birimi, güncel katsayı, kayıpsız 3 ondalık temel miktar, seri tam sayı. Eksik fiyat toplamı engeller, eksik KDV fiyatlı satır hata. Ön hesap kayıt yapmaz; kayıt yeniden hesaplar. DI/DS ve özel mali kurallar uygulanmaz.

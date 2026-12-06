@@ -296,3 +296,9 @@ Mevcut ürün kartı sınıflandırma grubu ve kompakt listeye Ürün tipi kolon
 Kod: `74a6d68caec6e8046f4a0fcd2cf704e90772c98a`; taban: `950fcc31356f4f7f4614d6c3b531a9c851ae4d1d`.
 
 Mevcut ortak Button/React Query/AppShell düzeninde kompakt taslak listesi, 2–3 sütun başlık, satır tablosu, rehber ve açık taslak uyarısı. Gerçek üç çözünürlük/ekran NOT_RUN.
+
+## Panorama Paket 01 — aşama 38 (6 Aralık 2026)
+
+Kod: `a2c32e036b50e5a882a65f556deb8b3da1a474a3`; taban: `7f76d9449e1a593fac633178d9ee2d582e06ce1e`.
+
+Mevcut kompakt satır tablosu 18 kolon, birim rehberi, brüt/iskonto/matrah/KDV/toplam paneli; veri değişince ön hesap temizlenir. Gerçek üç çözünürlük NOT_RUN.
