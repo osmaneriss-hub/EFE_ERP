@@ -1,0 +1,81 @@
+{
+  "name": "DepositStockLink",
+  "type": "object",
+  "properties": {
+    "party_id": {
+      "type": "string"
+    },
+    "custody_id": {
+      "type": "string"
+    },
+    "stock_id": {
+      "type": "string"
+    },
+    "invoice_id": {
+      "type": "string"
+    },
+    "component_id": {
+      "type": "string"
+    },
+    "unit": {
+      "type": "string"
+    },
+    "doc_no": {
+      "type": "string"
+    },
+    "warehouse_id": {
+      "type": "string"
+    },
+    "warehouse_name": {
+      "type": "string"
+    },
+    "location_id": {
+      "type": "string"
+    },
+    "location_code": {
+      "type": "string"
+    },
+    "lot_no": {
+      "type": "string"
+    },
+    "movement_date": {
+      "type": "string"
+    },
+    "linked_date": {
+      "type": "string"
+    },
+    "reason": {
+      "type": "string"
+    },
+    "request_id": {
+      "type": "string"
+    },
+    "actor_id": {
+      "type": "string"
+    },
+    "qty": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "invoice_line_index": {
+      "type": "integer",
+      "minimum": 0
+    }
+  },
+  "required": [
+    "party_id",
+    "custody_id",
+    "stock_id",
+    "invoice_id",
+    "component_id",
+    "unit",
+    "invoice_line_index",
+    "warehouse_id",
+    "lot_no",
+    "qty",
+    "reason",
+    "request_id",
+    "linked_date",
+    "actor_id"
+  ]
+}
