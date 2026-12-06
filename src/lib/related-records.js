@@ -1,15 +1,17 @@
 import { permits, recordPermissions } from "./permissions.js";
 
 export const relationTargets={
-  Party:["SalesOrder","DeliveryNote","SalesInvoice","SalesReturn","Collection","PurchaseOrder","PurchaseInvoice","PurchaseReturn"],
+  Party:["SalesOrder","DeliveryNote","SalesInvoice","SalesReturn","Collection","PurchaseOrder","PurchaseInvoice","PurchaseReturn","CashMovement"],
   Product:["SalesOrder","DeliveryNote","SalesInvoice","SalesReturn","PurchaseOrder","PurchaseInvoice","PurchaseReturn","StockMovement"],
   SalesOrder:["DeliveryNote","SalesInvoice"],
   DeliveryNote:["SalesOrder","SalesInvoice"],
   SalesInvoice:["SalesOrder","DeliveryNote","Collection","SalesReturn","JournalEntry"],
   Collection:["SalesInvoice","CashMovement","JournalEntry"],
   PurchaseOrder:["PurchaseInvoice"],
-  PurchaseInvoice:["PurchaseOrder","PurchaseReturn"],
-  PurchaseReturn:["PurchaseInvoice","JournalEntry"],
+  PurchaseInvoice:["PurchaseOrder","PurchaseReturn","JournalEntry"],
+  PurchaseReturn:["PurchaseInvoice","JournalEntry","CashMovement"],
+  SalesReturn:["SalesInvoice","JournalEntry","CashMovement"],
+  CashMovement:["JournalEntry"],
 };
 export function relatedTargets(user,entity){
   if(!Object.hasOwn(relationTargets,entity)||!permits(user,...[recordPermissions[entity]].flat()))return [];

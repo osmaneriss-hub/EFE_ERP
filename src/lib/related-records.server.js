@@ -3,10 +3,12 @@ import { relatedTargets } from "./related-records.js";
 import { salesGridScope, salesGridFields } from "./sales-grid.js";
 
 const dateFields={SalesOrder:"order_date",DeliveryNote:"delivery_date",SalesInvoice:"invoice_date",SalesReturn:"return_date",Collection:"collection_date",PurchaseOrder:"order_date",PurchaseInvoice:"invoice_date",PurchaseReturn:"return_date",StockMovement:"movement_date",CashMovement:"movement_date",JournalEntry:"entry_date"};
-const summaries={SalesReturn:["doc_no","party_name","status","total_gross","return_date"],PurchaseOrder:["doc_no","party_name","status","total_gross","order_date"],PurchaseInvoice:["doc_no","party_name","status","total_gross","invoice_date"],PurchaseReturn:["doc_no","invoice_no","party_name","status","return_date","qty","total_gross","refund_due_amount","refunded_amount"],StockMovement:["doc_no","product_name","movement_date","warehouse_name","lot_no","serial_no","qty","movement_type"],CashMovement:["doc_no","movement_date","account_name","direction","amount","ref_no"],JournalEntry:["doc_no","entry_date","status","total_debit","total_credit","description"]};
+const summaries={SalesReturn:["doc_no","party_name","status","total_gross","return_date"],PurchaseOrder:["doc_no","party_name","status","total_gross","order_date"],PurchaseInvoice:["doc_no","party_name","status","total_gross","invoice_date"],PurchaseReturn:["doc_no","invoice_no","party_name","status","return_date","qty","total_gross","refund_due_amount","refunded_amount"],StockMovement:["doc_no","product_name","movement_date","warehouse_name","lot_no","serial_no","qty","movement_type"],CashMovement:["doc_no","movement_date","account_name","direction","amount","ref_no","source","party_name","applied_amount"],JournalEntry:["doc_no","entry_date","status","total_debit","total_credit","description"]};
 const pick=(row,keys)=>Object.fromEntries(keys.filter(key=>Object.hasOwn(row,key)).map(key=>[key,row[key]]));
 const extract=key=>`json_extract(data,'$.${key}')`;
 const member=(array,key)=>`EXISTS(SELECT 1 FROM json_each(records.data,'$.${array}') AS member WHERE json_extract(member.value,'$.${key}')=?)`;
+// Only a nonempty decimal suffix is accepted for split settlement keys.
+const decimalSuffix=(prefix)=>[`substr(${extract("source_id")},1,length(?))=? AND length(${extract("source_id")})>length(?) AND substr(${extract("source_id")},length(?)+1) NOT GLOB '*[^0-9]*'`,[prefix,prefix,prefix,prefix]];
 const arrayMember=array=>`EXISTS(SELECT 1 FROM json_each(records.data,'$.${array}') AS member WHERE member.value=?)`;
 
 function sourceRecord(db,user,entity,id){
@@ -33,7 +35,22 @@ function relation(entity,id,row,target){
   if(entity==="PurchaseInvoice"&&target==="PurchaseOrder")return [`id=? AND ${extract("party_id")}=?`,[row.order_id??null,row.party_id??null]];
   if(entity==="PurchaseInvoice"&&target==="PurchaseReturn")return [`${extract("invoice_id")}=? AND ${extract("party_id")}=?`,[id,row.party_id??null]];
   if(entity==="PurchaseReturn"&&target==="PurchaseInvoice")return [`id=? AND ${extract("party_id")}=?`,[row.invoice_id??null,row.party_id??null]];
+  if(entity==="PurchaseInvoice"&&target==="JournalEntry")return [`${extract("source")}='purchase_invoice' AND ${extract("source_id")}=?`,[id]];
   if(entity==="PurchaseReturn"&&target==="JournalEntry")return [`${extract("source")}='purchase_return' AND ${extract("source_id")}=?`,[id]];
+  if(entity==="PurchaseReturn"&&target==="CashMovement"){
+    const [suffix,args]=decimalSuffix(id+"-");
+    return [`${extract("source")}='purchase_return_refund' AND ${extract("party_id")}=? AND (${extract("source_id")}=? OR (${suffix}))`,[row.party_id??null,id,...args]];
+  }
+  if(entity==="SalesReturn"&&target==="SalesInvoice")return [`id=? AND ${extract("party_id")}=?`,[row.invoice_id??null,row.party_id??null]];
+  if(entity==="SalesReturn"&&target==="JournalEntry")return [`((${extract("source")}='sales_return' AND ${extract("source_id")}=?) OR (${extract("source")}='sales_return_reversal' AND ${extract("source_id")}=?))`,[id,id+"-correction"]];
+  if(entity==="SalesReturn"&&target==="CashMovement"){
+    const [suffix,args]=decimalSuffix(id+"-refund-");
+    return [`${extract("party_id")}=? AND ((${extract("source")}='sales_return_refund' AND (${extract("source_id")}=? OR (${suffix}))) OR (${extract("source")}='sales_return_recovery' AND ${extract("source_id")}=?))`,[row.party_id??null,id+"-refund",...args,id+"-recovery"]];
+  }
+  if(entity==="CashMovement"&&target==="JournalEntry"){
+    // recordCash posts manual cash as source=cash; otherwise uses the movement's source.
+    return [`${extract("source")}=? AND ${extract("source_id")}=?`,[row.source==="manual"?"cash":row.source??null,row.source_id||id]];
+  }
   if(entity==="SalesOrder")return [extract("order_id")+"=?",[id]];
   if(entity==="DeliveryNote"&&target==="SalesOrder")return ["id=?",[row.order_id??null]];
   if(entity==="DeliveryNote"&&target==="SalesInvoice")return [`(${extract("delivery_note_id")}=? OR ${arrayMember("delivery_note_ids")})`,[id,id]];

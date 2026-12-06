@@ -19,10 +19,10 @@ const cols={
   PurchaseInvoice:[...common,["invoice_date","Tarih"],["total_gross","Brüt TL"]],
   PurchaseReturn:[...common,["return_date","Tarih"],["invoice_no","Kaynak fatura"],["qty","Miktar"],["total_gross","Brüt TL"],["refund_due_amount","İade alacağı"],["refunded_amount","Geri alınan"]],
   StockMovement:[["doc_no","Belge"],["movement_date","Tarih"],["warehouse_name","Depo"],["lot_no","Lot"],["serial_no","Seri"],["qty","Miktar"],["movement_type","Tür"]],
-  CashMovement:[["doc_no","Belge"],["movement_date","Tarih"],["account_name","Hesap"],["direction","Yön"],["amount","Tutar"]],
+  CashMovement:[["doc_no","Belge"],["movement_date","Tarih"],["party_name","Cari"],["account_name","Hesap"],["direction","Yön"],["amount","Tutar"],["applied_amount","Mahsup"],["source","Kaynak türü"],["ref_no","Referans"]],
   JournalEntry:[["doc_no","Fiş"],["entry_date","Tarih"],["status","Durum"],["total_debit","Borç"],["total_credit","Alacak"],["description","Açıklama"]],
 };
-const money=new Set(["total_gross","paid_amount","amount","unallocated","total_debit","total_credit","refund_due_amount","refunded_amount"]);
+const money=new Set(["total_gross","paid_amount","amount","unallocated","total_debit","total_credit","refund_due_amount","refunded_amount","applied_amount"]);
 function cell(row,key){
   const value=row[key];if(value==null||value==="")return "—";
   if(key==="status")return <StatusBadge status={value}/>;
@@ -50,6 +50,7 @@ function RelatedPanel({entity,row,user,targets,depth}){
     {targets.length>1&&<div className="flex flex-wrap gap-1 border-b p-1" role="tablist" aria-label="İlişkili kayıt türü">{targets.map(t=><Button role="tab" aria-selected={t===tab} key={t} size="sm" variant={t===tab?"default":"ghost"} onClick={()=>{setTab(t);setOffset(0);clearSelection();}}>{relationLabels[t]}</Button>)}</div>}
     {entity==="Product"&&tab==="PurchaseReturn"&&<p className="px-2 py-1 text-muted-foreground">Kaynak alış faturasındaki ürün satırına bağlı iadeler. Belge tutarı iade kaydının tamamıdır.</p>}
     {entity==="Product"&&!["StockMovement","PurchaseReturn"].includes(tab)&&<p className="px-2 py-1 text-muted-foreground">Liste tutarları belgenin tamamına aittir. İzle bölümünde yalnız bu ürüne ait izinli kalemler gösterilir.</p>}
+    {entity==="Party"&&tab==="CashMovement"&&<p className="px-2 py-1 text-muted-foreground">Yalnız kayıtlı cari kimliğiyle bağlı kasa/banka hareketleri. Eski kimliksiz ödemeler burada tahminle eşleştirilmez; ticari ekstre ayrı kapsamdır.</p>}
     {query.isPending&&<p className="p-2">Yükleniyor…</p>}
     {query.error&&<p className="p-2 text-destructive" role="alert">{query.error.message}</p>}
     {result&&<><div className="overflow-x-auto"><table className="w-full text-left"><thead className="bg-muted"><tr>{cols[tab].map(([k,label])=><th key={k} className="whitespace-nowrap border-b px-2 py-1">{label}</th>)}<th>İşlem</th></tr></thead>
