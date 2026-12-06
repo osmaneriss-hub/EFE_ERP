@@ -140,6 +140,12 @@ test("stock and movement reports share scoped filters and full export with signe
   const m={...criteria,entity:"ProductMovementReport",sortKey:"movement_date",report_from:"2026-12-02",report_to:"2026-12-02"};
   const page=readMasterGrid(db,a,m);assert.equal(page.total,1);assert.equal(page.rows[0].qty,-6.125);assert.equal(page.rows[0].product_code,"P");assert.equal(page.rows[0].doc_no,"S1");
   assert.equal(masterExportBatches(db,a,m)(2048)[0].doc_no,"S1");
+  assert.equal(page.rows[0].product_id,p.id);
+  const all={...criteria,entity:"ProductMovementReport",sortKey:"movement_date"};
+  for(const [scope,expected] of [[all,["G1","S1"]],[{...all,report_from:"2026-12-02"},["S1"]],[{...all,report_to:"2026-12-01"},["G1"]]]){
+   assert.deepEqual(readMasterGrid(db,a,scope).rows.map(x=>x.doc_no),expected);
+   assert.deepEqual(masterExportBatches(db,a,scope)(2048).map(x=>x.doc_no),expected);
+  }
   assert.equal(readMasterGrid(db,b,m).rows[0].doc_no,"SECRET");
   assert.throws(()=>readMasterGrid(db,{...a,role:"sales"},m),/yetkisi/);
   assert.throws(()=>readMasterGrid(db,a,{...m,report_from:"2026-12-03"}),/tarih/);

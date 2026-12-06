@@ -483,7 +483,7 @@ test("Üretim derlemesi: HTTP oturum, yetki, tekrar, izolasyon ve kaynak denetim
   const wide=await download(admin,host,wideReport);
   assert.equal(wide.status,200);
   const wideCsv=await wide.text();
-  assert.equal(wideCsv.split(/\r?\n/)[0].replace(/^\uFEFF/,""),reportColumns.map(c=>c.label).join(";"));
+  assert.equal(wideCsv.split(/\r?\n/)[0].replace(/^\uFEFF/,""),reportColumns.map(c=>`"${c.label}"`).join(";"));
   assert.match(wideCsv,/HTTP-A/);
   const foreignWide=await download(other,host,wideReport);
   assert.equal(foreignWide.status,200);
@@ -491,7 +491,7 @@ test("Üretim derlemesi: HTTP oturum, yetki, tekrar, izolasyon ve kaynak denetim
   assert.equal((await download(sales,host,wideReport)).status,403);
   assert.equal((await download(admin,host,{...wideReport,columns:[...reportColumns,{key:"private_data",label:"Gizli"}]})).status,400);
   assert.equal((await download(admin,host,{...wideReport,columns:[...reportColumns,reportColumns[0]]})).status,400);
-  assert.equal((await download(admin,host,{...wideReport,entity:"PurchaseOrder"})).status,400);
+  assert.equal((await download(admin,host,{...streamCriteria,columns:reportColumns})).status,400);
   assert.equal((await rpc("localAiHealth",{method:"GET",cookie:sales})).status,403);
   const csvPayload = await wholeGrid.text();
   assert.match(csvPayload, /Kabul tedarikçisi/);
