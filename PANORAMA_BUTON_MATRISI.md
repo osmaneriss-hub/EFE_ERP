@@ -151,3 +151,9 @@ Sütunlar panelinde sürükle/bırak ve yukarı/aşağı, genişlik sayı alanı
 Kod commit: `446405b95c43e206007b8764884a9c2464ffa6eb`. Önceki teslim: `afe0e004b2226cac5656e8a11ebef291be2a96d3`.
 
 Satır/sayfa checkbox, seçim sayısı, seçimi temizle, toplu sınıflandır, seçili kayıt ön incelemesi, tanım ve gerekçe seç, uygula. En çok 100 kart; 100 üstü sayfada tek tek seçim. Gerçek tarayıcı NOT_RUN.
+
+## Panorama Paket 01 — aşama 21 (6 Aralık 2026)
+
+Kod commit: `50a5ab93d428e8d576fd8c847198e35257670e61`. Önceki teslim: `f7a79305383fca2c66ecd337505ee3ff4d47cf6c`.
+
+Ürün kartında Alış geçmişi ve Satış geçmişi ile diğer izinli belge türleri ayrı sekmeler; cari kartında ilgili sipariş/irsaliye/fatura/iade/tahsilat ve alış belgeleri ayrı sekme. Mevcut İzle/Kapat/sayfalama korunur. Gerçek tarayıcı kabulü NOT_RUN.

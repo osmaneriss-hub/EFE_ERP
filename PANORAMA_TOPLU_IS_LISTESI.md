@@ -508,3 +508,9 @@ Aşama 19 iki önceden kısmi hedefi ilerletir; 0 yeni benzersiz hedef. 50/446 k
 Kod commit: `446405b95c43e206007b8764884a9c2464ffa6eb`. Önceki teslim: `afe0e004b2226cac5656e8a11ebef291be2a96d3`.
 
 Aşama 20 önceden kısmi iki hedefi ilerletti, 0 yeni benzersiz hedef. 50/446 kısmi, 38/88 paket kısmi, 0 kesin.
+
+## Panorama Paket 01 — aşama 21 (6 Aralık 2026)
+
+Kod commit: `50a5ab93d428e8d576fd8c847198e35257670e61`. Önceki teslim: `f7a79305383fca2c66ecd337505ee3ff4d47cf6c`.
+
+Aşama 21 kart bağlamını iyileştirir; benzersiz alt ekran eşleştirmesi yeniden sayılmadığından kısmi 50/446, 38/88 ve kesin 0 korunur. Yeni bitmiş ekran iddiası yok.

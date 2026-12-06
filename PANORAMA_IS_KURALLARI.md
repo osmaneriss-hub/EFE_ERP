@@ -148,3 +148,9 @@ Kolon ayarı erişim hakkı vermez. İzinli kolonlar üzerinden yeniden normaliz
 Kod commit: `446405b95c43e206007b8764884a9c2464ffa6eb`. Önceki teslim: `afe0e004b2226cac5656e8a11ebef291be2a96d3`.
 
 Yalnız system:admin; şirket/filtre kapsamı gerçek SQL ile, updated_date ve tanım türü/etkinliği yazmadan önce denetlenir. Mükerrer ve no-op reddedilir; batch ile mevcut saveCatalogMaster ve adminWrite akışı kullanılır. Gerçek transaction/rollback/idempotency ve audit entegrasyonu NOT_RUN. Her sayfa ve filtre bağlamı değişince seçim temizlenir. Otomatik bütün filtre sonuçlarına yazma yok.
+
+## Panorama Paket 01 — aşama 21 (6 Aralık 2026)
+
+Kod commit: `50a5ab93d428e8d576fd8c847198e35257670e61`. Önceki teslim: `f7a79305383fca2c66ecd337505ee3ff4d47cf6c`.
+
+Mevcut ilgili belge sunucu izinleri, şirket kapsamı ve satış sahiplik maskesi korunur. Ürün bağlamında yalnız seçili ürünün izinli satırları döner; belge toplamı tüm belgeye aittir. Cari bağlamında izinli tüm satırlar korunur. Satın alma detayı izinli alanlarla ve purchase:read kontrolüyle döner. Yeni yazma/mali hareket yok.

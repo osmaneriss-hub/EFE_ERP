@@ -255,3 +255,9 @@ Yeni migration yok; aday SQLite 047, son bilinen canlı 043. Kolon görünümü 
 Kod commit: `446405b95c43e206007b8764884a9c2464ffa6eb`. Önceki teslim: `afe0e004b2226cac5656e8a11ebef291be2a96d3`.
 
 Yeni migration yok. CatalogBulkChange JSON şeması list kaynaklı batch için group_id yerine source=list kabul eder; eski grup_id kayıtları korunur. SQLite aday 047, son bilinen canlı 043. Tam migration/gerçek store kabulü NOT_RUN.
+
+## Panorama Paket 01 — aşama 21 (6 Aralık 2026)
+
+Kod commit: `50a5ab93d428e8d576fd8c847198e35257670e61`. Önceki teslim: `f7a79305383fca2c66ecd337505ee3ff4d47cf6c`.
+
+Yeni migration yok; aday SQLite 047, son bilinen canlı 043. Sadece izinli okuma yanıtı ve JSX değişiklikleri. Canlı veri kullanılmadı.

@@ -492,3 +492,9 @@ Kod commit: `900ab40edbef5d33efeaa0f3fc85811f2353cf73`. Önceki teslim: `721f3e3
 Kod commit: `446405b95c43e206007b8764884a9c2464ffa6eb`. Önceki teslim: `afe0e004b2226cac5656e8a11ebef291be2a96d3`.
 
 Mevcut /urunler ve /cariler ana listelerinde yöneticiye seçili kartları toplu sınıflandırma. Yeni menü/rota yok. /tanimlar dinamik grup akışı korunur.
+
+## Panorama Paket 01 — aşama 21 (6 Aralık 2026)
+
+Kod commit: `50a5ab93d428e8d576fd8c847198e35257670e61`. Önceki teslim: `f7a79305383fca2c66ecd337505ee3ff4d47cf6c`.
+
+Mevcut /urunler ve /cariler kart çalışma alanlarında izinli belge türleri ayrı sekmeler olarak açılır. Yeni bağımsız menü veya rota yok.

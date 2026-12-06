@@ -188,3 +188,9 @@ Kod commit: `900ab40edbef5d33efeaa0f3fc85811f2353cf73`. Önceki teslim: `721f3e3
 Kod commit: `446405b95c43e206007b8764884a9c2464ffa6eb`. Önceki teslim: `afe0e004b2226cac5656e8a11ebef291be2a96d3`.
 
 Seçim kolonu 44 px, sola sabit; diğer sabit kolon offset'i uyarlanır. Ön inceleme listesi ve mevcut tanım rehberi kullanılır. Kapsam ve seçim adedi görünür. Üç çözünürlük ve gerçek görsel NOT_RUN.
+
+## Panorama Paket 01 — aşama 21 (6 Aralık 2026)
+
+Kod commit: `50a5ab93d428e8d576fd8c847198e35257670e61`. Önceki teslim: `f7a79305383fca2c66ecd337505ee3ff4d47cf6c`.
+
+Ayrı kart sekmeleri mevcut kompakt CardWorkspace üzerinden; seçili ürün satırlarının kapsam etiketi ve belge toplamı açıklaması. Gerçek ekran ölçümü, üç çözünürlük ve Panorama piksel/yerleşim karşılaştırması NOT_RUN.

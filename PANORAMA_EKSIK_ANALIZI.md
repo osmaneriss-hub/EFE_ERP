@@ -249,3 +249,9 @@ Ortak ana veri kolon düzeni ve liste → seçili detay bağlamı kaynak düzeyi
 Kod commit: `446405b95c43e206007b8764884a9c2464ffa6eb`. Önceki teslim: `afe0e004b2226cac5656e8a11ebef291be2a96d3`.
 
 Çoklu seçim ve seçili sınıflandırma adaylandı. 2/2 hedefli gerçek SQLite + fixture yazma testi. Açık: cari senaryo, gerçek yazma/rollback, diğer toplu işlem türleri, sağ tık, gruplama/alt toplam, gerçek kart navigasyonu, tam görsel ve ekran kabulü.
+
+## Panorama Paket 01 — aşama 21 (6 Aralık 2026)
+
+Kod commit: `50a5ab93d428e8d576fd8c847198e35257670e61`. Önceki teslim: `f7a79305383fca2c66ecd337505ee3ff4d47cf6c`.
+
+Belge sekme ayrımı ve ürün kalem bağlamı geliştirildi. 10/10 gerçek SQLite test (8 regresyon + 2 yeni). Açık: ürün/cari ana kart navigasyonu, kalan işlevsel sekmeler, gerçek kaynak belgeye geçiş, vergi/depozito, diğer toplu işlemler, gerçek ERP işlem zinciri ve ekran karşılaştırması. Kısmi 50/446, 38/88; kesin 0.

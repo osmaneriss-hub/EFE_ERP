@@ -387,3 +387,9 @@ URN-001/CRM-001: kolon sırası, genişlik, gizleme, sol sabitleme, kayıtlı g�
 Kod commit: `446405b95c43e206007b8764884a9c2464ffa6eb`. Önceki teslim: `afe0e004b2226cac5656e8a11ebef291be2a96d3`.
 
 URN-001/CRM-001 çoklu seçim ve ön inceleme/toplu sınıflandırma kaynak adayları. Zaten kısmi iki hedef; 38/88 paket, 50/446 genel değişmedi, 0 kesin. Gerçek ekran kabulü NOT_RUN.
+
+## Panorama Paket 01 — aşama 21 (6 Aralık 2026)
+
+Kod commit: `50a5ab93d428e8d576fd8c847198e35257670e61`. Önceki teslim: `f7a79305383fca2c66ecd337505ee3ff4d47cf6c`.
+
+URN-002/CRM-002 kart bağlamı: ayrı izinli belge sekmeleri; ürün alış/satış geçmişinde ürün id bazlı izinli kalem görünümü. Mevcut kayıtlar/işlevler korunur. Kesin kabul yok; önceki kısmi 50/446 ve 38/88 sayımları ihtiyatlı biçimde korunur; alt ekran envanter eşleştirmesi ayrıca yapılacak.

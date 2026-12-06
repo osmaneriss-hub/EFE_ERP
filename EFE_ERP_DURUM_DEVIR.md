@@ -142,3 +142,9 @@ Kod commit: `900ab40edbef5d33efeaa0f3fc85811f2353cf73`. Önceki teslim: `721f3e3
 Kod commit: `446405b95c43e206007b8764884a9c2464ffa6eb`. Önceki teslim: `afe0e004b2226cac5656e8a11ebef291be2a96d3`.
 
 7 kaynak/model/test/paket dosyası: ürün ve cari listeleri çoklu seçim, ön inceleme, sürüm/filtre kontrollü toplu sınıflandırma, denetim metadata ve kaynak modeli. 2/2 hedefli test, SHA 6/6. 0 kesin, 50/446 kısmi, 38/88 paket kısmi. Aday 047; son bilinen canlı 043. Kararlar: yönetici, görünür sayfa, 1–100 kart, yalnız sınıflandırma allowlist, güncel updated_date, gerekçe, eski dinamik grup akışı korunur. İlk marker uyuşmazlığı yazmadan durdu ve düzeltildi. Gerçek store/rollback, cari test, HTTP/build/lint/Chrome, Panorama ve ERP görselleri NOT_RUN. Main/canlı korunur; ara kurulum yok. Sonraki: gerçek transaction kabulü, kart/sekme ve belge bağlantıları ile kalan toplu işlem kapsamı. [Kanıt](audit/evidence/PANORAMA_ASAMA_20_TEST.md).
+
+## Panorama Paket 01 — aşama 21 (6 Aralık 2026)
+
+Kod commit: `50a5ab93d428e8d576fd8c847198e35257670e61`. Önceki teslim: `f7a79305383fca2c66ecd337505ee3ff4d47cf6c`.
+
+5 kaynak/test dosyası: RecordScreen.jsx, RelatedRecords.jsx, DocumentDetails.jsx, related-records.server.js, panorama-related-smoke.mjs. Ayrı kart belge sekmeleri, ürün id ile izinli kalem ayrımı ve satın alma detay allowlist. 10/10 gerçek SQLite, SHA 5/5. Kaynak kodu aday, kesin ekran 0/446; kısmi sayımlar 50/446, 38/88 korunur. Aday 047. Karar: tüm belge toplamı korunur, yalnız ürün satırları ayrılır, cari tüm izinli satırları görür; ayrı belge rotası yok. Resmi yardım metinleri erişildi, gerçek ekran görüntüsü 0, piksel karşılaştırması ve tam ERP/HTTP/Chrome/build/lint NOT_RUN. Main/canlı korunur, ara kurulum yok. Devam: gerçek kart bağlamı, bağımsız kalan sekmeler, kaynak belge geçişi ve entegrasyon kabulü. [Kanıt](audit/evidence/PANORAMA_ASAMA_21_TEST.md).

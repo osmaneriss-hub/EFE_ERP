@@ -215,3 +215,9 @@ URN-001 ve CRM-001 liste → kart ilişkisi tasarım dalındaki REFERANS.md ve E
 Kod commit: `446405b95c43e206007b8764884a9c2464ffa6eb`. Önceki teslim: `afe0e004b2226cac5656e8a11ebef291be2a96d3`.
 
 URN-001/CRM-001 mevcut ürün ve müşteri referansları ile liste-toplu işlem hedefi; yeni resmi görsel doğrulaması yok. Resmi yardım URL'leri mevcut envanterde korunur. §4, §7, §8 ve §19 uyarınca çalışma.
+
+## Panorama Paket 01 — aşama 21 (6 Aralık 2026)
+
+Kod commit: `50a5ab93d428e8d576fd8c847198e35257670e61`. Önceki teslim: `f7a79305383fca2c66ecd337505ee3ff4d47cf6c`.
+
+Resmi ürün ve müşteri yardım metinleri yeniden incelendi: https://yardim.univera.com.tr/Help/tr-TR/Urun.html ve https://yardim.univera.com.tr/Help/tr-TR/Musteri.html. Liste-kart yapısı doğrulandı. Bağlı belge sekmeleri şartnameye dayanır; resmi görsel karşılaştırması yapılmadı.

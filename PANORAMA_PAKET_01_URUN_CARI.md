@@ -126,3 +126,9 @@ URN-001/CRM-001 kolon sırası/genişlik/gizleme/sabitleme ve gerçek satır id 
 Kod commit: `446405b95c43e206007b8764884a9c2464ffa6eb`. Önceki teslim: `afe0e004b2226cac5656e8a11ebef291be2a96d3`.
 
 URN-001/CRM-001 seçili liste sınıflandırması ve ön inceleme eklendi; 2/2 hedefli test. Kalan gerçek store/rollback, cari senaryosu, diğer toplu işlemler, kart navigasyonu ve tüm ekran/görsel kabulü. Kısmi 38/88, kesin 0.
+
+## Panorama Paket 01 — aşama 21 (6 Aralık 2026)
+
+Kod commit: `50a5ab93d428e8d576fd8c847198e35257670e61`. Önceki teslim: `f7a79305383fca2c66ecd337505ee3ff4d47cf6c`.
+
+URN-002/CRM-002 ayrı izinli bağlı belge sekmeleri ve ürün alış/satış kalem bağlamı geliştirildi. 10/10 SQLite, 5/5 SHA. Kalan: tam kart alanları, gerçek belge navigasyonu, vergi/depozito/diğer sekmeler, tam ERP ve görsel kabul. Önceki kısmi 38/88, kesin 0.

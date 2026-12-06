@@ -230,3 +230,9 @@ Kalıcı alan veya API şeması değişmedi. Yerel görünüm columnLayout {orde
 Kod commit: `446405b95c43e206007b8764884a9c2464ffa6eb`. Önceki teslim: `afe0e004b2226cac5656e8a11ebef291be2a96d3`.
 
 Seçim verisi id + updated_date; criteria mevcut filtre/sıralama; alan allowlist: ürün marka/üretici/ek grup/sorumlu/temsilci; cari grup/segment/zincir/bölge/temsilci. CatalogBulkChange source=list ve group_id opsiyonel (eski grup kaydı korunur), yeni SQL migration yok. Gerekçe 5–240 karakter.
+
+## Panorama Paket 01 — aşama 21 (6 Aralık 2026)
+
+Kod commit: `50a5ab93d428e8d576fd8c847198e35257670e61`. Önceki teslim: `f7a79305383fca2c66ecd337505ee3ff4d47cf6c`.
+
+İlişkili kayıt yanıtında line_scope=product; satın alma kalemlerinde izinli unit_cost, received_qty ve supplier_product_snapshot {supplier_code,unit,lead_days}. Ürün id satır filtresi; belge toplamları değiştirilmez. Cari kapsamı bütün izinli belge kalemleri. Kalıcı veri alanı/migration yok.
