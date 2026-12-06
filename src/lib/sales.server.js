@@ -1,3 +1,4 @@
+import {invoiceBalance} from "./receivable-balance.js";
 import { representativeSnapshot } from "./representatives.server.js";
 import {resolveOrderDiscount} from "./customer-preferences.js";
 import {resolveDeliveryAddress} from "./customer-directory.server.js";
@@ -19,9 +20,9 @@ export async function exposure(sr, partyId, today) {
   let open = 0n;
   let overdue = false;
   for (const i of inv) {
-    const unpaid = scaled(i.total_gross, 2) - scaled(i.paid_amount, 2) - scaled(i.returned_amount, 2) + scaled(i.refunded_amount,2);
-    if (unpaid > 0n) {
-      open += unpaid;
+    const balance=invoiceBalance(i);
+    if (balance.open > 0n) {
+      open += balance.open;
       if (i.due_date < addDays(today, -30)) overdue = true;
     }
   }

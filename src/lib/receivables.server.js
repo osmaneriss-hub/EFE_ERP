@@ -1,6 +1,7 @@
+import {openSalesInvoice,summarizeOpenInvoices,invoiceDetailTotals} from "./receivable-balance.js";
 import {fmt,scaled} from './money.server.js';
 import {istanbulToday} from './stock.server.js';
-import {agingBuckets,classifyDueDate} from './receivable-aging.js';
+import {agingBuckets} from './receivable-aging.js';
 
 // Güncel belge bakiyeleri; geçmiş dönem veya 120 hesap mutabakatı değildir.
 export async function receivablesOverview(sr, today=istanbulToday(), partyId=null) {
@@ -23,11 +24,9 @@ export async function receivablesOverview(sr, today=istanbulToday(), partyId=nul
   for(const i of invoices){
     if(i.order_id) invoiced.set(i.order_id,(invoiced.get(i.order_id)??0n)+scaled(i.total_gross,2));
     if(i.status!=='posted')continue;
-    const gross=scaled(i.total_gross,2),paid=scaled(i.paid_amount,2),returned=scaled(i.returned_amount,2),refunded=scaled(i.refunded_amount,2);
-    const open=gross-paid-returned+refunded;
+    const {gross,paid,returned,refunded,open,due_date,days,bucket}=openSalesInvoice(i,today);
     if(open<0n){issues.push({doc_no:i.doc_no,party_name:i.party_name,reason:'Negatif açık tutar; mutabakat gerekli.'});continue;}
     if(!open)continue;
-    const {due_date,days,bucket}=classifyDueDate(i.due_date,today);
     const r=get(i.party_id,i.party_name);r[bucket]+=open;
     if(bucket==='unknown')issues.push({doc_no:i.doc_no,party_name:i.party_name,reason:'Vade tarihi belirsiz.'});
     details.push({id:i.id,party_id:i.party_id,party_name:r.name,doc_no:i.doc_no,date:i.invoice_date,due_date,days,bucket,currency:i.currency??'TRY',gross:fmt(gross),paid:fmt(paid),returned:fmt(returned),refunded:fmt(refunded),open:fmt(open)});
@@ -47,12 +46,7 @@ export async function customerReceivables(sr,partyId,today=istanbulToday()){
   if(typeof partyId!=="string"||!partyId)throw new Error("Cari seçilmelidir.");
   const report=await receivablesOverview(sr,today,partyId);
   const summary=report.rows.find(row=>row.id===partyId)??null;
-  const buckets=agingBuckets;
-  const aging=buckets.map(bucket=>{
-    const docs=report.details.filter(d=>d.bucket===bucket);
-    const sum=key=>docs.reduce((total,doc)=>total+scaled(doc[key],2),0n);
-    const debit=sum("gross")+sum("refunded"),credit=sum("paid")+sum("returned");
-    return {bucket,count:docs.length,debit:fmt(debit),credit:fmt(credit),open:fmt(debit-credit)};
-  });
-  return {date:report.date,summary,details:report.details,issues:report.issues,aging};
+  const aging=summarizeOpenInvoices(report.details);
+  const detailTotals={all:invoiceDetailTotals(report.details),...Object.fromEntries(agingBuckets.map(bucket=>[bucket,invoiceDetailTotals(report.details.filter(d=>d.bucket===bucket))]))};
+  return {date:report.date,summary,details:report.details,issues:report.issues,aging,detailTotals};
 }

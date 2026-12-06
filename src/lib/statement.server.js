@@ -1,3 +1,4 @@
+import {invoiceBalance} from "./receivable-balance.js";
 import {exposure} from "./sales.server.js";
 import {agingBuckets,classifyDueDate} from "./receivable-aging.js";
 // Cari ekstre (borç/alacak defteri) ve vade yaşlandırma hesapları.
@@ -79,7 +80,7 @@ export async function statementImpl(sr, { party_id, from, to }) {
   const buckets=Object.fromEntries(agingBuckets.map(key=>[key,0n]));
   for (const i of items(salesInv)) {
     if (i.status !== "posted") continue;
-    const rem = scaled(i.total_gross, 2) - scaled(i.paid_amount || 0, 2) - scaled(i.returned_amount || 0, 2) + scaled(i.refunded_amount,2);
+    const rem = invoiceBalance(i).open;
     if (rem <= 0n) continue;
     buckets[classifyDueDate(i.due_date,today).bucket]+=rem;
   }
