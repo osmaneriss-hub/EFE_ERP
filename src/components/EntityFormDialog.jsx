@@ -6,14 +6,16 @@ import { Label } from "@/components/ui/label";
 import { useQuery } from "@tanstack/react-query";
 import { listDefinitionOptions,listRecords } from "@/lib/catalog-fns";
 import NativeSelect from "@/components/NativeSelect";
+import {useAuth} from "@/lib/AuthContext";
 
 const referencePageSize = 100;
 
 export function ReferenceSelect({ id, field, value, onChange, name }) {
+  const {user}=useAuth();
   const [page, setPage] = useState(0);
   const [selected, setSelected] = useState(null);
   const query = useQuery({
-    queryKey:["reference-options",field.entity,page],
+    queryKey:["reference-options",user?.company_id,user?.id,user?.role,field.entity,page],
     queryFn:()=>listRecords({data:{entity:field.entity,limit:referencePageSize+1,offset:page*referencePageSize}}),
   });
   const rows = query.data ?? [];
@@ -39,9 +41,10 @@ export function ReferenceSelect({ id, field, value, onChange, name }) {
 }
 
 function DefinitionSelect({id,field,parent,value,onChange}){
+  const {user}=useAuth();
   const [offset,setOffset]=useState(0),[search,setSearch]=useState("");
   const criteria={kind:field.definitionKind,parent,offset,search,selected:value||undefined};
-  const query=useQuery({queryKey:["definition-options",criteria],enabled:!field.dependsOn||Boolean(parent),
+  const query=useQuery({queryKey:["definition-options",user?.company_id,user?.id,user?.role,criteria],enabled:!field.dependsOn||Boolean(parent),
     queryFn:()=>listDefinitionOptions({data:criteria})});
   const rows=query.data?.rows??[];
   const current=query.data?.current;

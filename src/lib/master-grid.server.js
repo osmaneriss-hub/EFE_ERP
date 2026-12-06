@@ -1,0 +1,46 @@
+import {masterGridScope,definitionNames} from "./master-grid.js";
+const fold=value=>String(value??"").normalize("NFC").toLocaleLowerCase("tr-TR");
+function query(db,user,criteria){
+ const {entity,search="",filterKey="",filterValue="",sortKey="",descending=false}=criteria;
+ const scope=masterGridScope(user,entity);
+ const {fields,admin,activeOnly}=scope;
+ for(const key of [filterKey,sortKey])if(key&&!Object.hasOwn(fields,key))throw Error("Ana veri sütunu yetkisi veya türü geçersiz.");
+ db.function("efe_master_fold",{deterministic:true},fold);
+ const quote=key=>'"'+key+'"';
+ const projection=Object.keys(fields).map(key=>{
+  const link=definitionNames[entity]?.[key];
+  const value=link?`(SELECT json_extract(d.data,'$.name') FROM records d WHERE d.company_id=r.company_id AND d.entity='CatalogDefinition' AND d.id=json_extract(r.data,'$.${link}'))`:`json_extract(r.data,'$.${key}')`;
+  return value+" AS "+quote(key);
+ });
+ const base=`SELECT r.id,r.created_date,r.updated_date,${projection.join(",")}${admin?",r.data AS raw":""} FROM records r WHERE r.company_id=? AND r.entity=?${activeOnly?" AND json_extract(r.data,'$.is_active')=1":""}`;
+ const where=[],params=[user.company_id,entity];
+ const term=fold(search.trim()),filter=fold(filterValue.trim());
+ const expressions=key=>fields[key]==="boolean"?[`efe_master_fold(${quote(key)})`,`CASE ${quote(key)} WHEN 1 THEN 'evet' WHEN 0 THEN 'hayır' ELSE '' END`]:[`efe_master_fold(${quote(key)})`];
+ if(term){const terms=Object.keys(fields).flatMap(expressions);where.push("("+terms.map(c=>"instr("+c+",?)>0").join(" OR ")+")");params.push(...terms.map(()=>term));}
+ if(filterKey&&filter){const terms=expressions(filterKey);where.push("("+terms.map(c=>c+"=?").join(" OR ")+")");params.push(...terms.map(()=>filter));}
+ const source=" FROM ("+base+")"+(where.length?" WHERE "+where.join(" AND "):"");
+ const order=sortKey?`${quote(sortKey)} IS NULL ASC,${fields[sortKey]==="text"?"efe_master_fold("+quote(sortKey)+")":quote(sortKey)} ${descending?"DESC":"ASC"},id ASC`:"created_date DESC,id ASC";
+ const unpack=(row,exporting=false)=>{
+  const values=Object.fromEntries(Object.entries(fields).map(([key,type])=>[key,type==="boolean"&&row[key]!=null?Boolean(row[key]):row[key]]));
+  return exporting?values:{...(admin?JSON.parse(row.raw):{}),...values,id:row.id,created_date:row.created_date,updated_date:row.updated_date};
+ };
+ return {source,params,order,unpack};
+}
+export function readMasterGrid(db,user,criteria){
+ const q=query(db,user,criteria),limit=criteria.limit,offset=criteria.offset;
+ if(!Number.isInteger(limit)||limit<1||limit>500||!Number.isSafeInteger(offset)||offset<0)throw Error("Sayfa geçersiz.");
+ const total=db.prepare("SELECT count(*) AS total"+q.source).get(...q.params).total;
+ const start=Math.min(offset,Math.max(0,Math.ceil(total/limit)-1)*limit);
+ const rows=db.prepare("SELECT *"+q.source+" ORDER BY "+q.order+" LIMIT ? OFFSET ?").all(...q.params,limit,start).map(row=>q.unpack(row));
+ return {rows,total,offset:start};
+}
+export function masterExportBatches(db,user,criteria){
+ const q=query(db,user,criteria),statement=db.prepare("SELECT *"+q.source+" ORDER BY "+q.order+" LIMIT ? OFFSET ?");
+ let offset=0;
+ return count=>{
+  if(!Number.isInteger(count)||count<1||count>2048)throw Error("CSV parçası geçersiz.");
+  const rows=statement.all(...q.params,count,offset);
+  offset+=rows.length;
+  return rows.map(row=>q.unpack(row,true));
+ };
+}

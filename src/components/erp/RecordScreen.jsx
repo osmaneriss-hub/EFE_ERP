@@ -13,7 +13,8 @@ import CustomerReceivables from "@/components/erp/CustomerReceivables";
 import CustomerStatement from "@/components/erp/CustomerStatement";
 import CustomerDirectory from "@/components/erp/CustomerDirectory";
 import CardAuditPanel from "@/components/erp/CardAuditPanel";
-import { listPurchaseGrid, listSalesGrid, listRecords } from "@/lib/catalog-fns";
+import {masterGridFields,masterGridScope} from "@/lib/master-grid";
+import { listPurchaseGrid, listSalesGrid, listMasterGrid, listRecords } from "@/lib/catalog-fns";
 import { purchaseGridFields } from "@/lib/purchase-grid";
 import { salesGridFields, salesGridScope } from "@/lib/sales-grid";
 import { permits } from "@/lib/permissions";
@@ -55,11 +56,13 @@ export function RecordScreen({ title, entity, columns: allColumns, create, actio
   const [exporting, setExporting] = useState(false);
   const { user } = useAuth();
   const salesGrid=!read&&Object.hasOwn(salesGridFields,entity);
+  const masterGrid=!read&&Object.hasOwn(masterGridFields,entity);
   let columns=allColumns;
   if(salesGrid){
     try{const {fields}=salesGridScope(user,entity);columns=allColumns.filter(c=>Object.hasOwn(fields,c.key));}
     catch{columns=[];}
   }
+  if(masterGrid){try{const {fields}=masterGridScope(user,entity);columns=allColumns.filter(c=>Object.hasOwn(fields,c.key));}catch{columns=[];}}
   const viewKey=gridViewKey(user,`${entity??""}:${title}`);
   const [viewState,setViewState]=useState({key:null,items:[]});
   const [viewName,setViewName]=useState("");
@@ -94,8 +97,8 @@ export function RecordScreen({ title, entity, columns: allColumns, create, actio
   const canWrite = permits(user, writePermission ?? create?.permission ?? "system:admin");
   const updateActions = actions.filter(action => permits(user, action.permission ?? writePermission ?? "system:admin"));
   const purchaseGrid = !read && Object.hasOwn(purchaseGridFields, entity);
-  const serverGrid = Boolean(pageReader || purchaseGrid || salesGrid);
-  const fullExport=purchaseGrid||salesGrid;
+  const serverGrid = Boolean(pageReader || purchaseGrid || salesGrid || masterGrid);
+  const fullExport=purchaseGrid||salesGrid||masterGrid;
   const [delayedText, setDelayedText] = useState({ search: "", filterValue: "" });
   useEffect(() => {
     if (!serverGrid) return;
@@ -106,7 +109,7 @@ export function RecordScreen({ title, entity, columns: allColumns, create, actio
   const criteria = { entity, ...delayedText, filterKey, sortKey: sort.key, descending: sort.descending };
   const grid = useQuery({
     queryKey: ["purchase-grid", user?.company_id, user?.id, user?.role, criteria, page, size],
-    queryFn: () => (pageReader??(salesGrid?listSalesGrid:listPurchaseGrid))({ data: { ...criteria, offset: page * size, limit: size } }),
+    queryFn: () => (pageReader??(masterGrid?listMasterGrid:salesGrid?listSalesGrid:listPurchaseGrid))({ data: { ...criteria, offset: page * size, limit: size } }),
     enabled: serverGrid && Boolean(user) && !waitingForText,
   });
   const rows = useRecords(read || serverGrid ? null : entity, page * size, size);
@@ -228,11 +231,12 @@ export function RecordScreen({ title, entity, columns: allColumns, create, actio
 }
 
 function Modal({ edit, create, close, reload }) {
+  const {user}=useAuth();
   const operation = edit.action ?? create;
   const definitions=typeof operation.fields==="function"?operation.fields(edit.row):operation.fields;
   const [selections, setSelections] = useState(null);
   const options = useQuery({
-    queryKey: ["record-options", definitions.filter(f => f.loadOptions).map(f => f.name)],
+    queryKey: ["record-options",user?.company_id,user?.id,user?.role, definitions.filter(f => f.loadOptions).map(f => f.name)],
     queryFn: async () => Object.fromEntries(await Promise.all(definitions.filter(f => f.loadOptions)
       .map(async f => [f.name, await f.loadOptions()]))),
   });

@@ -2,6 +2,8 @@
   "title": "Product",
   "type": "object",
   "properties": {
+    "manufacturer_id":{"type":"string"},
+    "extra_product_group_id":{"type":"string"},
     "short_name": {"type": "string", "maxLength": 80},
     "width_mm": {"type":["integer","null"],"minimum":0,"maximum":1000000000},
     "length_mm": {"type":["integer","null"],"minimum":0,"maximum":1000000000},

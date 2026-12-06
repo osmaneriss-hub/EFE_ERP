@@ -1,3 +1,5 @@
+import {masterGridFields} from "./master-grid.js";
+import {readMasterGrid} from "./master-grid.server.js";
 import { purchaseGridFields } from "./purchase-grid.js";
 import { customerCurrencies, collectionMethods, collectionPreference } from "./customer-preferences.js";
 import { readPurchaseGrid, readSalesGrid } from "./purchase-grid.server.js";
@@ -27,7 +29,7 @@ const masterEntities = {
     code, legal_name: name, short_name: z.string().trim().max(80).optional(), party_type: z.enum(["customer", "supplier", "both"]),
     tax_number: smallText, tax_office: smallText, billing_address: smallText, phone: smallText,
     email: z.union([z.literal(""),z.email().max(254)]).optional(),
-    representative_id:optionalRef, region_id:optionalRef, party_group_id:optionalRef,
+    representative_id:optionalRef, region_id:optionalRef, party_group_id:optionalRef,segment_id:optionalRef,chain_id:optionalRef,
     credit_limit: balance.default(0), payment_term_days: z.number().int().min(0).max(365).default(30),
     default_currency:z.union([z.enum(customerCurrencies),z.literal("")]).optional(),
     default_payment_method:z.union([z.enum(collectionMethods),z.literal("")]).optional(),
@@ -37,7 +39,7 @@ const masterEntities = {
   }),
   Product: z.object({
     code, name, short_name: z.string().trim().max(80).optional(), unit: z.enum(["adet", "kg", "lt", "koli", "paket"]).default("adet"),
-    category_id:optionalRef, subcategory_id:optionalRef, product_group_id:optionalRef, brand_id:optionalRef, responsible_id:optionalRef, representative_id:optionalRef,
+    category_id:optionalRef, subcategory_id:optionalRef, product_group_id:optionalRef, brand_id:optionalRef, manufacturer_id:optionalRef,extra_product_group_id:optionalRef, responsible_id:optionalRef, representative_id:optionalRef,
     barcode:z.string().trim().max(64).optional(), manufacturer_code:smallText, description:smallText,
     ...Object.fromEntries(["width_mm","length_mm","height_mm","gross_weight_g","net_weight_g","content_ml"].map(key=>[key,z.union([z.number().int().min(0).max(1e9),z.literal(""),z.null()]).optional()])),
     packaging_type:z.string().trim().max(80).optional(),
@@ -48,7 +50,7 @@ const masterEntities = {
     max_stock: z.union([balance,z.literal("")]).optional(), shelf_life_days: z.number().int().min(0).max(10000).default(0),
     is_active: z.boolean().default(true),
   }),
-  CatalogDefinition:z.object({code,name,kind:z.enum(["category","subcategory","product_group","brand","responsible","representative","region","party_group"]),parent_id:z.union([z.uuid(),z.literal("")]).default(""),is_active:active}),
+  CatalogDefinition:z.object({code,name,kind:z.enum(["category","subcategory","product_group","brand","responsible","representative","region","party_group","manufacturer","extra_product_group","segment","chain"]),parent_id:z.union([z.uuid(),z.literal("")]).default(""),is_active:active}),
   Warehouse: z.object({ code, name, kind: z.enum(["main","returns"]), is_active: z.boolean().default(true) }),
 };
 
@@ -161,7 +163,7 @@ export const ledgerAccountPicker=createServerFn({method:"GET"}).middleware([perm
   .handler(async({context:{db,user},data})=>(await import("./trade-picker.server.js")).tradePickerPage(db,user.company_id,false,data));
 
 export const listDefinitionOptions=createServerFn({method:"GET"}).middleware([permissionRead("system:admin")])
-  .validator(z.object({kind:z.enum(["category","subcategory","product_group","brand","responsible","representative","region","party_group"]),
+  .validator(z.object({kind:z.enum(["category","subcategory","product_group","brand","responsible","representative","region","party_group","manufacturer","extra_product_group","segment","chain"]),
     parent:z.uuid().optional(),selected:z.uuid().optional(),offset:z.number().int().nonnegative(),search:z.string().max(150)}))
   .handler(async({data,context:{db,user}})=>(await import("./master-data.server.js")).definitionOptions(db,user.company_id,data));
 
@@ -183,3 +185,7 @@ export const getCollectionPreference=createServerFn({method:"GET"}).middleware([
     if(!party.is_active||party.party_type==="supplier")throw new Error("Etkin müşteri seçilmelidir.");
     return collectionPreference(party);
   });
+
+export const listMasterGrid=createServerFn({method:"GET"}).middleware([requireUser]).validator(z.object({
+ entity:z.enum(Object.keys(masterGridFields)),search:z.string().max(200).default(""),filterKey:z.string().max(40).default(""),filterValue:z.string().max(200).default(""),sortKey:z.string().max(40).default(""),descending:z.boolean().default(false),limit:z.number().int().min(1).max(500).default(50),offset:z.number().int().nonnegative().max(Number.MAX_SAFE_INTEGER).default(0),
+})).handler(({data,context})=>readMasterGrid(context.db,context.user,data));

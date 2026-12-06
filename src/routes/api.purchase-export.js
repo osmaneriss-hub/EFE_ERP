@@ -4,14 +4,15 @@ import { z } from "zod";
 import { openDatabase } from "../lib/database.server.js";
 import { requestUser, SESSION_COOKIE } from "../lib/session.server.js";
 import { permits, recordPermissions } from "../lib/permissions.js";
+import {masterGridFields,masterGridScope} from "../lib/master-grid.js";
 import { purchaseGridFields } from "../lib/purchase-grid.js";
 import { salesGridFields, salesGridScope } from "../lib/sales-grid.js";
-import { purchaseCsvStream, salesCsvStream, reservePurchaseExport, validatePurchaseColumns } from "../lib/purchase-csv.server.js";
+import { purchaseCsvStream, salesCsvStream, masterCsvStream, reservePurchaseExport, validatePurchaseColumns } from "../lib/purchase-csv.server.js";
 
 const input = z.object({
-  entity:z.enum([...Object.keys(purchaseGridFields),...Object.keys(salesGridFields)]), search:z.string().max(200),filterKey:z.string().max(40),
+  entity:z.enum([...Object.keys(purchaseGridFields),...Object.keys(salesGridFields),...Object.keys(masterGridFields)]), search:z.string().max(200),filterKey:z.string().max(40),
   filterValue:z.string().max(200),sortKey:z.string().max(40),descending:z.boolean(),
-  columns:z.array(z.object({key:z.string().max(40),label:z.string().max(100)})).min(1).max(20),
+  columns:z.array(z.object({key:z.string().max(40),label:z.string().max(100)})).min(1).max(32),
 });
 const headers = { "cache-control":"no-store", "x-content-type-options":"nosniff" };
 
@@ -49,12 +50,13 @@ export const Route = createFileRoute("/api/purchase-export")({
       }
       const {columns,...criteria}=input.parse(await readPayload(request));
       const purchase=Object.hasOwn(purchaseGridFields,criteria.entity);
+      const master=Object.hasOwn(masterGridFields,criteria.entity);
       if ((purchase&&!permits(user,"purchase:read"))||(!purchase&&!permits(user,...[recordPermissions[criteria.entity]].flat()))) {
         db.close();db=null;
         return new Response("Erişim yetkisi gerekli.",{status:403,headers});
       }
       if(purchase)validatePurchaseColumns(criteria.entity,columns);
-      const fields=purchase?purchaseGridFields[criteria.entity]:salesGridScope(user,criteria.entity).fields;
+      const fields=purchase?purchaseGridFields[criteria.entity]:master?masterGridScope(user,criteria.entity).fields:salesGridScope(user,criteria.entity).fields;
       if(!purchase&&(new Set(columns.map(c=>c.key)).size!==columns.length||columns.some(c=>!Object.hasOwn(fields,c.key))))throw new Error("CSV sütunları geçersiz.");
       if ([criteria.filterKey,criteria.sortKey].some(key=>key&&!Object.hasOwn(fields,key))) throw new Error("Sütun geçersiz.");
       release=reservePurchaseExport(user.company_id);
@@ -66,7 +68,7 @@ export const Route = createFileRoute("/api/purchase-export")({
       }
       const connection=db;
       const cleanup=()=>{try {connection.close();} finally {release();}};
-      const stream=purchase?purchaseCsvStream(connection,user.company_id,criteria,columns,cleanup):salesCsvStream(connection,user,criteria,columns,cleanup);
+      const stream=purchase?purchaseCsvStream(connection,user.company_id,criteria,columns,cleanup):master?masterCsvStream(connection,user,criteria,columns,cleanup):salesCsvStream(connection,user,criteria,columns,cleanup);
       db=null;
       return new Response(stream,{headers:{...headers,"content-type":"text/csv; charset=utf-8",
         "content-disposition":`attachment; filename="efe-${criteria.entity}.csv"`}});

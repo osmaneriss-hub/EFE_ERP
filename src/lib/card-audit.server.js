@@ -1,13 +1,13 @@
 const linked={Product:["ProductUnit","ProductBarcode","ProductPrice","ProductAlternative","ProductSupplier","BillOfMaterials"],Party:["PartyAddress","PartyContact","ProductPrice","ProductSupplier","RepresentativePlan"]};
 const fields={
- Product:["code","name","short_name","unit","category_id","subcategory_id","product_group_id","brand_id","responsible_id","representative_id","barcode","manufacturer_code","description","purchase_price","selling_price","vat_rate","serial_required","min_stock","safety_stock","max_stock","shelf_life_days","is_active","width_mm","length_mm","height_mm","gross_weight_g","net_weight_g","content_ml","packaging_type"],
+ Product:["code","name","short_name","unit","category_id","subcategory_id","product_group_id","brand_id","manufacturer_id","extra_product_group_id","responsible_id","representative_id","barcode","manufacturer_code","description","purchase_price","selling_price","vat_rate","serial_required","min_stock","safety_stock","max_stock","shelf_life_days","is_active","width_mm","length_mm","height_mm","gross_weight_g","net_weight_g","content_ml","packaging_type"],
  ProductUnit:["product_id","unit","factor","is_active","width_mm","length_mm","height_mm","gross_weight_g","net_weight_g","content_ml","packaging_type"],
  ProductBarcode:["product_id","barcode","unit_id","is_active"],
  ProductPrice:["product_id","name","party_id","unit_id","currency","valid_from","valid_to","min_qty","unit_price","discount_rate","is_active"],
  ProductAlternative:["product_id","alternative_id","is_active","note"],
  ProductSupplier:["product_id","party_id","supplier_code","unit","lead_days","is_active"],
  BillOfMaterials:["product_id","revision","output_qty","lines"],
- Party:["code","legal_name","short_name","party_type","is_active","payment_term_days","credit_limit","default_currency","default_payment_method","allow_tl_cash","allow_tl_bank_transfer","allow_tl_card","default_discount_rate","party_group_id","representative_id","region_id"],
+ Party:["code","legal_name","short_name","party_type","is_active","payment_term_days","credit_limit","default_currency","default_payment_method","allow_tl_cash","allow_tl_bank_transfer","allow_tl_card","default_discount_rate","party_group_id","segment_id","chain_id","representative_id","region_id"],
  PartyAddress:["party_id","label","country","city","district","is_default","is_active"],
  PartyContact:["party_id","title","is_primary","is_active"],
  RepresentativePlan:["party_id","representative_id","valid_from","valid_to","is_active"],

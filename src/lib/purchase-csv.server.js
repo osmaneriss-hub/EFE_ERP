@@ -1,3 +1,5 @@
+import {masterGridScope} from "./master-grid.js";
+import {masterExportBatches} from "./master-grid.server.js";
 import { salesGridScope } from "./sales-grid.js";
 import { csvCell } from "./grid-tools.js";
 import { purchaseGridFields } from "./purchase-grid.js";
@@ -52,4 +54,10 @@ function csvStream(next,columns,cleanup) {
     },
     cancel:finish,
   });
+}
+
+export function masterCsvStream(db,user,criteria,columns,cleanup){
+ const {fields}=masterGridScope(user,criteria.entity);
+ if(!columns.length||new Set(columns.map(c=>c.key)).size!==columns.length||columns.some(c=>!Object.hasOwn(fields,c.key)))throw Error("CSV sütunları geçersiz.");
+ return csvStream(masterExportBatches(db,user,criteria),columns,cleanup);
 }
