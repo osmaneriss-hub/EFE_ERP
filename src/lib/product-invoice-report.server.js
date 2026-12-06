@@ -2,7 +2,7 @@ import {registerPeriodStockFunctions} from "./product-period-report.server.js";
 import {fmt,divRound} from "./money.server.js";
 
 const qty=source=>"CASE WHEN json_type("+source+",'$.qty') IN ('integer','real') THEN efe_period_milli(json_extract("+source+",'$.qty')) END";
-const amount=(source,key)=>"CASE WHEN json_type("+source+",'$. "+key+"') IN ('integer','real') THEN efe_period_cents(json_extract("+source+",'$. "+key+"')) END".replace("'$. ","'$."); 
+const amount=(source,key)=>{const path="'$."+key+"'";return "CASE WHEN json_type("+source+","+path+") IN ('integer','real') THEN efe_period_cents(json_extract("+source+","+path+")) END";};
 const between=date=>"efe_period_date("+date+")=1 AND "+date+" BETWEEN ? AND ?";
 const snap="json_type(i.data,'$.representative_snapshot')='object'";
 const repId="CASE WHEN "+snap+" THEN coalesce(json_extract(i.data,'$.representative_snapshot.representative_id'),'__unassigned__') ELSE '__legacy__' END";
@@ -116,6 +116,7 @@ function aggregates(alias,withPurchases){
   count(s+"='purchase'")+" purchase_invoice_lines",
   count(s+"='purchase_return'")+" purchase_return_lines"
  );
+ if(!withPurchases)cols.push("0 missing_purchase_amount_count","0 missing_purchase_qty_count");
  return cols.join(",");
 }
 const money=(alias,col,missing)=>"CASE WHEN "+missing+">0 THEN NULL ELSE efe_period_money(coalesce("+alias+"."+col+",0)) END";
@@ -234,7 +235,7 @@ export function invoiceReportSource(db,user,{entity,report_from:from,report_to:t
    "CASE WHEN e.gross_c IS NULL THEN NULL ELSE efe_period_money(e.gross_c*e.event_sign) END line_gross,"+
    "CASE WHEN e.cost_c IS NULL OR e.event_type NOT IN "+salesKinds+" THEN NULL ELSE efe_period_money(e.cost_c*e.event_sign) END sales_cost,"+
    "CASE WHEN e.net_c IS NULL OR e.cost_c IS NULL OR e.event_type NOT IN "+salesKinds+" THEN NULL ELSE efe_period_money((e.net_c-e.cost_c)*e.event_sign) END gross_profit,"+
-   "CASE WHEN e.net_c IS NULL OR e.cost_c IS NULL OR e.event_type NOT IN "+salesKinds+" THEN NULL ELSE efe_invoice_margin(e.net_c*e.event_sign,e.cost_c*e.event_sign) END margin_pct,"+
+   "CASE WHEN e.net_c IS NULL OR e.cost_c IS NULL OR e.event_type NOT IN "+salesKinds+" THEN NULL ELSE efe_invoice_margin(abs(e.net_c*e.event_sign),abs(e.cost_c*e.event_sign)) END margin_pct,"+
    "e.missing_event_date missing_event_date,e.missing_source missing_source,"+
    "CASE WHEN e.missing_event_date>0 THEN 'Tarih belirsiz' WHEN e.missing_source>0 THEN 'Kaynak fatura yok' "+
    "WHEN e.event_type IN "+salesKinds+" AND e.cost_c IS NULL THEN 'Maliyet eksik' WHEN e.net_c IS NULL AND e.event_type<>'sales_cancel_date_missing' THEN 'Tutar eksik' ELSE 'Kayıtlı' END data_status,'{}' raw "+
