@@ -1,0 +1,33 @@
+{
+  "name": "PartyContact",
+  "type": "object",
+  "properties": {
+    "party_id": {
+      "type": "string"
+    },
+    "full_name": {
+      "type": "string",
+      "maxLength": 160
+    },
+    "title": {
+      "type": "string"
+    },
+    "phone": {
+      "type": "string"
+    },
+    "email": {
+      "type": "string"
+    },
+    "is_primary": {
+      "type": "boolean"
+    },
+    "is_active": {
+      "type": "boolean"
+    }
+  },
+  "required": [
+    "party_id",
+    "full_name",
+    "is_active"
+  ]
+}

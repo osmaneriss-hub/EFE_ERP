@@ -59,7 +59,7 @@ function publicRecord(entity, row) {
 
 function safeOrder(row) {
   return { id: row.id, doc_no: row.doc_no, party_name: row.party_name, status: row.status,
-    total_gross: row.total_gross, order_date: row.order_date };
+    total_gross: row.total_gross, order_date: row.order_date,delivery_address_snapshot:row.delivery_address_snapshot };
 }
 
 export const listRecords = createServerFn({ method: "GET" })
@@ -80,7 +80,7 @@ export const listRecords = createServerFn({ method: "GET" })
     if (entity === "DeliveryNote" && user.role === "warehouse") {
       return (await store.filter({}, { sort, limit, offset })).map(row => ({
         id: row.id, doc_no: row.doc_no, party_name: row.party_name, status: row.status,
-        delivery_date: row.delivery_date, invoice_no: row.invoice_no,
+        delivery_date: row.delivery_date, invoice_no: row.invoice_no,delivery_address_snapshot:row.delivery_address_snapshot,
       }));
     }
     if (entity in fields && !permits(user, "system:admin", "ledger:read", "cash:read", "purchase:read")) {

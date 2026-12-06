@@ -123,7 +123,7 @@ export async function deliverOrderImpl(sr, orderId, quantities) {
   }
   const dn = await sr.entities.DeliveryNote.create({
     doc_no, delivery_date: today, order_id: order.id, order_no: order.doc_no, shipment_sequence:sequence,
-    party_id: order.party_id, party_name: order.party_name, status: "delivered",currency:order.currency,
+    party_id: order.party_id, party_name: order.party_name, status: "delivered",currency:order.currency,delivery_address_snapshot:order.delivery_address_snapshot,
     lines, total_qty: fmt(totalQty, 3), note: order.note || undefined,
   });
   if (moves.length) {

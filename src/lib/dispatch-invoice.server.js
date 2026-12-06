@@ -44,6 +44,7 @@ export async function invoiceDelivery(sr,id,rate) {
   const invoice=await sr.entities.SalesInvoice.create({
     doc_no,invoice_type:"e_archive",invoice_mode:"per_dispatch",order_id:order.id,representative_snapshot:order.representative_snapshot??null,
     delivery_note_id:note.id,delivery_note_ids:[note.id],delivery_date:note.delivery_date,invoice_date:today,
+    delivery_address_snapshot:note.delivery_address_snapshot??order.delivery_address_snapshot,
     due_date:addDays(today,party.payment_term_days??30),party_id:party.id,party_name:party.legal_name,
     billing_party:{legal_name:party.legal_name,tax_number:party.tax_number,tax_office:party.tax_office,billing_address:party.billing_address},
     status:"posted",lines:billed,total_net:fmt(net),total_vat:fmt(vat),total_gross:fmt(net+vat),...currencyTotals(billed,currency),paid_amount:0,

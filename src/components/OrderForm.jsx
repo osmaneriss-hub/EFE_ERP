@@ -9,6 +9,9 @@ import { Label } from "@/components/ui/label";
 import TradePicker from "@/components/TradePicker";
 import OrderLineRow from "@/components/OrderLineRow";
 import {customerPreferences} from "@/lib/customer-preferences";
+import {useQuery} from "@tanstack/react-query";
+import {useAuth} from "@/lib/AuthContext";
+import {getDeliveryOptions} from "@/lib/customer-directory-fns";
 
 const EMPTY = { product_id: "", qty: "", unit_price: "", discount_rate: "" };
 
@@ -17,11 +20,15 @@ export default function OrderForm({ open, onOpenChange, onDone }) {
   const [currency,setCurrency]=useState("TRY");
   const [party,setParty]=useState(null);
   const partyId=party?.id??"";
+  const {user}=useAuth();
+  const [addressId,setAddressId]=useState("");
+  const addresses=useQuery({queryKey:["delivery-options",user?.company_id,user?.id,user?.role,partyId],enabled:Boolean(open&&user&&partyId),queryFn:()=>getDeliveryOptions({data:{party_id:partyId}})});
+  const chosen=addressId||addresses.data?.find(a=>a.is_default)?.id||"";
   const preferences=customerPreferences(party);
   function changeParty(next){
     if(next?.id===party?.id)return;
     const defaults=customerPreferences(next);
-    setParty(next);setCurrency(defaults.currency);
+    setParty(next);setAddressId("");setCurrency(defaults.currency);
     setLines(rows=>rows.map(row=>({...row,unit_price:"",discount_rate:defaults.discount,price_rule_id:undefined})));
   }
   const [lines, setLines] = useState([EMPTY]);
@@ -29,7 +36,7 @@ export default function OrderForm({ open, onOpenChange, onDone }) {
   const [busy, setBusy] = useState(false);
 
   useEffect(() => {
-    if (open) { setParty(null); setCurrency("TRY"); setLines([EMPTY]); setErr(""); }
+    if (open) { setParty(null); setAddressId(""); setCurrency("TRY"); setLines([EMPTY]); setErr(""); }
   }, [open]);
 
   async function submit(e) {
@@ -39,7 +46,7 @@ export default function OrderForm({ open, onOpenChange, onDone }) {
     try {
       const res = await fn({
         data: {
-          party_id: partyId,
+          party_id: partyId,delivery_address_id:chosen||undefined,
           ...currencyFormData(e.currentTarget,currency),
           lines: lines.map((l) => ({ product_id: l.product_id, qty: Number(l.qty), unit_price: Number(l.unit_price), discount_rate: Number(l.discount_rate || 0), price_rule_id:l.price_rule_id || undefined })),
         },
@@ -62,6 +69,7 @@ export default function OrderForm({ open, onOpenChange, onDone }) {
             <Label className="mb-1 block text-[11px] font-semibold uppercase tracking-[0.04em] text-muted-foreground">Müşteri</Label>
             <TradePicker entity="Party" value={partyId} selectedLabel={party?.label} onChange={changeParty}/>
           </div>
+          {partyId&&<label className="grid gap-1 text-xs">Teslimat adresi<select className="h-8 rounded border bg-background px-2" value={chosen} onChange={e=>setAddressId(e.target.value)} disabled={addresses.isFetching}><option value="">Varsayılan / fatura adresi</option>{(addresses.data??[]).map(a=><option key={a.id} value={a.id}>{a.label} · {a.address} {a.city}</option>)}</select>{addresses.error&&<span role="alert">{addresses.error.message}</span>}</label>}
           <CurrencyFields currency={currency} onChange={next=>{setCurrency(next);setLines(rows=>rows.map(row=>({...row,unit_price:"",discount_rate:preferences.discount,price_rule_id:undefined})));}}/>
           <div className="space-y-2">
             <Label className="block text-sm">Kalemler</Label>
@@ -77,7 +85,7 @@ export default function OrderForm({ open, onOpenChange, onDone }) {
           {err && <p className="text-sm text-destructive">{err}</p>}
           <div className="flex justify-end gap-2">
             <Button type="button" variant="outline" onClick={() => onOpenChange(false)}>Vazgeç</Button>
-            <Button type="submit" disabled={busy}>{busy ? "Kaydediliyor..." : "Siparişi oluştur"}</Button>
+            <Button type="submit" disabled={busy||!partyId||addresses.isFetching||Boolean(addresses.error)}>{busy ? "Kaydediliyor..." : "Siparişi oluştur"}</Button>
           </div>
         </form>
       </DialogContent>

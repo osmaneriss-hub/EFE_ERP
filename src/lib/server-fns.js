@@ -51,7 +51,7 @@ const orderCurrency={currency:z.enum(["TRY","USD","EUR","GBP"]).optional(),...ex
 export const createOrder = createServerFn({ method: "POST" })
   .middleware([permissionWrite("orders:create")])
   .validator(z.object({
-    party_id: id, order_date: date.optional(), promised_date: date.optional(), note: z.string().max(500).optional(),...orderCurrency,
+    party_id: id, delivery_address_id:z.uuid().optional(), order_date: date.optional(), promised_date: date.optional(), note: z.string().max(500).optional(),...orderCurrency,
     lines: z.array(z.object({
       product_id: id, qty: z.number().min(0.001).max(10000000),
       unit_price: z.number().min(0).max(1000000000), discount_rate: z.number().min(0).max(100).optional(), price_rule_id:id.optional(),

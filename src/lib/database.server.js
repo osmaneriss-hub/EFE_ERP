@@ -6,7 +6,7 @@ import { DatabaseSync } from "node:sqlite";
 
 const entities = new Set([
   "Account", "CashAccount", "CashMovement", "Cheque", "Collection", "DeliveryNote",
-  "EDocument", "ETransformSettings", "Expense", "FixedAsset", "JournalEntry", "Party",
+  "EDocument", "ETransformSettings", "Expense", "FixedAsset", "JournalEntry", "Party", "PartyAddress", "PartyContact",
   "Product", "PurchaseInvoice", "PurchaseOrder", "PurchaseContract", "Quote", "SalesInvoice", "SalesOrder",
   "SalesReturn", "StockMovement", "StockHold", "StockDisposal", "QualityLotSplit", "PosSession", "PosSale", "Warehouse", "BankStatementLine", "BillOfMaterials", "WorkOrder", "WarehouseTransfer", "LotRepack",
   "WarehouseLocation", "Opportunity", "CustomerVisit", "CustomerTask", "Project", "ProjectProgress", "DealerPrice", "Personnel", "Attendance", "OvertimeRequest", "Absence", "PayrollDraft", "MarketplaceOrder", "PickBatch", "WorkCenter", "CapacityDay", "CapacityDowntime", "WorkSchedule", "PurchaseReturn", "ForeignMovement", "ForeignValuationBatch", "VatClose", "AssetSchedule", "CatalogDefinition", "ProductUnit", "ProductBarcode", "ProductPrice", "RepresentativePlan", "StockCount", "SupplierRFQ", "PurchaseRequest",

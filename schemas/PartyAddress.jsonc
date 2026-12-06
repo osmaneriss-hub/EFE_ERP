@@ -1,0 +1,41 @@
+{
+  "name": "PartyAddress",
+  "type": "object",
+  "properties": {
+    "party_id": {
+      "type": "string"
+    },
+    "label": {
+      "type": "string",
+      "maxLength": 80
+    },
+    "address": {
+      "type": "string",
+      "maxLength": 500
+    },
+    "country": {
+      "type": "string"
+    },
+    "city": {
+      "type": "string"
+    },
+    "district": {
+      "type": "string"
+    },
+    "postal_code": {
+      "type": "string"
+    },
+    "is_default": {
+      "type": "boolean"
+    },
+    "is_active": {
+      "type": "boolean"
+    }
+  },
+  "required": [
+    "party_id",
+    "label",
+    "address",
+    "is_active"
+  ]
+}

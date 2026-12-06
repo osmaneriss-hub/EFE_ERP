@@ -1,0 +1,3 @@
+CREATE INDEX IF NOT EXISTS customer_directory_party ON records(company_id,entity,json_extract(data,'$.party_id')) WHERE entity IN ('PartyAddress','PartyContact');
+CREATE UNIQUE INDEX IF NOT EXISTS customer_default_address ON records(company_id,json_extract(data,'$.party_id')) WHERE entity='PartyAddress' AND json_extract(data,'$.is_active')=1 AND json_extract(data,'$.is_default')=1;
+CREATE UNIQUE INDEX IF NOT EXISTS customer_primary_contact ON records(company_id,json_extract(data,'$.party_id')) WHERE entity='PartyContact' AND json_extract(data,'$.is_active')=1 AND json_extract(data,'$.is_primary')=1;

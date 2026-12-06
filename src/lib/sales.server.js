@@ -1,5 +1,6 @@
 import { representativeSnapshot } from "./representatives.server.js";
 import {resolveOrderDiscount} from "./customer-preferences.js";
+import {resolveDeliveryAddress} from "./customer-directory.server.js";
 import {confirmedSalesPrice} from "./product-trade.server.js";
 import {requireOpenForeignBatch} from "./foreign-valuation-batch.server.js";
 import {requireUnvaluedToday} from "./foreign-valuation.server.js";
@@ -88,9 +89,10 @@ export async function createOrderImpl(sr, user, input, acceptedQuote = null) {
   if (limit > 0n && ex.open + gross > limit) reasons.push("Kredi limiti aşılıyor");
   if (ex.overdue) reasons.push("Vadesi 30 günden fazla geçmiş fatura var");
 
+  const delivery_address_snapshot=await resolveDeliveryAddress(sr,party,input.delivery_address_id);
   const doc_no = await nextNo(sr, "SalesOrder", `SO-${today.slice(0, 4)}-`, 6);
   return sr.entities.SalesOrder.create({
-    doc_no, order_date: input.order_date || today, party_id: party.id, party_name: party.legal_name,
+    doc_no, order_date: input.order_date || today, party_id: party.id, party_name: party.legal_name, delivery_address_snapshot,
     representative_snapshot: acceptedQuote ? (acceptedQuote.representative_snapshot??null) : await representativeSnapshot(sr,party,today),
     created_by_user_id: user.id, status: reasons.length ? "pending_approval" : "approved", approval_reason: reasons.join("; ") || undefined,
     lines, total_net: fmt(net), total_vat: fmt(vat), total_gross: fmt(gross), ...currencyTotals(lines,currency), note: input.note || undefined,
@@ -151,6 +153,7 @@ export async function invoiceOrderImpl(sr, orderId, rate) {
     doc_no, invoice_type: "e_archive", invoice_date: today, due_date: addDays(today, party.payment_term_days ?? 30),
     party_id: party.id, party_name: party.legal_name, order_id: order.id, representative_snapshot:order.representative_snapshot??null, status: "posted", lines:billed,
     delivery_note_id: notes[0]?.id, delivery_date: notes[0]?.delivery_date, delivery_note_ids:notes.map(note=>note.id),
+    delivery_address_snapshot:order.delivery_address_snapshot,
     billing_party: {legal_name:party.legal_name,tax_number:party.tax_number,tax_office:party.tax_office,billing_address:party.billing_address},
     total_net: order.total_net, total_vat: order.total_vat, total_gross: order.total_gross, ...currencyTotals(billed,currency), paid_amount: 0,
   });

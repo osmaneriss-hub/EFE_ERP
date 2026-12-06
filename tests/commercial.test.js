@@ -4426,3 +4426,27 @@ test("Panorama cari standart iskonto: gerçek sipariş, açık seçim ve fiyat k
   await assert.rejects(write(sr=>saveCatalogMaster(sr,"Party",{default_discount_rate:31},party.id)),/iskonto/);
   assert.equal((await read(sr=>sr.entities.Party.get(party.id))).default_discount_rate,10);
 });
+
+
+test("Panorama müşteri adresi: tek varsayılan, sahiplik, pasifleştirme ve tarihsel snapshot",async t=>{
+  const {party,second,product,admin,user,write,read}=await setup(t);
+  const {saveCustomerDirectory,deliveryOptions,resolveDeliveryAddress}=await import("../src/lib/customer-directory.server.js");
+  const {createOrderImpl}=await import("../src/lib/sales.server.js");
+  const {deliverOrderImpl}=await import("../src/lib/sales-docs.server.js");
+  const save=(party_id,data,id)=>write(sr=>saveCustomerDirectory(sr,{party_id,kind:"address",id,data}));
+  const a=await save(party.id,{label:"Merkez",address:"Adres A",is_active:true,is_default:true});
+  const b=await save(party.id,{label:"Şube",address:"Adres B",is_active:true,is_default:true});
+  assert.equal((await read(sr=>deliveryOptions(sr,party.id))).filter(r=>r.is_default).length,1);
+  await assert.rejects(save(second.id,{label:"Yanlış",address:"Yanlış",is_active:true},a.id),/bulunamadı/);
+  const o=await write(sr=>createOrderImpl(sr,admin,{party_id:party.id,delivery_address_id:b.id,lines:[{product_id:product.id,qty:1,unit_price:50,discount_rate:0}]}));
+  assert.equal(o.delivery_address_snapshot.address,"Adres B");
+  await save(party.id,{label:"Şube",address:"Yeni adres",is_active:false,is_default:true},b.id);
+  assert.equal((await read(sr=>sr.entities.PartyAddress.get(b.id))).is_default,false);
+  assert.equal((await read(sr=>sr.entities.SalesOrder.get(o.id))).delivery_address_snapshot.address,"Adres B");
+  await assert.rejects(read(sr=>resolveDeliveryAddress(sr,party,b.id)),/etkin değil/);
+  const foreign=await user("b","admin","directory-other@b.test");
+  await assert.rejects(read(sr=>deliveryOptions(sr,party.id),foreign),/bulunamadı/);
+  const result=await write(sr=>deliverOrderImpl(sr,o.id));
+  const notes=await read(sr=>sr.entities.DeliveryNote.filter({order_id:o.id}));
+  assert.equal(notes[0].delivery_address_snapshot.address,"Adres B");assert(result);
+});

@@ -121,7 +121,7 @@ export function salesExportBatches(db,user,criteria) {
 export function readSalesGrid(db,user,criteria) {
   const {scope,query}=salesQuery(db,user,criteria);
   const page=recordPage(db,query,criteria.offset,criteria.limit);
-  if(scope.masked)page.rows=page.rows.map(row=>Object.fromEntries(["id",...Object.keys(scope.fields)].filter(k=>Object.hasOwn(row,k)).map(k=>[k,row[k]])));
+  if(scope.masked)page.rows=page.rows.map(row=>Object.fromEntries(["id",...Object.keys(scope.fields),"delivery_address_snapshot"].filter(k=>Object.hasOwn(row,k)).map(k=>[k,row[k]])));
   else if(criteria.entity==="SalesInvoice"&&!permits(user,"edoc:read","ledger:read","cash:write")){
     page.rows=page.rows.map(({billing_party:_private,...row})=>row);
   }
