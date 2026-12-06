@@ -216,3 +216,9 @@ Fiziksel ambalaj emanet takibinde denetimli ters kayıt; 7/7 gerçek SQLite. Ger
 Kod: `c64679ce8d02df37d9be38133f383c50c96ae3a2`; taban: `9ced096dcf2219f89a0f9d2389f534b3a818d4c7`.
 
 Mevcut cari emanet tesliminde stok bağlantısı adaylandı; 10/10 gerçek SQLite. 38/88 kısmi, kesin 0. Diğer hareket türleri ve gerçek ekran kabulü açık.
+
+## Panorama Paket 01 — aşama 35 (6 Aralık 2026)
+
+Kod: `51a49532a88061b945f6b0f9b6141283ce4e1125`; taban: `89425e7fdb62d38585fc463da666478624e0f283`.
+
+Cari emanet stok geri alma ve denetimli eşleştirme iptali adaylandı; 3/3 hedefli test, gerçek entegrasyon ve ekran açık. 38/88 kısmi.

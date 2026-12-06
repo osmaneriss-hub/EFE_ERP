@@ -151,3 +151,9 @@ Aşama 33: 6 dosya, 7/7 gerçek SQLite, SHA 8/8, aday 050. Gerekçeli değişmez
 Kod: `c64679ce8d02df37d9be38133f383c50c96ae3a2`; taban: `9ced096dcf2219f89a0f9d2389f534b3a818d4c7`.
 
 Aşama 34: 9 kaynak/model/test dosyası, 10/10 gerçek SQLite, SHA 11/11, aday 051. Emanet teslimi–mevcut stok çıkışı bağlantısı; 11 zorunlu MD + paket/liste/devir/kanıt. Tam kabul açık; ara kurulum yok.
+
+## Panorama Paket 01 — aşama 35 (6 Aralık 2026)
+
+Kod: `51a49532a88061b945f6b0f9b6141283ce4e1125`; taban: `89425e7fdb62d38585fc463da666478624e0f283`.
+
+Aşama 35: 11 benzersiz kaynak/model/test dosyası, 3/3 hedefli test, SHA 3/3, aday 052. Geri alma stok bağı ve iptal geçmişi; eksik API export onarımı. 11 zorunlu MD + paket/liste/devir/kanıt. Tam kabul açık; ara kurulum yok.

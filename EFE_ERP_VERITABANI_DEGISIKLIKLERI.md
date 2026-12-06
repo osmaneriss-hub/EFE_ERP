@@ -345,3 +345,9 @@ Kod: `d297448a9128bfb248bf64f35ca9b6157352d188`; taban: `5b860d7f8e416500c2418c3
 Kod: `c64679ce8d02df37d9be38133f383c50c96ae3a2`; taban: `9ced096dcf2219f89a0f9d2389f534b3a818d4c7`.
 
 051_deposit_stock_link.sql: üç şirket bazlı unique indeks ve değişmezlik triggerları. DepositStockLink allowlist/JSON model. 049–051 minimal SQLite PASS; tam zincir/geri yükleme NOT_RUN. Aday 051, canlı son bilinen 043.
+
+## Panorama Paket 01 — aşama 35 (6 Aralık 2026)
+
+Kod: `51a49532a88061b945f6b0f9b6141283ce4e1125`; taban: `89425e7fdb62d38585fc463da666478624e0f283`.
+
+052_deposit_stock_link_cancel.sql iki eski unique indeks yerine aktif tekillik triggerı ve tarihsel indeksler; ayrı iptal entity'si, unique link/request, değişmezlik ve bağımlılık triggerları. Minimal SQLite PASS; gerçek 051/001–052 zinciri NOT_RUN. Aday 052, canlı son bilinen 043.

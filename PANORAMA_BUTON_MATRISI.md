@@ -241,3 +241,9 @@ Ters kayıt, gerekçe ile tam miktar düzeltme, düzeltildi göstergesi, çift y
 Kod: `c64679ce8d02df37d9be38133f383c50c96ae3a2`; taban: `9ced096dcf2219f89a0f9d2389f534b3a818d4c7`.
 
 Stok kanıtı, aday tablo, Bağla, gerekçeli Kaydet, Kapat/Vazgeç; ters emanet hareketinde tarihsel gösterim. UI NOT_RUN.
+
+## Panorama Paket 01 — aşama 35 (6 Aralık 2026)
+
+Kod: `51a49532a88061b945f6b0f9b6141283ce4e1125`; taban: `89425e7fdb62d38585fc463da666478624e0f283`.
+
+Geri alma stok kanıtı, gerekçeli bağlantı iptali ve iptal geçmişi; eski ters kayıt API export eksikliği giderildi. Gerçek UI NOT_RUN.

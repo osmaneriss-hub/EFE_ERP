@@ -320,3 +320,9 @@ DepositCustody kind reverse_issue/reverse_return, reversal_of asıl kimlik, rapo
 Kod: `c64679ce8d02df37d9be38133f383c50c96ae3a2`; taban: `9ced096dcf2219f89a0f9d2389f534b3a818d4c7`.
 
 DepositStockLink: cari, emanet hareketi, stok hareketi, fatura, ayrı bileşen satırı, temel birim, miktar, depo/raf/lot, stok tarihi, gerekçe, istek ve aktör kimliği. Kaydedilen ilişki değişmez.
+
+## Panorama Paket 01 — aşama 35 (6 Aralık 2026)
+
+Kod: `51a49532a88061b945f6b0f9b6141283ce4e1125`; taban: `89425e7fdb62d38585fc463da666478624e0f283`.
+
+DepositStockLink: return_id ve source_issue_link_id opsiyonel. DepositStockLinkCancellation: link_id, party_id, custody_id, reason, request_id, cancelled_date, actor_id. Tarihsel link korunur.

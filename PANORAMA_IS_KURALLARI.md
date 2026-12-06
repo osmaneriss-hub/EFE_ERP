@@ -238,3 +238,9 @@ Yalnız yönetici; aynı şirket/cari/asıl kayıt; bir kere tam ters kayıt, te
 Kod: `c64679ce8d02df37d9be38133f383c50c96ae3a2`; taban: `9ced096dcf2219f89a0f9d2389f534b3a818d4c7`.
 
 Yalnız yönetici; kesin tekil belge no + mevcut fatura kimliği + aynı cari/şirket; ayrı ambalaj satırı, tarihsel temel birim, tam tekil miktar ve doğru depo/raf/lot. Seri ve irsaliye kaynakları dışlanır. Tek emanet/tek stok/tek request id unique; tekrar idempotent, silme/değiştirme engelli. Yeni stok/mali kayıt yok. Bağlantı düzeltme ve sonraki iptal otomatik denetimi açık.
+
+## Panorama Paket 01 — aşama 35 (6 Aralık 2026)
+
+Kod: `51a49532a88061b945f6b0f9b6141283ce4e1125`; taban: `89425e7fdb62d38585fc463da666478624e0f283`.
+
+Yönetici/şirket store. Geri alma aynı kesin iade, tam miktar, kaynak çıkış linki ve satırla sınırlı. Aktif çift tekil, ayrı iptal ile tekrar eşleştirme mümkün; bağlı aktif geri alma iptal edilmeden çıkış bağı iptal edilemez. İptal stok/mali hareketi ve emanet miktarını değiştirmez. Seri, irsaliye, çoklu lot, sonraki kaynak iptali mutabakatı açık.

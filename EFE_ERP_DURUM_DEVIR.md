@@ -232,3 +232,9 @@ Kod: `d297448a9128bfb248bf64f35ca9b6157352d188`; taban: `5b860d7f8e416500c2418c3
 Kod: `c64679ce8d02df37d9be38133f383c50c96ae3a2`; taban: `9ced096dcf2219f89a0f9d2389f534b3a818d4c7`.
 
 9 kaynak/model/migration/test/paket dosyası. Fiziksel emanet teslimi ile mevcut ayrı ambalaj satırının doğrudan stok çıkışını eşleştirme; depo/raf/lot, gerekçe, değişmez bağlantı. 10/10 gerçek SQLite/companyStore, SHA 11/11. Aday 051, canlı son bilinen 043; 38/88 paket, 50/446 genel kısmi, kesin 0. Karar: yalnız yönetici, tekil fatura ve kesin satır/birim, bir emanet bir tam stok çıkışı, geri alma/irsaliye/seri/çoklu lot kapsam dışı; stok/mali kayıt üretilmez. Hatalı bağ düzeltmesi, sonraki iptal otomatik denetimi, gerçek depozito iade faturası, mali entegrasyon, API/Chrome/build/lint/tam migration ve görsel NOT_RUN. Şartname 25 bölüm başlıkları kontrol edildi, tamamı bu tur yeniden okunmadı. Main/canlı korunur, ara kurulum yok. Devam: geri alma stok bağlantısı ve denetimli bağlantı düzeltmesi. [Kanıt](audit/evidence/PANORAMA_ASAMA_34_TEST.md).
+
+## Panorama Paket 01 — aşama 35 (6 Aralık 2026)
+
+Kod: `51a49532a88061b945f6b0f9b6141283ce4e1125`; taban: `89425e7fdb62d38585fc463da666478624e0f283`.
+
+11 benzersiz kaynak/model/migration/test/paket dosyası. Geri alma stok bağlantısı ve gerekçeli tarihsel iptal, önceki correctDepositCustody eksik export onarımı, eski hata mesajı korunması. 3/3 hedefli test (2 saf kural, 1 minimal SQLite), SHA 3/3. Aday 052, canlı son bilinen 043; 38/88 paket, 50/446 genel kısmi, 0 kesin. Karar: ayrı değişmez iptal, aktif çift tekil, bağlı geri alma öncelikle iptal, emanet/stock/mali kayıtlar değişmez. İrsaliye, seri, çoklu lot ve sonraki kaynak iptali otomatik mutabakatı açık. Gerçek store/API, önceki regresyonlar, tam migration, build/lint, Chrome ve görsel NOT_RUN. Şartname açıldı, başlıklar doğrulandı, tamamı yeniden okunmadı. Main/canlı korunur; ara kurulum yok. [Kanıt](audit/evidence/PANORAMA_ASAMA_35_TEST.md).

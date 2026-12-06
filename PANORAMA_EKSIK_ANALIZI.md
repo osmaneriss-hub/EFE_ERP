@@ -339,3 +339,9 @@ Kod: `d297448a9128bfb248bf64f35ca9b6157352d188`; taban: `5b860d7f8e416500c2418c3
 Kod: `c64679ce8d02df37d9be38133f383c50c96ae3a2`; taban: `9ced096dcf2219f89a0f9d2389f534b3a818d4c7`.
 
 10/10 gerçek SQLite/store, SHA 11/11. Açık: irsaliye, geri alma, seri, çoklu lot/parçalı miktar, hatalı eşleştirme iptali, sonraki kaynak iptal denetimi, gerçek stok/mali hareket, UI ve tam migration.
+
+## Panorama Paket 01 — aşama 35 (6 Aralık 2026)
+
+Kod: `51a49532a88061b945f6b0f9b6141283ce4e1125`; taban: `89425e7fdb62d38585fc463da666478624e0f283`.
+
+3/3 hedefli test (2 saf iş kuralı, 1 minimal gerçek SQLite), SHA 3/3. Önceki testler ve gerçek store entegrasyonu yeniden çalıştırılmadı. Tam migration, mali ve görsel kabul açık.

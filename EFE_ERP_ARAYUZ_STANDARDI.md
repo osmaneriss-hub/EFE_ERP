@@ -278,3 +278,9 @@ Kompakt hareket geçmişinde ters kayıt ve kaynak kimlikleri; gerekçeli tam te
 Kod: `c64679ce8d02df37d9be38133f383c50c96ae3a2`; taban: `9ced096dcf2219f89a0f9d2389f534b3a818d4c7`.
 
 Kompakt depo/raf/lot ve belge satırı kanıt tablosu, açık gerekçeli seçim, kayıtlı bağlantı ve tarihsel gösterim. Üç çözünürlük/gerçek görüntü NOT_RUN.
+
+## Panorama Paket 01 — aşama 35 (6 Aralık 2026)
+
+Kod: `51a49532a88061b945f6b0f9b6141283ce4e1125`; taban: `89425e7fdb62d38585fc463da666478624e0f283`.
+
+Mevcut kompakt stok kanıtı tablosuna geri alma ve iptal geçmişi/işlem gerekçesi eklendi. Üç çözünürlük ve gerçek görseller NOT_RUN.
