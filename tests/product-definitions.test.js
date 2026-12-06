@@ -248,6 +248,9 @@ test("customer and representative product reports preserve source assignment and
  const {product,write,read}=await fixture(t);
  const party=await write(s=>s.entities.Party.create({code:"M2",legal_name:"Müşteri 2",party_type:"customer",is_active:true}));
  const p=await product("PX");
+ const foreignParty=await write(s=>s.entities.Party.create({code:"FM2",legal_name:"Yabancı Müşteri",party_type:"customer",is_active:true}),b);
+ const foreignProduct=await product("FX",{},b);
+ await write(s=>s.entities.SalesInvoice.create({doc_no:"F-GROUP",invoice_date:"2026-12-01",due_date:"2026-12-31",status:"posted",party_id:foreignParty.id,party_name:foreignParty.legal_name,lines:[{product_id:foreignProduct.id,product_name:foreignProduct.name,qty:1,line_net:99,line_vat:19.8,line_gross:118.8,line_cost_total:50}]}),b);
  const invoice=await write(s=>s.entities.SalesInvoice.create({doc_no:"S-GROUP",invoice_date:"2026-12-01",due_date:"2026-12-31",status:"posted",party_id:party.id,party_name:party.legal_name,
   representative_snapshot:{representative_id:"rep-old",representative_name:"Eski Temsilci",captured_on:"2026-12-01"},
   lines:[{product_id:p.id,product_name:p.name,qty:3,line_net:90,line_vat:18,line_gross:108,line_cost_total:45}]}));
@@ -258,6 +261,7 @@ test("customer and representative product reports preserve source assignment and
  const c={...criteria,report_from:"2026-12-01",report_to:"2026-12-02"};
  await read(db=>{
   const partyRows=readMasterGrid(db,a,{...c,entity:"ProductPartyPerformanceReport",sortKey:"party_code"});assert.equal(partyRows.total,1);
+  const foreignRows=readMasterGrid(db,b,{...c,entity:"ProductPartyPerformanceReport",sortKey:"party_code"});assert.equal(foreignRows.total,1);assert.equal(foreignRows.rows[0].product_code,"FX");
   const pr=partyRows.rows[0];assert.equal(pr.party_code,"M2");assert.equal(pr.product_code,"PX");assert.equal(pr.net_sales_net,45);assert.equal(pr.gross_profit,22.5);assert.equal(pr.representative_history_count,2);assert.equal(pr.missing_source_count,1);
   const repRows=readMasterGrid(db,a,{...c,entity:"ProductRepresentativePerformanceReport",sortKey:"representative_name"});assert.equal(repRows.total,2);
   const old=repRows.rows.find(x=>x.representative_id==="rep-old");assert.equal(old.representative_name,"Eski Temsilci");assert.equal(old.net_sales_net,60);assert.equal(old.customer_count,1);
