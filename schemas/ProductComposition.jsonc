@@ -1,0 +1,39 @@
+{
+  "name": "ProductComposition",
+  "type": "object",
+  "properties": {
+    "product_id": {
+      "type": "string"
+    },
+    "component_id": {
+      "type": "string"
+    },
+    "kind": {
+      "enum": [
+        "deposit",
+        "bundle"
+      ]
+    },
+    "qty": {
+      "type": "number",
+      "minimum": 0.001,
+      "maximum": 1000000
+    },
+    "is_active": {
+      "type": "boolean"
+    },
+    "reason": {
+      "type": "string",
+      "minLength": 5,
+      "maxLength": 240
+    }
+  },
+  "required": [
+    "product_id",
+    "component_id",
+    "kind",
+    "qty",
+    "is_active",
+    "reason"
+  ]
+}

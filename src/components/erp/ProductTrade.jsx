@@ -3,6 +3,7 @@ import {packageVolumeLitres} from '@/lib/product-physical';
 import {useAuth} from '@/lib/AuthContext';
 import ProductInventoryPanel from './ProductInventoryPanel';
 import ProductLinksPanel from './ProductLinksPanel';
+import ProductCompositionPanel from './ProductCompositionPanel';
 import {useQuery,useQueryClient} from '@tanstack/react-query';
 import {Button} from '@/components/ui/button';
 import EntityFormDialog from '@/components/EntityFormDialog';
@@ -48,6 +49,7 @@ export default function ProductTrade({row}){
     <div className="border-t px-2 py-1.5"><strong>Fiziksel özellikler · temel birim</strong><dl className="grid gap-x-4 gap-y-1 sm:grid-cols-2 xl:grid-cols-4">{[['En (mm)',row.width_mm],['Boy (mm)',row.length_mm],['Yükseklik (mm)',row.height_mm],['Brüt ağırlık (g)',row.gross_weight_g],['Net ağırlık (g)',row.net_weight_g],['Net içerik (ml)',row.content_ml],['Dış ölçü hacmi (L)',packageVolumeLitres(row)],['Ambalaj',row.packaging_type]].map(([label,value])=><div key={label} className="flex justify-between gap-2 border-b"><dt>{label}</dt><dd>{value==null||value===''?'—':typeof value==='number'?value.toLocaleString('tr-TR',{maximumFractionDigits:6}):value}</dd></div>)}</dl></div>
     <ProductInventoryPanel key={JSON.stringify(scope)} productId={product.id}/>
     <ProductLinksPanel key={JSON.stringify([...scope,"links"])} productId={product.id}/>
+    <ProductCompositionPanel key={JSON.stringify([...scope,"composition"])} productId={product.id}/>
     <p className="border-t px-2 py-1.5 text-muted-foreground">İç adet tanımlanırsa ambalaj zinciri temel çevrim katsayısıyla tam uyuşmalıdır (ör. paket 6 adet, koli 4 paket, palet 20 koli). İç adet boşsa bağımsız birimdir. Fiziksel ölçüler otomatik türetilmez; mevcut barkod, fiyat ve stok çevrimi korunur.</p>
     <p className="border-t px-2 py-1.5 text-muted-foreground">Fiyat simülasyonu bilgilendirme amaçlıdır. Sipariş, fatura, stok ve muhasebe kayıtlarına otomatik uygulanmaz.</p>
     {edit&&<EntityFormDialog open onOpenChange={v=>{if(!v)setEdit(null);}} title={edit.kind==='preview'?'Fiyat simülasyonu':labels[edit.kind]} fields={fields[edit.kind]} initial={edit.row??defaults[edit.kind]} submitLabel={edit.kind==='preview'?'Hesapla':'Kaydet'} onSubmit={async data=>{
