@@ -40,3 +40,6 @@ export const depositDraftFinance=createServerFn({method:"GET"}).middleware([perm
 
 export const getBankMasterRows=createServerFn({method:"GET"}).middleware([permissionRead("system:admin")]).handler(async({context:{store,user}})=>(await import("./bank-master.js")).bankMasterRows(store,user));
 export const setBankAccountLink=createServerFn({method:"POST"}).middleware([adminWrite]).validator(z.object({account_id:id,bank_id:z.union([id,z.literal("")]),expected_bank_id:z.union([id,z.literal("")])})).handler(async({data,context:{store,user}})=>(await import("./bank-master.js")).bankLink(store,user,data));
+
+export const getCustomerBankAssignments=createServerFn({method:"GET"}).middleware([permissionRead("system:admin")]).validator(z.object({party_id:id})).handler(async({data,context:{store,user}})=>(await import("./customer-bank.js")).customerBankRows(store,user,data.party_id));
+export const putCustomerBankAssignment=createServerFn({method:"POST"}).middleware([adminWrite]).validator(z.object({id:id.optional(),revision:z.number().int().positive().optional(),party_id:id,account_id:id,method:z.enum(["transfer","dbs"]),is_active:z.boolean(),reason:z.string().trim().min(5).max(240)})).handler(async({data,context:{store,user}})=>(await import("./customer-bank.js")).saveCustomerBank(store,user,data));

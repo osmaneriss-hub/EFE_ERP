@@ -1,0 +1,50 @@
+{
+  "name": "CustomerBankAssignment",
+  "type": "object",
+  "properties": {
+    "party_id": {
+      "type": "string"
+    },
+    "account_id": {
+      "type": "string"
+    },
+    "account_code": {
+      "type": "string"
+    },
+    "account_name": {
+      "type": "string"
+    },
+    "bank_id": {
+      "type": "string"
+    },
+    "bank_name": {
+      "type": "string"
+    },
+    "method": {
+      "enum": [
+        "transfer",
+        "dbs"
+      ]
+    },
+    "is_active": {
+      "type": "boolean"
+    },
+    "revision": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "reason": {
+      "type": "string",
+      "maxLength": 240
+    }
+  },
+  "required": [
+    "party_id",
+    "account_id",
+    "bank_id",
+    "method",
+    "is_active",
+    "revision",
+    "reason"
+  ]
+}

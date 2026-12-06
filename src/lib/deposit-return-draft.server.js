@@ -1,3 +1,4 @@
+import {verifyCustomerDbs} from "./customer-bank.js";
 import {bankSnapshot} from "./bank-master.js";
 import {shippingDate,matchesManufacturer,manufacturerSnapshot} from "./deposit-draft-manufacturer.js";
 import {movementSnapshot,accountSnapshot} from "./deposit-draft-finance.js";
@@ -43,6 +44,7 @@ export async function saveDepositReturnDraft(store,user,input,{preview=false,pri
  const address=await deliverySnapshot(store,party,input.delivery_address_id);
  const account=await accountSnapshot(store,input);
  const bank=await bankSnapshot(store,input);
+ await verifyCustomerDbs(store,input);
  const data={...address,...movement,...account,...bank,...manufacturer,shipment_date,party_id:party.id,party_name:party.legal_name,warehouse_id:warehouse.id,warehouse_name:warehouse.name,representative_id:rep.id,representative_name:rep.name,return_date:input.return_date,payment_term_days:input.payment_term_days,due_date,payment_type:input.payment_type,matbu_no,special_code,description,lines,totals:draftTotals(lines),status:"draft",revision:(old?.revision??0)+1};
  if(preview)return data;
  if(old)return c.update(old.id,data);
