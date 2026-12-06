@@ -54,7 +54,7 @@ export const createOrder = createServerFn({ method: "POST" })
     party_id: id, order_date: date.optional(), promised_date: date.optional(), note: z.string().max(500).optional(),...orderCurrency,
     lines: z.array(z.object({
       product_id: id, qty: z.number().min(0.001).max(10000000),
-      unit_price: z.number().min(0).max(1000000000), discount_rate: z.number().min(0).max(100), price_rule_id:id.optional(),
+      unit_price: z.number().min(0).max(1000000000), discount_rate: z.number().min(0).max(100).optional(), price_rule_id:id.optional(),
     })).min(1).max(100),
   }))
   .handler(({ data, context }) => createOrderImpl(sr(context), context.user, data).then((o) => ({ id: o.id, status: o.status })));

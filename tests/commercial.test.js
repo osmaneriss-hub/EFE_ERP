@@ -4408,3 +4408,21 @@ test("Panorama kart içi ekstre: vade belirsizliği ve güncel alacak yaşlandı
   assert.equal(s.aging.unknown,r.summary.unknown);assert.equal(s.aging.total,r.summary.open);
   assert.equal(s.closing,s.opening+s.totals.debit-s.totals.credit);
 });
+
+
+test("Panorama cari standart iskonto: gerçek sipariş, açık seçim ve fiyat kuralı önceliği",async t=>{
+  const {party,product,admin,write,read}=await setup(t);
+  const {saveCatalogMaster}=await import("../src/lib/master-data.server.js");
+  const {createOrderImpl}=await import("../src/lib/sales.server.js");
+  await write(sr=>saveCatalogMaster(sr,"Party",{default_discount_rate:10,default_currency:"EUR",default_payment_method:"bank_transfer"},party.id));
+  const saved=await read(sr=>sr.entities.Party.get(party.id));
+  assert.equal(saved.default_currency,"EUR");assert.equal(saved.default_payment_method,"bank_transfer");
+  const base={party_id:party.id,lines:[{product_id:product.id,qty:1,unit_price:50}]};
+  const first=await write(sr=>createOrderImpl(sr,admin,base));
+  assert.equal(first.lines[0].discount_rate,10);assert.equal(first.total_gross,54);
+  const second=await write(sr=>createOrderImpl(sr,admin,{...base,lines:[{...base.lines[0],discount_rate:0}]}));
+  assert.equal(second.total_gross,60);
+  await assert.rejects(write(sr=>createOrderImpl(sr,admin,{...base,lines:[{...base.lines[0],price_rule_id:product.id}]})),/iskonto/);
+  await assert.rejects(write(sr=>saveCatalogMaster(sr,"Party",{default_discount_rate:31},party.id)),/iskonto/);
+  assert.equal((await read(sr=>sr.entities.Party.get(party.id))).default_discount_rate,10);
+});

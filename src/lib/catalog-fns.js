@@ -1,4 +1,5 @@
 import { purchaseGridFields } from "./purchase-grid.js";
+import { customerCurrencies, collectionMethods, customerPreferences } from "./customer-preferences.js";
 import { readPurchaseGrid, readSalesGrid } from "./purchase-grid.server.js";
 import { salesGridFields } from "./sales-grid.js";
 import { createServerFn } from "@tanstack/react-start";
@@ -28,6 +29,9 @@ const masterEntities = {
     email: z.union([z.literal(""),z.email().max(254)]).optional(),
     representative_id:optionalRef, region_id:optionalRef, party_group_id:optionalRef,
     credit_limit: balance.default(0), payment_term_days: z.number().int().min(0).max(365).default(30),
+    default_currency:z.union([z.enum(customerCurrencies),z.literal("")]).optional(),
+    default_payment_method:z.union([z.enum(collectionMethods),z.literal("")]).optional(),
+    default_discount_rate:z.number().min(0).max(30).optional(),
     is_active: z.boolean().default(true),
   }),
   Product: z.object({
@@ -168,3 +172,11 @@ export const listSalesGrid=createServerFn({method:"GET"})
     offset:z.number().int().nonnegative().max(Number.MAX_SAFE_INTEGER).default(0),
   }))
   .handler(({data,context})=>readSalesGrid(context.db,context.user,data));
+
+export const getCollectionPreference=createServerFn({method:"GET"}).middleware([permissionRead("collections:write")])
+  .validator(z.object({party_id:recordId}))
+  .handler(async({data,context})=>{
+    const party=await context.store.entities.Party.get(data.party_id);
+    if(!party.is_active||party.party_type==="supplier")throw new Error("Etkin müşteri seçilmelidir.");
+    return {method:customerPreferences(party).method};
+  });

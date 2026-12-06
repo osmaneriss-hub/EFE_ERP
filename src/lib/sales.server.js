@@ -1,4 +1,5 @@
 import { representativeSnapshot } from "./representatives.server.js";
+import {resolveOrderDiscount} from "./customer-preferences.js";
 import {confirmedSalesPrice} from "./product-trade.server.js";
 import {requireOpenForeignBatch} from "./foreign-valuation-batch.server.js";
 import {requireUnvaluedToday} from "./foreign-valuation.server.js";
@@ -52,10 +53,11 @@ export async function createOrderImpl(sr, user, input, acceptedQuote = null) {
   const needed = new Map();
   const lines = [];
   let net = 0n, vat = 0n;
-  for (const l of input.lines) {
+  for (const supplied of input.lines) {
+    const l={...supplied,discount_rate:resolveOrderDiscount(supplied,party)};
     const p = pmap.get(l.product_id);
     if (!p?.is_active) throw new Error("Ürün bulunamadı.");
-    if (l.discount_rate > 30) throw new Error("İskonto en fazla %30 olabilir.");
+    if (typeof l.discount_rate!=="number"||!Number.isFinite(l.discount_rate)||l.discount_rate<0||l.discount_rate>30) throw new Error("İskonto %0–30 arasında olmalıdır.");
     if (user.role !== "admin" && l.discount_rate > 5) reasons.push(`İskonto %5 sınırını aşıyor: ${p.name}`);
     const cost = await avgCost(sr, p);
     const after = convertDocumentAmount(scaled(l.unit_price,2),currency) * (1000000n - scaled(l.discount_rate, 4));

@@ -28,7 +28,7 @@ export function tradePickerPage(db,company,purchase,{entity,search,offset,exactC
   const total=db.prepare(`SELECT count(*) AS n FROM records WHERE ${scope}`).get(...params).n;
   const size=50;
   const start=Math.min(Math.floor(offset/size)*size,Math.max(0,Math.ceil(total/size)-1)*size);
-  const price=product?`,json_extract(data,'$.${purchase?"purchase_price":"selling_price"}') AS price`:entity==="Account"?",json_extract(data,'$.type') AS account_type":"";
+  const price=product?`,json_extract(data,'$.${purchase?"purchase_price":"selling_price"}') AS price`:entity==="Account"?",json_extract(data,'$.type') AS account_type":entity==="Party"&&!purchase?",json_extract(data,'$.default_currency') AS default_currency,json_extract(data,'$.default_discount_rate') AS default_discount_rate":"";
   const rows=db.prepare(`SELECT id,${name} AS label,${code} AS code${price} FROM records WHERE ${scope}
     ORDER BY ${code},id LIMIT ? OFFSET ?`).all(...params,size,start);
   return {rows,total,start,size};

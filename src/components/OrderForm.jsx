@@ -8,6 +8,7 @@ import { Button } from "@/components/ui/button";
 import { Label } from "@/components/ui/label";
 import TradePicker from "@/components/TradePicker";
 import OrderLineRow from "@/components/OrderLineRow";
+import {customerPreferences} from "@/lib/customer-preferences";
 
 const EMPTY = { product_id: "", qty: "", unit_price: "", discount_rate: "" };
 
@@ -16,6 +17,13 @@ export default function OrderForm({ open, onOpenChange, onDone }) {
   const [currency,setCurrency]=useState("TRY");
   const [party,setParty]=useState(null);
   const partyId=party?.id??"";
+  const preferences=customerPreferences(party);
+  function changeParty(next){
+    if(next?.id===party?.id)return;
+    const defaults=customerPreferences(next);
+    setParty(next);setCurrency(defaults.currency);
+    setLines(rows=>rows.map(row=>({...row,unit_price:"",discount_rate:defaults.discount,price_rule_id:undefined})));
+  }
   const [lines, setLines] = useState([EMPTY]);
   const [err, setErr] = useState("");
   const [busy, setBusy] = useState(false);
@@ -52,19 +60,19 @@ export default function OrderForm({ open, onOpenChange, onDone }) {
         <form onSubmit={submit} className="space-y-4">
           <div>
             <Label className="mb-1 block text-[11px] font-semibold uppercase tracking-[0.04em] text-muted-foreground">Müşteri</Label>
-            <TradePicker entity="Party" value={partyId} selectedLabel={party?.label} onChange={setParty}/>
+            <TradePicker entity="Party" value={partyId} selectedLabel={party?.label} onChange={changeParty}/>
           </div>
-          <CurrencyFields currency={currency} onChange={next=>{setCurrency(next);setLines(rows=>rows.map(row=>({...row,unit_price:"",discount_rate:"",price_rule_id:undefined})));}}/>
+          <CurrencyFields currency={currency} onChange={next=>{setCurrency(next);setLines(rows=>rows.map(row=>({...row,unit_price:"",discount_rate:preferences.discount,price_rule_id:undefined})));}}/>
           <div className="space-y-2">
             <Label className="block text-sm">Kalemler</Label>
             {lines.map((l, i) => (
               <OrderLineRow
-                key={i} line={l} partyId={partyId} currency={currency}
+                key={i} line={l} partyId={partyId} currency={currency} defaultDiscount={preferences.discount}
                 onChange={(n) => setLines((s) => s.map((x, j) => (j === i ? n : x)))}
                 onRemove={() => setLines((s) => (s.length > 1 ? s.filter((_, j) => j !== i) : s))}
               />
             ))}
-            <Button type="button" variant="outline" size="sm" onClick={() => setLines((s) => [...s, EMPTY])}><Plus className="mr-1 h-3 w-3" /> Kalem ekle</Button>
+            <Button type="button" variant="outline" size="sm" onClick={() => setLines((s) => [...s, {...EMPTY,discount_rate:preferences.discount}])}><Plus className="mr-1 h-3 w-3" /> Kalem ekle</Button>
           </div>
           {err && <p className="text-sm text-destructive">{err}</p>}
           <div className="flex justify-end gap-2">

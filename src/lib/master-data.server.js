@@ -1,4 +1,5 @@
 import { fmt, scaled } from "./money.server.js";
+import {validateCustomerPreferences} from "./customer-preferences.js";
 import { stockLotsRaw } from "./stock.server.js";
 
 export const masterLinks={Product:{category_id:'category',subcategory_id:'subcategory',product_group_id:'product_group',brand_id:'brand',responsible_id:'responsible',representative_id:'representative'},Party:{representative_id:'representative',region_id:'region',party_group_id:'party_group'}};
@@ -51,6 +52,7 @@ export async function saveCatalogMaster(store,entity,data,id){
   const old=id?await collection.get(id):{};
   const merged={...old,...data};
   if (entity === "Product") stockThresholds(merged);
+  if(entity==="Party")validateCustomerPreferences(data);
   for(const [field,kind] of Object.entries(masterLinks[entity]??{})){
     if(!merged[field]) continue;
     const def=await store.entities.CatalogDefinition.get(merged[field]);

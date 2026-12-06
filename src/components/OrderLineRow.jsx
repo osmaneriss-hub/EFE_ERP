@@ -5,7 +5,7 @@ import { Trash2 } from "lucide-react";
 import { Input } from "@/components/ui/input";
 import TradePicker from "@/components/TradePicker";
 
-export default function OrderLineRow({ line, onChange, onRemove, partyId, currency }) {
+export default function OrderLineRow({ line, onChange, onRemove, partyId, currency, defaultDiscount }) {
   const set = (patch) => onChange({ ...line, price_rule_id:undefined, ...patch });
   const {user}=useAuth();
   const qty=Number(line.qty);
@@ -16,7 +16,7 @@ export default function OrderLineRow({ line, onChange, onRemove, partyId, curren
       <div className="col-span-12 sm:col-span-5">
         <TradePicker entity="Product" value={line.product_id} selectedLabel={line.product_label}
           onChange={row=>set({product_id:row?.id??"",product_label:row?.label,
-            unit_price:currency==="TRY"?(row?.price??0):""})}/>
+            unit_price:currency==="TRY"?(row?.price??0):"",discount_rate:defaultDiscount??line.discount_rate})}/>
       </div>
       <Input className="col-span-4 sm:col-span-2" type="number" step="any" min="0" placeholder="Miktar" required value={line.qty} onChange={(e) => set({ qty: e.target.value })} />
       <Input className="col-span-4 sm:col-span-2" type="number" step="any" min="0" placeholder="Fiyat" required value={line.unit_price} onChange={(e) => set({ unit_price: e.target.value })} />
