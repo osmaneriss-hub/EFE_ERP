@@ -183,7 +183,7 @@ test("invoice product reports preserve recorded TL, snapshot representative, exp
  const invoice=(s,entity,doc_no,invoice_date,status,lines,patch={})=>s.entities[entity].create({doc_no,invoice_date,status,lines,party_name:"Belge cari",...patch});
  await write(s=>invoice(s,"SalesInvoice","S1","2026-12-01","posted",[line(x,2,100,60),line(y,1,50,undefined)],{currency:"USD",representative_snapshot:{representative_id:"r",representative_name:"Eski temsilci",captured_on:"2026-12-01"}}));
  await write(s=>invoice(s,"PurchaseInvoice","A1","2026-12-02","posted",[line(x,3,90)]));
- await write(s=>invoice(s,"SalesInvoice","S2","2026-12-02","cancelled",[line(x,100,5000,3000)]));
+ await write(s=>invoice(s,"SalesInvoice","S2","2026-12-02","cancelled",[line(x,100,5000,3000)],{cancel_date:"2026-12-02"}));
  await write(s=>invoice(s,"SalesInvoice","S3","2026-12-03","posted",[line(x,100,5000,3000)]));
  await write(s=>invoice(s,"SalesInvoice","F1","2026-12-01","posted",[line(foreign,999,999,1)]),b);
  await read(db=>{
@@ -237,7 +237,7 @@ test("product reports reconcile sales invoices, returns, reversals, cancellation
   assert.deepEqual([longer.sales_return_reversal_qty,longer.net_sales_qty,longer.net_sales_net,longer.net_sales_cost,longer.gross_profit],[.5,1,50,30,20]);
   const lines=readMasterGrid(db,a,{...c,entity:"ProductInvoiceLineReport",sortKey:"event_date",descending:false,filters:[{field:"product_code",operator:"eq",value:"P"}]});
   assert.equal(lines.total,5);assert(lines.rows.some(x=>x.event_kind==="Satış iadesi"));assert(lines.rows.some(x=>x.event_kind==="Alış iadesi"));
-  assert.equal(masterExportBatches(db,a,{...c,entity:"ProductInvoiceLineReport",filters:[{field:"product_code",operator:"eq",value:"P"}]})(2048).length,5);
+  assert.equal(masterExportBatches(db,a,{...c,entity:"ProductInvoiceLineReport",filterKey:"product_code",filterValue:"P"})(2048).length,5);
   assert.throws(()=>readMasterGrid(db,a,{...c,report_from:"2026-12-03"}),/tarih/);
   assert.throws(()=>readMasterGrid(db,a,{...c,report_from:"2026-02-30"}),/tarih/);
   assert.throws(()=>readMasterGrid(db,{...a,role:"sales"},c),/yetkisi/);
