@@ -1,6 +1,7 @@
 import { serialKey } from "./stock-serial.server.js";
 import { representativeSnapshot } from "./representatives.server.js";
 import {confirmedSalesPrice} from "./product-trade.server.js";
+import {captureComposition,inheritComposition} from "./composition-snapshot.server.js";
 import { recordCash } from "./cash.server.js";
 // Teklif, sevk irsaliyesi ve satış iadesi akışları. Mevcut stok/muhasebe çekirdeğine bağlanır.
 import { scaled, fmt, lineAmounts, lineToRecord, divRound } from "./money.server.js";
@@ -31,7 +32,7 @@ export async function createQuoteImpl(sr, input) {
     const a = lineAmounts({ qty: l.qty, unit_price: l.unit_price, discount_rate: l.discount_rate || 0, vat_rate: p.vat_rate });
     net += a.net;
     vat += a.vat;
-    lines.push(lineToRecord({ product_id: p.id, product_name: p.name, qty: l.qty, unit_price: l.unit_price, discount_rate: l.discount_rate || 0, vat_rate: p.vat_rate, ...priceMeta }, a));
+    lines.push(lineToRecord({ product_id: p.id, product_name: p.name, qty: l.qty, unit_price: l.unit_price, discount_rate: l.discount_rate || 0, vat_rate: p.vat_rate, ...priceMeta,...await captureComposition(sr,p) }, a));
   }
   const doc_no = await nextNo(sr, "Quote", `TKF-${today.slice(0, 4)}-`, 6);
   return sr.entities.Quote.create({
@@ -108,7 +109,7 @@ export async function deliverOrderImpl(sr, orderId, quantities) {
     totalQty += qty;
     lines.push({
       product_id: l.product_id, product_name: l.product_name, order_line_index:index, qty:fmt(qty,3), line_cost_total:fmt(costTotal(qty,cost)),
-      unit_price: l.unit_price, unit_cost: fmt(cost, 6), ...(l.sales_unit_snapshot?{sales_unit_snapshot:l.sales_unit_snapshot}:{}),
+      unit_price: l.unit_price, unit_cost: fmt(cost, 6), ...inheritComposition(l), ...(l.sales_unit_snapshot?{sales_unit_snapshot:l.sales_unit_snapshot}:{}),
       lots: alloc.map((a) => ({ lot_no: a.lot.lot_no, expiry_date: a.lot.expiry_date || undefined, qty: fmt(a.qtyM, 3) })),
     });
   }
@@ -223,6 +224,7 @@ export async function createReturnImpl(sr, input, {posSessionId, allocateRefund}
     lines.push({
       serials:serials.length ? serials : undefined,invoice_line_index:index,product_id:invLine.product_id,product_name:invLine.product_name,qty:fmt(qtyM,3),
       unit_price:invLine.unit_price,discount_rate:invLine.discount_rate||0,vat_rate:invLine.vat_rate,
+      ...inheritComposition(invLine),
       ...(invLine.sales_unit_snapshot?{sales_unit_snapshot:invLine.sales_unit_snapshot}:{}),
       line_net:fmt(lineNet),line_vat:fmt(lineVat),line_gross:fmt(lineNet+lineVat),unit_cost:invLine.unit_cost,line_cost_total:fmt(lineCost),
     });

@@ -1,3 +1,4 @@
+import {publicComposition} from "./composition-snapshot.server.js";
 import { permits } from "./permissions.js";
 import { relatedTargets } from "./related-records.js";
 import { salesGridScope, salesGridFields } from "./sales-grid.js";
@@ -116,6 +117,7 @@ function safeRelated(target,row,scope,productId){
       result.lines=lines.map(line=>{
         const item=pick(line,["product_name","qty","delivered_qty","unit_price","discount_rate","vat_rate","line_net","line_vat","line_gross"]);
         if(purchase){Object.assign(item,pick(line,["unit_cost","received_qty"]));if(line.supplier_product_snapshot)item.supplier_product_snapshot=pick(line.supplier_product_snapshot,["supplier_code","unit","lead_days"]);}
+        if(line.composition_snapshot&&["SalesOrder","DeliveryNote","SalesInvoice","SalesReturn"].includes(target))item.composition_snapshot=publicComposition(line.composition_snapshot);
         if(line.sales_unit_snapshot)item.sales_unit_snapshot=pick(line.sales_unit_snapshot,["unit_id","unit","base_unit","factor","order_qty","order_unit_price"]);
         if(target==="DeliveryNote"&&Array.isArray(line.lots))item.lots=line.lots.map(l=>pick(l,["lot_no","expiry_date","qty"]));
         return item;
