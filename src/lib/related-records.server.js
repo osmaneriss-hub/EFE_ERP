@@ -38,18 +38,22 @@ function relation(entity,id,row,target){
   if(entity==="Collection"&&(target==="CashMovement"||target==="JournalEntry"))return [`${extract("source")}='collection' AND ${extract("source_id")}=?`,[id]];
   throw new Error("Belge ilişkisi desteklenmiyor.");
 }
-function safeRelated(target,row,scope){
+function safeRelated(target,row,scope,productId){
   const fields=scope?Object.keys(scope.fields):summaries[target];
   const result=pick(row,["id",...fields]);
   if(["SalesOrder","DeliveryNote","SalesInvoice"].includes(target)&&row.delivery_address_snapshot)result.delivery_address_snapshot=pick(row.delivery_address_snapshot,["id","label","address","country","city","district","postal_code","is_default"]);
-  if((scope&&!scope.masked)||target==="SalesReturn"){
+  const purchase=["PurchaseOrder","PurchaseInvoice"].includes(target);
+  if((scope&&!scope.masked)||target==="SalesReturn"||purchase){
     if(Array.isArray(row.lines)){
-      result.lines=row.lines.map(line=>{
+      const lines=productId?row.lines.filter(line=>line.product_id===productId):row.lines;
+      result.lines=lines.map(line=>{
         const item=pick(line,["product_name","qty","delivered_qty","unit_price","discount_rate","vat_rate","line_net","line_vat","line_gross"]);
+        if(purchase){Object.assign(item,pick(line,["unit_cost","received_qty"]));if(line.supplier_product_snapshot)item.supplier_product_snapshot=pick(line.supplier_product_snapshot,["supplier_code","unit","lead_days"]);}
         if(line.sales_unit_snapshot)item.sales_unit_snapshot=pick(line.sales_unit_snapshot,["unit_id","unit","base_unit","factor","order_qty","order_unit_price"]);
         if(target==="DeliveryNote"&&Array.isArray(line.lots))item.lots=line.lots.map(l=>pick(l,["lot_no","expiry_date","qty"]));
         return item;
       });
+      if(productId)result.line_scope="product";
     }
     if(target==="Collection"&&Array.isArray(row.allocations))result.allocations=row.allocations.map(a=>pick(a,["invoice_no","amount"]));
   }
@@ -69,6 +73,6 @@ export function relatedRecordPage(db,user,{entity,id,target,offset=0,limit=50}){
   const start=Math.min(offset,Math.max(0,Math.ceil(total/limit)-1)*limit);
   const date=dateFields[target];
   const rows=db.prepare(`SELECT id,data FROM records WHERE ${clause} ORDER BY ${extract(date)} DESC,created_date DESC,id ASC LIMIT ? OFFSET ?`).all(...params,limit,start)
-    .map(r=>safeRelated(target,{...JSON.parse(r.data),id:r.id},scope));
+    .map(r=>safeRelated(target,{...JSON.parse(r.data),id:r.id},scope,entity==="Product"?id:null));
   return {rows,total,offset:start};
 }

@@ -24,3 +24,23 @@ test('owner mask and permission',()=>{const r=q('Party','p','SalesOrder',sales);
 test('company isolation',()=>{assert.throws(()=>q('Party','p','SalesOrder',other),/bulunamadı/);});
 test('warehouse mask and invoice sensitive fields',()=>{const r=q('Product','x','DeliveryNote',warehouse).rows[0];assert(!('lines' in r));assert(!('order_no' in r));const i=q('Collection','c','SalesInvoice').rows[0];assert(!('billing_party' in i));assert(!('unit_cost' in i.lines[0]));});
 test('invalid page and unrelated entity rejected',()=>{assert.throws(()=>page(db,admin,{entity:'Party',id:'p',target:'SalesOrder',offset:-1}),/Sayfalama/);assert.throws(()=>q('Party','p','JournalEntry'),/yetkiniz/);});
+
+test('product context restricts permitted document lines and never changes document totals',()=>{
+ add('SalesInvoice','multi',{party_id:'p',total_gross:100,lines:[{product_id:'x',product_name:'Çay',qty:2,line_gross:25,unit_cost:7},{product_id:'y',product_name:'Su',qty:5,line_gross:75}]});
+ const result=page(db,admin,{entity:'Product',id:'x',target:'SalesInvoice',limit:100});
+ const selected=result.rows.find(r=>r.id==='multi');
+ assert.equal(selected.total_gross,100);
+ assert.equal(selected.line_scope,'product');
+ assert.deepEqual(selected.lines,[{product_name:'Çay',qty:2,line_gross:25}]);
+ const party=page(db,admin,{entity:'Party',id:'p',target:'SalesInvoice',limit:100}).rows.find(r=>r.id==='multi');
+ assert.equal(party.lines.length,2);
+ assert.equal(party.line_scope,undefined);
+});
+test('purchase history returns only allowed line data for the product and party context',()=>{
+ add('PurchaseInvoice','pi',{party_id:'p',total_gross:90,lines:[{product_id:'x',product_name:'Çay',qty:2,unit_cost:5,line_gross:10,supplier_product_snapshot:{supplier_code:'C1',unit:'adet',lead_days:3,secret:'hidden'},secret:'hidden'},{product_id:'y',product_name:'Su',qty:4,unit_cost:20}]});
+ const result=page(db,admin,{entity:'Product',id:'x',target:'PurchaseInvoice'});
+ assert.equal(result.total,1);
+ assert.deepEqual(result.rows[0].lines,[{product_name:'Çay',qty:2,line_gross:10,unit_cost:5,supplier_product_snapshot:{supplier_code:'C1',unit:'adet',lead_days:3}}]);
+ assert.equal(page(db,admin,{entity:'Party',id:'p',target:'PurchaseInvoice'}).rows[0].lines.length,2);
+ assert.throws(()=>page(db,sales,{entity:'Product',id:'x',target:'PurchaseInvoice'}),/yetkiniz/);
+});

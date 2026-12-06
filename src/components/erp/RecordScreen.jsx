@@ -19,7 +19,7 @@ import {normalizeColumnLayout,resolveColumnLayout,ACTION_COLUMN_WIDTH} from "@/l
 import MasterFilterPanel from "@/components/erp/MasterFilterPanel";
 import CardWorkspace from "@/components/erp/CardWorkspace";
 import CustomerPrices from "@/components/erp/CustomerPrices";
-import {relatedTargets} from "@/lib/related-records";
+import {relatedTargets,relationLabels} from "@/lib/related-records";
 import {masterGridFields,masterGridScope} from "@/lib/master-grid";
 import { listPurchaseGrid, listSalesGrid, listMasterGrid, listRecords } from "@/lib/catalog-fns";
 import { purchaseGridFields } from "@/lib/purchase-grid";
@@ -250,7 +250,7 @@ export function RecordScreen({ title, entity, columns: allColumns, create, actio
     {detail&&["Party","Product"].includes(entity)&&<CardWorkspace key={JSON.stringify([user.company_id,user.id,user.role,entity,detail.id])} panels={[
       ...(DetailComponent&&permits(user,"system:admin")?[{id:"trade",label:"Birim / fiyat / stok / ürün ilişkileri",content:<DetailComponent row={detail}/>}]:[]),
       ...(entity==="Party"&&permits(user,"system:admin")?[{id:"directory",label:"Adresler / kişiler",content:<CustomerDirectory row={detail}/>},{id:"prices",label:"Özel fiyatlar",content:<CustomerPrices row={detail}/>}]:[]),
-      ...(relatedTargets(user,entity).length?[{id:"related",label:"İlişkili belgeler / hareketler",content:<RelatedRecords entity={entity} row={detail}/>}]:[]),
+      ...relatedTargets(user,entity).map(target=>({id:"related-"+target,label:entity==="Product"&&target==="PurchaseInvoice"?"Alış geçmişi":entity==="Product"&&target==="SalesInvoice"?"Satış geçmişi":relationLabels[target],content:<RelatedRecords entity={entity} row={detail} fixedTarget={target}/>})),
       ...(entity==="Party"&&detail.party_type!=="supplier"&&permits(user,"reports:read")?[{id:"risk",label:"Mali bilgiler / risk",content:<CustomerReceivables row={detail}/>}]:[]),
       ...(entity==="Party"&&permits(user,"ledger:read")?[{id:"statement",label:"Cari ekstre",content:<CustomerStatement row={detail}/>}]:[]),
       ...(permits(user,"system:admin")?[{id:"audit",label:"Denetim geçmişi",content:<CardAuditPanel entity={entity} recordId={detail.id}/>}]:[]),

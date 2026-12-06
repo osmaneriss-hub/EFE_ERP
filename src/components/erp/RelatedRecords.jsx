@@ -27,22 +27,25 @@ function cell(row,key){
   if(key==="status")return <StatusBadge status={value}/>;
   return money.has(key)?formatTRY(value):typeof value==="number"?formatQty(value):String(value);
 }
-export default function RelatedRecords({entity,row}){
+export default function RelatedRecords({entity,row,fixedTarget}){
   const {user}=useAuth();
-  const targets=relatedTargets(user,entity);
+  const allowed=relatedTargets(user,entity);
+  const targets=fixedTarget?allowed.filter(t=>t===fixedTarget):allowed;
   if(!targets.length)return null;
-  return <RelatedPanel key={JSON.stringify([user.company_id,user.id,user.role,entity,row.id])} entity={entity} row={row} user={user} targets={targets}/>;
+  return <RelatedPanel key={JSON.stringify([user.company_id,user.id,user.role,entity,row.id,fixedTarget])} entity={entity} row={row} user={user} targets={targets}/>;
 }
 function RelatedPanel({entity,row,user,targets}){
-  const [tab,setTab]=useState(targets[0]);
+  const [active,setTab]=useState(targets[0]);
+  const tab=targets.includes(active)?active:targets[0];
   const [offset,setOffset]=useState(0);
   const [selected,setSelected]=useState(null);
   const query=useQuery({queryKey:["related-records",user.company_id,user.id,user.role,entity,row.id,tab,offset],queryFn:()=>getRelatedRecords({data:{entity,id:row.id,target:tab,offset,limit:50}})});
   const result=query.data;
   const record=result?.rows.find(r=>r.id===selected);
   return <section className="rounded border bg-card text-xs" aria-label="İlişkili belgeler">
-    <header className="border-b bg-secondary px-2 py-1.5 font-semibold">İlişkili kayıtlar · {row.doc_no??row.code??row.id}</header>
-    <div className="flex flex-wrap gap-1 border-b p-1" role="tablist" aria-label="İlişkili kayıt türü">{targets.map(t=><Button role="tab" aria-selected={t===tab} key={t} size="sm" variant={t===tab?"default":"ghost"} onClick={()=>{setTab(t);setOffset(0);setSelected(null);}}>{relationLabels[t]}</Button>)}</div>
+    <header className="border-b bg-secondary px-2 py-1.5 font-semibold">{relationLabels[tab]} · {row.doc_no??row.code??row.id}</header>
+    {targets.length>1&&<div className="flex flex-wrap gap-1 border-b p-1" role="tablist" aria-label="İlişkili kayıt türü">{targets.map(t=><Button role="tab" aria-selected={t===tab} key={t} size="sm" variant={t===tab?"default":"ghost"} onClick={()=>{setTab(t);setOffset(0);setSelected(null);}}>{relationLabels[t]}</Button>)}</div>}
+    {entity==="Product"&&tab!=="StockMovement"&&<p className="px-2 py-1 text-muted-foreground">Liste tutarları belgenin tamamına aittir. İzle bölümünde yalnız bu ürüne ait izinli kalemler gösterilir.</p>}
     {query.isPending&&<p className="p-2">Yükleniyor…</p>}
     {query.error&&<p className="p-2 text-destructive" role="alert">{query.error.message}</p>}
     {result&&<><div className="overflow-x-auto"><table className="w-full text-left"><thead className="bg-muted"><tr>{cols[tab].map(([k,label])=><th key={k} className="whitespace-nowrap border-b px-2 py-1">{label}</th>)}<th>İşlem</th></tr></thead>

@@ -22,7 +22,7 @@ export default function DocumentDetails({entity,row}) {
   if(!config)return null;
   const lines=entity==="Collection"?row.allocations:row.lines;
   return <section className="rounded border bg-card text-xs" aria-label={config.title}>
-    <header className="flex flex-wrap items-center justify-between gap-2 border-b bg-secondary px-2 py-1.5"><strong>{config.title} · {row.doc_no}</strong>{Array.isArray(lines)&&<span>{lines.length} kayıt</span>}</header>
+    <header className="flex flex-wrap items-center justify-between gap-2 border-b bg-secondary px-2 py-1.5"><strong>{config.title} · {row.doc_no}</strong>{Array.isArray(lines)&&<span>{lines.length} kayıt{row.line_scope==="product"?" · yalnız seçili ürün":""}</span>}</header>
     {row.delivery_address_snapshot&&<div className="border-b px-2 py-1"><strong>Teslimat adresi (belge kaydı): </strong>{[row.delivery_address_snapshot.label,row.delivery_address_snapshot.address,row.delivery_address_snapshot.neighborhood,row.delivery_address_snapshot.district,row.delivery_address_snapshot.city,row.delivery_address_snapshot.postal_code,row.delivery_address_snapshot.country].filter(Boolean).join(" · ")}</div>}
     {!Array.isArray(lines)?<p className="p-2 text-muted-foreground">Bu belge için satır ayrıntısı mevcut yanıt kapsamında bulunmuyor.</p>:
       !lines.length?<p className="p-2 text-muted-foreground">Kayıtlı satır yok.</p>:
