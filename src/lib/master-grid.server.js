@@ -10,9 +10,14 @@ function query(db,user,criteria){
  for(const key of [filterKey,sortKey])if(key&&!Object.hasOwn(fields,key))throw Error("Ana veri sütunu yetkisi veya türü geçersiz.");
  db.function("efe_master_fold",{deterministic:true},fold);
  const quote=key=>'"'+key+'"';
+ // Lookup aliases are fixed in code and restricted to the same company.
+ const child=["ProductBarcode","ProductUnit","ProductPrice","ProductAlternative","ProductComposition"].includes(entity);
+ const linked=(table,ref,field,extra="")=>`(SELECT json_extract(d.data,'$.${field}') FROM records d WHERE d.company_id=r.company_id AND d.entity='${table}' AND d.id=json_extract(r.data,'$.${ref}')${extra})`;
+ const unitLink=ref=>`CASE WHEN coalesce(json_extract(r.data,'$.${ref}'),'')='' THEN ${linked("Product","product_id","unit")} ELSE ${linked("ProductUnit",ref,"unit"," AND json_extract(d.data,'$.product_id')=json_extract(r.data,'$.product_id')")} END`;
+ const childProjection={product_code:linked("Product","product_id","code"),product_name:linked("Product","product_id","name"),unit_name:unitLink("unit_id"),contained_name:`CASE WHEN json_extract(r.data,'$.contained_count') IS NULL THEN NULL ELSE ${unitLink("contained_unit_id")} END`,party_name:`CASE WHEN coalesce(json_extract(r.data,'$.party_id'),'')='' THEN 'Genel' ELSE ${linked("Party","party_id","legal_name")} END`,alternative_code:linked("Product","alternative_id","code"),alternative_name:linked("Product","alternative_id","name"),alternative_unit:linked("Product","alternative_id","unit"),component_code:linked("Product","component_id","code"),component_name:linked("Product","component_id","name"),component_unit:linked("Product","component_id","unit")};
  const projection=Object.keys(fields).map(key=>{
   const link=definitionNames[entity]?.[key];
-  const value=entity==="Product"&&key==="distributor_name"?`(SELECT json_extract(d.data,'$.name') FROM records d WHERE d.company_id=r.company_id AND d.entity='OrganizationUnit' AND json_extract(d.data,'$.kind')='distributor' AND d.id=json_extract(r.data,'$.distributor_id'))`:link?`(SELECT json_extract(d.data,'$.name') FROM records d WHERE d.company_id=r.company_id AND d.entity='CatalogDefinition' AND d.id=json_extract(r.data,'$.${link}'))`:`json_extract(r.data,'$.${key}')`;
+  const value=child&&Object.hasOwn(childProjection,key)?childProjection[key]:entity==="Product"&&key==="distributor_name"?`(SELECT json_extract(d.data,'$.name') FROM records d WHERE d.company_id=r.company_id AND d.entity='OrganizationUnit' AND json_extract(d.data,'$.kind')='distributor' AND d.id=json_extract(r.data,'$.distributor_id'))`:link?`(SELECT json_extract(d.data,'$.name') FROM records d WHERE d.company_id=r.company_id AND d.entity='CatalogDefinition' AND d.id=json_extract(r.data,'$.${link}'))`:`json_extract(r.data,'$.${key}')`;
   return value+" AS "+quote(key);
  });
  const fixed=[],fixedParams=[];

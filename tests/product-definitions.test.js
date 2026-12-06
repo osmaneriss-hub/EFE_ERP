@@ -70,3 +70,30 @@ test("typed product workspaces pin exact type across paging and CSV, independent
   assert.throws(()=>readMasterGrid(db,a,{...c,entity:"Party"}),/kapsam/);
  });
 });
+
+test("company-wide product relation grids expose exact linked records and export without foreign names",async t=>{
+ const {product,write,read}=await fixture(t);
+ const x=await product("P"),y=await product("Q"),foreign=await product("SECRET",{},b);
+ const unit=await write(s=>s.entities.ProductUnit.create({product_id:x.id,unit:"koli",factor:6,is_active:true}));
+ await write(s=>s.entities.ProductBarcode.create({product_id:x.id,unit_id:unit.id,barcode:"1234",is_active:true}));
+ await write(s=>s.entities.ProductBarcode.create({product_id:x.id,unit_id:"",barcode:"5678",is_active:false}));
+ await write(s=>s.entities.ProductBarcode.create({product_id:foreign.id,unit_id:"",barcode:"9999",is_active:true}),b);
+ await write(s=>s.entities.ProductPrice.create({product_id:x.id,unit_id:unit.id,party_id:"",name:"GENEL",currency:"TRY",unit_price:20,min_qty:1,discount_rate:0,valid_from:"2026-01-01",valid_to:"2026-12-31",is_active:true}));
+ await write(s=>s.entities.ProductAlternative.create({product_id:x.id,alternative_id:y.id,is_active:true,note:"Muadil"}));
+ await write(s=>s.entities.ProductComposition.create({product_id:x.id,component_id:y.id,kind:"bundle",qty:2,is_active:true,reason:"Sentetik ilişki"}));
+ await read(db=>{
+  const c={...criteria,entity:"ProductBarcode",sortKey:"barcode",limit:1};
+  const first=readMasterGrid(db,a,c);assert.equal(first.total,2);assert.equal(first.rows[0].product_code,"P");assert.equal(first.rows[0].unit_name,"koli");
+  const second=readMasterGrid(db,a,{...c,offset:1});assert.equal(second.rows[0].unit_name,"adet");assert.equal(second.rows[0].is_active,false);
+  const exp=masterExportBatches(db,a,{...c,search:"1234"})(2048);assert.equal(exp.length,1);assert.equal(exp[0].barcode,"1234");assert.equal(exp[0].product_id,undefined);
+  const lookup=(entity,sortKey)=>readMasterGrid(db,a,{...criteria,entity,sortKey}).rows[0];
+  assert.equal(lookup("ProductUnit","unit").factor,6);
+  assert.equal(lookup("ProductPrice","name").party_name,"Genel");
+  assert.equal(lookup("ProductAlternative","alternative_code").alternative_code,"Q");
+  assert.equal(lookup("ProductComposition","component_code").component_unit,"adet");
+  assert.throws(()=>readMasterGrid(db,{...a,role:"sales"},c),/yetkisi/);
+  assert.throws(()=>masterExportBatches(db,{...a,role:"accounting"},c),/yetkisi/);
+  assert.throws(()=>readMasterGrid(db,a,{...c,sortKey:"product_id"}),/sütunu/);
+  assert.equal(readMasterGrid(db,b,c).rows[0].product_code,"SECRET");
+ });
+});

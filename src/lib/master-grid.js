@@ -6,6 +6,11 @@ export const masterGridFields={
  Product:{...text("code name short_name category_name subcategory_name product_group_name brand_name manufacturer_name extra_product_group_name product_level1_name product_level2_name responsible_name representative_name barcode unit product_type distributor_name oem_code external_code center_code special_code application_area gtip"),...number("tracking_no purchase_price selling_price vat_rate min_stock safety_stock max_stock shelf_life_days"),...flag("serial_required is_active")},
  Party:{...text("code legal_name short_name party_type party_group_name segment_name chain_name representative_name region_name"),...number("payment_term_days credit_limit"),...flag("is_active")},
  CatalogDefinition:{...text("kind code name parent_name"),...flag("is_active")},
+ ProductBarcode:{...text("product_code product_name barcode unit_name"),...flag("is_active")},
+ ProductUnit:{...text("product_code product_name unit contained_name packaging_type"),...number("factor contained_count width_mm length_mm height_mm gross_weight_g net_weight_g content_ml"),...flag("is_active")},
+ ProductPrice:{...text("product_code product_name name party_name unit_name currency valid_from valid_to"),...number("min_qty unit_price discount_rate"),...flag("is_active")},
+ ProductAlternative:{...text("product_code product_name alternative_code alternative_name alternative_unit note"),...flag("is_active")},
+ ProductComposition:{...text("product_code product_name kind component_code component_name component_unit reason"),...number("qty"),...flag("is_active")},
 };
 const publicKeys={
  Product:["code","name","short_name","unit","product_type","selling_price","vat_rate","serial_required","is_active"],
@@ -20,5 +25,6 @@ export function masterGridScope(user,entity){
  if(!Object.hasOwn(masterGridFields,entity)||!permits(user,...[recordPermissions[entity]].flat()))throw new Error("Ana veri erişim yetkisi gerekli.");
  const admin=permits(user,"system:admin"),financial=permits(user,"ledger:read","cash:read","purchase:read");
  const fields=masterGridFields[entity];
+ if(["ProductBarcode","ProductUnit","ProductPrice","ProductAlternative","ProductComposition"].includes(entity)&&!admin)throw Error("Ana veri erişim yetkisi gerekli.");
  return {fields:admin||financial?fields:Object.fromEntries(publicKeys[entity].map(k=>[k,fields[k]])),activeOnly:!admin&&!financial,admin};
 }
