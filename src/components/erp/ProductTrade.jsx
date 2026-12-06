@@ -1,6 +1,7 @@
 import {useState} from 'react';
 import {useAuth} from '@/lib/AuthContext';
 import ProductInventoryPanel from './ProductInventoryPanel';
+import ProductLinksPanel from './ProductLinksPanel';
 import {useQuery,useQueryClient} from '@tanstack/react-query';
 import {Button} from '@/components/ui/button';
 import EntityFormDialog from '@/components/EntityFormDialog';
@@ -43,6 +44,7 @@ export default function ProductTrade({row}){
     </nav>}
     {result&&<div className="grid gap-1 border-t bg-secondary/40 p-2"><div className="flex items-center justify-between"><strong>Fiyat simülasyonu sonucu</strong><Button size="sm" variant="ghost" onClick={()=>setResult(null)}>Kapat</Button></div><span>Temel miktar: {format(result.base_qty)} {product.unit}</span>{result.price?<div className="grid gap-1 sm:grid-cols-3"><span>Liste: {result.price.name}</span><span>Fiyat: {format(result.price.unit_price)} {result.price.currency}</span><span>İskonto: %{format(result.price.discount_rate)}</span><span>Matrah: {format(result.price.net)}</span><span>KDV: {format(result.price.vat)}</span><strong>Toplam: {format(result.price.gross)} {result.price.currency}</strong></div>:<span>Uygun etkin fiyat bulunamadı.</span>}</div>}
     <ProductInventoryPanel key={JSON.stringify(scope)} productId={product.id}/>
+    <ProductLinksPanel key={JSON.stringify(scope)} productId={product.id}/>
     <p className="border-t px-2 py-1.5 text-muted-foreground">Fiyat simülasyonu bilgilendirme amaçlıdır. Sipariş, fatura, stok ve muhasebe kayıtlarına otomatik uygulanmaz.</p>
     {edit&&<EntityFormDialog open onOpenChange={v=>{if(!v)setEdit(null);}} title={edit.kind==='preview'?'Fiyat simülasyonu':labels[edit.kind]} fields={fields[edit.kind]} initial={edit.row??defaults[edit.kind]} submitLabel={edit.kind==='preview'?'Hesapla':'Kaydet'} onSubmit={async data=>{
       if(edit.kind==='preview'){setResult(await quoteProductPrice({data:{product_id:product.id,...data}}));return;}

@@ -19,3 +19,9 @@ export const getProductTracePage=createServerFn({method:"GET"}).middleware([perm
   await context.store.entities.Product.get(data.product_id);
   return (await import("./product-inventory-view.server.js")).productTracePage(context.db,context.user.company_id,data);
 });
+
+export const getProductLinks=createServerFn({method:"GET"}).middleware([permissionRead("system:admin")]).validator(z.object({product_id:id})).handler(async({data,context})=>{
+  const [{productLinks},{listPurchaseContracts}]=await Promise.all([import("./product-links.server.js"),import("./purchase.server.js")]);
+  return productLinks(context.store,data.product_id,listPurchaseContracts);
+});
+export const putProductAlternative=createServerFn({method:"POST"}).middleware([adminWrite]).validator(z.object({product_id:id,alternative_id:id,id:id.optional(),is_active:z.boolean(),note:z.string().trim().max(300).default("")})).handler(async({data,context})=>(await import("./product-links.server.js")).saveProductAlternative(context.store,data));
