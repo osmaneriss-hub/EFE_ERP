@@ -439,3 +439,10 @@ Mevcut /urunler kartında fiziksel özellikler ve tedarikçi ürün tanımları;
 Kod commitleri: `c89b4983a972b9965d3018d93911efd9b0bc7ba3`, `1dc24c9a2313d4765e8ab95c0dd7b300a907a83c`.
 
 Mevcut /urunler ve /cariler seçili kartı altında denetim geçmişi; alternatif birim yönetimi ProductTrade içinde. Mevcut bağımsız denetim ekranı korunur. Yeni rota yok.
+
+
+## Panorama ilk toplu görev — aşama 13 (6 Aralık 2026)
+
+Kod commit: `63d23f6f8156fe15bc4f83e6bb369fb62ccc4e58`.
+
+Mevcut satış siparişi ve ilgili irsaliye/fatura rotaları korunur, yeni menü yok.

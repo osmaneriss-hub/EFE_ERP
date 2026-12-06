@@ -98,3 +98,10 @@ Mevcut Düzenle/Kaydet ile fiziksel alanlar; tedarikçi Yeni/Düzenle/İzle/Kayd
 Kod commitleri: `c89b4983a972b9965d3018d93911efd9b0bc7ba3`, `1dc24c9a2313d4765e8ab95c0dd7b300a907a83c`.
 
 Birim mevcut Yeni/Düzenle/Kaydet, denetim Geçmişi aç, işlem türü filtresi, Yenile, Önceki/Sonraki, İzle/Kapat. Denetim görünümü salt okunur; silme veya düzeltme yapmaz.
+
+
+## Panorama ilk toplu görev — aşama 13 (6 Aralık 2026)
+
+Kod commit: `63d23f6f8156fe15bc4f83e6bb369fb62ccc4e58`.
+
+Satış birimi seçimi, liste fiyatını uygula, miktar önizleme, mevcut Kaydet ve belge İzle. Katsayı değişmişse tekrar seçim gerekir.

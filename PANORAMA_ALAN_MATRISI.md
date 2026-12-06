@@ -177,3 +177,10 @@ Product width_mm,length_mm,height_mm,gross_weight_g,net_weight_g,content_ml (ops
 Kod commitleri: `c89b4983a972b9965d3018d93911efd9b0bc7ba3`, `1dc24c9a2313d4765e8ab95c0dd7b300a907a83c`.
 
 ProductUnit width_mm,length_mm,height_mm,gross_weight_g,net_weight_g,content_ml (opsiyonel tam sayı/null), packaging_type; dış hacim hesaplanır. Audit görünümü id, actor_id, actor_name, entity, record_id, action, created_date, seçili alan farkları ve mevcut reason. Serbest ham before_json/after_json yanıtlanmaz. Cari telefon/e-posta/vergi/adres ve kişi adları gibi tanımlı hassas alanlar sadece değişti olarak gösterilir.
+
+
+## Panorama ilk toplu görev — aşama 13 (6 Aralık 2026)
+
+Kod commit: `63d23f6f8156fe15bc4f83e6bb369fb62ccc4e58`.
+
+unit_id, unit_factor girişleri, sales_unit_snapshot (unit_id,unit,base_unit,factor,order_qty,order_unit_price); mevcut qty ve unit_price temel birim olarak korunur.

@@ -86,3 +86,13 @@ Temel 7bbb0333e9e8bbec98a5f26b618c0358ce230987; kod e82a3e8709e972a89d45666367c1
 Kod commitleri: `c89b4983a972b9965d3018d93911efd9b0bc7ba3`, `1dc24c9a2313d4765e8ab95c0dd7b300a907a83c`.
 
 Temel b6748da13001c2dc7a54dcc7bf641f89a6ba1c65; kod c89b4983a972b9965d3018d93911efd9b0bc7ba3 ve 1dc24c9a2313d4765e8ab95c0dd7b300a907a83c. 11 farklı kod/model/test/paket dosyası, 11 zorunlu MD ve ayrı audit/evidence kanıtı. 5/5 hedefli gerçek test (3 SQLite, 2 fixture domain); SHA 6/6. Tam ERP kabul NOT_RUN. Aday 046, canlı son bilinen 043. Main/canlı veri korunur; ara kurulum yok. Kesin ekran kabulü 0/446. Kararlar: admin-only kart denetimi, seçili ilişkili ana veri, tanımlı kişisel alanlar maskeli, mevcut audit verisi; bağımsız alternatif birim fiziksel özellikleri. Açık: paket hiyerarşisi, depozito mali/stock/iade, vergi/ürün tipi, eksik ekranlar, gerçek Panorama/ERP görselleri ve tüm kabul. Kurulum bilgisi: mevcut işletme ortamına işlem yapılmadı; toplu izole kabul ve kullanıcı onayı olmadan kurulum yok.
+
+
+## Panorama ilk toplu görev — aşama 13 (6 Aralık 2026)
+
+Kod commit: `63d23f6f8156fe15bc4f83e6bb369fb62ccc4e58`.
+
+Temel 70389bdcbb7e92a6373daf7072671d422eb2033b; kod 016d7df9eb9c1d714be153a83bbe2c82f2882560 ve 63d23f6f8156fe15bc4f83e6bb369fb62ccc4e58. 4/4 hedefli test, SHA 3/3. Tam ERP kabul NOT_RUN. Aday 046; canlı veri ve main korunur, ara kurulum yok. Kesin ekran kabul 0/446. Kararlar: TL ve kuruş kayıpsız dönüşümle sınırlandırma, temel birim motorunu koruma, kaynak sipariş snapshot. Görsel kanıt yok; tamamlandı diye paylaşılmaz.
+
+### Zorunlu ekran görseli teslimi — kullanıcı talimatı, 6 Aralık 2026
+Her geliştirme tesliminde ve her tamamlanan ekranda kullanıcıya gerçek çalışan EFE ERP ekran görüntüsü ve erişilebilen resmi Panorama referans ekran görüntüsü yan yana veya ayrı eşleştirilmiş bağlantılarla paylaşılır. Ekran ID, çözünürlük, kaynak commit, rota, test ortamı ve çekim tarihi belirtilir. Alanlar, kolonlar, butonlar, sekmeler, ekran doluluğu, veri/API bağlantısı, yetki ve iş kuralları ile test kanıtı karşılaştırılır. Görseller audit/evidence altında sürüme özel saklanır; gerçek işletme verisi veya sırlar gösterilmez. Resmi referans erişilemiyorsa veya gerçek ERP ekranı çalıştırılamıyorsa durum açıkça DOĞRULANAMADI olarak kaydedilir. Tasarım kataloğu çizimleri gerçek ekran görüntüsü yerine geçmez. KISMİ veya NOT_RUN ekranı tamamlandı/PASS olarak gösterme. Her teslimin kullanıcıya gösterilen sonucunda görsel teslim durumu mutlaka yer alır.

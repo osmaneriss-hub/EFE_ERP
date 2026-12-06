@@ -170,3 +170,17 @@ Kod commitleri: `c89b4983a972b9965d3018d93911efd9b0bc7ba3`, `1dc24c9a2313d4765e8
 | CRM-026 İşlem geçmişi | Tarih/saat, kullanıcı, işlem, eski/yeni değer, gerekçe | Mevcut cari/adres/kişi ve seçili ticari tanım geçmişi, özel kişisel alanların değerleri maskeli | Tüm ticari hareketler ayrı sekmelerde, tüm alanlar ve gerçek ekran kabulü |
 
 Paket/koli/palet hiyerarşisi, alternatif birim satış/alış entegrasyonu, depozito ve vergi/ürün tipi kuralları, denetim alan etiketleri/performans/görsel kabul açık.
+
+
+## Panorama ilk toplu görev — aşama 13 (6 Aralık 2026)
+
+Kod commit: `63d23f6f8156fe15bc4f83e6bb369fb62ccc4e58`.
+
+| Ekran | Kaynak değişikliği | Görsel ve kabul |
+|---|---|---|
+| SAT-004 Satış siparişi | Alternatif birim seçimi, kullanıcı katsayı teyidi, temel miktar, birime ait liste fiyatı, kayıpsız TL dönüşüm ve kaynak birim kopyası | KISMİ; gerçek ERP ve resmi Panorama görseli bu tur alınmadı |
+| SAT-006 İrsaliye | Kaynak sipariş birim snapshot, sevk miktarı temel birim | KISMİ; gerçek zincir ve görsel NOT_RUN |
+| SAT-008 Fatura | Kaynak sipariş birim bilgisi ve temel miktar; mevcut faturalama motoru | KISMİ; kısmi fatura/iade/muhasebe kabulü NOT_RUN |
+| URN-004 | Önceden tanımlı etkin alternatif birimler seçilebilir | KISMİ; gerçek ekran NOT_RUN |
+Tasarım kataloğu: design/panorama-ekran-katalogu dalındaki URN-004 ve SAT-004/006/008 EKRAN_TASARIMI.png; yalnız tasarım çizimi. Geliştirme dalında mevcut PNG/JPG/WebP ekran kanıtı bulunmadı.
+Kayıpsız çevrilemeyen fiyatlar reddedilir; genel alternatif birim fiyat hassasiyeti, teklif/POS, alış, e-belge ve tam zincir kabulü açık.

@@ -345,3 +345,33 @@ ok 5 - linked unit physical edit preserves barcode and factor guard
 ```
 
 İlk üç test gerçek node:sqlite :memory: üzerinde sentetik audit_log/users tablolarını kullanır; 111 kayıt 50/50/11, şirket/alan kapsamı, silinmiş bağlı kayıt ve maskelenmiş kişisel alanlar doğrulandı. Son iki test gerçek saveProductTrade ve previewProductPrice fonksiyonları ile fixture store kullanır: beş alternatif birim, 2 koli=48 temel birim, barkod bağlı birimde ölçü düzenleme ve çevrim koruması. İki test dosyası test:local kapsamına eklendi. Tam gerçek ERP store, auth/API, UI, mali mutabakat, migration zinciri, build/lint/HTTP/Chrome ve ekran karşılaştırması NOT_RUN.
+
+
+## Panorama ilk toplu görev — aşama 13 (6 Aralık 2026)
+
+Kod commit: `63d23f6f8156fe15bc4f83e6bb369fb62ccc4e58`.
+
+Gerçek Node v22.16.0, /tmp/efe-a13, üç kaynak/test dosyası git hash-object ile GitHub blob SHA eşleşmesi doğrulandı:
+- src/lib/sales-unit.server.js 80b5b79ce44b90e05af0edfcb986dd0f4fb7c59c
+- src/lib/money.server.js 41a87a605f2b955d204f711c778cabe3d71b1580
+- tests/sales-unit.test.js c126357fed3a4ba962013e201ae479227d529154
+Komut: node --test tests/sales-unit.test.js
+```
+ok 1 - two boxes become 48 base units without changing money
+ok 2 - rounding and incompatible units are rejected
+ok 3 - serial fraction rejected and base path unchanged
+ok 4 - unit options are scoped and snapshot is independent
+1..4
+# tests 4
+# suites 0
+# pass 4
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 108.237495
+```
+İzole sabit nokta hesapları ve fixture store; gerçek ERP store, sipariş/sevk/fatura/iade/muhasebe işlemleri, tam fiyat listesi yetki/API, build/lint/HTTP/Chrome ve görsel kabul NOT_RUN.
+
+### Zorunlu ekran görseli teslimi — kullanıcı talimatı, 6 Aralık 2026
+Her geliştirme tesliminde ve her tamamlanan ekranda kullanıcıya gerçek çalışan EFE ERP ekran görüntüsü ve erişilebilen resmi Panorama referans ekran görüntüsü yan yana veya ayrı eşleştirilmiş bağlantılarla paylaşılır. Ekran ID, çözünürlük, kaynak commit, rota, test ortamı ve çekim tarihi belirtilir. Alanlar, kolonlar, butonlar, sekmeler, ekran doluluğu, veri/API bağlantısı, yetki ve iş kuralları ile test kanıtı karşılaştırılır. Görseller audit/evidence altında sürüme özel saklanır; gerçek işletme verisi veya sırlar gösterilmez. Resmi referans erişilemiyorsa veya gerçek ERP ekranı çalıştırılamıyorsa durum açıkça DOĞRULANAMADI olarak kaydedilir. Tasarım kataloğu çizimleri gerçek ekran görüntüsü yerine geçmez. KISMİ veya NOT_RUN ekranı tamamlandı/PASS olarak gösterme. Her teslimin kullanıcıya gösterilen sonucunda görsel teslim durumu mutlaka yer alır.

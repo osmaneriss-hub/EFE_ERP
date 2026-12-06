@@ -140,3 +140,17 @@ Ana şartname ve AGENTS.md güncel dalda doğrulandı. URN-003, URN-006, URN-014
 Kod commitleri: `c89b4983a972b9965d3018d93911efd9b0bc7ba3`, `1dc24c9a2313d4765e8ab95c0dd7b300a907a83c`.
 
 Güncel AGENTS.md başlığı ve tek bağlayıcı 25 bölümlük şartname tamamı okundu; tasarım dalı c1c0af3 URN-003/004/020 ve CRM-026 YERLESIM.json kayıtları incelendi. Yeni resmi Panorama görüntüsü ve çalışan ERP ekranı doğrulanmadı.
+
+
+## Panorama ilk toplu görev — aşama 13 (6 Aralık 2026)
+
+Kod commit: `63d23f6f8156fe15bc4f83e6bb369fb62ccc4e58`.
+
+| Ekran | Kaynak değişikliği | Görsel ve kabul |
+|---|---|---|
+| SAT-004 Satış siparişi | Alternatif birim seçimi, kullanıcı katsayı teyidi, temel miktar, birime ait liste fiyatı, kayıpsız TL dönüşüm ve kaynak birim kopyası | KISMİ; gerçek ERP ve resmi Panorama görseli bu tur alınmadı |
+| SAT-006 İrsaliye | Kaynak sipariş birim snapshot, sevk miktarı temel birim | KISMİ; gerçek zincir ve görsel NOT_RUN |
+| SAT-008 Fatura | Kaynak sipariş birim bilgisi ve temel miktar; mevcut faturalama motoru | KISMİ; kısmi fatura/iade/muhasebe kabulü NOT_RUN |
+| URN-004 | Önceden tanımlı etkin alternatif birimler seçilebilir | KISMİ; gerçek ekran NOT_RUN |
+Tasarım kataloğu: design/panorama-ekran-katalogu dalındaki URN-004 ve SAT-004/006/008 EKRAN_TASARIMI.png; yalnız tasarım çizimi. Geliştirme dalında mevcut PNG/JPG/WebP ekran kanıtı bulunmadı.
+Tasarım kataloğu dosya yolları doğrulandı; resmi Panorama ekran görüntüsü yeniden alınmadı.

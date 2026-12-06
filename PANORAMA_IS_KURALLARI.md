@@ -95,3 +95,10 @@ Admin master yazma, admin tedarikçi kartı, purchase:create yalnız ilgili ür�
 Kod commitleri: `c89b4983a972b9965d3018d93911efd9b0bc7ba3`, `1dc24c9a2313d4765e8ab95c0dd7b300a907a83c`.
 
 Mevcut admin kapsamı ve şirket izolasyonu korunur. Alternatif birim ambalaj ölçüleri temel birimden otomatik türetilmez. Net/brüt kontrolü normalizePhysical ile ortak; mevcut fiyat/barkod bağlantılı birim çevrim değişikliği kontrolü korunur. Denetim yalnız seçili kart ve izinli ana veri türleri, önceki/sonraki ilişkilerden silinen kayıt da dahil; cursor sayfa sınırı 50, şirketli kullanıcı adı join; tanımlı kişisel alanlar maskeli, ham JSON yanıtlanmaz. Gerekçe yoksa boş; otomatik gerekçe uydurulmaz. Denetim işlemi yazmaz. Tüm alanlar maskelenmiş iddiası yok; metin alanları mevcut iş verisidir.
+
+
+## Panorama ilk toplu görev — aşama 13 (6 Aralık 2026)
+
+Kod commit: `63d23f6f8156fe15bc4f83e6bb369fb62ccc4e58`.
+
+Yalnız TL ve kayıpsız dönüşüm: miktar 3, temel birim fiyat 2 ondalık, mevcut sabit nokta motoru; etkin ürüne ait birim ve sunucu katsayı eşleşmesi; fiyat kuralı seçilen birimde yeniden doğrulanır; temel birim maliyet/rezervasyon kontrolü. Dövizli alternatif birim, teklif, POS ve diğer kanallar kapsam dışı. Kısmi sevkte snapshot kaynak sipariş toplamını gösterir, sevk edilen alternatif miktar iddiası yok.

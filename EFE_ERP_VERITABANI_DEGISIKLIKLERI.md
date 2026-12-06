@@ -202,3 +202,10 @@ Yeni aday 046_product_suppliers.sql; ProductSupplier kayıt modeli ve iki unique
 Kod commitleri: `c89b4983a972b9965d3018d93911efd9b0bc7ba3`, `1dc24c9a2313d4765e8ab95c0dd7b300a907a83c`.
 
 Yeni migration yok; aday SQLite 046 korunur, canlı son bilinen 043. ProductUnit fiziksel alanları mevcut records JSON. Mevcut audit_log ve 040 şirket/cursor indeksi kullanılır; büyük veri performansı ölçülmedi. Canlı veri açılmadı.
+
+
+## Panorama ilk toplu görev — aşama 13 (6 Aralık 2026)
+
+Kod commit: `63d23f6f8156fe15bc4f83e6bb369fb62ccc4e58`.
+
+Yeni migration yok. SQLite aday 046, canlı son bilinen 043. Snapshot mevcut records JSON ve SalesOrder/DeliveryNote/SalesInvoice şemaları; canlı DB açılmadı.
