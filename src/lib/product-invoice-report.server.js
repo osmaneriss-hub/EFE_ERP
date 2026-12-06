@@ -1,61 +1,249 @@
 import {registerPeriodStockFunctions} from "./product-period-report.server.js";
-import {scaled,fmt,divRound} from "./money.server.js";
+import {fmt,divRound} from "./money.server.js";
 
+const qty=source=>"CASE WHEN json_type("+source+",'$.qty') IN ('integer','real') THEN efe_period_milli(json_extract("+source+",'$.qty')) END";
+const amount=(source,key)=>"CASE WHEN json_type("+source+",'$. "+key+"') IN ('integer','real') THEN efe_period_cents(json_extract("+source+",'$. "+key+"')) END".replace("'$. ","'$."); 
+const between=date=>"efe_period_date("+date+")=1 AND "+date+" BETWEEN ? AND ?";
+const snap="json_type(i.data,'$.representative_snapshot')='object'";
+const repId="CASE WHEN "+snap+" THEN coalesce(json_extract(i.data,'$.representative_snapshot.representative_id'),'__unassigned__') ELSE '__legacy__' END";
+const repName="CASE WHEN "+snap+" THEN coalesce(json_extract(i.data,'$.representative_snapshot.representative_name'),'Temsilci adı kaydedilmemiş') ELSE 'Eski / doğrulanmamış belge' END";
+const repStatus="CASE WHEN "+snap+" THEN CASE WHEN json_extract(i.data,'$.representative_snapshot.representative_id') IS NULL THEN 'Temsilci atanmamış' ELSE 'Belge anı kayıtlı' END ELSE 'Eski / doğrulanmamış belge' END";
+function eventSelect(source,type,date,sign,condition,missingDate="0"){
+ return "SELECT doc_id||':"+type+":'||line_index id,created_date,updated_date,'"+type+"' event_type,doc_id,doc_no,source_doc_no,"+
+ date+" event_date,party_id,party_name,representative_id,representative_name,representative_status,currency,product_id,product_name,"+
+ "qty_m,net_c,vat_c,gross_c,cost_c,"+sign+" event_sign,"+missingDate+" missing_event_date,missing_source FROM "+source+" WHERE "+condition;
+}
+function buildEvents(user,from,to){
+ const salesInvoice="sales_invoice_lines AS (SELECT i.id doc_id,CAST(j.key AS TEXT) line_index,i.created_date,i.updated_date,"+
+ "json_extract(i.data,'$.doc_no') doc_no,json_extract(i.data,'$.doc_no') source_doc_no,json_extract(i.data,'$.invoice_date') invoice_date,"+
+ "json_extract(i.data,'$.cancel_date') cancel_date,json_extract(i.data,'$.status') status,json_extract(i.data,'$.party_id') party_id,"+
+ "json_extract(i.data,'$.party_name') party_name,"+repId+" representative_id,"+repName+" representative_name,"+repStatus+" representative_status,"+
+ "coalesce(json_extract(i.data,'$.currency'),'TRY') currency,json_extract(j.value,'$.product_id') product_id,json_extract(j.value,'$.product_name') product_name,"+
+ qty("j.value")+" qty_m,"+amount("j.value","line_net")+" net_c,"+amount("j.value","line_vat")+" vat_c,"+
+ amount("j.value","line_gross")+" gross_c,"+amount("j.value","line_cost_total")+" cost_c,0 missing_source "+
+ "FROM records i JOIN json_each(i.data,'$.lines') j WHERE i.company_id=? AND i.entity='SalesInvoice' "+
+ "AND json_extract(i.data,'$.status') IN ('posted','cancelled') AND j.type='object')";
+ const salesReturn="sales_return_lines AS (SELECT r.id doc_id,CAST(j.key AS TEXT) line_index,r.created_date,r.updated_date,"+
+ "json_extract(r.data,'$.doc_no') doc_no,coalesce(json_extract(r.data,'$.invoice_no'),json_extract(i.data,'$.doc_no')) source_doc_no,"+
+ "json_extract(r.data,'$.return_date') return_date,json_extract(r.data,'$.reversal_date') reversal_date,json_extract(r.data,'$.status') status,"+
+ "json_extract(r.data,'$.party_id') party_id,json_extract(r.data,'$.party_name') party_name,"+
+ "CASE WHEN i.id IS NULL THEN '__legacy__' ELSE "+repId+" END representative_id,"+
+ "CASE WHEN i.id IS NULL THEN 'Eski / doğrulanmamış belge' ELSE "+repName+" END representative_name,"+
+ "CASE WHEN i.id IS NULL THEN 'Kaynak fatura yok' ELSE "+repStatus+" END representative_status,"+
+ "coalesce(json_extract(i.data,'$.currency'),'TRY') currency,json_extract(j.value,'$.product_id') product_id,json_extract(j.value,'$.product_name') product_name,"+
+ qty("j.value")+" qty_m,"+amount("j.value","line_net")+" net_c,"+amount("j.value","line_vat")+" vat_c,"+
+ amount("j.value","line_gross")+" gross_c,"+amount("j.value","line_cost_total")+" cost_c,CASE WHEN i.id IS NULL THEN 1 ELSE 0 END missing_source "+
+ "FROM records r LEFT JOIN records i ON i.company_id=r.company_id AND i.entity='SalesInvoice' AND i.id=json_extract(r.data,'$.invoice_id') "+
+ "JOIN json_each(r.data,'$.lines') j WHERE r.company_id=? AND r.entity='SalesReturn' "+
+ "AND json_extract(r.data,'$.status') IN ('posted','reversed') AND j.type='object')";
+ const purchaseInvoice="purchase_invoice_lines AS (SELECT i.id doc_id,CAST(j.key AS TEXT) line_index,i.created_date,i.updated_date,"+
+ "json_extract(i.data,'$.doc_no') doc_no,json_extract(i.data,'$.doc_no') source_doc_no,json_extract(i.data,'$.invoice_date') invoice_date,"+
+ "json_extract(i.data,'$.status') status,json_extract(i.data,'$.party_id') party_id,json_extract(i.data,'$.party_name') party_name,"+
+ "'__not_applicable__' representative_id,'Uygulanmaz' representative_name,'Uygulanmaz' representative_status,coalesce(json_extract(i.data,'$.currency'),'TRY') currency,"+
+ "json_extract(j.value,'$.product_id') product_id,json_extract(j.value,'$.product_name') product_name,"+qty("j.value")+" qty_m,"+
+ amount("j.value","line_net")+" net_c,"+amount("j.value","line_vat")+" vat_c,"+amount("j.value","line_gross")+" gross_c,NULL cost_c,0 missing_source "+
+ "FROM records i JOIN json_each(i.data,'$.lines') j WHERE i.company_id=? AND i.entity='PurchaseInvoice' "+
+ "AND json_extract(i.data,'$.status')='posted' AND j.type='object')";
+ const pLine="json_extract(i.data,'$.lines[' || CAST(json_extract(r.data,'$.line_index') AS TEXT) || ']')";
+ const purchaseReturn="purchase_return_lines AS (SELECT r.id doc_id,coalesce(CAST(json_extract(r.data,'$.line_index') AS TEXT),'0') line_index,r.created_date,r.updated_date,"+
+ "json_extract(r.data,'$.doc_no') doc_no,coalesce(json_extract(r.data,'$.invoice_no'),json_extract(i.data,'$.doc_no')) source_doc_no,"+
+ "json_extract(r.data,'$.return_date') return_date,json_extract(r.data,'$.status') status,json_extract(r.data,'$.party_id') party_id,json_extract(r.data,'$.party_name') party_name,"+
+ "'__not_applicable__' representative_id,'Uygulanmaz' representative_name,'Uygulanmaz' representative_status,coalesce(json_extract(i.data,'$.currency'),'TRY') currency,"+
+ "json_extract("+pLine+",'$.product_id') product_id,json_extract("+pLine+",'$.product_name') product_name,"+qty("r.data")+" qty_m,"+
+ amount("r.data","total_net")+" net_c,"+amount("r.data","total_vat")+" vat_c,"+amount("r.data","total_gross")+" gross_c,NULL cost_c,"+
+ "CASE WHEN i.id IS NULL OR json_extract("+pLine+",'$.product_id') IS NULL THEN 1 ELSE 0 END missing_source "+
+ "FROM records r LEFT JOIN records i ON i.company_id=r.company_id AND i.entity='PurchaseInvoice' AND i.id=json_extract(r.data,'$.invoice_id') "+
+ "WHERE r.company_id=? AND r.entity='PurchaseReturn' AND json_extract(r.data,'$.status')='posted')";
+ const issue="SELECT doc_id||':sales_cancel_date_missing:'||line_index id,created_date,updated_date,'sales_cancel_date_missing' event_type,"+
+ "doc_id,doc_no,source_doc_no,invoice_date event_date,party_id,party_name,representative_id,representative_name,representative_status,currency,"+
+ "product_id,product_name,NULL qty_m,NULL net_c,NULL vat_c,NULL gross_c,NULL cost_c,0 event_sign,1 missing_event_date,0 missing_source "+
+ "FROM sales_invoice_lines WHERE status='cancelled' AND efe_period_date(cancel_date)=0 AND "+between("invoice_date");
+ const events=[
+  eventSelect("sales_invoice_lines","sale","invoice_date",1,between("invoice_date")+" AND (status='posted' OR (status='cancelled' AND efe_period_date(cancel_date)=1))"),
+  eventSelect("sales_invoice_lines","sales_cancel","cancel_date",-1,"status='cancelled' AND "+between("cancel_date")),
+  issue,
+  eventSelect("sales_return_lines","sales_return","return_date",-1,between("return_date"),"CASE WHEN status='reversed' AND efe_period_date(reversal_date)=0 THEN 1 ELSE 0 END"),
+  eventSelect("sales_return_lines","sales_return_reversal","reversal_date",1,"status='reversed' AND "+between("reversal_date")),
+  eventSelect("purchase_invoice_lines","purchase","invoice_date",1,between("invoice_date")),
+  eventSelect("purchase_return_lines","purchase_return","return_date",-1,between("return_date"))
+ ].join(" UNION ALL ");
+ const cte="WITH "+salesInvoice+","+salesReturn+","+purchaseInvoice+","+purchaseReturn+",events AS ("+events+")";
+ return {cte,params:[user.company_id,user.company_id,user.company_id,user.company_id,from,to,from,to,from,to,from,to,from,to,from,to]};
+}
+const salesKinds="('sale','sales_return','sales_return_reversal','sales_cancel')";
+const salesRows="('sale','sales_return','sales_return_reversal','sales_cancel','sales_cancel_date_missing')";
+const sum=(condition,expression)=>"sum(CASE WHEN "+condition+" THEN "+expression+" ELSE 0 END)";
+const count=condition=>sum(condition,"1");
+function aggregates(alias,withPurchases){
+ const s=alias+".event_type";
+ const sales= s+" IN "+salesKinds;
+ const purchase=s+" IN ('purchase','purchase_return')";
+ const cols=[
+  sum(s+"='sale'","coalesce("+alias+".qty_m,0)")+" sales_qty_m",
+  sum(s+"='sales_return'","coalesce("+alias+".qty_m,0)")+" sales_return_qty_m",
+  sum(s+"='sales_return_reversal'","coalesce("+alias+".qty_m,0)")+" sales_return_reversal_qty_m",
+  sum(s+"='sales_cancel'","coalesce("+alias+".qty_m,0)")+" sales_cancel_qty_m",
+  sum(sales,"coalesce("+alias+".qty_m,0)*"+alias+".event_sign")+" net_sales_qty_m",
+  sum(s+"='sale'","coalesce("+alias+".net_c,0)")+" sales_net_c",
+  sum(s+"='sales_return'","coalesce("+alias+".net_c,0)")+" sales_return_net_c",
+  sum(s+"='sales_return_reversal'","coalesce("+alias+".net_c,0)")+" sales_return_reversal_net_c",
+  sum(s+"='sales_cancel'","coalesce("+alias+".net_c,0)")+" sales_cancel_net_c",
+  sum(sales,"coalesce("+alias+".net_c,0)*"+alias+".event_sign")+" net_sales_net_c",
+  sum(s+"='sale'","coalesce("+alias+".cost_c,0)")+" sales_cost_c",
+  sum(s+"='sales_return'","coalesce("+alias+".cost_c,0)")+" sales_return_cost_c",
+  sum(s+"='sales_return_reversal'","coalesce("+alias+".cost_c,0)")+" sales_return_reversal_cost_c",
+  sum(s+"='sales_cancel'","coalesce("+alias+".cost_c,0)")+" sales_cancel_cost_c",
+  sum(sales,"coalesce("+alias+".cost_c,0)*"+alias+".event_sign")+" net_sales_cost_c",
+  count(s+"='sale'")+" sales_invoice_lines",
+  count(s+"='sales_return'")+" sales_return_lines",
+  count(s+"='sales_return_reversal'")+" sales_return_reversal_lines",
+  count(s+"='sales_cancel'")+" sales_cancel_lines",
+  count(sales+" AND "+alias+".net_c IS NULL")+" missing_sales_amount_count",
+  count(sales+" AND "+alias+".qty_m IS NULL")+" missing_sales_qty_count",
+  count(sales+" AND "+alias+".cost_c IS NULL")+" missing_sales_cost_count",
+  count(alias+".missing_event_date>0")+" missing_event_date_count",
+  count(alias+".missing_source>0")+" missing_source_count"
+ ];
+ if(withPurchases)cols.push(
+  sum(s+"='purchase'","coalesce("+alias+".qty_m,0)")+" purchase_qty_m",
+  sum(s+"='purchase_return'","coalesce("+alias+".qty_m,0)")+" purchase_return_qty_m",
+  sum(purchase,"coalesce("+alias+".qty_m,0)*"+alias+".event_sign")+" net_purchase_qty_m",
+  sum(s+"='purchase'","coalesce("+alias+".net_c,0)")+" purchase_net_c",
+  sum(s+"='purchase_return'","coalesce("+alias+".net_c,0)")+" purchase_return_net_c",
+  sum(purchase,"coalesce("+alias+".net_c,0)*"+alias+".event_sign")+" net_purchase_net_c",
+  count(purchase+" AND "+alias+".net_c IS NULL")+" missing_purchase_amount_count",
+  count(purchase+" AND "+alias+".qty_m IS NULL")+" missing_purchase_qty_count",
+  count(s+"='purchase'")+" purchase_invoice_lines",
+  count(s+"='purchase_return'")+" purchase_return_lines"
+ );
+ return cols.join(",");
+}
+const money=(alias,col,missing)=>"CASE WHEN "+missing+">0 THEN NULL ELSE efe_period_money(coalesce("+alias+"."+col+",0)) END";
+const quantity=(alias,col,missing)=>"CASE WHEN "+missing+">0 THEN NULL ELSE efe_period_qty(coalesce("+alias+"."+col+",0)) END";
+function status(alias){
+ return "CASE WHEN coalesce("+alias+".missing_event_date_count,0)>0 THEN 'Tarih belirsiz / mutabakat gerekli' "+
+ "WHEN coalesce("+alias+".missing_source_count,0)>0 THEN 'Kaynak fatura eksik' "+
+ "WHEN coalesce("+alias+".missing_sales_cost_count,0)>0 THEN 'Satış maliyeti eksik' "+
+ "WHEN coalesce("+alias+".missing_sales_amount_count,0)+coalesce("+alias+".missing_purchase_amount_count,0)>0 THEN 'Belge tutarı eksik' "+
+ "WHEN coalesce("+alias+".missing_sales_qty_count,0)+coalesce("+alias+".missing_purchase_qty_count,0)>0 THEN 'Belge miktarı eksik' ELSE 'Kayıtlı hareketler' END";
+}
+function productSummary(){
+ const nSales="coalesce(a.missing_sales_amount_count,0)+coalesce(a.missing_event_date_count,0)";
+ const nCost="coalesce(a.missing_sales_cost_count,0)+coalesce(a.missing_event_date_count,0)";
+ const nQty="coalesce(a.missing_sales_qty_count,0)+coalesce(a.missing_event_date_count,0)";
+ const nPurchase="coalesce(a.missing_purchase_amount_count,0)";
+ const nPurchaseQty="coalesce(a.missing_purchase_qty_count,0)";
+ const profitMissing="("+nSales+")+("+nCost+")";
+ return "SELECT ? period_from,? period_to,p.id,p.created_date,p.updated_date,json_extract(p.data,'$.code') code,"+
+ "json_extract(p.data,'$.name') name,json_extract(p.data,'$.unit') unit,"+
+ "(SELECT json_extract(d.data,'$.name') FROM records d WHERE d.company_id=p.company_id AND d.entity='CatalogDefinition' AND d.id=json_extract(p.data,'$.category_id') AND json_extract(d.data,'$.kind')='category') category_name,"+
+ "(SELECT json_extract(d.data,'$.name') FROM records d WHERE d.company_id=p.company_id AND d.entity='CatalogDefinition' AND d.id=json_extract(p.data,'$.brand_id') AND json_extract(d.data,'$.kind')='brand') brand_name,"+
+ "json_extract(p.data,'$.is_active') is_active,"+
+ quantity("a","sales_qty_m","coalesce(a.missing_sales_qty_count,0)")+" sales_qty,"+
+ quantity("a","sales_return_qty_m","coalesce(a.missing_sales_qty_count,0)")+" sales_return_qty,"+
+ quantity("a","sales_return_reversal_qty_m","coalesce(a.missing_sales_qty_count,0)")+" sales_return_reversal_qty,"+
+ quantity("a","sales_cancel_qty_m","coalesce(a.missing_sales_qty_count,0)")+" sales_cancel_qty,"+
+ quantity("a","net_sales_qty_m",nQty)+" net_sales_qty,"+
+ money("a","sales_net_c","coalesce(a.missing_sales_amount_count,0)")+" sales_net,"+
+ money("a","sales_return_net_c","coalesce(a.missing_sales_amount_count,0)")+" sales_return_net,"+
+ money("a","sales_return_reversal_net_c","coalesce(a.missing_sales_amount_count,0)")+" sales_return_reversal_net,"+
+ money("a","sales_cancel_net_c","coalesce(a.missing_sales_amount_count,0)")+" sales_cancel_net,"+
+ money("a","net_sales_net_c",nSales)+" net_sales_net,"+
+ money("a","sales_cost_c","coalesce(a.missing_sales_cost_count,0)")+" sales_cost,"+
+ money("a","sales_return_cost_c","coalesce(a.missing_sales_cost_count,0)")+" sales_return_cost,"+
+ money("a","sales_return_reversal_cost_c","coalesce(a.missing_sales_cost_count,0)")+" sales_return_reversal_cost,"+
+ money("a","sales_cancel_cost_c","coalesce(a.missing_sales_cost_count,0)")+" sales_cancel_cost,"+
+ money("a","net_sales_cost_c",nCost)+" net_sales_cost,"+
+ "CASE WHEN "+profitMissing+">0 THEN NULL ELSE efe_period_money(coalesce(a.net_sales_net_c,0)-coalesce(a.net_sales_cost_c,0)) END gross_profit,"+
+ "CASE WHEN "+profitMissing+">0 THEN NULL ELSE efe_invoice_margin(coalesce(a.net_sales_net_c,0),coalesce(a.net_sales_cost_c,0)) END margin_pct,"+
+ quantity("a","purchase_qty_m","coalesce(a.missing_purchase_qty_count,0)")+" purchase_qty,"+
+ quantity("a","purchase_return_qty_m","coalesce(a.missing_purchase_qty_count,0)")+" purchase_return_qty,"+
+ quantity("a","net_purchase_qty_m",nPurchaseQty)+" net_purchase_qty,"+
+ money("a","purchase_net_c","coalesce(a.missing_purchase_amount_count,0)")+" purchase_net,"+
+ money("a","purchase_return_net_c","coalesce(a.missing_purchase_amount_count,0)")+" purchase_return_net,"+
+ money("a","net_purchase_net_c",nPurchase)+" net_purchase_net,"+
+ "coalesce(a.sales_invoice_lines,0) sales_invoice_lines,coalesce(a.sales_return_lines,0) sales_return_lines,"+
+ "coalesce(a.sales_return_reversal_lines,0) sales_return_reversal_lines,coalesce(a.sales_cancel_lines,0) sales_cancel_lines,"+
+ "coalesce(a.purchase_invoice_lines,0) purchase_invoice_lines,coalesce(a.purchase_return_lines,0) purchase_return_lines,"+
+ "coalesce(a.missing_sales_cost_count,0) missing_cost_count,"+
+ "coalesce(a.missing_sales_amount_count,0)+coalesce(a.missing_purchase_amount_count,0) missing_amount_count,"+
+ "coalesce(a.missing_sales_qty_count,0)+coalesce(a.missing_purchase_qty_count,0) missing_qty_count,"+
+ "coalesce(a.missing_event_date_count,0) missing_event_date_count,coalesce(a.missing_source_count,0) missing_source_count,"+
+ status("a")+" data_status,p.data raw FROM records p LEFT JOIN (SELECT product_id,"+aggregates("e",true)+
+ " FROM events e GROUP BY product_id) a ON a.product_id=p.id WHERE p.company_id=? AND p.entity='Product'";
+}
+function groupedReport(entity){
+ const byParty=entity==="ProductPartyPerformanceReport";
+ const key=byParty?"coalesce(e.party_id,'__missing_party__')||':'||coalesce(e.product_id,'__missing_product__')":
+ "coalesce(e.representative_id,'__legacy__')||':'||coalesce(e.product_id,'__missing_product__')";
+ const groupBy=byParty?"e.party_id,e.product_id":"e.representative_id,e.product_id";
+ const grouped="SELECT "+key+" id,max(e.created_date) created_date,max(e.updated_date) updated_date,e.product_id,max(e.product_name) product_name,"+
+ "max(e.party_id) party_id,max(e.party_name) party_name,max(e.representative_id) representative_id,"+
+ "max(e.representative_name) representative_name,max(e.representative_status) representative_status,"+
+ aggregates("e",false)+(byParty?",count(distinct e.representative_id) representative_history_count":",count(distinct e.party_id) customer_count")+
+ " FROM events e WHERE e.event_type IN "+salesRows+" AND e.product_id IS NOT NULL GROUP BY "+groupBy;
+ const nSales="coalesce(g.missing_sales_amount_count,0)+coalesce(g.missing_event_date_count,0)";
+ const nCost="coalesce(g.missing_sales_cost_count,0)+coalesce(g.missing_event_date_count,0)";
+ const nQty="coalesce(g.missing_sales_qty_count,0)+coalesce(g.missing_event_date_count,0)";
+ const profitMissing="("+nSales+")+("+nCost+")";
+ return "SELECT ? period_from,? period_to,g.id,g.created_date,g.updated_date,g.party_id,json_extract(c.data,'$.code') party_code,g.party_name,"+
+ "g.representative_id,g.representative_name,json_extract(rep.data,'$.code') representative_code,g.representative_status,"+
+ "g.product_id,json_extract(p.data,'$.code') product_code,coalesce(json_extract(p.data,'$.name'),g.product_name) product_name,json_extract(p.data,'$.unit') unit,"+
+ quantity("g","sales_qty_m","coalesce(g.missing_sales_qty_count,0)")+" sales_qty,"+
+ quantity("g","sales_return_qty_m","coalesce(g.missing_sales_qty_count,0)")+" sales_return_qty,"+
+ quantity("g","sales_return_reversal_qty_m","coalesce(g.missing_sales_qty_count,0)")+" sales_return_reversal_qty,"+
+ quantity("g","sales_cancel_qty_m","coalesce(g.missing_sales_qty_count,0)")+" sales_cancel_qty,"+
+ quantity("g","net_sales_qty_m",nQty)+" net_sales_qty,"+
+ money("g","sales_net_c","coalesce(g.missing_sales_amount_count,0)")+" sales_net,"+
+ money("g","sales_return_net_c","coalesce(g.missing_sales_amount_count,0)")+" sales_return_net,"+
+ money("g","sales_return_reversal_net_c","coalesce(g.missing_sales_amount_count,0)")+" sales_return_reversal_net,"+
+ money("g","sales_cancel_net_c","coalesce(g.missing_sales_amount_count,0)")+" sales_cancel_net,"+
+ money("g","net_sales_net_c",nSales)+" net_sales_net,"+
+ money("g","sales_cost_c","coalesce(g.missing_sales_cost_count,0)")+" sales_cost,"+
+ money("g","sales_return_cost_c","coalesce(g.missing_sales_cost_count,0)")+" sales_return_cost,"+
+ money("g","sales_return_reversal_cost_c","coalesce(g.missing_sales_cost_count,0)")+" sales_return_reversal_cost,"+
+ money("g","sales_cancel_cost_c","coalesce(g.missing_sales_cost_count,0)")+" sales_cancel_cost,"+
+ money("g","net_sales_cost_c",nCost)+" net_sales_cost,"+
+ "CASE WHEN "+profitMissing+">0 THEN NULL ELSE efe_period_money(coalesce(g.net_sales_net_c,0)-coalesce(g.net_sales_cost_c,0)) END gross_profit,"+
+ "CASE WHEN "+profitMissing+">0 THEN NULL ELSE efe_invoice_margin(coalesce(g.net_sales_net_c,0),coalesce(g.net_sales_cost_c,0)) END margin_pct,"+
+ "coalesce(g.sales_invoice_lines,0) sales_invoice_lines,coalesce(g.sales_return_lines,0) sales_return_lines,"+
+ "coalesce(g.sales_return_reversal_lines,0) sales_return_reversal_lines,coalesce(g.sales_cancel_lines,0) sales_cancel_lines,"+
+ "coalesce(g.missing_sales_cost_count,0) missing_cost_count,coalesce(g.missing_sales_amount_count,0) missing_amount_count,"+
+ "coalesce(g.missing_sales_qty_count,0) missing_qty_count,coalesce(g.missing_event_date_count,0) missing_event_date_count,"+
+ "coalesce(g.missing_source_count,0) missing_source_count,"+status("g")+" data_status,"+
+ (byParty?"coalesce(g.representative_history_count,0) representative_history_count":"coalesce(g.customer_count,0) customer_count")+
+ ",'{}' raw FROM ("+grouped+") g LEFT JOIN records p ON p.company_id=? AND p.entity='Product' AND p.id=g.product_id "+
+ "LEFT JOIN records c ON c.company_id=? AND c.entity='Party' AND c.id=g.party_id "+
+ "LEFT JOIN records rep ON rep.company_id=? AND rep.entity='CatalogDefinition' AND rep.id=g.representative_id AND json_extract(rep.data,'$.kind')='representative'";
+}
 export function invoiceReportSource(db,user,{entity,report_from:from,report_to:to}){
  registerPeriodStockFunctions(db);
  db.function("efe_invoice_margin",{deterministic:true,useBigIntArguments:true},(net,cost)=>net===null||cost===null||net<=0n?null:fmt(divRound((net-cost)*10000n,net),2));
- // Existing currencyLine stores line_net/vat/gross in TRY; foreign_* is the original currency.
- // Current posted documents only: returns and cancellations are not reconstructed as events here.
- const d=k=>"json_extract(i.data,'$."+k+"')";
- const l=k=>"json_extract(j.value,'$."+k+"')";
- const num=k=>"CASE WHEN json_type(j.value,'$."+k+"') IN ('integer','real') THEN efe_period_cents("+l(k)+") END";
- const qty="CASE WHEN json_type(j.value,'$.qty') IN ('integer','real') THEN efe_period_milli("+l("qty")+") END";
- const lines=`SELECT i.id||':'||j.key id,i.created_date,i.updated_date,i.entity kind,
- ${d("invoice_date")} invoice_date,${d("doc_no")} doc_no,${d("party_name")} party_name,
- coalesce(${d("currency")},'TRY') currency,${l("product_id")} product_id,${l("product_name")} product_name,
- CASE WHEN i.entity='SalesInvoice' THEN ${d("representative_snapshot.representative_name")} END representative_name,
- CASE WHEN i.entity<>'SalesInvoice' THEN 'Uygulanmaz' WHEN ${d("representative_snapshot.captured_on")} IS NULL THEN 'Belge anı bilinmiyor' WHEN ${d("representative_snapshot.representative_id")} IS NULL THEN 'Atanmamış' ELSE 'Belge anı kayıtlı' END representative_status,
- ${qty} qty_m,${num("line_net")} net_c,${num("line_vat")} vat_c,${num("line_gross")} gross_c,
- CASE WHEN i.entity='SalesInvoice' THEN ${num("line_cost_total")} END cost_c
- FROM records i JOIN json_each(i.data,'$.lines') j
- WHERE i.company_id=? AND i.entity IN ('SalesInvoice','PurchaseInvoice') AND ${d("status")}='posted'
- AND efe_period_date(${d("invoice_date")})=1 AND ${d("invoice_date")} BETWEEN ? AND ?
- AND j.type='object'`;
- const money=col=>"CASE WHEN "+col+" IS NULL THEN NULL ELSE efe_period_money("+col+") END";
- const units=col=>"CASE WHEN "+col+" IS NULL THEN NULL ELSE efe_period_qty("+col+") END";
+ const built=buildEvents(user,from,to),baseParams=[...built.params,from,to];
  if(entity==="ProductInvoiceLineReport"){
-  return {params:[from,to,user.company_id,from,to,user.company_id],sql:`SELECT x.id,x.created_date,x.updated_date,? period_from,? period_to,
- x.invoice_date,CASE x.kind WHEN 'SalesInvoice' THEN 'Satış' ELSE 'Alış' END invoice_kind,x.doc_no,
- json_extract(p.data,'$.code') product_code,x.product_name,json_extract(p.data,'$.unit') current_unit,x.party_name,x.representative_name,x.representative_status,x.currency,
- ${units("x.qty_m")} qty,${money("x.net_c")} line_net,${money("x.vat_c")} line_vat,${money("x.gross_c")} line_gross,${money("x.cost_c")} sales_cost,
- ${money("x.net_c-x.cost_c")} gross_profit,efe_invoice_margin(x.net_c,x.cost_c) margin_pct,'{}' raw
- FROM (${lines}) x LEFT JOIN records p ON p.company_id=? AND p.entity='Product' AND p.id=x.product_id`};
+  return {params:[...baseParams,user.company_id,user.company_id,user.company_id],sql:built.cte+
+   " SELECT ? period_from,? period_to,e.id,e.created_date,e.updated_date,e.event_date,"+
+   "CASE e.event_type WHEN 'sale' THEN 'Satış faturası' WHEN 'sales_cancel' THEN 'Satış fatura iptali' WHEN 'sales_cancel_date_missing' THEN 'İptal tarihi eksik' "+
+   "WHEN 'sales_return' THEN 'Satış iadesi' WHEN 'sales_return_reversal' THEN 'Satış iade ters kaydı' WHEN 'purchase' THEN 'Alış faturası' ELSE 'Alış iadesi' END event_kind,"+
+   "e.event_type,e.doc_no,e.source_doc_no,e.party_id,json_extract(c.data,'$.code') party_code,e.party_name,e.representative_id,e.representative_name,"+
+   "json_extract(rep.data,'$.code') representative_code,e.representative_status,e.currency,e.product_id,json_extract(p.data,'$.code') product_code,"+
+   "coalesce(json_extract(p.data,'$.name'),e.product_name) product_name,json_extract(p.data,'$.unit') current_unit,"+
+   "CASE WHEN e.qty_m IS NULL THEN NULL ELSE efe_period_qty(e.qty_m*e.event_sign) END qty,"+
+   "CASE WHEN e.net_c IS NULL THEN NULL ELSE efe_period_money(e.net_c*e.event_sign) END line_net,"+
+   "CASE WHEN e.vat_c IS NULL THEN NULL ELSE efe_period_money(e.vat_c*e.event_sign) END line_vat,"+
+   "CASE WHEN e.gross_c IS NULL THEN NULL ELSE efe_period_money(e.gross_c*e.event_sign) END line_gross,"+
+   "CASE WHEN e.cost_c IS NULL OR e.event_type NOT IN "+salesKinds+" THEN NULL ELSE efe_period_money(e.cost_c*e.event_sign) END sales_cost,"+
+   "CASE WHEN e.net_c IS NULL OR e.cost_c IS NULL OR e.event_type NOT IN "+salesKinds+" THEN NULL ELSE efe_period_money((e.net_c-e.cost_c)*e.event_sign) END gross_profit,"+
+   "CASE WHEN e.net_c IS NULL OR e.cost_c IS NULL OR e.event_type NOT IN "+salesKinds+" THEN NULL ELSE efe_invoice_margin(e.net_c*e.event_sign,e.cost_c*e.event_sign) END margin_pct,"+
+   "e.missing_event_date missing_event_date,e.missing_source missing_source,"+
+   "CASE WHEN e.missing_event_date>0 THEN 'Tarih belirsiz' WHEN e.missing_source>0 THEN 'Kaynak fatura yok' "+
+   "WHEN e.event_type IN "+salesKinds+" AND e.cost_c IS NULL THEN 'Maliyet eksik' WHEN e.net_c IS NULL AND e.event_type<>'sales_cancel_date_missing' THEN 'Tutar eksik' ELSE 'Kayıtlı' END data_status,'{}' raw "+
+   "FROM events e LEFT JOIN records p ON p.company_id=? AND p.entity='Product' AND p.id=e.product_id "+
+   "LEFT JOIN records c ON c.company_id=? AND c.entity='Party' AND c.id=e.party_id "+
+   "LEFT JOIN records rep ON rep.company_id=? AND rep.entity='CatalogDefinition' AND rep.id=e.representative_id AND json_extract(rep.data,'$.kind')='representative'"};
  }
- const sums=`SELECT product_id,
- sum(CASE WHEN kind='SalesInvoice' THEN coalesce(qty_m,0) ELSE 0 END) sales_m,
- sum(CASE WHEN kind='PurchaseInvoice' THEN coalesce(qty_m,0) ELSE 0 END) purchase_m,
- sum(CASE WHEN kind='SalesInvoice' THEN coalesce(net_c,0) ELSE 0 END) sales_c,
- sum(CASE WHEN kind='PurchaseInvoice' THEN coalesce(net_c,0) ELSE 0 END) purchase_c,
- sum(coalesce(cost_c,0)) cost_c,
- sum(kind='SalesInvoice') sales_n,sum(kind='PurchaseInvoice') purchase_n,
- sum(kind='SalesInvoice' AND cost_c IS NULL) missing_cost,
- sum(kind='SalesInvoice' AND net_c IS NULL) missing_sales,
- sum(kind='PurchaseInvoice' AND net_c IS NULL) missing_purchase,
- sum(kind='SalesInvoice' AND qty_m IS NULL) missing_sales_qty,
- sum(kind='PurchaseInvoice' AND qty_m IS NULL) missing_purchase_qty
- FROM (${lines}) GROUP BY product_id`;
- const total=(col,missing,format)=>"CASE WHEN coalesce(a."+missing+",0)>0 THEN NULL ELSE "+format+"(coalesce(a."+col+",0)) END";
- const master=k=>"json_extract(p.data,'$."+k+"')";
- const lookup=(key,kind)=>`(SELECT json_extract(d.data,'$.name') FROM records d WHERE d.company_id=p.company_id AND d.entity='CatalogDefinition' AND d.id=${master(key)} AND json_extract(d.data,'$.kind')='${kind}')`;
- const profit="CASE WHEN coalesce(a.missing_sales,0)>0 OR coalesce(a.missing_cost,0)>0 THEN NULL ELSE coalesce(a.sales_c,0)-coalesce(a.cost_c,0) END";
- return {params:[from,to,user.company_id,from,to,user.company_id],sql:`SELECT p.id,p.created_date,p.updated_date,? period_from,? period_to,
- ${master("code")} code,${master("name")} name,${master("unit")} unit,${lookup("category_id","category")} category_name,${lookup("brand_id","brand")} brand_name,${master("is_active")} is_active,
- ${total("sales_m","missing_sales_qty","efe_period_qty")} sales_qty,${total("purchase_m","missing_purchase_qty","efe_period_qty")} purchase_qty,
- ${total("sales_c","missing_sales","efe_period_money")} sales_net,${total("purchase_c","missing_purchase","efe_period_money")} purchase_net,
- ${total("cost_c","missing_cost","efe_period_money")} sales_cost,${money("("+profit+")")} gross_profit,
- CASE WHEN coalesce(a.missing_sales,0)>0 OR coalesce(a.missing_cost,0)>0 THEN NULL ELSE efe_invoice_margin(coalesce(a.sales_c,0),coalesce(a.cost_c,0)) END margin_pct,
- coalesce(a.sales_n,0) sales_lines,coalesce(a.purchase_n,0) purchase_lines,coalesce(a.missing_cost,0) missing_sales_cost,
- coalesce(a.missing_sales,0)+coalesce(a.missing_purchase,0) missing_amount_count,coalesce(a.missing_sales_qty,0)+coalesce(a.missing_purchase_qty,0) missing_qty_count,
- CASE WHEN coalesce(a.missing_cost,0)+coalesce(a.missing_sales,0)+coalesce(a.missing_purchase,0)+coalesce(a.missing_sales_qty,0)+coalesce(a.missing_purchase_qty,0)>0 THEN 'Eksik belge alanı' ELSE 'Kayıtlı fatura kalemleri' END data_status,
- p.data raw FROM records p LEFT JOIN (${sums}) a ON a.product_id=p.id WHERE p.company_id=? AND p.entity='Product'`};
+ if(entity==="ProductPartyPerformanceReport"||entity==="ProductRepresentativePerformanceReport"){
+  return {params:[...baseParams,user.company_id,user.company_id,user.company_id],sql:built.cte+" "+groupedReport(entity)};
+ }
+ return {params:[...baseParams,user.company_id],sql:built.cte+" "+productSummary()};
 }

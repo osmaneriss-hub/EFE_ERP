@@ -200,3 +200,70 @@ test("invoice product reports preserve recorded TL, snapshot representative, exp
   assert.throws(()=>readMasterGrid(db,a,{...details,report_to:undefined}),/tarih/);
  });
 });
+
+test("product reports reconcile sales invoices, returns, reversals, cancellations and purchase returns",async t=>{
+ const {product,write,read}=await fixture(t);
+ const party=await write(s=>s.entities.Party.create({code:"M1",legal_name:"Müşteri 1",party_type:"customer",is_active:true}));
+ const supplier=await write(s=>s.entities.Party.create({code:"T1",legal_name:"Tedarikçi 1",party_type:"supplier",is_active:true}));
+ const p=await product("P"),q=await product("Q"),r=await product("R"),n=await product("N");
+ const sale=await write(s=>s.entities.SalesInvoice.create({doc_no:"S-1",invoice_date:"2026-12-01",status:"posted",party_id:party.id,party_name:party.legal_name,
+  representative_snapshot:{representative_id:"rep-1",representative_name:"Temsilci A",captured_on:"2026-12-01"},
+  lines:[{product_id:p.id,product_name:p.name,qty:2,line_net:100,line_vat:20,line_gross:120,line_cost_total:60,unit_cost:30}]}));
+ await write(s=>s.entities.SalesReturn.create({doc_no:"SR-1",return_date:"2026-12-02",invoice_id:sale.id,invoice_no:sale.doc_no,party_id:party.id,party_name:party.legal_name,status:"posted",
+  lines:[{invoice_line_index:0,product_id:p.id,product_name:p.name,qty:1,line_net:50,line_vat:10,line_gross:60,line_cost_total:30}],total_net:50,total_vat:10,total_gross:60}));
+ await write(s=>s.entities.SalesReturn.create({doc_no:"SR-2",return_date:"2026-12-02",reversal_date:"2026-12-03",invoice_id:sale.id,invoice_no:sale.doc_no,party_id:party.id,party_name:party.legal_name,status:"reversed",
+  lines:[{invoice_line_index:0,product_id:p.id,product_name:p.name,qty:.5,line_net:25,line_vat:5,line_gross:30,line_cost_total:15}],total_net:25,total_vat:5,total_gross:30}));
+ await write(s=>s.entities.SalesInvoice.create({doc_no:"S-CANCEL",invoice_date:"2026-12-01",cancel_date:"2026-12-02",status:"cancelled",party_id:party.id,party_name:party.legal_name,
+  representative_snapshot:{representative_id:"rep-1",representative_name:"Temsilci A",captured_on:"2026-12-01"},
+  lines:[{product_id:q.id,product_name:q.name,qty:4,line_net:200,line_vat:40,line_gross:240,line_cost_total:120}]}));
+ await write(s=>s.entities.SalesInvoice.create({doc_no:"S-UNKNOWN",invoice_date:"2026-12-01",status:"cancelled",party_id:party.id,party_name:party.legal_name,
+  lines:[{product_id:r.id,product_name:r.name,qty:3,line_net:90,line_vat:18,line_gross:108,line_cost_total:45}]}));
+ await write(s=>s.entities.SalesInvoice.create({doc_no:"S-NOCOST",invoice_date:"2026-12-01",status:"posted",party_id:party.id,party_name:party.legal_name,
+  lines:[{product_id:n.id,product_name:n.name,qty:1,line_net:20,line_vat:4,line_gross:24,unit_cost:5}]}));
+ const purchase=await write(s=>s.entities.PurchaseInvoice.create({doc_no:"A-1",invoice_date:"2026-12-01",status:"posted",party_id:supplier.id,party_name:supplier.legal_name,
+  lines:[{product_id:p.id,product_name:p.name,qty:5,line_net:100,line_vat:20,line_gross:120}]}));
+ await write(s=>s.entities.PurchaseReturn.create({doc_no:"AR-1",return_date:"2026-12-02",invoice_id:purchase.id,invoice_no:purchase.doc_no,party_id:supplier.id,party_name:supplier.legal_name,
+  line_index:0,qty:1,total_net:20,total_vat:4,total_gross:24,stock_cost:20,status:"posted"}));
+ const c={...criteria,entity:"ProductInvoiceSummaryReport",report_from:"2026-12-01",report_to:"2026-12-02"};
+ await read(db=>{
+  const rows=readMasterGrid(db,a,c).rows,pr=rows.find(x=>x.code==="P"),cancel=rows.find(x=>x.code==="Q"),unknown=rows.find(x=>x.code==="R"),noCost=rows.find(x=>x.code==="N");
+  assert.deepEqual([pr.sales_qty,pr.sales_return_qty,pr.sales_return_reversal_qty,pr.net_sales_qty],[2,1.5,0,.5]);
+  assert.deepEqual([pr.sales_net,pr.sales_return_net,pr.net_sales_net,pr.sales_cost,pr.sales_return_cost,pr.net_sales_cost,pr.gross_profit,pr.margin_pct],[100,75,25,60,45,15,10,40]);
+  assert.deepEqual([pr.purchase_qty,pr.purchase_return_qty,pr.net_purchase_qty,pr.purchase_net,pr.purchase_return_net,pr.net_purchase_net],[5,1,4,100,20,80]);
+  assert.deepEqual([cancel.sales_qty,cancel.sales_cancel_qty,cancel.net_sales_qty,cancel.net_sales_net],[4,4,0,0]);
+  assert.equal(unknown.missing_event_date_count,1);assert.equal(unknown.net_sales_net,null);assert.match(unknown.data_status,/Tarih belirsiz/);
+  assert.equal(noCost.gross_profit,null);assert.equal(noCost.missing_cost_count,1);
+  const longer=readMasterGrid(db,a,{...c,report_to:"2026-12-03"}).rows.find(x=>x.code==="P");
+  assert.deepEqual([longer.sales_return_reversal_qty,longer.net_sales_qty,longer.net_sales_net,longer.net_sales_cost,longer.gross_profit],[.5,1,50,30,20]);
+  const lines=readMasterGrid(db,a,{...c,entity:"ProductInvoiceLineReport",sortKey:"event_date",descending:false,filters:[{field:"product_code",operator:"eq",value:"P"}]});
+  assert.equal(lines.total,5);assert(lines.rows.some(x=>x.event_kind==="Satış iadesi"));assert(lines.rows.some(x=>x.event_kind==="Alış iadesi"));
+  assert.equal(masterExportBatches(db,a,{...c,entity:"ProductInvoiceLineReport",filters:[{field:"product_code",operator:"eq",value:"P"}]})(2048).length,5);
+  assert.throws(()=>readMasterGrid(db,a,{...c,report_from:"2026-12-03"}),/tarih/);
+  assert.throws(()=>readMasterGrid(db,a,{...c,report_from:"2026-02-30"}),/tarih/);
+  assert.throws(()=>readMasterGrid(db,{...a,role:"sales"},c),/yetkisi/);
+ });
+});
+
+test("customer and representative product reports preserve source assignment and company scope",async t=>{
+ const {product,write,read}=await fixture(t);
+ const party=await write(s=>s.entities.Party.create({code:"M2",legal_name:"Müşteri 2",party_type:"customer",is_active:true}));
+ const p=await product("PX");
+ const invoice=await write(s=>s.entities.SalesInvoice.create({doc_no:"S-GROUP",invoice_date:"2026-12-01",status:"posted",party_id:party.id,party_name:party.legal_name,
+  representative_snapshot:{representative_id:"rep-old",representative_name:"Eski Temsilci",captured_on:"2026-12-01"},
+  lines:[{product_id:p.id,product_name:p.name,qty:3,line_net:90,line_vat:18,line_gross:108,line_cost_total:45}]}));
+ await write(s=>s.entities.SalesReturn.create({doc_no:"SR-GROUP",return_date:"2026-12-02",invoice_id:invoice.id,invoice_no:invoice.doc_no,party_id:party.id,party_name:party.legal_name,status:"posted",
+  lines:[{invoice_line_index:0,product_id:p.id,product_name:p.name,qty:1,line_net:30,line_vat:6,line_gross:36,line_cost_total:15}],total_net:30,total_vat:6,total_gross:36}));
+ await write(s=>s.entities.SalesReturn.create({doc_no:"SR-LEGACY",return_date:"2026-12-02",invoice_id:"missing-source",invoice_no:"OLD-404",party_id:party.id,party_name:party.legal_name,status:"posted",
+  lines:[{invoice_line_index:0,product_id:p.id,product_name:p.name,qty:.5,line_net:15,line_vat:3,line_gross:18,line_cost_total:7.5}],total_net:15,total_vat:3,total_gross:18}));
+ const c={...criteria,report_from:"2026-12-01",report_to:"2026-12-02"};
+ await read(db=>{
+  const partyRows=readMasterGrid(db,a,{...c,entity:"ProductPartyPerformanceReport"});assert.equal(partyRows.total,1);
+  const pr=partyRows.rows[0];assert.equal(pr.party_code,"M2");assert.equal(pr.product_code,"PX");assert.equal(pr.net_sales_net,45);assert.equal(pr.gross_profit,22.5);assert.equal(pr.representative_history_count,2);assert.equal(pr.missing_source_count,1);
+  const repRows=readMasterGrid(db,a,{...c,entity:"ProductRepresentativePerformanceReport"});assert.equal(repRows.total,2);
+  const old=repRows.rows.find(x=>x.representative_id==="rep-old");assert.equal(old.representative_name,"Eski Temsilci");assert.equal(old.net_sales_net,60);assert.equal(old.customer_count,1);
+  const legacy=repRows.rows.find(x=>x.representative_id==="__legacy__");assert.equal(legacy.net_sales_net,-15);assert.equal(legacy.representative_status,"Kaynak fatura yok");
+  const exported=masterExportBatches(db,a,{...c,entity:"ProductRepresentativePerformanceReport",filters:[{field:"representative_name",operator:"eq",value:"Eski Temsilci"}]})(2048);
+  assert.equal(exported.length,1);assert.equal(exported[0].net_sales_net,60);
+  assert.throws(()=>readMasterGrid(db,{...a,role:"sales"},{...c,entity:"ProductRepresentativePerformanceReport"}),/yetkisi/);
+ });
+});
