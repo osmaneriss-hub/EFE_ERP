@@ -576,3 +576,9 @@ Mevcut cari kartı /cariler içinde yönetici için Depozito / ambalaj takibi se
 Kod: `d297448a9128bfb248bf64f35ca9b6157352d188`; taban: `5b860d7f8e416500c2418c32ea95374b141bee7b`.
 
 Mevcut /cariler Depozito / ambalaj takibi sekmesinin hareket geçmişinde Ters kayıt işlemi. Yeni menü/rota yok.
+
+## Panorama Paket 01 — aşama 34 (6 Aralık 2026)
+
+Kod: `c64679ce8d02df37d9be38133f383c50c96ae3a2`; taban: `9ced096dcf2219f89a0f9d2389f534b3a818d4c7`.
+
+Mevcut /cariler Depozito / ambalaj takibi hareket geçmişine Stok kanıtı paneli. Yeni bağımsız menü/rota yok.

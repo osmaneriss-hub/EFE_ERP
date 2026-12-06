@@ -272,3 +272,9 @@ Kompakt cari emanet özet/tablo, kaynak satır tablosu, gerekçeli kayıt formu,
 Kod: `d297448a9128bfb248bf64f35ca9b6157352d188`; taban: `5b860d7f8e416500c2418c32ea95374b141bee7b`.
 
 Kompakt hareket geçmişinde ters kayıt ve kaynak kimlikleri; gerekçeli tam ters kayıt formu. Filtreli CSV korunur. Üç çözünürlük ve gerçek görüntü NOT_RUN.
+
+## Panorama Paket 01 — aşama 34 (6 Aralık 2026)
+
+Kod: `c64679ce8d02df37d9be38133f383c50c96ae3a2`; taban: `9ced096dcf2219f89a0f9d2389f534b3a818d4c7`.
+
+Kompakt depo/raf/lot ve belge satırı kanıt tablosu, açık gerekçeli seçim, kayıtlı bağlantı ve tarihsel gösterim. Üç çözünürlük/gerçek görüntü NOT_RUN.

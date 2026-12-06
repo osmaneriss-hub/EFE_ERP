@@ -145,3 +145,9 @@ Aşama 32: 9 dosya, 4/4 gerçek SQLite/companyStore, SHA 7/7, aday 049. Fiziksel
 Kod: `d297448a9128bfb248bf64f35ca9b6157352d188`; taban: `5b860d7f8e416500c2418c32ea95374b141bee7b`.
 
 Aşama 33: 6 dosya, 7/7 gerçek SQLite, SHA 8/8, aday 050. Gerekçeli değişmez ters kayıt. 11 zorunlu MD + paket/liste/devir/kanıt. Tam kabul açık, ara kurulum yok.
+
+## Panorama Paket 01 — aşama 34 (6 Aralık 2026)
+
+Kod: `c64679ce8d02df37d9be38133f383c50c96ae3a2`; taban: `9ced096dcf2219f89a0f9d2389f534b3a818d4c7`.
+
+Aşama 34: 9 kaynak/model/test dosyası, 10/10 gerçek SQLite, SHA 11/11, aday 051. Emanet teslimi–mevcut stok çıkışı bağlantısı; 11 zorunlu MD + paket/liste/devir/kanıt. Tam kabul açık; ara kurulum yok.

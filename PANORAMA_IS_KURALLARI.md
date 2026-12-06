@@ -232,3 +232,9 @@ Yönetici, şirket store, kesin fatura/satır/depozito bileşeni; kümülatif te
 Kod: `d297448a9128bfb248bf64f35ca9b6157352d188`; taban: `5b860d7f8e416500c2418c32ea95374b141bee7b`.
 
 Yalnız yönetici; aynı şirket/cari/asıl kayıt; bir kere tam ters kayıt, ters kaydın ters kaydı yok. Net teslim/iade negatif olamaz, iade teslimi aşamaz. Asıl hareket silinemez/değiştirilemez. Aynı istek kimliği aynı içerikte idempotent, çelişki reddi; birim değişirse normal hareket kapalı. İptal kaynakta asıl hareketle düzeltme. Stok/mali kayıt yok.
+
+## Panorama Paket 01 — aşama 34 (6 Aralık 2026)
+
+Kod: `c64679ce8d02df37d9be38133f383c50c96ae3a2`; taban: `9ced096dcf2219f89a0f9d2389f534b3a818d4c7`.
+
+Yalnız yönetici; kesin tekil belge no + mevcut fatura kimliği + aynı cari/şirket; ayrı ambalaj satırı, tarihsel temel birim, tam tekil miktar ve doğru depo/raf/lot. Seri ve irsaliye kaynakları dışlanır. Tek emanet/tek stok/tek request id unique; tekrar idempotent, silme/değiştirme engelli. Yeni stok/mali kayıt yok. Bağlantı düzeltme ve sonraki iptal otomatik denetimi açık.

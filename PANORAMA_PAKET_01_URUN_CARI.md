@@ -210,3 +210,9 @@ Cari kartında fiziksel emanet takibi; kaynak fatura ve miktar kontrolü, 4/4 ge
 Kod: `d297448a9128bfb248bf64f35ca9b6157352d188`; taban: `5b860d7f8e416500c2418c32ea95374b141bee7b`.
 
 Fiziksel ambalaj emanet takibinde denetimli ters kayıt; 7/7 gerçek SQLite. Gerçek depozito iade faturası ve ekran kabulü açık. 38/88 kısmi.
+
+## Panorama Paket 01 — aşama 34 (6 Aralık 2026)
+
+Kod: `c64679ce8d02df37d9be38133f383c50c96ae3a2`; taban: `9ced096dcf2219f89a0f9d2389f534b3a818d4c7`.
+
+Mevcut cari emanet tesliminde stok bağlantısı adaylandı; 10/10 gerçek SQLite. 38/88 kısmi, kesin 0. Diğer hareket türleri ve gerçek ekran kabulü açık.

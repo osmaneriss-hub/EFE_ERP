@@ -235,3 +235,9 @@ Teslim teyidi, geri alma, İzle (ilişkili belge), yenile, arama, sayfalama, fil
 Kod: `d297448a9128bfb248bf64f35ca9b6157352d188`; taban: `5b860d7f8e416500c2418c32ea95374b141bee7b`.
 
 Ters kayıt, gerekçe ile tam miktar düzeltme, düzeltildi göstergesi, çift yönlü hareket kimlikleri ve CSV kolonları. UI NOT_RUN.
+
+## Panorama Paket 01 — aşama 34 (6 Aralık 2026)
+
+Kod: `c64679ce8d02df37d9be38133f383c50c96ae3a2`; taban: `9ced096dcf2219f89a0f9d2389f534b3a818d4c7`.
+
+Stok kanıtı, aday tablo, Bağla, gerekçeli Kaydet, Kapat/Vazgeç; ters emanet hareketinde tarihsel gösterim. UI NOT_RUN.

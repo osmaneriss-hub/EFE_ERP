@@ -226,3 +226,9 @@ Kod: `d4746c248dfa6cc0ff4959fce726708ca7c04d2c`; taban: `5bbfbdf83e2b30b5dec29af
 Kod: `d297448a9128bfb248bf64f35ca9b6157352d188`; taban: `5b860d7f8e416500c2418c32ea95374b141bee7b`.
 
 6 kaynak/model/migration/test dosyası. Gerekçeli tam ters kayıt, değişmez geçmiş, ters kayıt kimlikleri ve net emanet hesabı. 7/7 gerçek SQLite/companyStore, SHA 8/8. Aday 050, son bilinen canlı 043. 38/88 paket, 50/446 genel kısmi, kesin 0. Karar: asıl hareket değiştirilmez/silinmez, yalnız tam ters kayıt, ters kaydın yeniden ters kaydı yok; negatif bakiye engeli, stok/mali işlem yok. Birim değişimi/kayıp kaynak özel testleri, gerçek depozito iade faturası ve mali/depo/seri entegrasyonu açık. Ana şartname 25 bölüm üç parçada okundu. Gerçek tarayıcı, API, derleme, tüm migration ve yedek/geri yükleme uyumluluğu NOT_RUN. Görsel eşdeğerlik DOĞRULANAMADI. Main/canlı korunur; ara kurulum yok. [Kanıt](audit/evidence/PANORAMA_ASAMA_33_TEST.md).
+
+## Panorama Paket 01 — aşama 34 (6 Aralık 2026)
+
+Kod: `c64679ce8d02df37d9be38133f383c50c96ae3a2`; taban: `9ced096dcf2219f89a0f9d2389f534b3a818d4c7`.
+
+9 kaynak/model/migration/test/paket dosyası. Fiziksel emanet teslimi ile mevcut ayrı ambalaj satırının doğrudan stok çıkışını eşleştirme; depo/raf/lot, gerekçe, değişmez bağlantı. 10/10 gerçek SQLite/companyStore, SHA 11/11. Aday 051, canlı son bilinen 043; 38/88 paket, 50/446 genel kısmi, kesin 0. Karar: yalnız yönetici, tekil fatura ve kesin satır/birim, bir emanet bir tam stok çıkışı, geri alma/irsaliye/seri/çoklu lot kapsam dışı; stok/mali kayıt üretilmez. Hatalı bağ düzeltmesi, sonraki iptal otomatik denetimi, gerçek depozito iade faturası, mali entegrasyon, API/Chrome/build/lint/tam migration ve görsel NOT_RUN. Şartname 25 bölüm başlıkları kontrol edildi, tamamı bu tur yeniden okunmadı. Main/canlı korunur, ara kurulum yok. Devam: geri alma stok bağlantısı ve denetimli bağlantı düzeltmesi. [Kanıt](audit/evidence/PANORAMA_ASAMA_34_TEST.md).
