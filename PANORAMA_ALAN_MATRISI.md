@@ -332,3 +332,9 @@ DepositStockLink: return_id ve source_issue_link_id opsiyonel. DepositStockLinkC
 Kod: `4055da9688f5858c7ad95223cac576ef9a2ebd9e`; taban: `e84db0ac861fd7c4695009dc4eae773e38184753`.
 
 Product.product_type opsiyonel 17 seçim; boş/bilinmeyen korunur. Depozito rehberi id, kod, ad, temel birim, tür, seri takibi, aktiflik. Fiyat/maliyet projeksiyonu yok. DI/DS satır türü ayrımı açık.
+
+## Panorama Paket 01 — aşama 37 (6 Aralık 2026)
+
+Kod: `74a6d68caec6e8046f4a0fcd2cf704e90772c98a`; taban: `950fcc31356f4f7f4614d6c3b531a9c851ae4d1d`.
+
+DepositReturnDraft: DIT taslak numarası, cari/temsilci/depo kimliği ve adları, hareket tipi, işlem tarihi, vade günü/tarihi, ödeme tipi, matbu no, özel kod, açıklama, satır ürün kod/ad/temel birim/miktar/DI-DS-belirsiz/özel kod/not, revision, durum, iptal gerekçesi. Fiyat/vergi ve diğer mali alanlar açık.

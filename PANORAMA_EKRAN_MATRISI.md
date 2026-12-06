@@ -489,3 +489,9 @@ Mevcut kısmi hedefler ilerletildi. 38/88 paket, 50/446 genel kısmi; kesin 0. E
 Kod: `4055da9688f5858c7ad95223cac576ef9a2ebd9e`; taban: `e84db0ac861fd7c4695009dc4eae773e38184753`.
 
 Ürün kartı tür sınıflandırması ve depozito rehber altyapısı KISMİ. Yeni benzersiz ekran sayılmadı; önceki 38/88 paket, 50/446 genel kısmi; kesin 0.
+
+## Panorama Paket 01 — aşama 37 (6 Aralık 2026)
+
+Kod: `74a6d68caec6e8046f4a0fcd2cf704e90772c98a`; taban: `950fcc31356f4f7f4614d6c3b531a9c851ae4d1d`.
+
+Bağımsız depozito iade taslak listesi/başlık/satır ekranı adaylandı, KISMİ. Mevcut envanter eşleştirmesi yeniden sayılmadı: önceki 38/88 paket, 50/446 genel kısmi, kesin 0; yeni ekran hedef kimliği kesinleştirilmeli.

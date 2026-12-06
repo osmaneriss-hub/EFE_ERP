@@ -610,3 +610,9 @@ Yeni benzersiz hedef sayılmadı: 50/446 genel, 38/88 paket kısmi, kesin 0.
 Kod: `4055da9688f5858c7ad95223cac576ef9a2ebd9e`; taban: `e84db0ac861fd7c4695009dc4eae773e38184753`.
 
 Yeni benzersiz hedef sayılmadı; 50/446 genel ve 38/88 paket kısmi, kesin 0. Depozito iade ekranı bağımsız olarak açık.
+
+## Panorama Paket 01 — aşama 37 (6 Aralık 2026)
+
+Kod: `74a6d68caec6e8046f4a0fcd2cf704e90772c98a`; taban: `950fcc31356f4f7f4614d6c3b531a9c851ae4d1d`.
+
+Aşama 37 bağımsız taslak rotası ekler. Yeni hedef eşleştirmesi/sayımı yeniden yapılmadı; önceki 50/446 genel, 38/88 paket kısmi, kesin 0.

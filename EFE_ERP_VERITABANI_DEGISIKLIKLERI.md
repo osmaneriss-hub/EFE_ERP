@@ -357,3 +357,9 @@ Kod: `51a49532a88061b945f6b0f9b6141283ce4e1125`; taban: `89425e7fdb62d38585fc463
 Kod: `4055da9688f5858c7ad95223cac576ef9a2ebd9e`; taban: `e84db0ac861fd7c4695009dc4eae773e38184753`.
 
 Product JSON modeline opsiyonel product_type. Yeni SQL migration yok; aday 052, son bilinen canlı 043. Eski veriler yeniden sınıflandırılmadı. Gerçek store kabulü NOT_RUN.
+
+## Panorama Paket 01 — aşama 37 (6 Aralık 2026)
+
+Kod: `74a6d68caec6e8046f4a0fcd2cf704e90772c98a`; taban: `950fcc31356f4f7f4614d6c3b531a9c851ae4d1d`.
+
+053_deposit_return_draft.sql şirket/doc_no unique, taslak fiziksel silme engeli; DepositReturnDraft allowlist/JSON model. Minimal SQLite PASS; tam migration/geri yükleme NOT_RUN. Aday 053, canlı son bilinen 043.

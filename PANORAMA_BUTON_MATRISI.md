@@ -253,3 +253,9 @@ Geri alma stok kanıtı, gerekçeli bağlantı iptali ve iptal geçmişi; eski t
 Kod: `4055da9688f5858c7ad95223cac576ef9a2ebd9e`; taban: `e84db0ac861fd7c4695009dc4eae773e38184753`.
 
 Ürün kartında mevcut Yeni/Düzenle/Kaydet ve tür filtresi; depozito rehberi API kod/ad ve barkod sorgusu, sayfalama. Bağımsız iade ekranı henüz bağlı değil. UI NOT_RUN.
+
+## Panorama Paket 01 — aşama 37 (6 Aralık 2026)
+
+Kod: `74a6d68caec6e8046f4a0fcd2cf704e90772c98a`; taban: `950fcc31356f4f7f4614d6c3b531a9c851ae4d1d`.
+
+Yeni, Yenile, arama, sayfalama, Düzenle/İzle, ürün/kod/barkod rehberi, satır silme, taslağı kaydet, gerekçeli iptal ve kapat. Gerçek UI NOT_RUN.

@@ -163,3 +163,9 @@ Aşama 35: 11 benzersiz kaynak/model/test dosyası, 3/3 hedefli test, SHA 3/3, a
 Kod: `4055da9688f5858c7ad95223cac576ef9a2ebd9e`; taban: `e84db0ac861fd7c4695009dc4eae773e38184753`.
 
 Aşama 36: 9 dosya, 4/4 gerçek hedefli test, SHA 3/3, aday 052. Ürün tipleri ve depozito rehber altyapısı; 11 zorunlu MD + paket/liste/devir/kanıt. Tam kabul açık; ara kurulum yok.
+
+## Panorama Paket 01 — aşama 37 (6 Aralık 2026)
+
+Kod: `74a6d68caec6e8046f4a0fcd2cf704e90772c98a`; taban: `950fcc31356f4f7f4614d6c3b531a9c851ae4d1d`.
+
+Aşama 37: 11 dosya, 8/8 hedefli test, SHA 6/6, aday 053. Bağımsız depozito iade taslak ekranı; 11 zorunlu MD + paket/liste/devir/kanıt. Tam mali/ERP/görsel kabul açık; ara kurulum yok.

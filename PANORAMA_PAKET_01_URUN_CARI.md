@@ -228,3 +228,9 @@ Cari emanet stok geri alma ve denetimli eşleştirme iptali adaylandı; 3/3 hede
 Kod: `4055da9688f5858c7ad95223cac576ef9a2ebd9e`; taban: `e84db0ac861fd7c4695009dc4eae773e38184753`.
 
 Ürün tipi sınıflandırması ve depozito ürün rehberi adaylandı; 4/4 hedefli test. Mevcut 38/88 kısmi, kesin 0. Bağımsız depozito iade belgesi ve gerçek ekran kabulü açık.
+
+## Panorama Paket 01 — aşama 37 (6 Aralık 2026)
+
+Kod: `74a6d68caec6e8046f4a0fcd2cf704e90772c98a`; taban: `950fcc31356f4f7f4614d6c3b531a9c851ae4d1d`.
+
+Bağımsız depozito taslak ekranı adaylandı; ürün rehberi ve cari referansı. 8/8 hedefli; gerçek kesin fatura ve ekran kabulü açık. Önceki 38/88 sayım yeniden doğrulanmadı.

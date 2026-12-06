@@ -250,3 +250,9 @@ Yönetici/şirket store. Geri alma aynı kesin iade, tam miktar, kaynak çıkı�
 Kod: `4055da9688f5858c7ad95223cac576ef9a2ebd9e`; taban: `e84db0ac861fd7c4695009dc4eae773e38184753`.
 
 Tür sınıflandırması otomatik stok/mali işlem oluşturmaz. Eski türü tahminle doldurma yok. Rehber yalnız yönetici ve aynı şirket, açıkça Depozito ve etkin ürün. Aktif alternatif barkodlar dahil, pasif/başka şirket dışlanır. DI/DS anlamları tahmin edilmez. Bağımsız iade belge kuralları açık.
+
+## Panorama Paket 01 — aşama 37 (6 Aralık 2026)
+
+Kod: `74a6d68caec6e8046f4a0fcd2cf704e90772c98a`; taban: `950fcc31356f4f7f4614d6c3b531a9c851ae4d1d`.
+
+Yönetici ve şirket store; aktif müşteri/temsilci/depozito ürünü ve depo kontrolü, tarih/vade, üç ondalık miktar ve seri takipli tam sayı, DI/DS yalnız kod olarak; bağımsız taslak, sürüm kontrolü, gerekçeli iptal ve silme engeli. Hareket tipi geçici metin, 1–200 satır ve 0–3650 vade günü geliştirici sınırı. Mali/stok kayıt yok.

@@ -290,3 +290,9 @@ Mevcut kompakt stok kanıtı tablosuna geri alma ve iptal geçmişi/işlem gerek
 Kod: `4055da9688f5858c7ad95223cac576ef9a2ebd9e`; taban: `e84db0ac861fd7c4695009dc4eae773e38184753`.
 
 Mevcut ürün kartı sınıflandırma grubu ve kompakt listeye Ürün tipi kolonu. Mevcut ortak bileşenler korunur. Gerçek tarayıcı ve üç çözünürlük NOT_RUN.
+
+## Panorama Paket 01 — aşama 37 (6 Aralık 2026)
+
+Kod: `74a6d68caec6e8046f4a0fcd2cf704e90772c98a`; taban: `950fcc31356f4f7f4614d6c3b531a9c851ae4d1d`.
+
+Mevcut ortak Button/React Query/AppShell düzeninde kompakt taslak listesi, 2–3 sütun başlık, satır tablosu, rehber ve açık taslak uyarısı. Gerçek üç çözünürlük/ekran NOT_RUN.
