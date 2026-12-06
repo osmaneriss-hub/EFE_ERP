@@ -1,0 +1,67 @@
+{
+  "name": "DepositCustody",
+  "type": "object",
+  "properties": {
+    "party_id": {
+      "type": "string"
+    },
+    "invoice_id": {
+      "type": "string"
+    },
+    "invoice_no": {
+      "type": "string"
+    },
+    "line_index": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "component_id": {
+      "type": "string"
+    },
+    "code": {
+      "type": "string"
+    },
+    "name": {
+      "type": "string"
+    },
+    "unit": {
+      "type": "string"
+    },
+    "kind": {
+      "enum": [
+        "issue",
+        "return"
+      ]
+    },
+    "qty": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 10000000
+    },
+    "reason": {
+      "type": "string"
+    },
+    "request_id": {
+      "type": "string"
+    },
+    "movement_date": {
+      "type": "string",
+      "format": "date"
+    },
+    "actor_id": {
+      "type": "string"
+    }
+  },
+  "required": [
+    "party_id",
+    "invoice_id",
+    "line_index",
+    "component_id",
+    "kind",
+    "qty",
+    "reason",
+    "request_id",
+    "movement_date",
+    "actor_id"
+  ]
+}
