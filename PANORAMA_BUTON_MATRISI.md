@@ -325,3 +325,9 @@ Ortak kolon sıra/genişlik/gizle/sabitle, kayıtlı görünüm, detay çift tı
 Taban: `157b49928b7535ddf6517312e4967260242bc6c5`; onarım: `c4a46e24123406cc0f5f938ea407c738814b05f6`; kaynak: `e6b5d0bacc1dc7290edda1e0dfdd3b65fbdb6353`.
 
 Gelişmiş filtre uygula, koşul ekle/sil/temizle, kayıtlı görünüm ve tüm sonuçları CSV aktar; standart liste bileşeni üzerinden.
+
+## Panorama B03 / T01 — 7 Aralık 2026
+
+Taban `30b399316f3fe98bc6a7767011b34ca9e12cc00e`; kaynak `9b3494015525e71e8ca7502a8f26ec310a2402d4`.
+
+Ortak liste Yeni kart/Düzenle, etkin-pasif, yenile, arama/çoklu filtre/sıralama, kolon düzeni, kayıtlı görünüm, CSV/yazdır, detay/denetim geçmişi. Üst organizasyon sayfalı rehber ve banka tanım rehberi. Hiyerarşi kök/alt birim gezinmesi. Kaydet ve yeni, bağlı belge hareketleri, onay, kopya ve özel distribütör butonları açık.

@@ -389,3 +389,9 @@ B01: ana şartname bölüm 3/4 ortak ekran/liste standardı, 446 benzersiz katal
 Taban: `157b49928b7535ddf6517312e4967260242bc6c5`; onarım: `c4a46e24123406cc0f5f938ea407c738814b05f6`; kaynak: `e6b5d0bacc1dc7290edda1e0dfdd3b65fbdb6353`.
 
 B02: 25 bölümlü ana şartname tamamen okunmuştur (32.387 karakter, üç bölüm halinde); özellikle 4, 19, 21, 22. Resmi web ekranları bu tur yeniden açılmadı.
+
+## Panorama B03 / T01 — 7 Aralık 2026
+
+Taban `30b399316f3fe98bc6a7767011b34ca9e12cc00e`; kaynak `9b3494015525e71e8ca7502a8f26ec310a2402d4`.
+
+T01 17/17 tasarım REFERANS.md dosyası okundu. Resmi Distribütör https://yardim.univera.com.tr/Help/tr-TR/Dist.html ve Şube https://yardim.univera.com.tr/Help/tr-TR/listid1072.html 7 Aralık 2026 kontrol edildi. İkinci kaynak finans/banka şubesi; işletme şubesi değil. Diğer 13 katalog hedefinin Panorama karşılığı dokümanda DOĞRULANAMADI. EFE özgün organizasyon kartları ana şartname §5/6.1 ile tasarlandı; kesin eşdeğerlik yok.

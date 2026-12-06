@@ -666,3 +666,9 @@ Kod: `b5e314a8f31f7d12b9080015e80a3d84ae42f48b`; taban: `65a3e16dd15bc92a989d5e4
 Taban: `157b49928b7535ddf6517312e4967260242bc6c5`; onarım: `c4a46e24123406cc0f5f938ea407c738814b05f6`; kaynak: `e6b5d0bacc1dc7290edda1e0dfdd3b65fbdb6353`.
 
 Yeni rota yok. Mevcut standart sunucu listelerindeki 13 satış/genel kayıt + 3 alış modeli için ortak filtre. 3 ana veri modeli eski filtreleri korur. Özel pageReader ekranları kapsam dışı.
+
+## Panorama B03 / T01 — 7 Aralık 2026
+
+Taban `30b399316f3fe98bc6a7767011b34ca9e12cc00e`; kaynak `9b3494015525e71e8ca7502a8f26ec310a2402d4`.
+
+Yeni /organizasyon, Organizasyon > Organizasyon kartları. 8 sekme: işletme şubeleri, distribütörler, bölge müdürlükleri, satış kanalları, kâr merkezleri, iş yerleri, mağazalar, banka şubeleri. 9. sekme hiyerarşi. Mevcut şirket/yönetim, bayi, satış bölgesi, bütçe departman/masraf merkezi ve depo rotalarına bağlantı. Eski rotalar korunur.

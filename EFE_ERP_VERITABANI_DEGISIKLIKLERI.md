@@ -429,3 +429,9 @@ Yeni migration yok; mevcut records JSON verisi ve sorgu altyapısı kullanıldı
 Taban: `157b49928b7535ddf6517312e4967260242bc6c5`; onarım: `c4a46e24123406cc0f5f938ea407c738814b05f6`; kaynak: `e6b5d0bacc1dc7290edda1e0dfdd3b65fbdb6353`.
 
 Aday 053, yeni migration yok. Yedek testlerinin güncel hedefi açık sabit 53 olarak düzeltildi, eski kaynak sürümü ve rollback kontrolleri korunuyor; gerçek tekrar sonucu henüz doğrulanmadı.
+
+## Panorama B03 / T01 — 7 Aralık 2026
+
+Taban `30b399316f3fe98bc6a7767011b34ca9e12cc00e`; kaynak `9b3494015525e71e8ca7502a8f26ec310a2402d4`.
+
+OrganizationUnit JSON şeması ve companyStore entity allowlist. Aday 053, migration yok. Artışlı takip ve kod/ebeveyn kuralları transaction servisinde; indeks/DB-level benzersizlik henüz yok. Önceki şema ve işletme verisi değişmez.

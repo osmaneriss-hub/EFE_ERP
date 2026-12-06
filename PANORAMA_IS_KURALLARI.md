@@ -322,3 +322,9 @@ Mevcut recordPermissions ile rol, SQL company_id ile şirket kapsamı; filtre/CS
 Taban: `157b49928b7535ddf6517312e4967260242bc6c5`; onarım: `c4a46e24123406cc0f5f938ea407c738814b05f6`; kaynak: `e6b5d0bacc1dc7290edda1e0dfdd3b65fbdb6353`.
 
 AND koşulları, parametre bağlama, mevcut rol/şirket/sahiplik kapsamı ve izinli sütun doğrulaması. CSV ve liste aynı SQL. İlişkili kayıt özetlerinde B01 eklenen liste profillerinin önceki özel alanları daraltması engellendi. Mevcut mali kayıt işleyişi değişmedi.
+
+## Panorama B03 / T01 — 7 Aralık 2026
+
+Taban `30b399316f3fe98bc6a7767011b34ca9e12cc00e`; kaynak `9b3494015525e71e8ca7502a8f26ec310a2402d4`.
+
+Yalnız admin, şirketStore ve SQL company_id; tür sabit, izinli üst tür DAG, etkin üst, aktif çocuklu pasifleştirme engeli, gerekçe ve revision, şirket+tür kod tekilliği (banka şubesinde banka bazlı). Üst adı değişince bağlı alt kart adı/revizyon/audit aynı transaction içinde güncellenir. Banka şubesinin bankası değişmez, etkin banka şubesi bağlıyken banka pasifleştirilemez. Şube/organizasyon kartı tenant veya mali hareket yaratmaz. Banka adı kaydedildiği andaki snapshot; sonraki banka adı değişimi otomatik senkron değil. Banka hesabı-şube ataması açık.

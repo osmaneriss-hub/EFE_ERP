@@ -706,3 +706,9 @@ B01 CI run 47700655531/job 146243703437: 297/322 PASS, 25 FAIL, lint 5 hata, bui
 ## B02 — onarımın gerçek kabul sonucu (7 Aralık 2026)
 
 Onarım commit c4a46e24123406cc0f5f938ea407c738814b05f6: GitHub Actions run 47701697012, job 146246961963. Gerçek job logu doğrulandı: 322 test, 322 PASS, 0 FAIL, 0 SKIP; lint PASS; üretim derlemesi PASS; HTTP 1/1 PASS. 25 önceki test hatası ve 5 lint hatası yeniden çalıştırmada giderilmiş olarak doğrulandı. https://github.com/osmaneriss-hub/EFE_ERP/actions/runs/47701697012 . Bu sonuç onarım commitine aittir; sonraki 16 profil filtre genişletmesi ve 3 yeni test için aynı PASS iddia edilmez. Yeni kaynak/devir commit 84c55bf1ab8cdfc5d4903866ece7ffabe30cdaeb CI sorgusu: [{"id":47701985417,"status":"in_progress","conclusion":null}]. Görsel kabul NOT_RUN. Ana dal/canlı korunur.
+
+## Panorama B03 / T01 — 7 Aralık 2026
+
+Taban `30b399316f3fe98bc6a7767011b34ca9e12cc00e`; kaynak `9b3494015525e71e8ca7502a8f26ec310a2402d4`.
+
+B02 gerçek CI run 47701985417/job 146247870236: 325/325, 0 fail/skip, lint/build/HTTP 1/1 PASS. B03 3 yeni gerçek SQLite testi ve HTTP organizasyon senaryosu eklendi. B03 run 47703399125/job 146252321040 son sorguda in_progress; yeni PASS iddiası yok. Kanıt audit/evidence/PANORAMA_B03_TEST.md.

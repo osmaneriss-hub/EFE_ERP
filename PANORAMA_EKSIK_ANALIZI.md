@@ -423,3 +423,9 @@ Tam uygulama, gerçek ekran, ileri çoklu filtre (ana veri dışı), özel ekran
 Taban: `157b49928b7535ddf6517312e4967260242bc6c5`; onarım: `c4a46e24123406cc0f5f938ea407c738814b05f6`; kaynak: `e6b5d0bacc1dc7290edda1e0dfdd3b65fbdb6353`.
 
 B01 CI gerçek 322 test: 297 PASS/25 FAIL; lint 5 hata, build PASS, HTTP 1/1 PASS. B02 düzeltme ve 3 yeni test adayı, yeniden CI sonucu bekliyor. UI ve Panorama kabulü açık; tarih aralığı ve gruplama/toplamlar açık.
+
+## Panorama B03 / T01 — 7 Aralık 2026
+
+Taban `30b399316f3fe98bc6a7767011b34ca9e12cc00e`; kaynak `9b3494015525e71e8ca7502a8f26ec310a2402d4`.
+
+B03 T01 10 yeni kaynak adayı; 6 mevcut rota bağlantısı, ORG-017 açık. Banka hesabı-şube ilişkisi, distribütör gerçek erişim/yetki/üretici şablonu/tedarikçi/alt bayi/sipariş yönlendirme, çalışan ve depo/temsilci/işlem belgelerinde organizasyon ID, organizasyon veri izolasyonu ve parametre etkileri açık. Banka adı snapshot güncellemesi, adres il/ilçe kod rehberi, gerçek görsel kabul açık.

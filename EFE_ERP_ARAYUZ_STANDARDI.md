@@ -362,3 +362,9 @@ RecordScreen genel kolon ayarları, sıralama, sabitleme, gizleme ve isimli gör
 Taban: `157b49928b7535ddf6517312e4967260242bc6c5`; onarım: `c4a46e24123406cc0f5f938ea407c738814b05f6`; kaynak: `e6b5d0bacc1dc7290edda1e0dfdd3b65fbdb6353`.
 
 Standart liste filtre paneli genişletildi; mevcut kullanıcı kolon düzeni korunur, ana veri dışı varsayılan sabit layout zorunlu tutulmaz. Gerçek ekran NOT_RUN.
+
+## Panorama B03 / T01 — 7 Aralık 2026
+
+Taban `30b399316f3fe98bc6a7767011b34ca9e12cc00e`; kaynak `9b3494015525e71e8ca7502a8f26ec310a2402d4`.
+
+8 kart türü aynı RecordScreen ve EntityFormDialog: üç sütunlu gruplu form, sunucu filtre/CSV, isimli görünüm, kolon yönetimi, audit detay; ayrı sayfalı hiyerarşi. Yeni tarayıcı ekranı ve çözünürlük testi yapılmadı.

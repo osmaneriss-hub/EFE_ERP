@@ -561,3 +561,9 @@ B01 9 mevcut liste ekranı sunucu grid'i/CSV ortaklaştırması; diğer RecordSc
 Taban: `157b49928b7535ddf6517312e4967260242bc6c5`; onarım: `c4a46e24123406cc0f5f938ea407c738814b05f6`; kaynak: `e6b5d0bacc1dc7290edda1e0dfdd3b65fbdb6353`.
 
 16 ek sunucu liste profili için birleşik filtre, kaydedilen görünüm ve aynı kapsam CSV; mevcut 3 ana veri profiliyle toplam 19 model. KISMİ, UI kabulü bekliyor. Yeni ekran sayımı yok.
+
+## Panorama B03 / T01 — 7 Aralık 2026
+
+Taban `30b399316f3fe98bc6a7767011b34ca9e12cc00e`; kaynak `9b3494015525e71e8ca7502a8f26ec310a2402d4`.
+
+T01 kaynak kapsamı ORG-002, ORG-003, ORG-004, ORG-005, ORG-007, ORG-009, ORG-010, ORG-013, ORG-014, ORG-016: 10 katalog hedefi yeni KISMİ kaynak adayı. Mevcut ORG-001, ORG-006, ORG-008, ORG-011, ORG-012, ORG-015 için yeni çalışma alanından bağlantı, ayrı yeni kabul yok. ORG-017 organizasyon parametreleri açık. Banka/işletme şube referans ayrımı. Gerçek ekran kabulü NOT_RUN.

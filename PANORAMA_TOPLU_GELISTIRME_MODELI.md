@@ -68,3 +68,9 @@ B02: gerçek CI çalıştı, B01 kabul 297/322 PASS, 25 FAIL; lint 5 hata; build
 ## B02 — onarımın gerçek kabul sonucu (7 Aralık 2026)
 
 Onarım commit c4a46e24123406cc0f5f938ea407c738814b05f6: GitHub Actions run 47701697012, job 146246961963. Gerçek job logu doğrulandı: 322 test, 322 PASS, 0 FAIL, 0 SKIP; lint PASS; üretim derlemesi PASS; HTTP 1/1 PASS. 25 önceki test hatası ve 5 lint hatası yeniden çalıştırmada giderilmiş olarak doğrulandı. https://github.com/osmaneriss-hub/EFE_ERP/actions/runs/47701697012 . Bu sonuç onarım commitine aittir; sonraki 16 profil filtre genişletmesi ve 3 yeni test için aynı PASS iddia edilmez. Yeni kaynak/devir commit 84c55bf1ab8cdfc5d4903866ece7ffabe30cdaeb CI sorgusu: [{"id":47701985417,"status":"in_progress","conclusion":null}]. Görsel kabul NOT_RUN. Ana dal/canlı korunur.
+
+## Panorama B03 / T01 — 7 Aralık 2026
+
+Taban `30b399316f3fe98bc6a7767011b34ca9e12cc00e`; kaynak `9b3494015525e71e8ca7502a8f26ec310a2402d4`.
+
+T01 17 hedef incelendi; 10 kısmi kaynak adayı, 6 mevcut bağlantı, 1 parametre açık. B02 tam teknik PASS 325/325; B03 kabul bekliyor. 32 paket değişmedi; kesin ekran kapanışı yok.
