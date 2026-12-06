@@ -190,9 +190,9 @@ test("invoice product reports preserve recorded TL, snapshot representative, exp
   const c={...criteria,entity:"ProductInvoiceSummaryReport",report_from:"2026-12-01",report_to:"2026-12-02"};
   const page=readMasterGrid(db,a,c);assert.equal(page.total,2);
   const row=page.rows.find(r=>r.id===x.id);assert.deepEqual([row.sales_qty,row.purchase_qty,row.sales_net,row.purchase_net,row.sales_cost,row.gross_profit,row.margin_pct],[2,3,100,90,60,40,40]);
-  const unknown=page.rows.find(r=>r.id===y.id);assert.equal(unknown.sales_net,50);assert.equal(unknown.gross_profit,null);assert.equal(unknown.missing_sales_cost,1);
+  const unknown=page.rows.find(r=>r.id===y.id);assert.equal(unknown.sales_net,50);assert.equal(unknown.gross_profit,null);assert.equal(unknown.missing_cost_count,1);
   const details={...c,entity:"ProductInvoiceLineReport",sortKey:"doc_no"};
-  assert.equal(readMasterGrid(db,a,details).total,3);
+  assert.equal(readMasterGrid(db,a,details).total,4);assert(readMasterGrid(db,a,details).rows.some(x=>x.event_kind==="İptal tarihi eksik"));
   const selected={...details,filters:[{field:"representative_name",operator:"eq",value:"Eski temsilci"},{field:"product_code",operator:"eq",value:"P"}]};
   const exp=masterExportBatches(db,a,selected)(2048);assert.equal(exp.length,1);assert.equal(exp[0].currency,"USD");assert.equal(exp[0].line_net,100);assert.equal(exp[0].gross_profit,40);
   assert.equal(readMasterGrid(db,b,details).rows[0].doc_no,"F1");
