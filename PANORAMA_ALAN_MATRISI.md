@@ -218,3 +218,9 @@ Product manufacturer_id/extra_product_group_id; Party segment_id/chain_id; tanı
 Kod commit: `b5c2e31098d16e58c9a54535bfdb2dde97f33e22`. Önceki teslim: `0f29cd0fc365a237e6b669f9cc15ec403b741fad`.
 
 Yeni kalıcı kart alanı yok. Filtre isteği: filters[] {field,operator,value}; en çok 5, 150 karakter değer, izinli sütun, metin içerir/eşittir, sayı alt/üst sınır, boolean eşitlik. Sayısal aralıkta SQLite integer/real şartı. Mevcut ürün/cari/tanım projeksiyonları ve role maskesi korunur. Kayıtlı görünüm tarayıcı yerel tercihidir.
+
+## Panorama Paket 01 — aşama 19 (6 Aralık 2026)
+
+Kod commit: `900ab40edbef5d33efeaa0f3fc85811f2353cf73`. Önceki teslim: `721f3e36d8314cbaf7c4b3a6d3ee0acea792cee7`.
+
+Kalıcı alan veya API şeması değişmedi. Yerel görünüm columnLayout {order,widths,pins} saklar; yalnız izinli mevcut kolon anahtarları; px 88–360, en çok 2 sabit kolon ve toplam 480px. CSV görünür kolonların sırasını kullanır. Yetkisi değişmiş kolonlar düşer.

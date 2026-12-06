@@ -136,3 +136,9 @@ Kod commit: `c1388067c671ef2ebce4e5b472a8432a9fd7741e`.
 Kod commit: `b5c2e31098d16e58c9a54535bfdb2dde97f33e22`. Önceki teslim: `0f29cd0fc365a237e6b669f9cc15ec403b741fad`.
 
 Uygulanmış 0–5 koşul AND; arama ve mevcut tekil filtre ile AND; sayım, sayfalama ve CSV aynı SQL kriteri. Sütunlar server masterGridScope ile yeniden doğrulanır. Non-master CSV isteğinde dolu filters reddedilir. Sayısal alt/üst sınır boş/metin değerleri dışlar. Eski kayıtlı görünüm geçerli kapsamda kalır; hatalı/izin dışı filtre dizisi temizlenir. Yazma ve mali hareket yok.
+
+## Panorama Paket 01 — aşama 19 (6 Aralık 2026)
+
+Kod commit: `900ab40edbef5d33efeaa0f3fc85811f2353cf73`. Önceki teslim: `721f3e36d8314cbaf7c4b3a6d3ee0acea792cee7`.
+
+Kolon ayarı erişim hakkı vermez. İzinli kolonlar üzerinden yeniden normalizasyon; rol/şirket/ekran bazlı yerel görünüm; sabit kolonlar solda, diğerleri sıra ile; görünür kolonlar aynı sırayla CSV'ye gider. En fazla 2 sabit kolon, 480px toplam. Satır çift tıklama gerçek id bağlamını kullanır, mevcut düzenleme ve detay eylemleri korunur. Yeni veri yazma yok.

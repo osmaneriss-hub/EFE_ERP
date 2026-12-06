@@ -139,3 +139,9 @@ Arama, tam filtre, sıralama, CSV, Yeni/Düzenle, koşul ekle/kaldır, canlı ü
 Kod commit: `b5c2e31098d16e58c9a54535bfdb2dde97f33e22`. Önceki teslim: `0f29cd0fc365a237e6b669f9cc15ec403b741fad`.
 
 Gelişmiş filtre paneli: Koşul ekle, Kaldır, Uygula, Koşulları temizle; alan türüne göre operatör seçimi; 5 sınırı, doğrulama. Mevcut görünüm Kaydet/Sil ve sonuçları CSV aktar aktif koşulları kullanır. Çalışan tarayıcı doğrulaması NOT_RUN. Kolon sırası/genişliği/sabitleme ve çoklu seçim açık.
+
+## Panorama Paket 01 — aşama 19 (6 Aralık 2026)
+
+Kod commit: `900ab40edbef5d33efeaa0f3fc85811f2353cf73`. Önceki teslim: `721f3e36d8314cbaf7c4b3a6d3ee0acea792cee7`.
+
+Sütunlar panelinde sürükle/bırak ve yukarı/aşağı, genişlik sayı alanı, gizle/göster, sola sabitle ve varsayılan düzen. Kayıtlı görünüm Kaydet/Uygula düzeni taşır. Satır çift tıklaması mevcut detay seçimini açar (etkileşimli elemanlar hariç). Tarayıcı NOT_RUN. Çoklu seçim ve toplu işlem açık.

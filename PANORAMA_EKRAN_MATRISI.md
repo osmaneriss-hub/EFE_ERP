@@ -375,3 +375,9 @@ Toplu paket 45 URN +43 CRM. 38/88 birikimli kısmi, 50 diğer. Yeni 11 hedef: UR
 Kod commit: `b5c2e31098d16e58c9a54535bfdb2dde97f33e22`. Önceki teslim: `0f29cd0fc365a237e6b669f9cc15ec403b741fad`.
 
 URN-001 ve CRM-001: 0–5 VE koşulu, kayıtlı görünüm, sunucu sayım ve filtreli dışa aktarım kriteri adaylandı. /tanimlar ortak bileşen etkisi ayrı ekran sayılmadı. Bu iki hedef zaten kısmi: 38/88 ve 50/446 değişmedi; 0 kesin. Görseller ve üç çözünürlük kabulü NOT_RUN.
+
+## Panorama Paket 01 — aşama 19 (6 Aralık 2026)
+
+Kod commit: `900ab40edbef5d33efeaa0f3fc85811f2353cf73`. Önceki teslim: `721f3e36d8314cbaf7c4b3a6d3ee0acea792cee7`.
+
+URN-001/CRM-001: kolon sırası, genişlik, gizleme, sol sabitleme, kayıtlı görünüm ve satır çift tıklamasıyla detay adaylandı. İki hedef zaten KISMİ: 38/88, 50/446 değişmedi. Gerçek tarayıcı/ekran ve tam kart bağlamı NOT_RUN.

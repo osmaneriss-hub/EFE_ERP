@@ -176,3 +176,9 @@ Ortak kart çalışma alanı rol/kart kapsamlı; ziyaret edilen sekme state'i ko
 Kod commit: `b5c2e31098d16e58c9a54535bfdb2dde97f33e22`. Önceki teslim: `0f29cd0fc365a237e6b669f9cc15ec403b741fad`.
 
 Ortak kompakt açılır filtre paneli; aktif koşul sayısı ve AND açıklaması, 5 koşul sınırı, açık Uygula işlemi. Kayıtlı görünüm kullanıcı/şirket/rol/ekran bazlı yerel kalır. Görsel ölçüm ve 1366×768/1440×900/1920×1080 NOT_RUN. Gerçek görüntü üretilmedi.
+
+## Panorama Paket 01 — aşama 19 (6 Aralık 2026)
+
+Kod commit: `900ab40edbef5d33efeaa0f3fc85811f2353cf73`. Önceki teslim: `721f3e36d8314cbaf7c4b3a6d3ee0acea792cee7`.
+
+88–360px kullanıcı ayarlı kolon genişliği, varsayılan ad/unvan 240px, diğerleri 144px, işlem kolonu 240px; sabit kolonlar 2/480px. Sürükle/bırak ve klavye erişilebilir sıra düğmeleri; yatay kaydırma ve sticky aday. 1366×768, 1440×900, 1920×1080 kabul NOT_RUN. Tasarım tercihleri görsel eşdeğerlik kanıtı değildir.

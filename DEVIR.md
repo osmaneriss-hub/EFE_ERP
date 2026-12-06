@@ -49,3 +49,9 @@ Nakit bütçesi, bağımsız onay, revizyon, dönem kilidi ve yıllık entegrasy
 Kod commit: `b5c2e31098d16e58c9a54535bfdb2dde97f33e22`. Önceki teslim: `0f29cd0fc365a237e6b669f9cc15ec403b741fad`.
 
 Mevcut geliştirme dalı development/panorama-ilk-toplu. Kaynak 7 dosya; 5/5 hedefli test, 6/6 SHA. Ana veri çoklu filtre, kayıtlı görünüm, CSV kapsamı ve sayısal aralık. Tam ERP ve gerçek ekran kabulü NOT_RUN. 11 zorunlu MD, paket ve toplu liste güncellendi. Aday şema 047, main/canlı korunur; kurulum yok. Ayrıntı EFE_ERP_DURUM_DEVIR.md ve audit/evidence/PANORAMA_ASAMA_18_TEST.md.
+
+## Panorama Paket 01 — aşama 19 (6 Aralık 2026)
+
+Kod commit: `900ab40edbef5d33efeaa0f3fc85811f2353cf73`. Önceki teslim: `721f3e36d8314cbaf7c4b3a6d3ee0acea792cee7`.
+
+Mevcut development/panorama-ilk-toplu dalında 6 kaynak/test dosyası, 8/8 hedefli test, 8/8 SHA. Ortak kolon düzeni ve gerçek detay id bağlamı adaylandı. 11 zorunlu MD + paket, toplu liste, devir ve kanıt güncellendi. Main/canlı korunur, aday 047, ara kurulum yok. Tam kabul ve görüntü NOT_RUN. Ayrıntı EFE_ERP_DURUM_DEVIR.md ve audit/evidence/PANORAMA_ASAMA_19_TEST.md.

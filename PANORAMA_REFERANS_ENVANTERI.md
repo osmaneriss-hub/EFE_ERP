@@ -203,3 +203,9 @@ Kod commit: `c1388067c671ef2ebce4e5b472a8432a9fd7741e`.
 Kod commit: `b5c2e31098d16e58c9a54535bfdb2dde97f33e22`. Önceki teslim: `0f29cd0fc365a237e6b669f9cc15ec403b741fad`.
 
 URN-001 ve CRM-001 için mevcut referanslar korunuyor: https://yardim.univera.com.tr/Help/tr-TR/Urun.html ve https://yardim.univera.com.tr/Help/tr-TR/Musteri.html; yeni referans başlığı veya görsel doğrulaması yok. Çoklu filtre şartname bölüm 4 uyarınca geliştirildi. Gerçek EFE görseli NOT_RUN.
+
+## Panorama Paket 01 — aşama 19 (6 Aralık 2026)
+
+Kod commit: `900ab40edbef5d33efeaa0f3fc85811f2353cf73`. Önceki teslim: `721f3e36d8314cbaf7c4b3a6d3ee0acea792cee7`.
+
+URN-001 ve CRM-001 liste → kart ilişkisi tasarım dalındaki REFERANS.md ve EFE_ERP_EKRAN_BAGLANTI_HARITASI.md üzerinden doğrulandı; resmi URL'ler korunuyor. Yeni referans görüntüsü alınmadı. Panorama işlev ve bağlam eşdeğerliği hedef, kesin kabul değil.

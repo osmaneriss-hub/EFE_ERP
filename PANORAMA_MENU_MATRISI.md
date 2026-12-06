@@ -480,3 +480,9 @@ Mevcut /urunler, /cariler, /tanimlar. Dinamik grup ve toplu işlem paneli /tanim
 Kod commit: `b5c2e31098d16e58c9a54535bfdb2dde97f33e22`. Önceki teslim: `0f29cd0fc365a237e6b669f9cc15ec403b741fad`.
 
 Mevcut /urunler, /cariler ve /tanimlar RecordScreen üzerinden ortak gelişmiş filtre paneli kullanır. Yeni rota veya menü eklenmedi; önceki yetki kapsamı korunur.
+
+## Panorama Paket 01 — aşama 19 (6 Aralık 2026)
+
+Kod commit: `900ab40edbef5d33efeaa0f3fc85811f2353cf73`. Önceki teslim: `721f3e36d8314cbaf7c4b3a6d3ee0acea792cee7`.
+
+/urunler, /cariler ve /tanimlar mevcut menü/rota üzerinden ortak kolon panelini kullanır. Yeni bağımsız rota eklenmedi. Liste → seçili kayıt detay bağlamı korunur.

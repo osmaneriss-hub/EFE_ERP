@@ -130,3 +130,9 @@ Paket 01 (88 hedef) tek toplu geliştirme teslimi. Önceki a69eea60771b39010008d
 Kod commit: `b5c2e31098d16e58c9a54535bfdb2dde97f33e22`. Önceki teslim: `0f29cd0fc365a237e6b669f9cc15ec403b741fad`.
 
 7 kaynak/test dosyası (2 JSX, 4 JS kaynak, 1 test); mevcut ortak sorgu motorunun filtre isteklerine açılması, kayıtlı görünüm ve sayısal aralık düzeltmesi. 5/5 gerçek hedefli test, SHA 6/6; kesin ekran 0/446, kısmi 50/446, Paket 01 kısmi 38/88. Aday 047; canlı son bilinen 043. Kararlar: VE, en fazla 5, yalnız izinli ana veri sütunu, filtre taslağı Uygula ile etkin, numeric aralık sayı türü, geçersiz kayıtlı koşullar temizlenir. Gerçek görüntü 0, yeni resmi görüntü yok; build/lint/HTTP/Chrome ve tam kabul NOT_RUN; Node tam proje gereği >=22.22.0, izole test 22.16.0. Main/canlı veri korunur, ara kurulum yok. Devam: ortak kolon yönetimi ve seçim, kartlar ve kalan 88 hedefin açık işleri. [Kanıt](audit/evidence/PANORAMA_ASAMA_18_TEST.md).
+
+## Panorama Paket 01 — aşama 19 (6 Aralık 2026)
+
+Kod commit: `900ab40edbef5d33efeaa0f3fc85811f2353cf73`. Önceki teslim: `721f3e36d8314cbaf7c4b3a6d3ee0acea792cee7`.
+
+6 kaynak/test dosyası (2 JSX, 2 JS kaynak, 1 test, package.json); ortak kolon düzeni, kayıtlı görünüm, CSV kolon sırası ve gerçek satır id ile detay adaylandı. 8/8 hedefli test, SHA 8/8. 0 kesin, 50/446 kısmi, 38/88 paket kısmi; aday 047. Kullanıcı yeniden belirtti: Panorama ekran doluluğu, işleyişi ve bağlamları birlikte karşılanır; görünüm tek başına yeterli değil. Kararlar: yalnız ana veri listeleri; genişlik 88–360px, en fazla 2 sabit sütun/480px, yerel kayıtlı görünüm. Yeni gerçek ekran ve resmi görsel karşılaştırması yok; tam uygulama ve tarayıcı NOT_RUN. Main/canlı veri korunur, ara kurulum yok. Sonraki: çoklu seçim, gerçek toplu işlemler ve kart/sekme/bağlı belge bağlamları; kabul ve görsel. [Kanıt](audit/evidence/PANORAMA_ASAMA_19_TEST.md).
