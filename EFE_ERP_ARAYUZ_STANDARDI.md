@@ -356,3 +356,9 @@ Kompakt müşteri ve hesap listeleri ile gerekçeli atama formu; gerçek tarayı
 Kod: `b5e314a8f31f7d12b9080015e80a3d84ae42f48b`; taban: `65a3e16dd15bc92a989d5e41980725efd489490b`.
 
 RecordScreen genel kolon ayarları, sıralama, sabitleme, gizleme ve isimli görünüm; ana veri dışı varsayılan layout değişmez, kullanıcı düzen seçerse uygulanır. Tarayıcı kabulü NOT_RUN.
+
+## Panorama B02 — 7 Aralık 2026
+
+Taban: `157b49928b7535ddf6517312e4967260242bc6c5`; onarım: `c4a46e24123406cc0f5f938ea407c738814b05f6`; kaynak: `e6b5d0bacc1dc7290edda1e0dfdd3b65fbdb6353`.
+
+Standart liste filtre paneli genişletildi; mevcut kullanıcı kolon düzeni korunur, ana veri dışı varsayılan sabit layout zorunlu tutulmaz. Gerçek ekran NOT_RUN.

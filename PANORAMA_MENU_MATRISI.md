@@ -660,3 +660,9 @@ Müşteri-Hesap işlevi mevcut /tanimlar altında panel olarak eklendi; ayrı Fi
 Kod: `b5e314a8f31f7d12b9080015e80a3d84ae42f48b`; taban: `65a3e16dd15bc92a989d5e41980725efd489490b`.
 
 9 mevcut rota doğrulandı ve korunarak ortak liste motoruna bağlandı: Depolar (/depolar), Teklifler (/teklifler), Satış iadeleri (/iadeler), Döviz banka hareketleri (/doviz), Giderler (/giderler), Çek/senet (/cek-senet), Sabit kıymetler (/sabit-kiymet), Yevmiye (/muhasebe/yevmiye), Hesap planı (/muhasebe/hesap-plani). Yeni rota yok.
+
+## Panorama B02 — 7 Aralık 2026
+
+Taban: `157b49928b7535ddf6517312e4967260242bc6c5`; onarım: `c4a46e24123406cc0f5f938ea407c738814b05f6`; kaynak: `e6b5d0bacc1dc7290edda1e0dfdd3b65fbdb6353`.
+
+Yeni rota yok. Mevcut standart sunucu listelerindeki 13 satış/genel kayıt + 3 alış modeli için ortak filtre. 3 ana veri modeli eski filtreleri korur. Özel pageReader ekranları kapsam dışı.

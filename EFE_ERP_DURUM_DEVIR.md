@@ -314,3 +314,9 @@ Yeni çalışma modeli B01: 11 kaynak/test/paket dosyası, 9 mevcut liste rotas�
 ## B01 — GitHub Actions toplu kabul
 
 CI tanımı commit `94498ea8ebf27e23ee5cc342d8cedf6ebca2a298`, `.github/workflows/panorama-toplu-kabul.yml`. Sadece development/panorama-ilk-toplu kaynak değişiklikleriyle tetiklenen, salt okunur depo erişimli, Ubuntu/Node 22, npm ci ve npm run acceptance; canlı dağıtım ve üretim erişimi yok. Önceki çalışmayı iptal eden concurrency, 25 dakika üst sınır, kabul logu artifact 14 gün. İlk push sorgusunda workflow run dönmedi: CI sonucu NOT_VERIFIED, tam kabul NOT_RUN. İş akışı yapılandırıldı ancak tetiklenme/runner/izinler henüz doğrulanmadı. GitHub Actions kullanımı depo planının runner dakika kotasına tabidir. CI veya gerçek ekran kabulü olmadan TAM yok.
+
+## Panorama B02 — 7 Aralık 2026
+
+Taban: `157b49928b7535ddf6517312e4967260242bc6c5`; onarım: `c4a46e24123406cc0f5f938ea407c738814b05f6`; kaynak: `e6b5d0bacc1dc7290edda1e0dfdd3b65fbdb6353`.
+
+B02 kabul onarımı ve ortak filtre: 6 onarım dosyası, 7 ortak filtre/regresyon dosyası. 16 ek profil; 3 yeni test adayı. Gerçek ilk CI hataları kayıt altına alındı; onarım tekrar sonucu ve yeni filtre kabulü henüz doğrulanmadı. Main 6bfaf4d1eb5ef7ba97c6dcf5f39ebfc8644301ce korunuyor; aday 053, canlı/ara kurulum yok. 25 bölüm şartname bu tur tamamen okundu. Önceki 50/446 ve 38/88 doğrudan kısmi, TAM 0. Sonraki: CI sonucunu incele, kalan hataları düzelt, T01/T02 modül paketi.

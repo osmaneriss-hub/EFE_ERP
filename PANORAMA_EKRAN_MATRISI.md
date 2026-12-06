@@ -555,3 +555,9 @@ Müşteri–banka hesap atamaları listesi, müşteri arama/sayfalama, hesap/yö
 Kod: `b5e314a8f31f7d12b9080015e80a3d84ae42f48b`; taban: `65a3e16dd15bc92a989d5e41980725efd489490b`.
 
 B01 9 mevcut liste ekranı sunucu grid'i/CSV ortaklaştırması; diğer RecordScreen kullanan ekranlara kolon düzeni ve çift tıklama. KISMİ, gerçek ekran kabulü yok. 446 hedef 32 paket halinde listelendi.
+
+## Panorama B02 — 7 Aralık 2026
+
+Taban: `157b49928b7535ddf6517312e4967260242bc6c5`; onarım: `c4a46e24123406cc0f5f938ea407c738814b05f6`; kaynak: `e6b5d0bacc1dc7290edda1e0dfdd3b65fbdb6353`.
+
+16 ek sunucu liste profili için birleşik filtre, kaydedilen görünüm ve aynı kapsam CSV; mevcut 3 ana veri profiliyle toplam 19 model. KISMİ, UI kabulü bekliyor. Yeni ekran sayımı yok.

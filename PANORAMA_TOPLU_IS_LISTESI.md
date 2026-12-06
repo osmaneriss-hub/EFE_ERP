@@ -676,3 +676,9 @@ Kod: `6411df0f5937fd80020bb61f0873245a7665d0c4`; taban: `5c4c66a24204be4f9fb9350
 Kod: `b5e314a8f31f7d12b9080015e80a3d84ae42f48b`; taban: `65a3e16dd15bc92a989d5e41980725efd489490b`.
 
 Yeni model 446 benzersiz ID, 18 modül, 32 dengeli modül paketi; B01 ortak liste altyapısı. 50/446 önceki doğrudan kısmi, 38/88 paket, kesin 0. Yeni ekran sayılmadı. Ayrıntı PANORAMA_TOPLU_GELISTIRME_MODELI.md.
+
+## Panorama B02 — 7 Aralık 2026
+
+Taban: `157b49928b7535ddf6517312e4967260242bc6c5`; onarım: `c4a46e24123406cc0f5f938ea407c738814b05f6`; kaynak: `e6b5d0bacc1dc7290edda1e0dfdd3b65fbdb6353`.
+
+B02: ortak filtre ve gerçek CI onarım adayı. 50/446 önceki doğrudan kısmi; kesin 0. Yeni ekran kabulü sayılmaz.

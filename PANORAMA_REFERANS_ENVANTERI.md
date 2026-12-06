@@ -383,3 +383,9 @@ Resmi Müşteri-Hesap https://yardim.univera.com.tr/Help/tr-TR/MusteriHesap.html
 Kod: `b5e314a8f31f7d12b9080015e80a3d84ae42f48b`; taban: `65a3e16dd15bc92a989d5e41980725efd489490b`.
 
 B01: ana şartname bölüm 3/4 ortak ekran/liste standardı, 446 benzersiz katalog ID ve 18 modül doğrulandı. Bu tur resmi yardım sayfaları yeniden açılmadı; mevcut envanter temel alındı.
+
+## Panorama B02 — 7 Aralık 2026
+
+Taban: `157b49928b7535ddf6517312e4967260242bc6c5`; onarım: `c4a46e24123406cc0f5f938ea407c738814b05f6`; kaynak: `e6b5d0bacc1dc7290edda1e0dfdd3b65fbdb6353`.
+
+B02: 25 bölümlü ana şartname tamamen okunmuştur (32.387 karakter, üç bölüm halinde); özellikle 4, 19, 21, 22. Resmi web ekranları bu tur yeniden açılmadı.

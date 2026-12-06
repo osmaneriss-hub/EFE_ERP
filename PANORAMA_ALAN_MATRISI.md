@@ -398,3 +398,9 @@ CustomerBankAssignment: party_id, account_id, account_code/name, bank_id/name, m
 Kod: `b5e314a8f31f7d12b9080015e80a3d84ae42f48b`; taban: `65a3e16dd15bc92a989d5e41980725efd489490b`.
 
 9 kayıt modeli açık sütun allowlist'i: Warehouse, Quote, SalesReturn, ForeignMovement, Expense, Cheque, FixedAsset, JournalEntry, Account. Mevcut düzenleme verileri ve rol sınırları korunur. DBS rehberi müşteri ataması filtreli.
+
+## Panorama B02 — 7 Aralık 2026
+
+Taban: `157b49928b7535ddf6517312e4967260242bc6c5`; onarım: `c4a46e24123406cc0f5f938ea407c738814b05f6`; kaynak: `e6b5d0bacc1dc7290edda1e0dfdd3b65fbdb6353`.
+
+İzinli alanlarda eq/contains/gte/lte, en çok 5 koşul. Sayısal karşılaştırma yalnız numeric JSON; durum/yöntem/boolean etiketleri korunur. Tarih aralığı, özel kodlar ve eksik alanlar açık.

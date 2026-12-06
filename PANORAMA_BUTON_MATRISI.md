@@ -319,3 +319,9 @@ Müşteri arama, önceki/sonraki, seç, yenile, yeni atama, etkinleştir/pasifle
 Kod: `b5e314a8f31f7d12b9080015e80a3d84ae42f48b`; taban: `65a3e16dd15bc92a989d5e41980725efd489490b`.
 
 Ortak kolon sıra/genişlik/gizle/sabitle, kayıtlı görünüm, detay çift tıklama; 9 liste tam sonuç CSV, sunucu filtre/sıralama/sayfalama. Mevcut işlemler korunur.
+
+## Panorama B02 — 7 Aralık 2026
+
+Taban: `157b49928b7535ddf6517312e4967260242bc6c5`; onarım: `c4a46e24123406cc0f5f938ea407c738814b05f6`; kaynak: `e6b5d0bacc1dc7290edda1e0dfdd3b65fbdb6353`.
+
+Gelişmiş filtre uygula, koşul ekle/sil/temizle, kayıtlı görünüm ve tüm sonuçları CSV aktar; standart liste bileşeni üzerinden.

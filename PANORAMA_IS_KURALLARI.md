@@ -316,3 +316,9 @@ Admin, şirket kapsamlı store, etkin müşteri, etkin bankaya bağlı TL banka 
 Kod: `b5e314a8f31f7d12b9080015e80a3d84ae42f48b`; taban: `65a3e16dd15bc92a989d5e41980725efd489490b`.
 
 Mevcut recordPermissions ile rol, SQL company_id ile şirket kapsamı; filtre/CSV sütun allowlist; sayfalama ve tam sonuç aktarımı, Türkçe boolean etiketi. DBS rehberinde etkin müşteri, aktif DBS ataması ve güncel banka/hesap eşleşmesi. Mali hareket işleyişi değişmedi.
+
+## Panorama B02 — 7 Aralık 2026
+
+Taban: `157b49928b7535ddf6517312e4967260242bc6c5`; onarım: `c4a46e24123406cc0f5f938ea407c738814b05f6`; kaynak: `e6b5d0bacc1dc7290edda1e0dfdd3b65fbdb6353`.
+
+AND koşulları, parametre bağlama, mevcut rol/şirket/sahiplik kapsamı ve izinli sütun doğrulaması. CSV ve liste aynı SQL. İlişkili kayıt özetlerinde B01 eklenen liste profillerinin önceki özel alanları daraltması engellendi. Mevcut mali kayıt işleyişi değişmedi.

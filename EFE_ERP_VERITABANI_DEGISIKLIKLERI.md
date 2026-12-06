@@ -423,3 +423,9 @@ CustomerBankAssignment JSON şeması ve companyStore entity allowlist eklendi. M
 Kod: `b5e314a8f31f7d12b9080015e80a3d84ae42f48b`; taban: `65a3e16dd15bc92a989d5e41980725efd489490b`.
 
 Yeni migration yok; mevcut records JSON verisi ve sorgu altyapısı kullanıldı. Aday 053. 2201 sentetik satır (2200 aynı şirket + 1 diğer şirket) minimal SQLite testinde kullanıldı, gerçek migration NOT_RUN.
+
+## Panorama B02 — 7 Aralık 2026
+
+Taban: `157b49928b7535ddf6517312e4967260242bc6c5`; onarım: `c4a46e24123406cc0f5f938ea407c738814b05f6`; kaynak: `e6b5d0bacc1dc7290edda1e0dfdd3b65fbdb6353`.
+
+Aday 053, yeni migration yok. Yedek testlerinin güncel hedefi açık sabit 53 olarak düzeltildi, eski kaynak sürümü ve rollback kontrolleri korunuyor; gerçek tekrar sonucu henüz doğrulanmadı.

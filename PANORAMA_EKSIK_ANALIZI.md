@@ -417,3 +417,9 @@ Müşteri banka şubesi, gerçek DBS sözleşmesi/limit, banka entegrasyonu, DBS
 Kod: `b5e314a8f31f7d12b9080015e80a3d84ae42f48b`; taban: `65a3e16dd15bc92a989d5e41980725efd489490b`.
 
 Tam uygulama, gerçek ekran, ileri çoklu filtre (ana veri dışı), özel ekranlar, DBS banka şubesi/gerçek sözleşme, ortak ticari belge ve diğer 32 paket açık. B01 9 mevcut listeyi iyileştirir, yeni ekran kabulü sayılmaz.
+
+## Panorama B02 — 7 Aralık 2026
+
+Taban: `157b49928b7535ddf6517312e4967260242bc6c5`; onarım: `c4a46e24123406cc0f5f938ea407c738814b05f6`; kaynak: `e6b5d0bacc1dc7290edda1e0dfdd3b65fbdb6353`.
+
+B01 CI gerçek 322 test: 297 PASS/25 FAIL; lint 5 hata, build PASS, HTTP 1/1 PASS. B02 düzeltme ve 3 yeni test adayı, yeniden CI sonucu bekliyor. UI ve Panorama kabulü açık; tarih aralığı ve gruplama/toplamlar açık.
