@@ -1,4 +1,5 @@
 import {exposure} from "./sales.server.js";
+import {agingBuckets,classifyDueDate} from "./receivable-aging.js";
 // Cari ekstre (borç/alacak defteri) ve vade yaşlandırma hesapları.
 import { scaled, fmt } from "./money.server.js";
 import { istanbulToday } from "./stock.server.js";
@@ -75,17 +76,12 @@ export async function statementImpl(sr, { party_id, from, to }) {
   }
 
   const today = istanbulToday();
-  const buckets = { not_due: 0n, d30: 0n, d60: 0n, d90: 0n, d90p: 0n };
+  const buckets=Object.fromEntries(agingBuckets.map(key=>[key,0n]));
   for (const i of items(salesInv)) {
     if (i.status !== "posted") continue;
     const rem = scaled(i.total_gross, 2) - scaled(i.paid_amount || 0, 2) - scaled(i.returned_amount || 0, 2) + scaled(i.refunded_amount,2);
     if (rem <= 0n) continue;
-    const days = Math.floor((Date.parse(today) - Date.parse(i.due_date || i.invoice_date)) / 86400000);
-    if (days <= 0) buckets.not_due += rem;
-    else if (days <= 30) buckets.d30 += rem;
-    else if (days <= 60) buckets.d60 += rem;
-    else if (days <= 90) buckets.d90 += rem;
-    else buckets.d90p += rem;
+    buckets[classifyDueDate(i.due_date,today).bucket]+=rem;
   }
 
   const risk=await exposure(sr,party.id,today);
@@ -102,9 +98,8 @@ export async function statementImpl(sr, { party_id, from, to }) {
     totals: { debit: fmt(debit), credit: fmt(credit) },
     lines,
     aging: {
-      not_due: fmt(buckets.not_due), d30: fmt(buckets.d30), d60: fmt(buckets.d60),
-      d90: fmt(buckets.d90), d90p: fmt(buckets.d90p),
-      total: fmt(buckets.not_due + buckets.d30 + buckets.d60 + buckets.d90 + buckets.d90p),
+      ...Object.fromEntries(agingBuckets.map(key=>[key,fmt(buckets[key])])),
+      total:fmt(agingBuckets.reduce((sum,key)=>sum+buckets[key],0n)),
     },
   };
 }

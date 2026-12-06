@@ -31,7 +31,8 @@ function Period({ title, run, extra, extraInput, children }) {
   const first = today.slice(0,8) + "01";
   const [period,setPeriod] = useState({from:first,to:today});
   const valid = Boolean(period.from && period.to && period.from <= period.to);
-  const result = useQuery({ queryKey:["period",title,period,extra], queryFn:()=>run({data:{...period,...extra}}), enabled:valid && (!extra || Object.values(extra).every(Boolean)) });
+  const {user}=useAuth();
+  const result = useQuery({ queryKey:["period",user?.company_id,user?.id,user?.role,title,period,extra], queryFn:()=>run({data:{...period,...extra}}), enabled:valid && (!extra || Object.values(extra).every(Boolean)) });
   return <section className="grid gap-4">
     <h1 className="text-xl font-semibold">{title}</h1>
     <div className="flex flex-wrap items-end gap-3">
@@ -72,7 +73,7 @@ export function PartyStatement() {
       <p className="text-xs">{data.risk.available===null?"Limit tanımlanmamış":`Kalan limit: ${formatTRY(data.risk.available)}`} · {data.risk.overdue?"30 günü aşan gecikme var":"30 günü aşan gecikme yok"}. Satış riski, seçilen ekstre döneminden bağımsız güncel durumdur.</p>
     </section>}
     <ResultTable columns={[["date","Tarih"],["doc_no","Belge"],["kind","İşlem"],["debit","Borç",true],["credit","Alacak",true],["balance","Bakiye",true]]} rows={data.lines} />
-    <ResultTable columns={[["not_due","Vadesi gelmemiş",true],["d30","1–30",true],["d60","31–60",true],["d90","61–90",true],["d90p","91+",true]]} rows={[data.aging]} />
+    <ResultTable columns={[["not_due","Vadesi gelmemiş",true],["d30","1–30",true],["d60","31–60",true],["d90","61–90",true],["d90p","91+",true],["unknown","Vade belirsiz",true]]} rows={[data.aging]} />
   </>}</Period>;
 }
 

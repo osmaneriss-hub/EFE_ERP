@@ -4393,3 +4393,18 @@ test("Panorama cari mali sekmeleri: tek cari kapsamı ve yaşlandırma mutabakat
   const other=await user("b","admin","risk-scope@b.test");
   await assert.rejects(read(sr=>customerReceivables(sr,party.id,day),other),/bulunamadı/);
 });
+
+test("Panorama kart içi ekstre: vade belirsizliği ve güncel alacak yaşlandırması uyumu",async t=>{
+  const {party,write,read}=await setup(t);
+  const {statementImpl}=await import("../src/lib/statement.server.js");
+  const {customerReceivables}=await import("../src/lib/receivables.server.js");
+  await write(async sr=>{
+    await sr.entities.SalesInvoice.create({party_id:party.id,doc_no:"STAT-UNKNOWN",status:"posted",invoice_date:"2026-01-01",due_date:"invalid",total_gross:125,paid_amount:25});
+    await sr.entities.SalesInvoice.create({party_id:party.id,doc_no:"STAT-MISSING",status:"posted",invoice_date:"2026-01-01",total_gross:50});
+  });
+  const s=await read(sr=>statementImpl(sr,{party_id:party.id,from:"2000-01-01",to:"2099-01-01"}));
+  const r=await read(sr=>customerReceivables(sr,party.id,s.risk.date));
+  assert.equal(s.aging.unknown,150);assert.equal(s.aging.total,150);
+  assert.equal(s.aging.unknown,r.summary.unknown);assert.equal(s.aging.total,r.summary.open);
+  assert.equal(s.closing,s.opening+s.totals.debit-s.totals.credit);
+});

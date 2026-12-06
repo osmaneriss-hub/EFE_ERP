@@ -572,5 +572,5 @@ export const disposeAsset = createServerFn({ method: "POST" })
 
 export const getPartyStatement = createServerFn({ method: "GET" })
   .middleware([permissionRead("ledger:read")])
-  .validator(z.object({ party_id: id, from: date, to: date }))
+  .validator(z.object({ party_id: id, from: date, to: date }).refine(data=>data.from<=data.to,{message:"Başlangıç tarihi bitişten sonra olamaz.",path:["to"]}))
   .handler(({ data, context }) => statementImpl(sr(context), data));

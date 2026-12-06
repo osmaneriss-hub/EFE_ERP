@@ -1,5 +1,6 @@
 import {fmt,scaled} from './money.server.js';
 import {istanbulToday} from './stock.server.js';
+import {agingBuckets,classifyDueDate} from './receivable-aging.js';
 
 // Güncel belge bakiyeleri; geçmiş dönem veya 120 hesap mutabakatı değildir.
 export async function receivablesOverview(sr, today=istanbulToday(), partyId=null) {
@@ -10,7 +11,7 @@ export async function receivablesOverview(sr, today=istanbulToday(), partyId=nul
   ]);
   const partyMap=new Map(parties.map(p=>[p.id,p])),defMap=new Map(defs.map(d=>[d.id,d.name]));
   const rows=new Map(), invoiced=new Map(),details=[],issues=[];
-  const buckets=['not_due','d30','d60','d90','d90p','unknown'];
+  const buckets=agingBuckets;
   function get(id,name){
     if(!rows.has(id)){
       const p=partyMap.get(id);
@@ -26,12 +27,10 @@ export async function receivablesOverview(sr, today=istanbulToday(), partyId=nul
     const open=gross-paid-returned+refunded;
     if(open<0n){issues.push({doc_no:i.doc_no,party_name:i.party_name,reason:'Negatif açık tutar; mutabakat gerekli.'});continue;}
     if(!open)continue;
-    const due=i.due_date;const parsed=Date.parse(due);const valid=typeof due==='string'&&/^\d{4}-\d{2}-\d{2}$/.test(due)&&Number.isFinite(parsed)&&new Date(parsed).toISOString().slice(0,10)===due;
-    const days=valid?Math.floor((Date.parse(today)-parsed)/86400000):null;
-    const bucket=days==null?'unknown':days<=0?'not_due':days<=30?'d30':days<=60?'d60':days<=90?'d90':'d90p';
+    const {due_date,days,bucket}=classifyDueDate(i.due_date,today);
     const r=get(i.party_id,i.party_name);r[bucket]+=open;
-    if(!valid)issues.push({doc_no:i.doc_no,party_name:i.party_name,reason:'Vade tarihi belirsiz.'});
-    details.push({id:i.id,party_id:i.party_id,party_name:r.name,doc_no:i.doc_no,date:i.invoice_date,due_date:valid?due:null,days,bucket,currency:i.currency??'TRY',gross:fmt(gross),paid:fmt(paid),returned:fmt(returned),refunded:fmt(refunded),open:fmt(open)});
+    if(bucket==='unknown')issues.push({doc_no:i.doc_no,party_name:i.party_name,reason:'Vade tarihi belirsiz.'});
+    details.push({id:i.id,party_id:i.party_id,party_name:r.name,doc_no:i.doc_no,date:i.invoice_date,due_date,days,bucket,currency:i.currency??'TRY',gross:fmt(gross),paid:fmt(paid),returned:fmt(returned),refunded:fmt(refunded),open:fmt(open)});
   }
   for(const o of orders){
     const open=scaled(o.total_gross,2)-(o.invoice_mode==='per_dispatch'?(invoiced.get(o.id)??0n):0n);
@@ -48,7 +47,7 @@ export async function customerReceivables(sr,partyId,today=istanbulToday()){
   if(typeof partyId!=="string"||!partyId)throw new Error("Cari seçilmelidir.");
   const report=await receivablesOverview(sr,today,partyId);
   const summary=report.rows.find(row=>row.id===partyId)??null;
-  const buckets=["not_due","d30","d60","d90","d90p","unknown"];
+  const buckets=agingBuckets;
   const aging=buckets.map(bucket=>{
     const docs=report.details.filter(d=>d.bucket===bucket);
     const sum=key=>docs.reduce((total,doc)=>total+scaled(doc[key],2),0n);
