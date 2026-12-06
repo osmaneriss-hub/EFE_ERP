@@ -1,5 +1,6 @@
 import { fmt, scaled } from "./money.server.js";
 import {validateCustomerPreferences} from "./customer-preferences.js";
+import {normalizePhysical} from "./product-physical.js";
 import { stockLotsRaw } from "./stock.server.js";
 
 export const masterLinks={Product:{category_id:'category',subcategory_id:'subcategory',product_group_id:'product_group',brand_id:'brand',responsible_id:'responsible',representative_id:'representative'},Party:{representative_id:'representative',region_id:'region',party_group_id:'party_group'}};
@@ -74,7 +75,7 @@ export async function saveCatalogMaster(store,entity,data,id){
     const duplicate=(await collection.filter({barcode:merged.barcode})).some(r=>r.id!==id);
     if(duplicate) throw new Error('Barkod başka üründe kullanılıyor.');
   }
-  const record=entity==='Product'?{...data,...(data.selling_price!==undefined?{sale_price:data.selling_price}:{})}:data;
+  const record=entity==='Product'?{...data,...normalizePhysical(data,old),...(data.selling_price!==undefined?{sale_price:data.selling_price}:{})}:data;
   if (record.safety_stock === "") record.safety_stock = 0;
   if (record.max_stock === "") record.max_stock = null;
   return id?collection.update(id,record):collection.create(record);

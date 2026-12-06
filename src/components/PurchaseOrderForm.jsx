@@ -77,7 +77,7 @@ export default function PurchaseOrderForm({ open, onOpenChange, onDone }) {
             <Label className="block text-sm">Kalemler</Label>
             {lines.map((l, i) => (
               <PurchaseLineRow
-                key={i} line={l}
+                key={i} line={l} partyId={partyId}
                 onChange={(n) => setLines((s) => s.map((x, j) => (j === i ? n : x)))}
                 onRemove={() => setLines((s) => (s.length > 1 ? s.filter((_, j) => j !== i) : s))}
               />

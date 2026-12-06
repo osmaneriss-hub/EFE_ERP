@@ -7,6 +7,7 @@ import { scaled, fmt, divRound, lineAmounts, lineToRecord } from "./money.server
 import { istanbulToday, addDays, nextNo, warehouseByKind, costTotal } from "./stock.server.js";
 import { ensureCodes, postJournal, postPurchaseInvoice } from "./accounting.server.js";
 import { recordCash } from "./cash.server.js";
+import {supplierSnapshot} from "./product-supplier.server.js";
 
 const items = (r) => r.items ?? r;
 
@@ -32,7 +33,8 @@ export async function createPurchaseOrderImpl(sr, input) {
     const p = pmap.get(l.product_id);
     if (!p) throw new Error("Ürün bulunamadı.");
     const a = lineAmounts({ qty: l.qty, unit_price: l.unit_cost, discount_rate: 0, vat_rate: p.vat_rate });
-    const line=currencyLine(lineToRecord({product_id:p.id,product_name:p.name,qty:l.qty,unit_cost:l.unit_cost,vat_rate:p.vat_rate},a),a,currency,"unit_cost");
+    const supplier_product_snapshot=await supplierSnapshot(sr,p,party);
+    const line=currencyLine(lineToRecord({product_id:p.id,product_name:p.name,qty:l.qty,unit_cost:l.unit_cost,vat_rate:p.vat_rate,...(supplier_product_snapshot?{supplier_product_snapshot}:{})},a),a,currency,"unit_cost");
     net+=scaled(line.line_net,2);vat+=scaled(line.line_vat,2);
     lines.push(line);
   }

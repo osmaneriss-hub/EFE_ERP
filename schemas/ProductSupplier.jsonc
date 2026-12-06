@@ -1,0 +1,35 @@
+{
+  "name": "ProductSupplier",
+  "type": "object",
+  "properties": {
+    "product_id": {
+      "type": "string"
+    },
+    "party_id": {
+      "type": "string"
+    },
+    "supplier_code": {
+      "type": "string",
+      "maxLength": 80
+    },
+    "unit": {
+      "type": "string"
+    },
+    "lead_days": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 365
+    },
+    "is_active": {
+      "type": "boolean"
+    }
+  },
+  "required": [
+    "product_id",
+    "party_id",
+    "supplier_code",
+    "unit",
+    "lead_days",
+    "is_active"
+  ]
+}

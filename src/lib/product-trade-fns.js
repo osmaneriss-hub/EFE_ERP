@@ -25,3 +25,10 @@ export const getProductLinks=createServerFn({method:"GET"}).middleware([permissi
   return productLinks(context.store,data.product_id,listPurchaseContracts);
 });
 export const putProductAlternative=createServerFn({method:"POST"}).middleware([adminWrite]).validator(z.object({product_id:id,alternative_id:id,id:id.optional(),is_active:z.boolean(),note:z.string().trim().max(300).default("")})).handler(async({data,context})=>(await import("./product-links.server.js")).saveProductAlternative(context.store,data));
+
+export const getProductSuppliers=createServerFn({method:"GET"}).middleware([permissionRead("system:admin")]).validator(z.object({product_id:id})).handler(async({data,context})=>(await import("./product-supplier.server.js")).listProductSuppliers(context.store,data.product_id));
+export const putProductSupplier=createServerFn({method:"POST"}).middleware([adminWrite]).validator(z.object({product_id:id,party_id:id,id:id.optional(),supplier_code:z.string().trim().min(1).max(80),lead_days:z.number().int().min(0).max(365),is_active:z.boolean()})).handler(async({data,context})=>(await import("./product-supplier.server.js")).saveProductSupplier(context.store,data));
+export const getPurchaseSupplierSnapshot=createServerFn({method:"GET"}).middleware([permissionRead("purchase:create")]).validator(z.object({product_id:id,party_id:id})).handler(async({data,context})=>{
+ const [product,party]=await Promise.all([context.store.entities.Product.get(data.product_id),context.store.entities.Party.get(data.party_id)]);
+ return (await import("./product-supplier.server.js")).supplierSnapshot(context.store,product,party);
+});

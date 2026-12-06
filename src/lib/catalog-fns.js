@@ -38,6 +38,8 @@ const masterEntities = {
     code, name, short_name: z.string().trim().max(80).optional(), unit: z.enum(["adet", "kg", "lt", "koli", "paket"]).default("adet"),
     category_id:optionalRef, subcategory_id:optionalRef, product_group_id:optionalRef, brand_id:optionalRef, responsible_id:optionalRef, representative_id:optionalRef,
     barcode:z.string().trim().max(64).optional(), manufacturer_code:smallText, description:smallText,
+    ...Object.fromEntries(["width_mm","length_mm","height_mm","gross_weight_g","net_weight_g","content_ml"].map(key=>[key,z.union([z.number().int().min(0).max(1e9),z.literal(""),z.null()]).optional()])),
+    packaging_type:z.string().trim().max(80).optional(),
     purchase_price: balance.default(0), selling_price: balance.default(0),
     vat_rate: z.number().min(0).max(100).default(20),
     serial_required: z.boolean().optional(),
