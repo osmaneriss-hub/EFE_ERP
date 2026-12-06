@@ -49,3 +49,26 @@ test("composition audit exposes incoming and outgoing changes without crossing c
  await write(s=>s.entities.ProductComposition.create({product_id:x.id,component_id:y.id,kind:"deposit",qty:999,is_active:true}),b);
  await read(db=>{for(const id of [x.id,y.id]){const rows=cardAuditPage(db,"a",{entity:"Product",record_id:id}).rows.filter(r=>r.entity==="ProductComposition");assert.equal(rows.length,1);assert.equal(rows[0].changes.find(c=>c.field==="qty").after,2);}});
 });
+
+test("composition unit integrity is protected in both directions including inactive history",async t=>{
+ const {save,write,read}=await fixture(t);
+ const x=await save(p("BUNDLE")),y=await save(p("COMPONENT")),z=await save(p("UNRELATED"));
+ const rel=await write(s=>s.entities.ProductComposition.create({product_id:x.id,component_id:y.id,kind:"bundle",qty:2,is_active:true,reason:"Sentetik ilişki"}));
+ await assert.rejects(save({unit:"koli"},x.id),/temel birimi/);
+ await assert.rejects(save({unit:"koli"},y.id),/temel birimi/);
+ await write(s=>s.entities.ProductComposition.update(rel.id,{is_active:false}));
+ await assert.rejects(save({unit:"koli"},y.id),/temel birimi/);
+ assert.equal((await save({unit:"koli"},z.id)).unit,"koli");
+ await write(s=>s.entities.ProductComposition.create({product_id:"foreign",component_id:z.id,kind:"bundle",qty:2,is_active:true}),b);
+ assert.equal((await save({unit:"paket"},z.id)).unit,"paket");
+ await read(async db=>{const s=companyStore(db,a);assert.equal((await s.entities.Product.get(y.id)).unit,"adet");assert.equal((await s.entities.ProductComposition.get(rel.id)).qty,2);});
+});
+test("serial enrollment rejects active fractional composition without changing history",async t=>{
+ const {save,write,read}=await fixture(t);
+ const x=await save(p("PACK")),y=await save(p("PART"));
+ const rel=await write(s=>s.entities.ProductComposition.create({product_id:x.id,component_id:y.id,kind:"bundle",qty:1.5,is_active:true,reason:"Sentetik ilişki"}));
+ await assert.rejects(save({serial_required:true},y.id),/Kesirli miktarlı/);
+ await read(async db=>{const s=companyStore(db,a);assert.notEqual((await s.entities.Product.get(y.id)).serial_required,true);assert.equal((await s.entities.ProductComposition.get(rel.id)).qty,1.5);});
+ await write(s=>s.entities.ProductComposition.update(rel.id,{qty:2}));
+ assert.equal((await save({serial_required:true},y.id)).serial_required,true);
+});

@@ -340,3 +340,8 @@ Yeni metadata ile kayıt ilk kez zenginleştirildiğinde şirket içi artışlı
 Taban `8abbb5bb5877807094cf25f3fb9975eac27ece1a`; kaynak `9b11b386e07522824443d9bfbc2c67d189a99738`.
 
 Yalnız admin yeni çalışma alanı ve sabit kapsam parametreleri. Ürün tanımı ve bağlı ürün sorgusu company_id ve açık tür/alan listesi; aynı CSV kapsamı. Seviye 2 yalnız seviye 1'e bağlı; etkin üst, şirket kapsamı, seviyeli grup kodu Türkçe katlamayla tekil, kullanılan üst değiştirilemez, etkin çocuk/ürün varken pasifleştirme yok. Ürün seviyeleri birbiriyle eşleşir. Dinamik grup yeni seviye adlarını mevcut koşul motorunda kullanır. Seviyeli toplu atama ayrıca eklenmedi; diğer toplu işlemler korunur.
+
+
+## B06.1 — Ürün bileşim bütünlüğü adayı (7 Aralık 2026)
+
+Taban `7e21bfbcc8f3a707b7d955f7cebc943b427b62f9`; dal `development/panorama-ilk-toplu`. B05 gerçek CI 334/334, lint/build/HTTP PASS. B06.1: bağlı karma koli/depozito tanımları varken temel birim değişikliği (pasif tarihçe dahil) engellenir; etkin kesirli bileşen miktarı zorunlu seri takibine geçişi engeller. Şirket kapsamı mevcut store üzerinden korunur; kaynak ilişki satırları değiştirilmez. İki yeni SQLite regresyon senaryosu mevcut test dosyasına eklendi. B06.1 CI ve görsel kabul NOT_RUN; beklenen yerel 336, kesin ekran tamam sayısı artmadı. Şema 053, migration yok, main ve canlı veri korunur, ara kurulum yok. Resmi referans https://yardim.univera.com.tr/Help/tr-TR/Urun.html ürün tipi, birim, karma koli ve depozito işlevlerini doğrular; bu bütünlük kilitleri EFE'nin özgün güvenli tasarım kararıdır. B06'nın barkod/ambalaj, ürün özellik/eşdeğer, demirbaş/hizmet/rakip, fiyat ve rapor kapsamı halen açık; mevcut modüllerle ekran bazında karşılaştırılacak. Kanıt: audit/evidence/PANORAMA_B06_1_TEST.md.

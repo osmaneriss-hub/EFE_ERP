@@ -81,6 +81,18 @@ export async function saveCatalogMaster(store,entity,data,id){
       throw new Error("Serisiz veya tutarsız lot bakiyesi varken zorunlu seri takibi açılamaz.");
     }
   }
+  // Keep composition quantities and historical unit semantics stable.
+  if(entity==="Product"&&id&&data.unit!==undefined&&old.unit!==data.unit){
+    const [outgoing,incoming]=await Promise.all([
+      store.entities.ProductComposition.filter({product_id:id}),
+      store.entities.ProductComposition.filter({component_id:id})
+    ]);
+    if(outgoing.length||incoming.length)throw Error("Karma koli veya depozito ilişkisi bulunan ürünün temel birimi değiştirilemez.");
+  }
+  if(entity==="Product"&&id&&merged.serial_required&&!old.serial_required){
+    const links=await store.entities.ProductComposition.filter({component_id:id});
+    if(links.some(r=>r.is_active===true&&scaled(r.qty,3)%1000n!==0n))throw Error("Kesirli miktarlı etkin ürün ilişkisi varken zorunlu seri takibi açılamaz.");
+  }
   if(entity==='Product'&&id&&data.unit!==undefined&&old.unit!==data.unit){
     if((await store.entities.ProductUnit.filter({product_id:id})).length||(await store.entities.ProductBarcode.filter({product_id:id})).length||(await store.entities.ProductPrice.filter({product_id:id})).length) throw new Error('Ticari tanımı bulunan ürünün temel birimi değiştirilemez.');
   }
