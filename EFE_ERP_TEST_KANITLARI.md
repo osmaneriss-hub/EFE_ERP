@@ -602,3 +602,9 @@ Kod: `bdc5427e1866ea9e47426b4228937f1c53617dd9`; taban: `51734de8461e6df476c73d6
 Kod: `d4746c248dfa6cc0ff4959fce726708ca7c04d2c`; taban: `5bbfbdf83e2b30b5dec29af216949bde8d8776db`.
 
 4/4 gerçek SQLite ve companyStore yazma/audit/rollback testi; SHA 7/7, NODE_EXIT=0. [Kanıt](audit/evidence/PANORAMA_ASAMA_32_TEST.md). İlk seri dosyası SHA uyuşmazlığı test öncesi düzeltildi. Gerçek API/UI/full migration NOT_RUN.
+
+## Panorama Paket 01 — aşama 33 (6 Aralık 2026)
+
+Kod: `d297448a9128bfb248bf64f35ca9b6157352d188`; taban: `5b860d7f8e416500c2418c32ea95374b141bee7b`.
+
+7/7 gerçek SQLite/companyStore (4 regresyon, 3 yeni), SHA 8/8, NODE_EXIT=0. [Kanıt](audit/evidence/PANORAMA_ASAMA_33_TEST.md). Tam API/JSX/Chrome/build/lint/migration NOT_RUN.

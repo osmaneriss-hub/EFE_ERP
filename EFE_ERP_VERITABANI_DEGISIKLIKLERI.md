@@ -333,3 +333,9 @@ Yeni SQL migration yok; aday 048, son bilinen canlı 043. Beş JSON belge modeli
 Kod: `d4746c248dfa6cc0ff4959fce726708ca7c04d2c`; taban: `5bbfbdf83e2b30b5dec29af216949bde8d8776db`.
 
 049_deposit_custody.sql yeni unique company/request ve company/party indeksleri, DepositCustody store allowlist/JSON model. Minimal gerçek SQLite migration testi PASS; tam zincir NOT_RUN. Aday 049, canlı son bilinen 043.
+
+## Panorama Paket 01 — aşama 33 (6 Aralık 2026)
+
+Kod: `d297448a9128bfb248bf64f35ca9b6157352d188`; taban: `5b860d7f8e416500c2418c32ea95374b141bee7b`.
+
+050_deposit_custody_reversal.sql: şirket/asıl hareket unique indeksi ve DepositCustody update/delete engelleyen trigger. JSON model iki ters tür ve opsiyonel reversal_of. 049/050 izole test PASS; tam zincir ve yedek/geri yükleme uyumu NOT_RUN. Aday 050, son bilinen canlı 043.

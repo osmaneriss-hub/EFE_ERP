@@ -204,3 +204,9 @@ Mevcut ürün bağlantıları için belge şeması ve izinli sorgu ek testi. 18/
 Kod: `d4746c248dfa6cc0ff4959fce726708ca7c04d2c`; taban: `5bbfbdf83e2b30b5dec29af216949bde8d8776db`.
 
 Cari kartında fiziksel emanet takibi; kaynak fatura ve miktar kontrolü, 4/4 gerçek SQLite/store. Yeni kesin ekran yok, 38/88 kısmi. Depozito iade faturası ve stok/mali kabul açık.
+
+## Panorama Paket 01 — aşama 33 (6 Aralık 2026)
+
+Kod: `d297448a9128bfb248bf64f35ca9b6157352d188`; taban: `5b860d7f8e416500c2418c32ea95374b141bee7b`.
+
+Fiziksel ambalaj emanet takibinde denetimli ters kayıt; 7/7 gerçek SQLite. Gerçek depozito iade faturası ve ekran kabulü açık. 38/88 kısmi.

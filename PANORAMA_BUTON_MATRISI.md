@@ -229,3 +229,9 @@ Mevcut teklif ayrıntısı/İzle ile salt okunur görünüm. Gerçek UI NOT_RUN.
 Kod: `d4746c248dfa6cc0ff4959fce726708ca7c04d2c`; taban: `5bbfbdf83e2b30b5dec29af216949bde8d8776db`.
 
 Teslim teyidi, geri alma, İzle (ilişkili belge), yenile, arama, sayfalama, filtreli hareket CSV. Kullanıcı açık teyit verir; UI NOT_RUN.
+
+## Panorama Paket 01 — aşama 33 (6 Aralık 2026)
+
+Kod: `d297448a9128bfb248bf64f35ca9b6157352d188`; taban: `5b860d7f8e416500c2418c32ea95374b141bee7b`.
+
+Ters kayıt, gerekçe ile tam miktar düzeltme, düzeltildi göstergesi, çift yönlü hareket kimlikleri ve CSV kolonları. UI NOT_RUN.

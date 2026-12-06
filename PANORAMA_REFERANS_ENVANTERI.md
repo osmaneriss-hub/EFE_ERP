@@ -293,3 +293,9 @@ Mevcut ürün ve satış belgesi referansları; §7, §9, §19–24. Yeni resmi 
 Kod: `d4746c248dfa6cc0ff4959fce726708ca7c04d2c`; taban: `5bbfbdf83e2b30b5dec29af216949bde8d8776db`.
 
 Yeni resmi kaynak: https://yardim.univera.com.tr/Help/tr-TR/DepozitoIade.html — Satış ve Alış İşlemleri > Müşteriden İade İşlemleri > Depozito İade. Ayrı iade faturası, müşteri/temsilci, hareket tipi, depo, kod/barkod, seri, neden, miktar/birim. EFE karşılığı kısmi fiziksel emanet takibi; iade faturası ve görsel eşdeğerlik DOĞRULANAMADI.
+
+## Panorama Paket 01 — aşama 33 (6 Aralık 2026)
+
+Kod: `d297448a9128bfb248bf64f35ca9b6157352d188`; taban: `5b860d7f8e416500c2418c32ea95374b141bee7b`.
+
+Mevcut resmi DepozitoIade.html referansı ve §8, §19–22 korunur. EFE fiziksel teyit düzeltmesi; gerçek depozito iade faturası ve görsel eşdeğerlik açık.

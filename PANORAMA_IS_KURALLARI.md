@@ -226,3 +226,9 @@ Dalın sürüm-1 snapshot biçimi korunur. Tek seviyeli oran; stok ve mali harek
 Kod: `d4746c248dfa6cc0ff4959fce726708ca7c04d2c`; taban: `5bbfbdf83e2b30b5dec29af216949bde8d8776db`.
 
 Yönetici, şirket store, kesin fatura/satır/depozito bileşeni; kümülatif teslim kaynaktaki tam sayı üst sınırını aşamaz. Açık emanet üstünde iade yok. İptalde yeni teslim engeli, mevcut emanet korunur. Eski kayıt tahmini yok. Seri takipli bileşen yeni teslimi engellenir. İstek id unique ve içerik kontrolü, gerekçe, audit. Stok/mali işlem yok. Hatalı teyit ters kaydı ayrı açık.
+
+## Panorama Paket 01 — aşama 33 (6 Aralık 2026)
+
+Kod: `d297448a9128bfb248bf64f35ca9b6157352d188`; taban: `5b860d7f8e416500c2418c32ea95374b141bee7b`.
+
+Yalnız yönetici; aynı şirket/cari/asıl kayıt; bir kere tam ters kayıt, ters kaydın ters kaydı yok. Net teslim/iade negatif olamaz, iade teslimi aşamaz. Asıl hareket silinemez/değiştirilemez. Aynı istek kimliği aynı içerikte idempotent, çelişki reddi; birim değişirse normal hareket kapalı. İptal kaynakta asıl hareketle düzeltme. Stok/mali kayıt yok.

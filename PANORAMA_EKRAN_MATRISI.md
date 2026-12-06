@@ -465,3 +465,9 @@ Kod: `bdc5427e1866ea9e47426b4228937f1c53617dd9`; taban: `51734de8461e6df476c73d6
 Kod: `d4746c248dfa6cc0ff4959fce726708ca7c04d2c`; taban: `5bbfbdf83e2b30b5dec29af216949bde8d8776db`.
 
 Mevcut kısmi cari ve ürün ilişki hedefleri ilerledi. Yeni benzersiz ekran sayılmadı: 38/88 paket, 50/446 genel kısmi, kesin 0.
+
+## Panorama Paket 01 — aşama 33 (6 Aralık 2026)
+
+Kod: `d297448a9128bfb248bf64f35ca9b6157352d188`; taban: `5b860d7f8e416500c2418c32ea95374b141bee7b`.
+
+Mevcut kısmi cari kart kapsamı ilerletildi. Yeni benzersiz hedef sayılmadı: 38/88 paket, 50/446 genel kısmi, kesin 0.

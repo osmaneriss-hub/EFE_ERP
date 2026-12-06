@@ -586,3 +586,9 @@ Yeni benzersiz hedef sayılmadı: 50/446 genel, 38/88 paket kısmi, 0 kesin.
 Kod: `d4746c248dfa6cc0ff4959fce726708ca7c04d2c`; taban: `5bbfbdf83e2b30b5dec29af216949bde8d8776db`.
 
 Yeni benzersiz hedef sayılmadı; 50/446 genel ve 38/88 paket kısmi, kesin 0.
+
+## Panorama Paket 01 — aşama 33 (6 Aralık 2026)
+
+Kod: `d297448a9128bfb248bf64f35ca9b6157352d188`; taban: `5b860d7f8e416500c2418c32ea95374b141bee7b`.
+
+Aşama 33 mevcut kısmi hedefi ilerletti; 50/446 genel, 38/88 paket kısmi, kesin 0.

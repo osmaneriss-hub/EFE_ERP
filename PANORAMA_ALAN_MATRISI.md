@@ -308,3 +308,9 @@ Quote, SalesOrder, DeliveryNote, SalesInvoice, SalesReturn JSON modelleri: compo
 Kod: `d4746c248dfa6cc0ff4959fce726708ca7c04d2c`; taban: `5bbfbdf83e2b30b5dec29af216949bde8d8776db`.
 
 DepositCustody: party_id, invoice_id/no, line_index, component_id, kod/ad/birim, issue/return, qty, reason, request_id, movement_date, actor_id. Kaynak maksimum, verilen, geri alınan, açık, kalan teslim; ürün ve birim bazında bakiye.
+
+## Panorama Paket 01 — aşama 33 (6 Aralık 2026)
+
+Kod: `d297448a9128bfb248bf64f35ca9b6157352d188`; taban: `5b860d7f8e416500c2418c32ea95374b141bee7b`.
+
+DepositCustody kind reverse_issue/reverse_return, reversal_of asıl kimlik, raporda reversed_by ters kayıt kimliği; asıl kayıt, miktar, gerekçe, kullanıcı ve tarih korunur.

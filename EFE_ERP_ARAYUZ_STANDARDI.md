@@ -266,3 +266,9 @@ Mevcut kompakt belge detayına teklif karşılığı eklendi; gerçek görüntü
 Kod: `d4746c248dfa6cc0ff4959fce726708ca7c04d2c`; taban: `5bbfbdf83e2b30b5dec29af216949bde8d8776db`.
 
 Kompakt cari emanet özet/tablo, kaynak satır tablosu, gerekçeli kayıt formu, geçmiş ve arama; 50 satır UI sayfası; tüm filtreli hareket CSV. Kaynak uygunluk sunucuda tekrar kontrol edilir. Görsel üç çözünürlük NOT_RUN.
+
+## Panorama Paket 01 — aşama 33 (6 Aralık 2026)
+
+Kod: `d297448a9128bfb248bf64f35ca9b6157352d188`; taban: `5b860d7f8e416500c2418c32ea95374b141bee7b`.
+
+Kompakt hareket geçmişinde ters kayıt ve kaynak kimlikleri; gerekçeli tam ters kayıt formu. Filtreli CSV korunur. Üç çözünürlük ve gerçek görüntü NOT_RUN.
