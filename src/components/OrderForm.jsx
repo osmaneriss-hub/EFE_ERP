@@ -48,7 +48,7 @@ export default function OrderForm({ open, onOpenChange, onDone }) {
         data: {
           party_id: partyId,delivery_address_id:chosen||undefined,
           ...currencyFormData(e.currentTarget,currency),
-          lines: lines.map((l) => ({ product_id: l.product_id, unit_id:l.unit_id||undefined, qty: Number(l.qty), unit_price: Number(l.unit_price), discount_rate: Number(l.discount_rate || 0), price_rule_id:l.price_rule_id || undefined })),
+          lines: lines.map((l) => ({ product_id: l.product_id, unit_id:l.unit_id||undefined,unit_factor:l.unit_id?l.unit_factor:undefined, qty: Number(l.qty), unit_price: Number(l.unit_price), discount_rate: Number(l.discount_rate || 0), price_rule_id:l.price_rule_id || undefined })),
         },
       });
       onDone(res);

@@ -4,6 +4,7 @@ export function convertSalesUnit(line,product,unit,currency){
   if(!line.unit_id)return line;
   if(currency&&currency!=="TRY")throw new Error("Alternatif birimli satış şimdilik yalnız TL destekler.");
   if(!unit||unit.id!==line.unit_id||unit.product_id!==product.id||unit.is_active!==true)throw new Error("Etkin ve ürüne ait satış birimi gerekli.");
+  if(line.unit_factor!==unit.factor)throw new Error("Birim katsayısı değişti veya eksik. Birimi yeniden seçin.");
   const qty=scaled(line.qty,3),factor=scaled(unit.factor,3),price=scaled(line.unit_price,2);
   if(qty<=0n||factor<=0n||price<0n||fmt(qty,3)!==line.qty||fmt(factor,3)!==unit.factor||fmt(price,2)!==line.unit_price)throw new Error("Birim, miktar veya fiyat hassasiyeti geçersiz.");
   if(qty*factor%1000n!==0n||price*1000n%factor!==0n)throw new Error("Temel birime kayıpsız dönüşüm yapılamıyor.");

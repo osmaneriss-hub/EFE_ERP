@@ -53,7 +53,7 @@ export const createOrder = createServerFn({ method: "POST" })
   .validator(z.object({
     party_id: id, delivery_address_id:z.uuid().optional(), order_date: date.optional(), promised_date: date.optional(), note: z.string().max(500).optional(),...orderCurrency,
     lines: z.array(z.object({
-      product_id: id, qty: z.number().min(0.001).max(10000000), unit_id:z.uuid().optional(),
+      product_id: id, qty: z.number().min(0.001).max(10000000), unit_id:z.uuid().optional(),unit_factor:z.number().positive().max(1000000).optional(),
       unit_price: z.number().min(0).max(1000000000), discount_rate: z.number().min(0).max(100).optional(), price_rule_id:id.optional(),
     })).min(1).max(100),
   }))

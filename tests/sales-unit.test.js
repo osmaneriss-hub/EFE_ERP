@@ -4,7 +4,7 @@ import {convertSalesUnit,normalizeSalesUnit,salesUnitOptions} from "../src/lib/s
 import {lineAmounts} from "../src/lib/money.server.js";
 const product={id:"p",unit:"adet",is_active:true,vat_rate:20};
 const unit={id:"u",product_id:"p",unit:"koli",factor:24,is_active:true};
-const line={product_id:"p",unit_id:"u",qty:2,unit_price:120,discount_rate:10};
+const line={product_id:"p",unit_id:"u",unit_factor:24,qty:2,unit_price:120,discount_rate:10};
 test("two boxes become 48 base units without changing money",()=>{
  const converted=convertSalesUnit(line,product,unit,"TRY");
  assert.equal(converted.qty,48);assert.equal(converted.unit_price,5);
@@ -13,10 +13,12 @@ test("two boxes become 48 base units without changing money",()=>{
 });
 test("rounding and incompatible units are rejected",()=>{
  assert.throws(()=>convertSalesUnit({...line,unit_price:100},product,unit,"TRY"),/kayıpsız/);
- assert.throws(()=>convertSalesUnit({...line,qty:.001},product,{...unit,factor:.001},"TRY"),/kayıpsız/);
+ assert.throws(()=>convertSalesUnit({...line,qty:.001,unit_factor:.001},product,{...unit,factor:.001},"TRY"),/kayıpsız/);
  assert.throws(()=>convertSalesUnit(line,product,{...unit,product_id:"other"},"TRY"),/ürüne ait/);
  assert.throws(()=>convertSalesUnit(line,product,{...unit,is_active:false},"TRY"),/Etkin/);
  assert.throws(()=>convertSalesUnit(line,product,unit,"EUR"),/yalnız TL/);
+ assert.throws(()=>convertSalesUnit(line,product,{...unit,factor:48},"TRY"),/katsayısı değişti/);
+ assert.throws(()=>convertSalesUnit({...line,unit_factor:undefined},product,unit,"TRY"),/eksik/);
 });
 test("serial fraction rejected and base path unchanged",()=>{
  assert.throws(()=>convertSalesUnit({...line,qty:.1}, {...product,serial_required:true},unit,"TRY"),/tam sayı/);

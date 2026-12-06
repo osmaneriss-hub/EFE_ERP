@@ -46,6 +46,7 @@
       "items": {
         "type": "object",
         "properties": {
+          "sales_unit_snapshot": {"type":"object","description":"Kaynak siparişte seçilen alternatif birim ve miktar; sevk/fatura miktarı temel birimdir.","properties":{"unit_id":{"type":"string"},"unit":{"type":"string"},"base_unit":{"type":"string"},"factor":{"type":"number"},"order_qty":{"type":"number"},"order_unit_price":{"type":"number"}}},
           "product_id": {
             "type": "string"
           },
