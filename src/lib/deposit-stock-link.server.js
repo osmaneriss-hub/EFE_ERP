@@ -53,7 +53,7 @@ export async function linkDepositStock(store,user,{party_id,movement_id,stock_id
  }
  if(ctx.link||ctx.reversed)throw Error("Hareket daha önce bağlanmış veya düzeltilmiş.");
  const found=(await candidates(store,ctx)).find(s=>s.stock_id===stock_id);
- if(!found)throw Error("Doğrulanmış, kullanılmamış tam stok hareketi gerekli.");
+ if(!found)throw Error(ctx.m.kind==="issue"?"Doğrulanmış, kullanılmamış tam stok çıkışı gerekli.":"Doğrulanmış, kullanılmamış tam stok girişi gerekli.");
  return ctx.links.create({...found,party_id,custody_id:movement_id,invoice_id:ctx.m.invoice_id,component_id:ctx.m.component_id,unit:ctx.m.unit,reason:reason.trim(),request_id,linked_date:today,actor_id:user.id});
 }
 
