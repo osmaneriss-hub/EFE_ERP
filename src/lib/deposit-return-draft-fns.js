@@ -26,3 +26,5 @@ export const getDepositDraftTrade=createServerFn({method:"GET"}).middleware([per
 });
 
 export const getReturnWarehouseProducts=createServerFn({method:"GET"}).middleware([permissionRead("system:admin")]).validator(z.object({warehouse_id:id,existing_product_ids:z.array(id).max(200),line_count:z.number().int().min(0).max(200)})).handler(async({data,context:{store,user}})=>(await import("./deposit-return-warehouse.server.js")).returnWarehouseProducts(store,user,data));
+
+export const getDepositQuickEntries=createServerFn({method:"POST"}).middleware([permissionRead("system:admin")]).validator(z.object({mode:z.enum(["code","barcode"]),text:z.string().min(1).max(32000),line_count:z.number().int().min(0).max(200)})).handler(async({data,context:{db,user}})=>(await import("./deposit-quick-entry.server.js")).resolveDepositEntries(db,user,data));
