@@ -1,3 +1,4 @@
+import {productDefinitionKinds,productDefinitionFields} from "./product-definition-model.js";
 import {masterGridScope,definitionNames} from "./master-grid.js";
 import {validateGroupFilters} from "./catalog-groups.js";
 const fold=value=>String(value??"").normalize("NFC").toLocaleLowerCase("tr-TR");
@@ -13,8 +14,16 @@ function query(db,user,criteria){
   const value=entity==="Product"&&key==="distributor_name"?`(SELECT json_extract(d.data,'$.name') FROM records d WHERE d.company_id=r.company_id AND d.entity='OrganizationUnit' AND json_extract(d.data,'$.kind')='distributor' AND d.id=json_extract(r.data,'$.distributor_id'))`:link?`(SELECT json_extract(d.data,'$.name') FROM records d WHERE d.company_id=r.company_id AND d.entity='CatalogDefinition' AND d.id=json_extract(r.data,'$.${link}'))`:`json_extract(r.data,'$.${key}')`;
   return value+" AS "+quote(key);
  });
- const base=`SELECT r.id,r.created_date,r.updated_date,${projection.join(",")}${admin?",r.data AS raw":""} FROM records r WHERE r.company_id=? AND r.entity=?${activeOnly?" AND json_extract(r.data,'$.is_active')=1":""}`;
- const where=[],params=[user.company_id,entity];
+ const fixed=[],fixedParams=[];
+ if(criteria.definition_kind){if(entity!=="CatalogDefinition"||!admin||!Object.hasOwn(productDefinitionKinds,criteria.definition_kind))throw Error("Ürün tanım kapsamı geçersiz.");fixed.push("json_extract(r.data,'$.kind')=?");fixedParams.push(criteria.definition_kind);}
+ if(criteria.product_definition_id){
+  if(entity!=="Product"||!admin)throw Error("Ürün tanım kapsamı geçersiz.");
+  const def=db.prepare("SELECT json_extract(data,'$.kind') kind FROM records WHERE company_id=? AND entity='CatalogDefinition' AND id=?").get(user.company_id,criteria.product_definition_id);
+  if(!def||!Object.hasOwn(productDefinitionFields,def.kind))throw Error("Ürün tanımı bulunamadı.");
+  fixed.push("json_extract(r.data,'$."+productDefinitionFields[def.kind]+"')=?");fixedParams.push(criteria.product_definition_id);
+ }
+ const base=`SELECT r.id,r.created_date,r.updated_date,${projection.join(",")}${admin?",r.data AS raw":""} FROM records r WHERE r.company_id=? AND r.entity=?${activeOnly?" AND json_extract(r.data,'$.is_active')=1":""}${fixed.length?" AND "+fixed.join(" AND "):""}`;
+ const where=[],params=[user.company_id,entity,...fixedParams];
  const term=fold(search.trim()),filter=fold(filterValue.trim());
  const expressions=key=>fields[key]==="boolean"?[`efe_master_fold(${quote(key)})`,`CASE ${quote(key)} WHEN 1 THEN 'evet' WHEN 0 THEN 'hayır' ELSE '' END`]:[`efe_master_fold(${quote(key)})`];
  if(term){const terms=Object.keys(fields).flatMap(expressions);where.push("("+terms.map(c=>"instr("+c+",?)>0").join(" OR ")+")");params.push(...terms.map(()=>term));}

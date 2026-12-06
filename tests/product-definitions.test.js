@@ -1,0 +1,56 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import {mkdtempSync,rmSync} from "node:fs";
+import {tmpdir} from "node:os";
+import {join} from "node:path";
+import {inTransaction,inSnapshot,companyStore} from "../src/lib/database.server.js";
+import {saveCatalogMaster,saveDefinition} from "../src/lib/master-data.server.js";
+import {readMasterGrid,masterExportBatches} from "../src/lib/master-grid.server.js";
+import {cardAuditPage} from "../src/lib/card-audit.server.js";
+import {saveDynamicGroup,dynamicGroupPage} from "../src/lib/catalog-groups.server.js";
+const a={company_id:"a",role:"admin"},b={company_id:"b",role:"admin"};
+async function fixture(t){
+ const dir=mkdtempSync(join(tmpdir(),"efe-product-def-")),path=join(dir,"fixture.sqlite");t.after(()=>rmSync(dir,{recursive:true,force:true}));
+ await inTransaction(db=>{for(const c of ["a","b"])db.prepare("INSERT INTO companies VALUES(?,?)").run(c,c);},path);
+ const write=(fn,u=a)=>inTransaction(db=>fn(companyStore(db,u,{writable:true}),db),path);
+ const def=(kind,code,parent_id="",u=a)=>write(s=>saveDefinition(s,{kind,code,name:code+" adı",parent_id,is_active:true}),u);
+ const product=(code,patch={},u=a)=>write(s=>saveCatalogMaster(s,"Product",{code,name:code+" ürün",unit:"adet",vat_rate:20,is_active:true,...patch}),u);
+ return {write,def,product,read:fn=>inSnapshot(fn,path)};
+}
+const criteria={search:"",filterKey:"",filterValue:"",sortKey:"code",descending:false,offset:0,limit:50};
+test("level groups enforce parent type, company, duplicate code and linked product protection",async t=>{
+ const {write,def,product}=await fixture(t);
+ const x=await def("product_level1","L1"),y=await def("product_level1","L2"),foreign=await def("product_level1","FX","",b);
+ const child=await def("product_level2","C1",x.id);
+ await assert.rejects(def("product_level2","BAD",foreign.id),/bulunamadı/);
+ await assert.rejects(def("product_level2","BAD",child.id),/üst kategori/);
+ await assert.rejects(def("product_level1","l1"),/zaten/);
+ await assert.rejects(product("BAD",{product_level1_id:y.id,product_level2_id:child.id}),/uyuşmuyor/);
+ const p=await product("P",{product_level1_id:x.id,product_level2_id:child.id});
+ await assert.rejects(write(s=>saveDefinition(s,{...child,parent_id:y.id},child.id)),/değiştirilemez/);
+ await assert.rejects(write(s=>saveDefinition(s,{...child,is_active:false},child.id)),/pasifleştirilemez/);
+ await write(s=>saveCatalogMaster(s,"Product",{product_level1_id:"",product_level2_id:""},p.id));
+ assert.equal((await write(s=>saveDefinition(s,{...child,is_active:false},child.id))).is_active,false);
+});
+test("definition tabs and related product list share exact company and export scope",async t=>{
+ const {def,product,read}=await fixture(t);
+ const brand=await def("brand","B"),category=await def("category","C"),foreign=await def("brand","F","",b);
+ const p=await product("P",{brand_id:brand.id});await product("Q",{category_id:category.id});await product("FX",{brand_id:foreign.id},b);
+ await read(db=>{
+  const c={...criteria,entity:"CatalogDefinition",definition_kind:"brand"};
+  assert.deepEqual(readMasterGrid(db,a,c).rows.map(r=>r.id),[brand.id]);assert.equal(masterExportBatches(db,a,c)(2048).length,1);
+  const q={...criteria,entity:"Product",product_definition_id:brand.id};
+  assert.deepEqual(readMasterGrid(db,a,q).rows.map(r=>r.id),[p.id]);assert.equal(masterExportBatches(db,a,q)(2048).length,1);
+  assert.throws(()=>readMasterGrid(db,a,{...q,product_definition_id:foreign.id}),/bulunamadı/);
+  assert.throws(()=>readMasterGrid(db,{...a,role:"sales"},q),/kapsam/);
+  assert.throws(()=>readMasterGrid(db,a,{...c,definition_kind:"bank_definition"}),/kapsam/);
+  assert.equal(cardAuditPage(db,"a",{entity:"CatalogDefinition",record_id:brand.id}).rows.length,1);
+ });
+});
+test("level names support existing dynamic group query without changing other product fields",async t=>{
+ const {write,def,product,read}=await fixture(t);
+ const l=await def("product_level1","L1"),c=await def("product_level2","C1",l.id);
+ const p=await product("P",{product_level1_id:l.id,product_level2_id:c.id});await product("Q",{product_level1_id:l.id});
+ const group=await write(s=>saveDynamicGroup(s,{entity:"Product",code:"D",name:"Dinamik",is_active:true,filters:[{field:"product_level2_name",operator:"eq",value:c.name}]}));
+ await read(async db=>{const page=await dynamicGroupPage(db,companyStore(db,a),a,{id:group.id});assert.equal(page.total,1);assert.equal(page.rows[0].id,p.id);});
+});

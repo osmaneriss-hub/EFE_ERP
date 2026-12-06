@@ -1,0 +1,3 @@
+export const productDefinitionKinds={category:"Ürün kategorileri",subcategory:"Alt kategoriler",brand:"Markalar",manufacturer:"Üreticiler",product_group:"Ürün grupları",extra_product_group:"Ek ürün grupları",product_level1:"Seviyeli ürün grubu 1",product_level2:"Seviyeli ürün grubu 2",responsible:"Ürün sorumluları"};
+export const productDefinitionFields={category:"category_id",subcategory:"subcategory_id",brand:"brand_id",manufacturer:"manufacturer_id",product_group:"product_group_id",extra_product_group:"extra_product_group_id",product_level1:"product_level1_id",product_level2:"product_level2_id",responsible:"responsible_id"};
+export const productDefinitionParents={subcategory:"category",product_group:"subcategory",product_level2:"product_level1"};

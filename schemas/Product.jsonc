@@ -187,6 +187,12 @@
     "special_code": {
       "type": "string",
       "maxLength": 80
+    },
+    "product_level1_id": {
+      "type": "string"
+    },
+    "product_level2_id": {
+      "type": "string"
     }
   },
   "required": [

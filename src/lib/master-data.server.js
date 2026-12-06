@@ -1,3 +1,4 @@
+import {productDefinitionFields,productDefinitionParents} from './product-definition-model.js';
 import {productIdentityPatch} from "./product-identity.js";
 import {validateProductType} from "./product-types.js";
 import { fmt, scaled } from "./money.server.js";
@@ -5,10 +6,10 @@ import {validateCustomerPreferences,validateCollectionPolicy} from "./customer-p
 import {normalizePhysical} from "./product-physical.js";
 import { stockLotsRaw } from "./stock.server.js";
 
-export const masterLinks={Product:{category_id:'category',subcategory_id:'subcategory',product_group_id:'product_group',brand_id:'brand',manufacturer_id:'manufacturer',extra_product_group_id:'extra_product_group',responsible_id:'responsible',representative_id:'representative'},Party:{representative_id:'representative',region_id:'region',party_group_id:'party_group',segment_id:'segment',chain_id:'chain'}};
-const categoryParents = { subcategory: "category", product_group: "subcategory" };
+export const masterLinks={Product:{category_id:'category',subcategory_id:'subcategory',product_group_id:'product_group',brand_id:'brand',manufacturer_id:'manufacturer',extra_product_group_id:'extra_product_group',product_level1_id:'product_level1',product_level2_id:'product_level2',responsible_id:'responsible',representative_id:'representative'},Party:{representative_id:'representative',region_id:'region',party_group_id:'party_group',segment_id:'segment',chain_id:'chain'}};
+const categoryParents = productDefinitionParents;
 export async function categoryDefinitions(store) {
-  return store.entities.CatalogDefinition.filter({ kind: { $in: ["category", "subcategory", "product_group"] } }, { sort: "code" });
+  return store.entities.CatalogDefinition.filter({ kind: { $in: ["category", "subcategory", "product_group", "product_level1", "product_level2"] } }, { sort: "code" });
 }
 
 export async function saveDefinition(store,data,id){
@@ -21,13 +22,17 @@ export async function saveDefinition(store,data,id){
     if(old?.is_active&&!data.is_active&&(await store.entities.CashAccount.filter({bank_id:id,is_active:true})).length)throw Error("Etkin banka/POS hesapları bağlı; önce bağlantıları değiştirin.");
     if(old?.is_active&&!data.is_active&&(await store.entities.OrganizationUnit.filter({kind:"bank_branch",bank_id:id,is_active:true})).length)throw Error("Etkin banka şubeleri bağlı.");
   }
+  if(["product_level1","product_level2"].includes(data.kind)){
+    const key=data.code.trim().normalize("NFC").toLocaleLowerCase("tr-TR");
+    if((await c.filter({kind:data.kind})).some(r=>r.id!==id&&r.code.trim().normalize("NFC").toLocaleLowerCase("tr-TR")===key))throw Error("Seviyeli grup kodu zaten tanımlı.");
+  }
   const parentKind = Object.hasOwn(categoryParents, data.kind) ? categoryParents[data.kind] : null;
   if (parentKind) {
     if (!data.parent_id || data.parent_id === id) throw new Error("Geçerli üst kategori zorunludur.");
     const parent = await c.get(data.parent_id);
     if (parent.kind !== parentKind || (!parent.is_active && data.is_active)) throw new Error("Geçerli üst kategori gerekli.");
     if (old && old.parent_id !== data.parent_id) {
-      const field = data.kind === "subcategory" ? "subcategory_id" : "product_group_id";
+      const field = productDefinitionFields[data.kind];
       const [children, products] = await Promise.all([c.filter({ parent_id:id }),store.entities.Product.filter({ [field]:id })]);
       if (children.length || products.length) throw new Error("Kullanılan tanımın üst kategorisi değiştirilemez.");
     }
@@ -68,6 +73,7 @@ export async function saveCatalogMaster(store,entity,data,id){
     if(def.kind!==kind||(!def.is_active&&merged.is_active!==false)) throw new Error('Tanım türü veya etkinliği geçersiz: '+field);
     if(kind==='subcategory'&&def.parent_id!==merged.category_id) throw new Error('Alt kategori seçilen üst kategoriye ait değil.');
     if(kind==='product_group'&&def.parent_id!==merged.subcategory_id) throw new Error('Ürün grubu seçilen alt kategoriye ait değil.');
+    if(kind==='product_level2'&&def.parent_id!==merged.product_level1_id)throw Error('Seviyeli grup 2 seçilen grup 1 ile uyuşmuyor.');
   }
   if (entity === "Product" && merged.serial_required) {
     if (merged.unit !== "adet") throw new Error("Zorunlu seri takibi için ürün birimi Adet olmalıdır.");

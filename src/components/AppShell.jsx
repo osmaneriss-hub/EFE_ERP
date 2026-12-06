@@ -43,6 +43,7 @@ const GROUPS = [
     items: [
       { to: "/cariler", label: "Cariler", icon: Users },
       { to: "/urunler", label: "Ürünler", icon: Package },
+      { to: "/urun-tanimlari", label: "Ürün grupları ve tanımlar", icon: ListTree },
       { to: "/tanimlar", label: "Ana veri tanımları", icon: ListTree },
       { to: "/stok", label: "Stok", icon: Boxes },
       { to: "/stok-planlama", label: "Stok ve ikmal planlama", icon: Boxes },

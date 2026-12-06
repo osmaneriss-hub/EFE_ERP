@@ -41,7 +41,7 @@ const masterEntities = {
   }),
   Product: z.object({
     code, name, short_name: z.string().trim().max(80).optional(), unit: z.enum(["adet", "kg", "lt", "koli", "paket"]).default("adet"),
-    category_id:optionalRef, subcategory_id:optionalRef, product_group_id:optionalRef, brand_id:optionalRef, manufacturer_id:optionalRef,extra_product_group_id:optionalRef, responsible_id:optionalRef, representative_id:optionalRef,
+    category_id:optionalRef, subcategory_id:optionalRef, product_group_id:optionalRef, brand_id:optionalRef, manufacturer_id:optionalRef,extra_product_group_id:optionalRef,product_level1_id:optionalRef,product_level2_id:optionalRef, responsible_id:optionalRef, representative_id:optionalRef,
     barcode:z.string().trim().max(64).optional(), manufacturer_code:smallText, description:smallText,
     ...Object.fromEntries(["oem_code","external_code","center_code","special_code"].map(k=>[k,z.string().trim().max(80).optional()])),application_area:z.union([z.enum(Object.keys(applicationAreas)),z.literal("")]).optional(),gtip:z.union([z.string().regex(/^\d{12}$/),z.literal("")]).optional(),distributor_id:optionalRef,
     ...Object.fromEntries(["width_mm","length_mm","height_mm","gross_weight_g","net_weight_g","content_ml"].map(key=>[key,z.union([z.number().int().min(0).max(1e9),z.literal(""),z.null()]).optional()])),
@@ -54,7 +54,7 @@ const masterEntities = {
     max_stock: z.union([balance,z.literal("")]).optional(), shelf_life_days: z.number().int().min(0).max(10000).default(0),
     is_active: z.boolean().default(true),
   }),
-  CatalogDefinition:z.object({code,name,kind:z.enum(["category","subcategory","product_group","brand","responsible","representative","region","party_group","manufacturer","extra_product_group","segment","chain","deposit_return_movement","bank_definition"]),parent_id:z.union([z.uuid(),z.literal("")]).default(""),is_active:active}),
+  CatalogDefinition:z.object({code,name,kind:z.enum(["category","subcategory","product_group","brand","responsible","representative","region","party_group","manufacturer","extra_product_group","segment","chain","deposit_return_movement","bank_definition","product_level1","product_level2"]),parent_id:z.union([z.uuid(),z.literal("")]).default(""),is_active:active}),
   Warehouse: z.object({ code, name, kind: z.enum(["main","returns"]), is_active: z.boolean().default(true) }),
 };
 
@@ -168,7 +168,7 @@ export const ledgerAccountPicker=createServerFn({method:"GET"}).middleware([perm
   .handler(async({context:{db,user},data})=>(await import("./trade-picker.server.js")).tradePickerPage(db,user.company_id,false,data));
 
 export const listDefinitionOptions=createServerFn({method:"GET"}).middleware([permissionRead("system:admin")])
-  .validator(z.object({kind:z.enum(["category","subcategory","product_group","brand","responsible","representative","region","party_group","manufacturer","extra_product_group","segment","chain","bank_definition"]),
+  .validator(z.object({kind:z.enum(["category","subcategory","product_group","brand","responsible","representative","region","party_group","manufacturer","extra_product_group","segment","chain","bank_definition","product_level1","product_level2"]),
     parent:z.uuid().optional(),selected:z.uuid().optional(),offset:z.number().int().nonnegative(),search:z.string().max(150)}))
   .handler(async({data,context:{db,user}})=>(await import("./master-data.server.js")).definitionOptions(db,user.company_id,data));
 
@@ -193,7 +193,7 @@ export const getCollectionPreference=createServerFn({method:"GET"}).middleware([
 
 export const listMasterGrid=createServerFn({method:"GET"}).middleware([requireUser]).validator(z.object({
  filters:z.array(z.object({field:z.string().max(60),operator:z.enum(["eq","contains","gte","lte"]),value:z.string().trim().min(1).max(150)})).max(5).optional(),
- entity:z.enum(Object.keys(masterGridFields)),search:z.string().max(200).default(""),filterKey:z.string().max(40).default(""),filterValue:z.string().max(200).default(""),sortKey:z.string().max(40).default(""),descending:z.boolean().default(false),limit:z.number().int().min(1).max(500).default(50),offset:z.number().int().nonnegative().max(Number.MAX_SAFE_INTEGER).default(0),
+ entity:z.enum(Object.keys(masterGridFields)),definition_kind:z.string().max(40).optional(),product_definition_id:recordId.optional(),search:z.string().max(200).default(""),filterKey:z.string().max(40).default(""),filterValue:z.string().max(200).default(""),sortKey:z.string().max(40).default(""),descending:z.boolean().default(false),limit:z.number().int().min(1).max(500).default(50),offset:z.number().int().nonnegative().max(Number.MAX_SAFE_INTEGER).default(0),
 })).handler(({data,context})=>readMasterGrid(context.db,context.user,data));
 
 export const getDepositProductPage=createServerFn({method:"GET"}).middleware([permissionRead("system:admin")]).validator(z.object({search:z.string().max(150).default(""),mode:z.enum(["search","code","barcode"]).default("search"),manufacturer_id:z.string().max(64).optional(),offset:z.number().int().nonnegative().max(Number.MAX_SAFE_INTEGER).default(0)})).handler(async({data,context:{db,user}})=>(await import("./deposit-product-picker.server.js")).depositProductPage(db,user,data));
