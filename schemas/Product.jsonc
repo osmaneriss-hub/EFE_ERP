@@ -2,6 +2,8 @@
   "title": "Product",
   "type": "object",
   "properties": {
+    "master_change_batch_id":{"type":"string"},
+    "master_change_reason":{"type":"string","maxLength":240},
     "manufacturer_id":{"type":"string"},
     "extra_product_group_id":{"type":"string"},
     "short_name": {"type": "string", "maxLength": 80},

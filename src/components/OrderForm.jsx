@@ -69,7 +69,7 @@ export default function OrderForm({ open, onOpenChange, onDone }) {
             <Label className="mb-1 block text-[11px] font-semibold uppercase tracking-[0.04em] text-muted-foreground">Müşteri</Label>
             <TradePicker entity="Party" value={partyId} selectedLabel={party?.label} onChange={changeParty}/>
           </div>
-          {partyId&&<label className="grid gap-1 text-xs">Teslimat adresi<select className="h-8 rounded border bg-background px-2" value={chosen} onChange={e=>setAddressId(e.target.value)} disabled={addresses.isFetching}><option value="">Varsayılan / fatura adresi</option>{(addresses.data??[]).map(a=><option key={a.id} value={a.id}>{a.label} · {a.address} {a.city}</option>)}</select>{addresses.error&&<span role="alert">{addresses.error.message}</span>}</label>}
+          {partyId&&<label className="grid gap-1 text-xs">Teslimat adresi<select className="h-8 rounded border bg-background px-2" value={chosen} onChange={e=>setAddressId(e.target.value)} disabled={addresses.isFetching}><option value="">Varsayılan / fatura adresi</option>{(addresses.data??[]).map(a=><option key={a.id} value={a.id}>{[a.label,a.address,a.neighborhood,a.district,a.city].filter(Boolean).join(' · ')}</option>)}</select>{addresses.error&&<span role="alert">{addresses.error.message}</span>}</label>}
           <CurrencyFields currency={currency} onChange={next=>{setCurrency(next);setLines(rows=>rows.map(row=>({...row,...(next!=="TRY"&&row.unit_id?{unit_id:"",qty:""}:{}),unit_price:"",discount_rate:preferences.discount,price_rule_id:undefined})));}}/>
           <div className="space-y-2">
             <Label className="block text-sm">Kalemler</Label>

@@ -5,7 +5,7 @@
     "delivery_address_snapshot": {
       "type": ["object", "null"],
       "description": "Sipariş oluşturma anındaki teslimat adresi; cari kart değişikliği geçmiş belgeyi değiştirmez.",
-      "properties": {"id":{"type":["string","null"]},"label":{"type":"string"},"address":{"type":"string"},"country":{"type":"string"},"city":{"type":"string"},"district":{"type":"string"},"postal_code":{"type":"string"},"is_default":{"type":"boolean"}}
+      "properties": {"id":{"type":["string","null"]},"label":{"type":"string"},"address":{"type":"string"},"country":{"type":"string"},"city":{"type":"string"},"district":{"type":"string"},"neighborhood":{"type":"string"},"postal_code":{"type":"string"},"is_default":{"type":"boolean"}}
     },
     "currency": {
       "type": "string",
