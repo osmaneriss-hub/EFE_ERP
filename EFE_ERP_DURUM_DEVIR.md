@@ -350,3 +350,7 @@ Kaynak 0e4785e0f464711d1634afc37aad192d4c3428a9. GitHub Actions run 47704784706/
 Taban `8abbb5bb5877807094cf25f3fb9975eac27ece1a`; kaynak `9b11b386e07522824443d9bfbc2c67d189a99738`.
 
 B05 T03 20 kaynak/test/model/paket dosyası, 9 tanım türü + dinamik grup, bağlı ürün listesi, seviye 1/2. Ana şartname 25 bölüm tamamı bu tur yeniden okundu; SHA db843e676a7023e3e9e208b23d278da096f69424. 15 katalog hedefinin referansları getirildi; iki resmi sayfa erişildi, Ürün Grup sayfası erişilemedi. 60/446 genel ve 38/88 ürün/cari önceki sayım korunur; kesin 0. CI sonucu bu notta doğrulanmadı. Aday 053; main 6bfaf4d1eb5ef7ba97c6dcf5f39ebfc8644301ce korundu. Açık kampanya, ek alan, dosya, seviyeli toplu atama, görsel kabul. Sonraki T04 ürün işlemleri.
+
+## B05 — gerçek teknik kabul sonucu (7 Aralık 2026)
+
+Kaynak 9b11b386e07522824443d9bfbc2c67d189a99738, GitHub Actions run 47708028924/job 146266955981: https://github.com/osmaneriss-hub/EFE_ERP/actions/runs/47708028924 . Gerçek job logu doğrulandı: 334/334 yerel test PASS, 0 FAIL, 0 SKIP. Üç yeni ürün tanımı testi 285–287 PASS. Lint PASS, üretim derlemesi PASS, mevcut HTTP regresyon kabulü 1/1 PASS. Yeni ekrana özel HTTP/tarayıcı senaryosu yok; gerçek ekran ve Panorama karşılaştırması NOT_RUN. Önceki 60/446 genel, 38/88 ürün/cari kısmi sayımı korunur; kesin 0. Ana dal ve canlı veri korunur.
