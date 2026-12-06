@@ -1,3 +1,4 @@
+import { masterGridFields } from "../src/lib/master-grid.js";
 import { roleProfiles } from "../src/lib/permissions.js";
 import { test } from "node:test";
 import assert from "node:assert/strict";
@@ -476,6 +477,21 @@ test("Üretim derlemesi: HTTP oturum, yetki, tekrar, izolasyon ve kaynak denetim
   assert.match(streamed.headers.get("content-disposition"),/attachment/);
   assert.match(await streamed.text(),/Kabul tedarikçisi/);
   assert.doesNotMatch(await (await download(other)).text(),/Kabul tedarikçisi/);
+  const reportColumns=Object.keys(masterGridFields.ProductInvoiceSummaryReport).map(key=>({key,label:key}));
+  assert(reportColumns.length>32);
+  const wideReport={...streamCriteria,entity:"ProductInvoiceSummaryReport",search:"HTTP-A",report_from:"2026-01-01",report_to:"2026-12-31",sortKey:"code",columns:reportColumns};
+  const wide=await download(admin,host,wideReport);
+  assert.equal(wide.status,200);
+  const wideCsv=await wide.text();
+  assert.equal(wideCsv.split(/\r?\n/)[0].replace(/^\uFEFF/,""),reportColumns.map(c=>c.label).join(";"));
+  assert.match(wideCsv,/HTTP-A/);
+  const foreignWide=await download(other,host,wideReport);
+  assert.equal(foreignWide.status,200);
+  assert.doesNotMatch(await foreignWide.text(),/HTTP-A/);
+  assert.equal((await download(sales,host,wideReport)).status,403);
+  assert.equal((await download(admin,host,{...wideReport,columns:[...reportColumns,{key:"private_data",label:"Gizli"}]})).status,400);
+  assert.equal((await download(admin,host,{...wideReport,columns:[...reportColumns,reportColumns[0]]})).status,400);
+  assert.equal((await download(admin,host,{...wideReport,entity:"PurchaseOrder"})).status,400);
   assert.equal((await rpc("localAiHealth",{method:"GET",cookie:sales})).status,403);
   const csvPayload = await wholeGrid.text();
   assert.match(csvPayload, /Kabul tedarikçisi/);

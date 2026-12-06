@@ -190,6 +190,7 @@ test("invoice product reports preserve recorded TL, snapshot representative, exp
   const c={...criteria,entity:"ProductInvoiceSummaryReport",report_from:"2026-12-01",report_to:"2026-12-02"};
   const page=readMasterGrid(db,a,c);assert.equal(page.total,2);
   const row=page.rows.find(r=>r.id===x.id);assert.deepEqual([row.sales_qty,row.purchase_qty,row.sales_net,row.purchase_net,row.sales_cost,row.gross_profit,row.margin_pct],[102,3,5100,90,3060,40,40]);
+  assert.deepEqual([row.sales_cancel_qty,row.sales_cancel_net,row.sales_cancel_cost,row.net_sales_qty,row.net_sales_net,row.net_sales_cost],[100,5000,3000,2,100,60]);
   const unknown=page.rows.find(r=>r.id===y.id);assert.equal(unknown.sales_net,50);assert.equal(unknown.gross_profit,null);assert.equal(unknown.missing_cost_count,1);
   const details={...c,entity:"ProductInvoiceLineReport",sortKey:"doc_no"};
   assert.equal(readMasterGrid(db,a,details).total,5);assert(readMasterGrid(db,a,details).rows.some(x=>x.event_kind==="Satış fatura iptali"));
