@@ -7,7 +7,7 @@ export default function CustomerBankPanel({user}){
  const customers=useQuery({queryKey:["customer-bank-guide",...scope,search,offset],queryFn:()=>depositDraftReferences({data:{entity:"Party",search,offset}}),enabled});
  const key=["customer-bank-assignments",...scope,party?.id];
  const q=useQuery({queryKey:key,queryFn:()=>getCustomerBankAssignments({data:{party_id:party.id}}),enabled:enabled&&!!party});
- const m=useMutation({mutationFn:data=>putCustomerBankAssignment({data}),onSuccess:async()=>{setEditing(null);setAccount("");setReason("");await cache.invalidateQueries({queryKey:key});}});
+ const m=useMutation({mutationFn:data=>putCustomerBankAssignment({data}),onSuccess:async()=>{setEditing(null);setAccount("");setReason("");await Promise.all([cache.invalidateQueries({queryKey:key}),cache.invalidateQueries({queryKey:["deposit-draft-finance"]})]);}});
  if(!enabled)return null;
  const rows=q.data?.rows??[],accounts=q.data?.accounts??[],page=customers.data,cls="h-8 rounded border bg-background px-2";
  function reset(){setEditing(null);setAccount("");setReason("");m.reset();}

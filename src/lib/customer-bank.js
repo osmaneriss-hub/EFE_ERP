@@ -37,3 +37,16 @@ export async function verifyCustomerDbs(store,input){
  const rows=await store.entities.CustomerBankAssignment.filter({party_id:party.id,account_id:account.id,method:'dbs',is_active:true});
  if(!rows.some(r=>r.party_id===party.id&&r.account_id===account.id&&r.bank_id===bank.id&&r.method==='dbs'&&r.is_active===true))throw Error('Müşterinin etkin DBS hesap ataması yok.');
 }
+
+// Restrict the planned DBS guide to the same relationship checked at save time.
+export async function customerDbsChoices(store,user,partyId,choices){
+ admin(user);
+ if(!partyId)return {banks:[],accounts:[]};
+ const party=await store.entities.Party.get(partyId);
+ if(!validParty(party))throw Error('Etkin müşteri gerekli.');
+ const rows=await store.entities.CustomerBankAssignment.filter({party_id:partyId,method:'dbs',is_active:true});
+ const allowed=new Set(rows.filter(r=>r.party_id===partyId&&r.method==='dbs'&&r.is_active===true&&r.bank_id).map(r=>JSON.stringify([r.bank_id,r.account_id])));
+ const accounts=choices.accounts.filter(r=>allowed.has(JSON.stringify([r.bank_id,r.id])));
+ const bankIds=new Set(accounts.map(r=>r.bank_id));
+ return {accounts,banks:choices.banks.filter(r=>bankIds.has(r.id))};
+}

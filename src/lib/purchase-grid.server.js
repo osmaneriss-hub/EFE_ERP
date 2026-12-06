@@ -1,3 +1,4 @@
+import {booleanGridText} from "./shared-record-grid.js";
 import { purchaseGridFields } from "./purchase-grid.js";
 import { STATUS_LABEL, METHOD_LABEL } from "./format.js";
 import { salesGridScope } from "./sales-grid.js";
@@ -26,7 +27,8 @@ function recordQuery(db,company,criteria,fields,restriction,bindings=[]) {
   db.function("efe_grid_status", { deterministic: true }, value => Object.hasOwn(STATUS_LABEL, value) ? STATUS_LABEL[value] : String(value ?? ""));
   const json = key => `json_extract(data, '$.${key}')`;
   db.function("efe_grid_method", { deterministic:true }, value=>Object.hasOwn(METHOD_LABEL,value)?METHOD_LABEL[value]:String(value??""));
-  const texts = key => key === "status" ? [json(key), `efe_grid_status(${json(key)})`] : key==="method" ? [json(key),`efe_grid_method(${json(key)})`] : [json(key)];
+  db.function("efe_grid_boolean", {deterministic:true}, booleanGridText);
+  const texts = key => fields[key]==="boolean"?[json(key),`efe_grid_boolean(${json(key)})`]: key === "status" ? [json(key), `efe_grid_status(${json(key)})`] : key==="method" ? [json(key),`efe_grid_method(${json(key)})`] : [json(key)];
   const includes = column => `instr(efe_grid_text(${column}), ?) > 0`;
   const where = ["company_id = ?", "entity = ?", restriction];
   const params = [company, entity,...bindings];
@@ -47,7 +49,7 @@ function recordQuery(db,company,criteria,fields,restriction,bindings=[]) {
   const value = sortKey && json(sortKey);
   const direction = descending ? "DESC" : "ASC";
   const order = !sortKey ? "created_date DESC, id ASC"
-    : `${value} IS NULL ASC, ${fields[sortKey] === "number" ? `CAST(${value} AS REAL)` : `efe_grid_text(${value})`} ${direction}, id ASC`;
+    : `${value} IS NULL ASC, ${["number","boolean"].includes(fields[sortKey]) ? `CAST(${value} AS REAL)` : `efe_grid_text(${value})`} ${direction}, id ASC`;
   const select = `
     SELECT id, data, created_date, updated_date FROM records WHERE ${scope}
     ORDER BY ${order}

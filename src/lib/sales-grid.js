@@ -1,6 +1,8 @@
+import {sharedRecordGridFields} from "./shared-record-grid.js";
 import { permits, recordPermissions } from "./permissions.js";
 const docs={doc_no:"text",party_name:"text",status:"text",total_gross:"number",currency:"text",foreign_gross:"number"};
 export const salesGridFields={
+  ...sharedRecordGridFields,
   SalesOrder:{...docs,order_date:"text",promised_date:"text",delivery_no:"text",invoice_no:"text"},
   DeliveryNote:{doc_no:"text",party_name:"text",delivery_date:"text",order_no:"text",shipment_sequence:"number",total_qty:"number",status:"text",invoice_no:"text"},
   SalesInvoice:{...docs,invoice_date:"text",due_date:"text",paid_amount:"number",returned_amount:"number"},
