@@ -340,3 +340,7 @@ Kaynak 9b3494015525e71e8ca7502a8f26ec310a2402d4, GitHub Actions run 47703399125,
 Taban `3a1f98ccccd2db940b8647bcd54f7069f34efb72`; kaynak `0e4785e0f464711d1634afc37aad192d4c3428a9`.
 
 B04 T02 17 kaynak/test/schema/paket dosyası; 12 kart sekmesi, ürün kimlik ve distribütör ilişkisi, bileşen audit. 15 hedef karşılaştırıldı, önceki 60/446 genel kısmi ve 38/88 paket kısmi sayımı korunur (çifte sayım yok). B03 328/328 teknik PASS, B04 CI 47704784706 bekliyor. 053 aday, main 6bfaf4d1eb5ef7ba97c6dcf5f39ebfc8644301ce korundu. Ana şartname SHA db843e676a7023e3e9e208b23d278da096f69424 aynı; 25 bölüm tamamı bu tur tekrar okunmadı. Resmi ürün kılavuzu okundu, gerçek ekran kabulü yok. Açık vergi/operasyon/parametreler. Sonraki T03 ürün yönetimi, eksik açık kalemler.
+
+## B04 — gerçek teknik kabul sonucu
+
+Kaynak 0e4785e0f464711d1634afc37aad192d4c3428a9. GitHub Actions run 47704784706/job 146256717910: https://github.com/osmaneriss-hub/EFE_ERP/actions/runs/47704784706 . Job tamamlandı, conclusion success. Gerçek log: 331/331 yerel test PASS, 0 FAIL, 0 SKIP; product-identity.test.js 3/3 (285–287) PASS; lint PASS; üretim derlemesi PASS; mevcut HTTP kabulü 1/1 PASS. Yeni ürün kimliği için özel HTTP senaryosu eklenmedi; mevcut regresyon HTTP testidir. Tarayıcı/görsel/Panorama kabulü NOT_RUN. 60/446 genel kısmi, 38/88 paket kısmi, kesin 0; aynı hedefler yeniden sayılmadı. Ana dal ve canlı korunur.
