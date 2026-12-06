@@ -128,3 +128,10 @@ Bağlantı alanları: party_id, lines[].product_id, order_id, delivery_note_id, 
 Kod commit: `6fc78ad135cd6a92508decf0351d0f348ba30e80`.
 
 Seçili cari kapsamı party_id üzerinden; mevcut receivablesOverview hesaplama yolu kullanılır. Açık fatura: brüt - tahsil - iade + geri ödeme; altı vade aralığı, belge sayısı, borç=brüt+geri ödeme, alacak=tahsil+iade. Yalnız açık belgeler. Cari muhasebe bakiyesiyle eşitlik iddiası yok.
+
+
+## Panorama ilk toplu görev — aşama 6 (6 Aralık 2026)
+
+Kod commit: `6857859ad4eea27d646a3777d19199ecfdd83591`.
+
+Mevcut statementImpl sonuçları: tarih, belge, açıklama, vade, borç, alacak, bakiye, devir, dönem toplamı ve kapanış. Yeni kayıt alanı yok. Belirsiz vade ayrı sınıflandırılır; invoice_date yerine vade uydurulmaz. Yeni mali tercihler eklenmedi.

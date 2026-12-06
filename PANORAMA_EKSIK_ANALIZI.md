@@ -71,3 +71,18 @@ Kod commit: `6fc78ad135cd6a92508decf0351d0f348ba30e80`.
 | CRM-018 Borç yaşlandırma | Vade aralığı, belge sayısı, borç, alacak, kalan | Altı vade dilimi, tutar ve belge sayısı, İzle | Muhasebe mutabakatı, görsel kabul |
 
 Panorama ekran doluluğu, tüm mali ana veri alanları, tam cari ekstre ve müşteri kartının kalan sekmeleri açık.
+
+
+## Panorama ilk toplu görev — aşama 6 (6 Aralık 2026)
+
+Kod commit: `6857859ad4eea27d646a3777d19199ecfdd83591`.
+
+| Ekran | Aday geliştirme | Açık fark |
+|---|---|---|
+| CRM-015 Cari ekstre | Seçili cari kartında dönem filtresi, tarih/belge/açıklama/borç/alacak/bakiye ve vade, devir ve kapanış, İzle, CSV | Gerçek kaynak belge kartına geçiş, server pagination, muhasebe mutabakatı ve görsel kabul |
+| CRM-016 Açık faturalar | Ortak vade sınıflandırması | Tam belge kartına geçiş ve görsel kabul |
+| CRM-017 Risk ve limit | Ekstre ile güncel alacak yaşlandırması ortak vade kuralları | Teminat ve risk katsayıları, muhasebe bakiyesi ve görsel kabul |
+| CRM-018 Borç yaşlandırma | Hatalı/eksik vade için ayrı belirsiz dilimi; ekstre raporunda aynı altı dilim | Uçtan uca mali test ve görsel kabul |
+| CRM-004 Mali bilgiler | Mevcut vergi, vade ve limit alanları korundu | Ödeme tercihi, varsayılan döviz, çek vadesi, risk katsayıları ve iskonto için işlevsel entegrasyon açık; sahte alan eklenmedi |
+
+Kart içi ekstre gerçek kaynak API'sine bağlandı ancak tam Panorama eşdeğerliği yok. Büyük hacimde API tüm seçili dönem satırlarını döndürür; istemci sayfalama, sunucu sayfalama açık.

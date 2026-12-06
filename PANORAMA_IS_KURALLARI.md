@@ -46,3 +46,10 @@ Kod commit: `11af76cf15c5b82ae06ea3dd53149a60c1200ce0`.
 Kod commit: `6fc78ad135cd6a92508decf0351d0f348ba30e80`.
 
 reports:read mevcut alacak merkezi yetkisi korunur; yeni API yalnız seçili cari ve şirket kapsamlı store üzerinden okur. Geçmiş tarihli rapor, teminat, kur değerlemesi veya muhasebe mutabakatı değildir. Finansal yazma motoru değişmedi. Mevcut risk hesaplamasının diğer kural farkları açık.
+
+
+## Panorama ilk toplu görev — aşama 6 (6 Aralık 2026)
+
+Kod commit: `6857859ad4eea27d646a3777d19199ecfdd83591`.
+
+Mevcut ledger:read erişimi korunur, server getPartyStatement tarih sırası doğrulaması eklenir. Ortak classifyDueDate yalnız yaşlandırma sınıflandırmasını değiştirir; kredi onay exposure kuralına ve finansal yazma işlemlerine dokunulmadı. Satış riski ve ekstre bakiyesi farklı kavramlardır.

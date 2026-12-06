@@ -84,3 +84,10 @@ Mevcut ortak kayıt ekranında seçili kayıt bağlamlı kompakt ilişkili sekme
 Kod commit: `6fc78ad135cd6a92508decf0351d0f348ba30e80`.
 
 Mevcut RecordScreen içinde üç mali sekme, kompakt tablolar, gerçek değerler ve uyarılar. 50 satırlı istemci sayfalama; tüm seçili cari açık faturaları API yanıtında gelir, büyük hacim sunucu sayfalaması açık. Chrome kabulü NOT_RUN.
+
+
+## Panorama ilk toplu görev — aşama 6 (6 Aralık 2026)
+
+Kod commit: `6857859ad4eea27d646a3777d19199ecfdd83591`.
+
+Kompakt tablo, dönem kontrolleri ve mali özet, izinli seçili cari bağlamı, şirket/kullanıcı/rol bazlı query cache. Chrome ve gerçek Panorama yan yana kanıtı açık.

@@ -91,3 +91,10 @@ URN-002, CRM-002, SAT-004/006/008 ve FIN-009 tasarım JSON sekme, ilişki ve iş
 Kod commit: `6fc78ad135cd6a92508decf0351d0f348ba30e80`.
 
 CRM-004, CRM-015/016/017/018 YERLESIM.json referans kayıtları tasarım commit c1c0af3 üzerinden incelendi. Resmi Panorama ve çalışan ekran görselleri henüz karşılaştırılmadı.
+
+
+## Panorama ilk toplu görev — aşama 6 (6 Aralık 2026)
+
+Kod commit: `6857859ad4eea27d646a3777d19199ecfdd83591`.
+
+CRM-004, CRM-015–018 önceki tasarım JSON alan/buton kayıtlarıyla devam edildi. Yeni resmi Panorama görüntüsü elde edilmedi.

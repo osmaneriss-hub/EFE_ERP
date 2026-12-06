@@ -153,3 +153,10 @@ SQLite 043 korunur; yeni migration yok. records JSON alanları üzerinden parame
 Kod commit: `6fc78ad135cd6a92508decf0351d0f348ba30e80`.
 
 SQLite 043 korunur. Yeni migration ve kalıcı veri alanı yok.
+
+
+## Panorama ilk toplu görev — aşama 6 (6 Aralık 2026)
+
+Kod commit: `6857859ad4eea27d646a3777d19199ecfdd83591`.
+
+SQLite 043 korunur. Migration veya kalıcı veri değişikliği yok.

@@ -111,3 +111,27 @@ ok 6 - customer and company isolation in fixture store
 # duration_ms 121.442888
 ```
 Bu 6 PASS yalnız hesaplama ve fixture adaptörü kapsamıdır. Ticari test dosyasındaki gerçek store entegrasyon testi yazıldı, yürütülmedi. Tam regresyon/lint/build/HTTP/Chrome ve ekran kabulü NOT_RUN.
+
+
+## Panorama ilk toplu görev — aşama 6 (6 Aralık 2026)
+
+Kod commit: `6857859ad4eea27d646a3777d19199ecfdd83591`.
+
+Gerçek hedefli test, izole geçici dizin, Node v22.16.0. GitHub kaynak ve test dosyaları git hash-object ile doğrulandı (2/2):
+- src/lib/receivable-aging.js: 7b0755150b0c79601afe6341ccd87f189ea3e73c
+- tests/receivable-aging.test.js: 38a015a96431cee73e7cb16bdd3261293a1370b7
+Komut: node --test tests/receivable-aging.test.js
+```
+ok 1 - vade dilimleri ve sınır günleri
+ok 2 - eksik ve hatalı vade bilinmiyor; eski veya uydurma vade yok
+1..2
+# tests 2
+# suites 0
+# pass 2
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 80.716431
+```
+9 geçerli sınır günü ve 7 geçersiz/eksik tarih girdisi iki test içinde doğrulandı. commercial.test.js gerçek store entegrasyon senaryosu eklendi ancak çalıştırılmadı. Tam proje kaynak checkout, kilitli bağımlılıklar, kabul gerektirdiği Node 22.22+ ortamı, gerçek UI/HTTP/build/lint ve mali mutabakat sağlanmadı. PASS yalnız iki hedefli birim testine aittir.

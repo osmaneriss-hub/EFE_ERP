@@ -49,3 +49,10 @@ Gerçek sekmeler, İzle, Kapat ve sayfalama işlevleri adaylandı. Yeni belge ol
 Kod commit: `6fc78ad135cd6a92508decf0351d0f348ba30e80`.
 
 Risk ve limit, Açık faturalar, Borç yaşlandırma sekmeleri; Yenile, vade filtresi, İzle ve sayfalama; Cari ekstre yalnız ledger:read. Yeni finansal yazma/silme eylemi yok.
+
+
+## Panorama ilk toplu görev — aşama 6 (6 Aralık 2026)
+
+Kod commit: `6857859ad4eea27d646a3777d19199ecfdd83591`.
+
+Ekstreyi aç/Kapat, Yenile, başlangıç/bitiş, İzle, sayfalama, dönem CSV. İzle mevcut ekstre satır özetini açar; orijinal belge kartı değildir. CSV seçili dönem tüm hareket satırlarıdır; devir/özet satırları CSV'de bulunmaz.

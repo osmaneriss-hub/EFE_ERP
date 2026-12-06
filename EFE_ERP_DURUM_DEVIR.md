@@ -37,3 +37,10 @@ Temel 2db8f6d6606aa03dacb6e5788012ecb79dfa89e3; kod 11af76cf15c5b82ae06ea3dd5314
 Kod commit: `6fc78ad135cd6a92508decf0351d0f348ba30e80`.
 
 Temel 5b0259927bdd0423dfa4a1b3c0b9b96928fa0872; kod 6fc78ad135cd6a92508decf0351d0f348ba30e80; 5 kod/test dosyası, 11 zorunlu MD. CRM mali sekmeler adaylandı. İzole SQLite hesaplama testi 6/6 PASS (iki gerçek kaynak SHA doğrulandı, fixture store/saat stub); gerçek store entegrasyon ve tam kabul NOT_RUN. Main ve canlı DB değiştirilmedi; ara kurulum yok. Son kabul R93, kesin Panorama ekran kabulü 0/446. Kalan: gerçek görseller, CRM tüm sekmeler/ödeme ve vergi ana veri kuralları, teminat/muhasebe mutabakatı, gerçek belge geçişleri ve tam uygulama testleri.
+
+
+## Panorama ilk toplu görev — aşama 6 (6 Aralık 2026)
+
+Kod commit: `6857859ad4eea27d646a3777d19199ecfdd83591`.
+
+Temel e8d6628193ebc64cf2c9f8703838ac0bd1d72ec0; kod 6857859ad4eea27d646a3777d19199ecfdd83591; 9 kod/test dosyası, 11 zorunlu MD. CRM-015 kart içi ekstre, CRM-016–018 ortak vade sınıflandırması; iki SHA doğrulanmış birim testi 2/2 PASS, gerçek store entegrasyon NOT_RUN. CRM-004 ödeme tercihleri, döviz, çek riski/iskonto işlevsel motor entegrasyonu açık. Main/canlı veri korunur, ara kurulum yok. Teknik kabul R93; kesin ekran kabulü 0/446. Gerçek Panorama/çalışan ekran görselleri, tam iş kuralları, kaynak belge geçişleri, sunucu sayfalama ve tam kabul açık.
