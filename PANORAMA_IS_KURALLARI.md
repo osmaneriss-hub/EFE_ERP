@@ -328,3 +328,9 @@ AND koşulları, parametre bağlama, mevcut rol/şirket/sahiplik kapsamı ve izi
 Taban `30b399316f3fe98bc6a7767011b34ca9e12cc00e`; kaynak `9b3494015525e71e8ca7502a8f26ec310a2402d4`.
 
 Yalnız admin, şirketStore ve SQL company_id; tür sabit, izinli üst tür DAG, etkin üst, aktif çocuklu pasifleştirme engeli, gerekçe ve revision, şirket+tür kod tekilliği (banka şubesinde banka bazlı). Üst adı değişince bağlı alt kart adı/revizyon/audit aynı transaction içinde güncellenir. Banka şubesinin bankası değişmez, etkin banka şubesi bağlıyken banka pasifleştirilemez. Şube/organizasyon kartı tenant veya mali hareket yaratmaz. Banka adı kaydedildiği andaki snapshot; sonraki banka adı değişimi otomatik senkron değil. Banka hesabı-şube ataması açık.
+
+## Panorama B04 / T02 — 7 Aralık 2026
+
+Taban `3a1f98ccccd2db940b8647bcd54f7069f34efb72`; kaynak `0e4785e0f464711d1634afc37aad192d4c3428a9`.
+
+Yeni metadata ile kayıt ilk kez zenginleştirildiğinde şirket içi artışlı takip kodu; eski ürünlere toplu geriye dönük numara atanmaz. Distribütör şirket kapsamlı OrganizationUnit ve doğru tür/etkinlik; etkin ürün bağlıyken distribütör pasifleştirilemez. GTİP biçim ve uygulama yeri enum doğrulanır. Mevcut stok/muhasebe/fiyat hesaplaması değişmez. ÜrünComposition denetim geçmişinde iki yönlü ilişki ve audit alanları. Finansal rol listesinde yeni sütunlar görünür, satış rolüne genişletilmez.

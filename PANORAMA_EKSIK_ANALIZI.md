@@ -429,3 +429,9 @@ B01 CI gerçek 322 test: 297 PASS/25 FAIL; lint 5 hata, build PASS, HTTP 1/1 PAS
 Taban `30b399316f3fe98bc6a7767011b34ca9e12cc00e`; kaynak `9b3494015525e71e8ca7502a8f26ec310a2402d4`.
 
 B03 T01 10 yeni kaynak adayı; 6 mevcut rota bağlantısı, ORG-017 açık. Banka hesabı-şube ilişkisi, distribütör gerçek erişim/yetki/üretici şablonu/tedarikçi/alt bayi/sipariş yönlendirme, çalışan ve depo/temsilci/işlem belgelerinde organizasyon ID, organizasyon veri izolasyonu ve parametre etkileri açık. Banka adı snapshot güncellemesi, adres il/ilçe kod rehberi, gerçek görsel kabul açık.
+
+## Panorama B04 / T02 — 7 Aralık 2026
+
+Taban `3a1f98ccccd2db940b8647bcd54f7069f34efb72`; kaynak `0e4785e0f464711d1634afc37aad192d4c3428a9`.
+
+B04 açık: ayrı alış/satış KDV, ÖTV/ÖİV, maksimum iskonto, özel seri/lot ve ağırlık kuralları, onay iş akışı, distribütör erişim/operasyon, varsayılan ticari birimler, dinamik alan, dosya, ürün kampanya ve görsel kabul. Mevcut ürün kartı ve ilişkiler yeniden oluşturulmadı. Tam teknik CI sonucu bekleniyor.

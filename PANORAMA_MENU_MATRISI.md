@@ -672,3 +672,9 @@ Yeni rota yok. Mevcut standart sunucu listelerindeki 13 satış/genel kayıt + 3
 Taban `30b399316f3fe98bc6a7767011b34ca9e12cc00e`; kaynak `9b3494015525e71e8ca7502a8f26ec310a2402d4`.
 
 Yeni /organizasyon, Organizasyon > Organizasyon kartları. 8 sekme: işletme şubeleri, distribütörler, bölge müdürlükleri, satış kanalları, kâr merkezleri, iş yerleri, mağazalar, banka şubeleri. 9. sekme hiyerarşi. Mevcut şirket/yönetim, bayi, satış bölgesi, bütçe departman/masraf merkezi ve depo rotalarına bağlantı. Eski rotalar korunur.
+
+## Panorama B04 / T02 — 7 Aralık 2026
+
+Taban `3a1f98ccccd2db940b8647bcd54f7069f34efb72`; kaynak `0e4785e0f464711d1634afc37aad192d4c3428a9`.
+
+Mevcut /urunler korunur. Ürün detayında genel, birim/barkod, fiyat, vergi, depo stok, hareket, seri/lot, muadil, reçete, depozito/paket, tedarikçi, maliyet ve mevcut ilişkili belge/denetim sekmeleri.

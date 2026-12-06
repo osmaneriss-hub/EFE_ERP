@@ -410,3 +410,9 @@ Taban: `157b49928b7535ddf6517312e4967260242bc6c5`; onarım: `c4a46e24123406cc0f5
 Taban `30b399316f3fe98bc6a7767011b34ca9e12cc00e`; kaynak `9b3494015525e71e8ca7502a8f26ec310a2402d4`.
 
 OrganizationUnit: tür, artışlı takip, kod, ad, unvan, üst birim/banka ID ve ad, aktiflik/revizyon/gerekçe; iletişim, konum, adres, özel kod, açıklama; distribütörde uygulama yeri, grup/ek grup/seviyeli gruplar, yönetim HY, 3 telefon/faks/e-posta, vergi/web ve görev sonuç e-posta tercihi. Sınıflandırma ve görev tercihi bilgi alanıdır, yetki/otomatik gönderim değildir. Resmi distribütör üretici yetkisi, yetki şablonu, tedarikçi, sipariş yönlendirme, personel/IP/alt bayi/vade, dinamik alan ve TCKN alanı açık.
+
+## Panorama B04 / T02 — 7 Aralık 2026
+
+Taban `3a1f98ccccd2db940b8647bcd54f7069f34efb72`; kaynak `0e4785e0f464711d1634afc37aad192d4c3428a9`.
+
+Product: tracking_no, distributor_id, oem_code, external_code, center_code, special_code, application_area, gtip. 6 yeni liste kolonu, distribütör adı şirket kapsamlı ilişkisel sorgudan; tüm metadata admin kartında. GTİP boş veya 12 rakam biçim kontrolü, tarife doğrulaması değildir. Uygulama yeri sınıflandırması, işlem yetkisi değil. Alış/satış KDV henüz ortak vat_rate; yeni vergi tutarı uydurulmadı.

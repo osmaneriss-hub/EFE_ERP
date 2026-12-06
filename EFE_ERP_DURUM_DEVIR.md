@@ -334,3 +334,9 @@ B03 T01 22 benzersiz kaynak/test/schema/paket dosyası (ilk commit 20 + ek commi
 ## B03 — gerçek teknik kabul sonucu
 
 Kaynak 9b3494015525e71e8ca7502a8f26ec310a2402d4, GitHub Actions run 47703399125, job 146252321040: https://github.com/osmaneriss-hub/EFE_ERP/actions/runs/47703399125 . Gerçek job logu doğrulandı: 328/328 yerel test PASS, 0 FAIL, 0 SKIP. Yeni organization.test.js üç testi (279–281) PASS; HTTP kabulü 1/1 PASS ve organizasyon şirket/rol izolasyonu senaryosu logda mevcut. Lint PASS; üretim derlemesi PASS. Önceki 50 doğrudan kısmi + 10 B03 teknik kaynak kapsamı, toplam 60/446 KISMİ; 38/88 ürün/cari korunur. Kesin ekran kabulü 0/446; görsel karşılaştırma NOT_RUN. T01 kapsamı 10 kısmi, 6 mevcut bağlantı, ORG-017 açık; operasyon bağlantıları ve parametre etkileri açık. Canlı/ara kurulum yok.
+
+## Panorama B04 / T02 — 7 Aralık 2026
+
+Taban `3a1f98ccccd2db940b8647bcd54f7069f34efb72`; kaynak `0e4785e0f464711d1634afc37aad192d4c3428a9`.
+
+B04 T02 17 kaynak/test/schema/paket dosyası; 12 kart sekmesi, ürün kimlik ve distribütör ilişkisi, bileşen audit. 15 hedef karşılaştırıldı, önceki 60/446 genel kısmi ve 38/88 paket kısmi sayımı korunur (çifte sayım yok). B03 328/328 teknik PASS, B04 CI 47704784706 bekliyor. 053 aday, main 6bfaf4d1eb5ef7ba97c6dcf5f39ebfc8644301ce korundu. Ana şartname SHA db843e676a7023e3e9e208b23d278da096f69424 aynı; 25 bölüm tamamı bu tur tekrar okunmadı. Resmi ürün kılavuzu okundu, gerçek ekran kabulü yok. Açık vergi/operasyon/parametreler. Sonraki T03 ürün yönetimi, eksik açık kalemler.

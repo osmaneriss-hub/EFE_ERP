@@ -306,3 +306,9 @@ Ana veri filtre motoru korunarak diğer modellere genişletildi. 38/88 önceki k
 Taban `30b399316f3fe98bc6a7767011b34ca9e12cc00e`; kaynak `9b3494015525e71e8ca7502a8f26ec310a2402d4`.
 
 B03 yeni organizasyon çalışma alanı; ürün/cari 38/88 kısmi sayımı değişmedi.
+
+## Panorama B04 / T02 — 7 Aralık 2026
+
+Taban `3a1f98ccccd2db940b8647bcd54f7069f34efb72`; kaynak `0e4785e0f464711d1634afc37aad192d4c3428a9`.
+
+B04 T02 ürün kartı ortaklaştırması, kimlik alanı ve distribütör bağı. 15 hedef incelendi, önceki 38/88 kısmi korunur; yeni kesin kabul yok.

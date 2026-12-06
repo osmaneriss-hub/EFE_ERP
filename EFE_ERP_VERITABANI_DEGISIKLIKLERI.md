@@ -435,3 +435,9 @@ Aday 053, yeni migration yok. Yedek testlerinin güncel hedefi açık sabit 53 o
 Taban `30b399316f3fe98bc6a7767011b34ca9e12cc00e`; kaynak `9b3494015525e71e8ca7502a8f26ec310a2402d4`.
 
 OrganizationUnit JSON şeması ve companyStore entity allowlist. Aday 053, migration yok. Artışlı takip ve kod/ebeveyn kuralları transaction servisinde; indeks/DB-level benzersizlik henüz yok. Önceki şema ve işletme verisi değişmez.
+
+## Panorama B04 / T02 — 7 Aralık 2026
+
+Taban `3a1f98ccccd2db940b8647bcd54f7069f34efb72`; kaynak `0e4785e0f464711d1634afc37aad192d4c3428a9`.
+
+Product JSON şeması 8 isteğe bağlı alan, mevcut 053. Yeni migration yok. Takip numarası metadata ilk kaydında mevcut ürünler üzerinden transaction ile, DB-level benzersiz indeks yok. Eski ürünler ve belgeler değiştirilmez.

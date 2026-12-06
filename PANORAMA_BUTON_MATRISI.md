@@ -331,3 +331,9 @@ Gelişmiş filtre uygula, koşul ekle/sil/temizle, kayıtlı görünüm ve tüm 
 Taban `30b399316f3fe98bc6a7767011b34ca9e12cc00e`; kaynak `9b3494015525e71e8ca7502a8f26ec310a2402d4`.
 
 Ortak liste Yeni kart/Düzenle, etkin-pasif, yenile, arama/çoklu filtre/sıralama, kolon düzeni, kayıtlı görünüm, CSV/yazdır, detay/denetim geçmişi. Üst organizasyon sayfalı rehber ve banka tanım rehberi. Hiyerarşi kök/alt birim gezinmesi. Kaydet ve yeni, bağlı belge hareketleri, onay, kopya ve özel distribütör butonları açık.
+
+## Panorama B04 / T02 — 7 Aralık 2026
+
+Taban `3a1f98ccccd2db940b8647bcd54f7069f34efb72`; kaynak `0e4785e0f464711d1634afc37aad192d4c3428a9`.
+
+Mevcut Yeni/Düzenle, fiyat simülasyonu, birim/barkod, muadil/tedarikçi, depozito/paket düzenlemesi, stok geçmişi/CSV korunur. Ayrı sekmeler, lazy-mount. Kaydet ve Yeni ve ilgili belge işlevlerinin tam kabulü açık.

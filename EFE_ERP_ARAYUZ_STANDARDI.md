@@ -368,3 +368,9 @@ Standart liste filtre paneli genişletildi; mevcut kullanıcı kolon düzeni kor
 Taban `30b399316f3fe98bc6a7767011b34ca9e12cc00e`; kaynak `9b3494015525e71e8ca7502a8f26ec310a2402d4`.
 
 8 kart türü aynı RecordScreen ve EntityFormDialog: üç sütunlu gruplu form, sunucu filtre/CSV, isimli görünüm, kolon yönetimi, audit detay; ayrı sayfalı hiyerarşi. Yeni tarayıcı ekranı ve çözünürlük testi yapılmadı.
+
+## Panorama B04 / T02 — 7 Aralık 2026
+
+Taban `3a1f98ccccd2db940b8647bcd54f7069f34efb72`; kaynak `0e4785e0f464711d1634afc37aad192d4c3428a9`.
+
+12 bağımsız kart paneli mevcut CardWorkspace ve mevcut ticari, stok, ilişki bileşenleriyle. Genel profil 3 sütunlu kompakt bilgi, vergi sekmesinde mevcut KDV sınırlaması belirtilir. Kart formu aynı EntityFormDialog. Gerçek Chrome üç çözünürlük NOT_RUN.
