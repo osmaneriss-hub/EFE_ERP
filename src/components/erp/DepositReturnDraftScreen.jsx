@@ -40,7 +40,7 @@ function Panel({user}){
  async function resolveQuick(){if(busy||readonly||!quickText.trim())return;setBusy(true);setQuickResult(null);setError("");setGuide(null);try{setQuickResult(await getDepositQuickEntries({data:{mode:quickMode,text:quickText,manufacturer_id:draft.manufacturer_id??"",line_count:draft.lines.length}}));}catch(e){setError(e.message);}finally{setBusy(false);}}
  function applyQuick(){if(busy||readonly||!quickResult?.rows.length||draft.lines.length+quickResult.rows.length>200)return;setCalculated(null);setDraft(d=>({...d,lines:[...d.lines,...quickResult.rows]}));setQuickResult(null);setQuickText("");}
  function rowPatch(index,key,value){setCalculated(null);setDraft(d=>({...d,lines:d.lines.map((r,i)=>i===index?{...r,...(typeof key==="object"?key:{[key]:value})}:r)}));}
- let due="";try{due=draftDueDate(draft?.return_date,draft?.payment_term_days);}catch{}
+ let due="";try{due=draftDueDate(draft?.return_date,draft?.payment_term_days);}catch{/* No valid due date until the draft date and term are complete. */}
  function changeDue(value){try{patch("payment_term_days",draftTermDays(draft.return_date,value));setError("");}catch(e){setError(e.message);}}
  async function importWarehouse(){if(busy||!draft.warehouse_id||readonly)return;setBusy(true);setGuide(null);setError("");setWarehouseNotice(null);try{
  const result=await getReturnWarehouseProducts({data:{warehouse_id:draft.warehouse_id,manufacturer_id:draft.manufacturer_id??"",existing_product_ids:draft.lines.map(r=>r.product_id),line_count:draft.lines.length}});

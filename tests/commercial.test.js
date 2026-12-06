@@ -4363,7 +4363,9 @@ test("Panorama ilişkili kayıtlar: gerçek ID, kısmi sevk, tahsilat, şirket v
   assert.equal((await page("Collection",collection.id,"CashMovement")).total,1);
   assert.equal((await page("Product",product.id,"SalesInvoice")).rows[0].id,invoice.id);
   const owned=await page("Party",party.id,"SalesOrder",sales);assert.equal(owned.total,1);assert.equal(owned.rows[0].id,order.id);assert(!("lines" in owned.rows[0]));
-  await assert.rejects(page("SalesOrder",second.id,"SalesInvoice"),/bulunamadı/);
+  assert.equal((await page("SalesOrder",second.id,"SalesInvoice")).total,0);
+  await assert.rejects(page("SalesOrder",second.id,"SalesInvoice",sales),/yetkiniz/);
+  await assert.rejects(page("SalesOrder",second.id,"SalesInvoice",outsider),/bulunamadı/);
   await assert.rejects(page("Party",party.id,"SalesInvoice",sales),/yetkiniz/);
   await assert.rejects(page("Party",party.id,"SalesOrder",outsider),/bulunamadı/);
   const invoiceRow=(await page("Collection",collection.id,"SalesInvoice")).rows[0];assert(!("billing_party" in invoiceRow));assert(!("unit_cost" in invoiceRow.lines[0]));

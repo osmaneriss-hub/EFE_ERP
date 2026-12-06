@@ -8,7 +8,7 @@ const price={id:"r1",name:"Müşteri fiyatı",unit_price:100,discount_rate:10};
 function fixture(){
  const rows=[{product_id:"p",warehouse_id:"w",qty:20},{product_id:"p",warehouse_id:"w",qty:-3},{product_id:"p",warehouse_id:"w2",qty:100},{product_id:"other",warehouse_id:"w",qty:200}];
  const product={id:"p",unit:"adet",product_type:"Depozito",is_active:true,vat_rate:20};
- const entities={Product:{get:async()=>product},Party:{get:async()=>({id:"c",is_active:true,party_type:"customer"})},Warehouse:{get:async()=>({id:"w",is_active:true})},ProductUnit:{get:async()=>({id:"u",product_id:"p",unit:"koli",factor:6,is_active:true})},StockMovement:{filter:async where=>rows.filter(r=>Object.entries(where).every(([k,v])=>r[k]===v))},CatalogDefinition:{get:async()=>({id:"rep",kind:"representative",is_active:true})},DepositReturnDraft:{filter:async()=>[],create:async d=>d}};
+ const entities={Product:{get:async()=>product},Party:{get:async()=>({id:"c",is_active:true,party_type:"customer"})},Warehouse:{get:async()=>({id:"w",is_active:true})},ProductUnit:{get:async()=>({id:"u",product_id:"p",unit:"koli",factor:6,is_active:true})},StockMovement:{filter:async where=>rows.filter(r=>Object.entries(where).every(([k,v])=>r[k]===v))},CatalogDefinition:{filter:async()=>[],get:async()=>({id:"rep",kind:"representative",is_active:true})},DepositReturnDraft:{filter:async()=>[],create:async d=>d}};
  const calls=[];const preview=async(store,args,date)=>{calls.push({args,date});return price;};return {store:{entities},calls,preview,product,rows};
 }
 test("warehouse balance is scoped, unit conversion and price criteria are explicit",async()=>{

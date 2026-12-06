@@ -20,7 +20,7 @@ test("stale or foreign units, invalid precision and serial quantities fail close
 });
 test("preview does not write, save recomputes rather than trusting client totals",async()=>{
  let saved=null;
- const entities={Party:{get:async()=>({id:"c",is_active:true,party_type:"customer"})},Warehouse:{get:async()=>({id:"w"})},CatalogDefinition:{get:async()=>({id:"r",kind:"representative",is_active:true})},Product:{get:async()=>p},ProductUnit:{get:async()=>u},DepositReturnDraft:{filter:async()=>[],create:async d=>(saved=d)}};
+ const entities={Party:{get:async()=>({id:"c",is_active:true,party_type:"customer"})},Warehouse:{get:async()=>({id:"w"})},CatalogDefinition:{filter:async()=>[],get:async()=>({id:"r",kind:"representative",is_active:true})},Product:{get:async()=>p},ProductUnit:{get:async()=>u},DepositReturnDraft:{filter:async()=>[],create:async d=>(saved=d)}};
  const input={party_id:"c",warehouse_id:"w",representative_id:"r",return_date:"2026-12-06",payment_term_days:0,movement_type:"İade",payment_type:"open_account",lines:[{...row,product_id:"p",record_type:"DI",line_total:999}],totals:{line_total:999}};
  const user={role:"admin",company_id:"a"},store={entities};
  const preview=await saveDepositReturnDraft(store,user,input,{preview:true});assert.equal(saved,null);assert.equal(preview.totals.line_total,216);

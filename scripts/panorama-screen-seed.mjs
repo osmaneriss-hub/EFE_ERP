@@ -1,3 +1,5 @@
+import process from "node:process";
+import console from "node:console";
 import {existsSync} from "node:fs";
 import {resolve,basename,dirname} from "node:path";
 import {addUser} from "../src/lib/session.server.js";
