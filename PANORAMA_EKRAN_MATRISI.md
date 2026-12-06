@@ -317,3 +317,23 @@ Tasarım kataloğu: design/panorama-ekran-katalogu dalındaki URN-004 ve SAT-004
 
 ### Zorunlu ekran görseli teslimi — kullanıcı talimatı, 6 Aralık 2026
 Her geliştirme tesliminde ve her tamamlanan ekranda kullanıcıya gerçek çalışan EFE ERP ekran görüntüsü ve erişilebilen resmi Panorama referans ekran görüntüsü yan yana veya ayrı eşleştirilmiş bağlantılarla paylaşılır. Ekran ID, çözünürlük, kaynak commit, rota, test ortamı ve çekim tarihi belirtilir. Alanlar, kolonlar, butonlar, sekmeler, ekran doluluğu, veri/API bağlantısı, yetki ve iş kuralları ile test kanıtı karşılaştırılır. Görseller audit/evidence altında sürüme özel saklanır; gerçek işletme verisi veya sırlar gösterilmez. Resmi referans erişilemiyorsa veya gerçek ERP ekranı çalıştırılamıyorsa durum açıkça DOĞRULANAMADI olarak kaydedilir. Tasarım kataloğu çizimleri gerçek ekran görüntüsü yerine geçmez. KISMİ veya NOT_RUN ekranı tamamlandı/PASS olarak gösterme. Her teslimin kullanıcıya gösterilen sonucunda görsel teslim durumu mutlaka yer alır.
+
+
+## Panorama ilk toplu görev — aşama 14 (6 Aralık 2026)
+
+Kod commit: `759da3b20db5dfd948c96eb9bba879a2580e925d`.
+
+| Ekran | Referans kapsamı | Bu tur kaynak geliştirmesi | Açık fark / kabul |
+|---|---|---|---|
+| SAT-004 Sipariş | Çok sütunlu başlık, birim/fiyat/stok, sonuç paneli | Önceki alternatif birim ve fiyat doğrulama korunur; gerçek store zincir testi yazıldı | Ayrıntılı başlık, birim fiyat hassasiyeti, dip iskonto, ödeme/vade, hızlı giriş, tam UI; KISMİ |
+| SAT-006 İrsaliye | Kısmi sevk ve belge bağlantısı | Temel birim miktarı ve kaynak sipariş snapshot korunur; yeni bütünleşik test | Resmi satış irsaliyesi görseli ve gerçek sevk kabulü eksik; KISMİ |
+| SAT-008 Fatura | Belge, birim, vergi, tutarlar, toplamlar | Kısmi fatura tutarı ortak sabit nokta fonksiyonuyla dağıtılır | Çoklu iskonto, ödeme planı, çıktı/e-belge, gerçek muhasebe ve görsel kabul; KISMİ |
+| SAT-010 İade | Birim, iade nedeni, kaynak, miktar, vergi, sonuç | Kaynak sipariş birimi kopyası, temel iade miktarı etiketi, ilişkili iade satır ayrıntısı; kümülatif tutar kontrolü | Sağlam/bozuk ayrımı, parametrik iade nedeni, ayrı depo seçimi, kapsamlı form ve gerçek görsel; KISMİ |
+| FIN-009 Tahsilat | Cari, tutar, yöntem, fatura eşleştirmesi | Yeni gerçek store senaryosuna kısmi tahsilat ve yevmiye mutabakatı dahil | Gerçek test NOT_RUN; KISMİ |
+
+Resmi Panorama kılavuzunda 6 Aralık 2026 tarihinde doğrulanan görsel kaynaklar (yayımlanan eski ekran görüntüleri, canlı Panorama oturumu değildir):
+- SAT-004: https://yardim.univera.com.tr/Help/tr-TR/Siparis2.html ; başlık/detay https://yardim.univera.com.tr/Help/tr-TR/lib/NewItem2084.png ; sonuç https://yardim.univera.com.tr/Help/tr-TR/lib/NewItem2085.png
+- SAT-008: https://yardim.univera.com.tr/Help/tr-TR/Fatura1.html ; başlık/detay https://yardim.univera.com.tr/Help/tr-TR/lib/2022-12-14_17h04_29.png ; sonuç https://yardim.univera.com.tr/Help/tr-TR/lib/2022-12-14_17h04_45.png
+- SAT-010/011: https://yardim.univera.com.tr/Help/tr-TR/IadeFaturasiSaglam.html ; kılavuzdaki başlık/detay https://yardim.univera.com.tr/Help/tr-TR/lib/2022-12-16_15h56_4243.png ; görselin altındaki oluşturulma yeri iade irsaliyesi olarak göründüğünden fatura ve irsaliye görsel ayrımı kesin doğrulanamadı.
+- SAT-006: katalog yolu PANORAMA_TASARIM/05_SATIS/SAT-006_SATIS_IRSALIYELERI_BELGE_KARTI/EKRAN_TASARIMI.png (design/panorama-ekran-katalogu); bu bir tasarım çizimidir, resmi satış irsaliyesi görseli bu tur alınmadı.
+EFE ERP gerçek çalışma zamanı görüntüsü: NOT_RUN. Tam checkout ve kilitli bağımlılık ortamı yok; mevcut çalışma ortamı Node 22.16.0, proje >=22.22.0 gerektiriyor. Chromium mevcut olması tek başına ekran kabulü değildir. Üretim ortamına bağlanılmadı.

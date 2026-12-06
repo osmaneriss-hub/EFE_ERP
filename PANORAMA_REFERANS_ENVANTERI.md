@@ -154,3 +154,15 @@ Kod commit: `63d23f6f8156fe15bc4f83e6bb369fb62ccc4e58`.
 | URN-004 | Önceden tanımlı etkin alternatif birimler seçilebilir | KISMİ; gerçek ekran NOT_RUN |
 Tasarım kataloğu: design/panorama-ekran-katalogu dalındaki URN-004 ve SAT-004/006/008 EKRAN_TASARIMI.png; yalnız tasarım çizimi. Geliştirme dalında mevcut PNG/JPG/WebP ekran kanıtı bulunmadı.
 Tasarım kataloğu dosya yolları doğrulandı; resmi Panorama ekran görüntüsü yeniden alınmadı.
+
+
+## Panorama ilk toplu görev — aşama 14 (6 Aralık 2026)
+
+Kod commit: `759da3b20db5dfd948c96eb9bba879a2580e925d`.
+
+Resmi Panorama kılavuzunda 6 Aralık 2026 tarihinde doğrulanan görsel kaynaklar (yayımlanan eski ekran görüntüleri, canlı Panorama oturumu değildir):
+- SAT-004: https://yardim.univera.com.tr/Help/tr-TR/Siparis2.html ; başlık/detay https://yardim.univera.com.tr/Help/tr-TR/lib/NewItem2084.png ; sonuç https://yardim.univera.com.tr/Help/tr-TR/lib/NewItem2085.png
+- SAT-008: https://yardim.univera.com.tr/Help/tr-TR/Fatura1.html ; başlık/detay https://yardim.univera.com.tr/Help/tr-TR/lib/2022-12-14_17h04_29.png ; sonuç https://yardim.univera.com.tr/Help/tr-TR/lib/2022-12-14_17h04_45.png
+- SAT-010/011: https://yardim.univera.com.tr/Help/tr-TR/IadeFaturasiSaglam.html ; kılavuzdaki başlık/detay https://yardim.univera.com.tr/Help/tr-TR/lib/2022-12-16_15h56_4243.png ; görselin altındaki oluşturulma yeri iade irsaliyesi olarak göründüğünden fatura ve irsaliye görsel ayrımı kesin doğrulanamadı.
+- SAT-006: katalog yolu PANORAMA_TASARIM/05_SATIS/SAT-006_SATIS_IRSALIYELERI_BELGE_KARTI/EKRAN_TASARIMI.png (design/panorama-ekran-katalogu); bu bir tasarım çizimidir, resmi satış irsaliyesi görseli bu tur alınmadı.
+EFE ERP gerçek çalışma zamanı görüntüsü: NOT_RUN. Tam checkout ve kilitli bağımlılık ortamı yok; mevcut çalışma ortamı Node 22.16.0, proje >=22.22.0 gerektiriyor. Chromium mevcut olması tek başına ekran kabulü değildir. Üretim ortamına bağlanılmadı.

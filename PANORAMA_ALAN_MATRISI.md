@@ -184,3 +184,10 @@ ProductUnit width_mm,length_mm,height_mm,gross_weight_g,net_weight_g,content_ml 
 Kod commit: `63d23f6f8156fe15bc4f83e6bb369fb62ccc4e58`.
 
 unit_id, unit_factor girişleri, sales_unit_snapshot (unit_id,unit,base_unit,factor,order_qty,order_unit_price); mevcut qty ve unit_price temel birim olarak korunur.
+
+
+## Panorama ilk toplu görev — aşama 14 (6 Aralık 2026)
+
+Kod commit: `759da3b20db5dfd948c96eb9bba879a2580e925d`.
+
+SalesReturn satırlarında mevcut sales_unit_snapshot bilgisi; kaynak sipariş miktarı ve birim ile gerçek iade qty temel birim ayrı. Satış iade listesi ve izinli ilişkili satır detayında gösterilir.

@@ -184,3 +184,18 @@ Kod commit: `63d23f6f8156fe15bc4f83e6bb369fb62ccc4e58`.
 | URN-004 | Önceden tanımlı etkin alternatif birimler seçilebilir | KISMİ; gerçek ekran NOT_RUN |
 Tasarım kataloğu: design/panorama-ekran-katalogu dalındaki URN-004 ve SAT-004/006/008 EKRAN_TASARIMI.png; yalnız tasarım çizimi. Geliştirme dalında mevcut PNG/JPG/WebP ekran kanıtı bulunmadı.
 Kayıpsız çevrilemeyen fiyatlar reddedilir; genel alternatif birim fiyat hassasiyeti, teklif/POS, alış, e-belge ve tam zincir kabulü açık.
+
+
+## Panorama ilk toplu görev — aşama 14 (6 Aralık 2026)
+
+Kod commit: `759da3b20db5dfd948c96eb9bba879a2580e925d`.
+
+| Ekran | Referans kapsamı | Bu tur kaynak geliştirmesi | Açık fark / kabul |
+|---|---|---|---|
+| SAT-004 Sipariş | Çok sütunlu başlık, birim/fiyat/stok, sonuç paneli | Önceki alternatif birim ve fiyat doğrulama korunur; gerçek store zincir testi yazıldı | Ayrıntılı başlık, birim fiyat hassasiyeti, dip iskonto, ödeme/vade, hızlı giriş, tam UI; KISMİ |
+| SAT-006 İrsaliye | Kısmi sevk ve belge bağlantısı | Temel birim miktarı ve kaynak sipariş snapshot korunur; yeni bütünleşik test | Resmi satış irsaliyesi görseli ve gerçek sevk kabulü eksik; KISMİ |
+| SAT-008 Fatura | Belge, birim, vergi, tutarlar, toplamlar | Kısmi fatura tutarı ortak sabit nokta fonksiyonuyla dağıtılır | Çoklu iskonto, ödeme planı, çıktı/e-belge, gerçek muhasebe ve görsel kabul; KISMİ |
+| SAT-010 İade | Birim, iade nedeni, kaynak, miktar, vergi, sonuç | Kaynak sipariş birimi kopyası, temel iade miktarı etiketi, ilişkili iade satır ayrıntısı; kümülatif tutar kontrolü | Sağlam/bozuk ayrımı, parametrik iade nedeni, ayrı depo seçimi, kapsamlı form ve gerçek görsel; KISMİ |
+| FIN-009 Tahsilat | Cari, tutar, yöntem, fatura eşleştirmesi | Yeni gerçek store senaryosuna kısmi tahsilat ve yevmiye mutabakatı dahil | Gerçek test NOT_RUN; KISMİ |
+
+Gerçek çalışan ekran yok; 0/446 kesin kabul. Sağlam/bozuk depo ve ürün tipi/vergi/depozito, alternatif birim hassasiyeti, gerçek uygulama kabulü açık.

@@ -102,3 +102,10 @@ Mevcut admin kapsamı ve şirket izolasyonu korunur. Alternatif birim ambalaj ö
 Kod commit: `63d23f6f8156fe15bc4f83e6bb369fb62ccc4e58`.
 
 Yalnız TL ve kayıpsız dönüşüm: miktar 3, temel birim fiyat 2 ondalık, mevcut sabit nokta motoru; etkin ürüne ait birim ve sunucu katsayı eşleşmesi; fiyat kuralı seçilen birimde yeniden doğrulanır; temel birim maliyet/rezervasyon kontrolü. Dövizli alternatif birim, teklif, POS ve diğer kanallar kapsam dışı. Kısmi sevkte snapshot kaynak sipariş toplamını gösterir, sevk edilen alternatif miktar iddiası yok.
+
+
+## Panorama ilk toplu görev — aşama 14 (6 Aralık 2026)
+
+Kod commit: `759da3b20db5dfd948c96eb9bba879a2580e925d`.
+
+Kısmi fatura ve iade için mevcut kümülatif kuruş dağıtımı ortak cumulativePortion fonksiyonunda; geçersiz miktar, negatif kaynak tutarı, önceki tutar aşımı ve negatif pay engellenir. İade hesaplamasında önceki gerçek tutar dikkate alınır. Kaynak birim kopyası yalnız bilgilendiricidir, gerçek stok hareketleri temel birim. İade/ödeme/yevmiye mevcut motorundan, ek mali kayıt üretilmez. TL alternatifi sınırlaması korunur.

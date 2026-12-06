@@ -209,3 +209,10 @@ Yeni migration yok; aday SQLite 046 korunur, canlı son bilinen 043. ProductUnit
 Kod commit: `63d23f6f8156fe15bc4f83e6bb369fb62ccc4e58`.
 
 Yeni migration yok. SQLite aday 046, canlı son bilinen 043. Snapshot mevcut records JSON ve SalesOrder/DeliveryNote/SalesInvoice şemaları; canlı DB açılmadı.
+
+
+## Panorama ilk toplu görev — aşama 14 (6 Aralık 2026)
+
+Kod commit: `759da3b20db5dfd948c96eb9bba879a2580e925d`.
+
+Yeni migration yok. Aday şema 046, canlı son bilinen 043; SalesReturn JSON şema snapshot alanı eklendi. Canlı DB'ye dokunulmadı.

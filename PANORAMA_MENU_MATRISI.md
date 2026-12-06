@@ -446,3 +446,10 @@ Mevcut /urunler ve /cariler seçili kartı altında denetim geçmişi; alternati
 Kod commit: `63d23f6f8156fe15bc4f83e6bb369fb62ccc4e58`.
 
 Mevcut satış siparişi ve ilgili irsaliye/fatura rotaları korunur, yeni menü yok.
+
+
+## Panorama ilk toplu görev — aşama 14 (6 Aralık 2026)
+
+Kod commit: `759da3b20db5dfd948c96eb9bba879a2580e925d`.
+
+Mevcut satış siparişi, sevk, satış faturası, satış iadesi ve tahsilat ekranları korunur. Yeni menü yok.

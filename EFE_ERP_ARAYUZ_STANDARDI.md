@@ -142,3 +142,10 @@ Kod commit: `63d23f6f8156fe15bc4f83e6bb369fb62ccc4e58`.
 ### Zorunlu ekran görseli teslimi — kullanıcı talimatı, 6 Aralık 2026
 Her geliştirme tesliminde ve her tamamlanan ekranda kullanıcıya gerçek çalışan EFE ERP ekran görüntüsü ve erişilebilen resmi Panorama referans ekran görüntüsü yan yana veya ayrı eşleştirilmiş bağlantılarla paylaşılır. Ekran ID, çözünürlük, kaynak commit, rota, test ortamı ve çekim tarihi belirtilir. Alanlar, kolonlar, butonlar, sekmeler, ekran doluluğu, veri/API bağlantısı, yetki ve iş kuralları ile test kanıtı karşılaştırılır. Görseller audit/evidence altında sürüme özel saklanır; gerçek işletme verisi veya sırlar gösterilmez. Resmi referans erişilemiyorsa veya gerçek ERP ekranı çalıştırılamıyorsa durum açıkça DOĞRULANAMADI olarak kaydedilir. Tasarım kataloğu çizimleri gerçek ekran görüntüsü yerine geçmez. KISMİ veya NOT_RUN ekranı tamamlandı/PASS olarak gösterme. Her teslimin kullanıcıya gösterilen sonucunda görsel teslim durumu mutlaka yer alır.
 Kompakt birim seçimi ve kaynak sipariş birim kolonu; gerçek çözünürlük testi NOT_RUN.
+
+
+## Panorama ilk toplu görev — aşama 14 (6 Aralık 2026)
+
+Kod commit: `759da3b20db5dfd948c96eb9bba879a2580e925d`.
+
+İade formunda açık temel birim etiketleri, kaynak sipariş birimi açıklaması; ilgili belge ayrıntısı. Panorama resmi görselleri üç bölümlü yoğun belge formu gösteriyor, mevcut EFE ERP formunun aynı dolulukta olduğu kanıtlanmadı. Çözünürlük testleri NOT_RUN.

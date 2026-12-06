@@ -105,3 +105,10 @@ Birim mevcut Yeni/Düzenle/Kaydet, denetim Geçmişi aç, işlem türü filtresi
 Kod commit: `63d23f6f8156fe15bc4f83e6bb369fb62ccc4e58`.
 
 Satış birimi seçimi, liste fiyatını uygula, miktar önizleme, mevcut Kaydet ve belge İzle. Katsayı değişmişse tekrar seçim gerekir.
+
+
+## Panorama ilk toplu görev — aşama 14 (6 Aralık 2026)
+
+Kod commit: `759da3b20db5dfd948c96eb9bba879a2580e925d`.
+
+Mevcut iade Kaydet, fatura seçimi ve ilişkili İzle/Kapat korunur; iade miktarı temel birim etiketi; tahmini tutar kesin sunucu tutarı olarak sunulmaz.

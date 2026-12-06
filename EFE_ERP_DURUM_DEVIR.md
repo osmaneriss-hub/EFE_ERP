@@ -96,3 +96,10 @@ Temel 70389bdcbb7e92a6373daf7072671d422eb2033b; kod 016d7df9eb9c1d714be153a83bbe
 
 ### Zorunlu ekran görseli teslimi — kullanıcı talimatı, 6 Aralık 2026
 Her geliştirme tesliminde ve her tamamlanan ekranda kullanıcıya gerçek çalışan EFE ERP ekran görüntüsü ve erişilebilen resmi Panorama referans ekran görüntüsü yan yana veya ayrı eşleştirilmiş bağlantılarla paylaşılır. Ekran ID, çözünürlük, kaynak commit, rota, test ortamı ve çekim tarihi belirtilir. Alanlar, kolonlar, butonlar, sekmeler, ekran doluluğu, veri/API bağlantısı, yetki ve iş kuralları ile test kanıtı karşılaştırılır. Görseller audit/evidence altında sürüme özel saklanır; gerçek işletme verisi veya sırlar gösterilmez. Resmi referans erişilemiyorsa veya gerçek ERP ekranı çalıştırılamıyorsa durum açıkça DOĞRULANAMADI olarak kaydedilir. Tasarım kataloğu çizimleri gerçek ekran görüntüsü yerine geçmez. KISMİ veya NOT_RUN ekranı tamamlandı/PASS olarak gösterme. Her teslimin kullanıcıya gösterilen sonucunda görsel teslim durumu mutlaka yer alır.
+
+
+## Panorama ilk toplu görev — aşama 14 (6 Aralık 2026)
+
+Kod commit: `759da3b20db5dfd948c96eb9bba879a2580e925d`.
+
+Temel d4da6aafb8fffbce19a16d87436fb3b82bf5e971; kod 759da3b20db5dfd948c96eb9bba879a2580e925d. 10 kaynak/model/test/paket dosyası, 11 zorunlu MD ve sürüm kanıtı. 7/7 gerçek hedefli test (3 yeni, 4 önceki yeniden çalıştırıldı), SHA 5/5. Gerçek store zincir testi NOT_RUN. Aday 046, canlı son bilinen 043, main ve işletme verisi korunur; kurulum yok. Kesin ekran kabulü 0/446. Kararlar: ortak kümülatif tutar fonksiyonu, iade temel birim, kaynak sipariş snapshot, mevcut geri ödeme ve muhasebe akışı korunur. Resmi Panorama görsel URL'leri doğrulandı, gerçek EFE ERP görseli alınamadı. Tam checkout/Node>=22.22.0 ve kilitli bağımlılıkla izole kabul ve üç çözünürlükte ekran çekimi sonraki kabul önkoşulu. Depozito ve vergi iş kuralları açık.
