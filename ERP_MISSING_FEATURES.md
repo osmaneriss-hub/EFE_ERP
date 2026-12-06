@@ -333,3 +333,9 @@ Kalite onaylı ve fireli kısmi üretim, kısmi malzeme sarfı, 150/152 ve yans�
 ## R85-R86 toplu finans teknik kabulü
 
 Nakit bütçesi, bağımsız onay, revizyon, dönem kilidi ve yıllık entegrasyon teknik kabulden geçti. Chrome, iç transfer ayrımı ve tam banka/mizan mutabakatı açık. F PARTIAL. Ayrıntılar DURUM_DEVIR_R86.md; kanıt audit/evidence/r85-r86-20261205_153536/acceptance.log.gz.
+
+## Panorama Paket 01 — aşama 26 (6 Aralık 2026)
+
+Kod commit: `6f4fd191bb356607489ccf377a5c0f2e21d4b0f9`. Önceki teslim: `a4cbf706382795c7d2de384ac959c1b6e40c1414`.
+
+Mevcut alacak/risk/ekstre bakiye formülü ortaklaştırıldı; açık fatura toplamları/CSV ve belge ilişkileri adaylandı. Gerçek store, mutabakat, tedarikçi borç yaşlandırma, çek/senet risk katsayısı, tam ekran kabulü açık. 5/5 birim testi; 0 kesin ekran.

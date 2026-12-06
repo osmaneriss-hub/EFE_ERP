@@ -172,3 +172,9 @@ Kod commit: `6ce04b829fadd57e00d88e3f90a932d50b6d5495`. Önceki teslim: `f2984e3
 Kod commit: `fcd39fba079cd7b07b2931934c86583cc1a9ce16`. Önceki teslim: `077174d0d8a9bf30b0efd129c4bfe219b9197dc8`.
 
 5 kaynak/test dosyası. Cari çek/senet ve döviz sekmeleri, tarihsel ciro-fatura bağlantısı, çek fiş/kasa, iki yönlü döviz-kasa sorgusu ve yeni çek tahsil/ödeme party_id aktarımı. 14/14 SQLite, SHA 6/6, NODE_EXIT=0. 50/446 kısmi, 38/88 paket, kesin 0. Aday 047. Karar: ters cirolar tarihsel ilişkide kalır, güncel risk sayılmaz; döviz bağı iki yönlü kimlik gerektirir; eski veriler değişmez. Gerçek mali yazma/rollback/mutabakat, tarayıcı, build/lint, Panorama görselleri NOT_RUN. Şartname yeniden açıldı, ilgili bölümler incelendi, tamamının yeniden okunduğu doğrulanmadı. Main/canlı korunur, ara kurulum yok. Devam: ödeme/ciro entegrasyon kabulü, risk/ekstre ve kart sekmeleri. [Kanıt](audit/evidence/PANORAMA_ASAMA_25_TEST.md).
+
+## Panorama Paket 01 — aşama 26 (6 Aralık 2026)
+
+Kod commit: `6f4fd191bb356607489ccf377a5c0f2e21d4b0f9`. Önceki teslim: `a4cbf706382795c7d2de384ac959c1b6e40c1414`.
+
+7 kaynak/test/paket dosyası; ortak kuruş bakiye, yaşlandırma toplamları, sunucudan filtreli fatura toplamı, CSV ve ilişkili belge bağlamı. 5/5 JS birim testi, SHA 5/5. 38/88 paket, 50/446 genel kısmi; kesin 0; aday 047. İlk aday tarayıcı/sunucu import riski nedeniyle yayımlanmadı, son aday toplamları sunucuda üretir. Mevcut onay 30 gün ve kredi politikası korunur. Gerçek store, ERP, HTTP, CSV indirme, Chrome, build/lint, mutabakat ve görsel NOT_RUN. Şartname açıldı, ilgili bölümler incelendi, tamamının yeniden okunduğu doğrulanmadı. Main/canlı korunur; ara kurulum yok. Devam: gerçek entegrasyon kabulü, cari ekstre kaynağı, tedarikçi açık borç ve risk bileşenleri. [Kanıt](audit/evidence/PANORAMA_ASAMA_26_TEST.md).

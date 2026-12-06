@@ -279,3 +279,9 @@ Kod commit: `6ce04b829fadd57e00d88e3f90a932d50b6d5495`. Önceki teslim: `f2984e3
 Kod commit: `fcd39fba079cd7b07b2931934c86583cc1a9ce16`. Önceki teslim: `077174d0d8a9bf30b0efd129c4bfe219b9197dc8`.
 
 14/14 gerçek SQLite sorgu testi, SHA 6/6. Açık: gerçek mali yazma ve rollback, eski kayıtların mutabakatı, ayrıntılı ciro olayları görünümü, risk/ekstre, tam ödeme ve ekran kabulü.
+
+## Panorama Paket 01 — aşama 26 (6 Aralık 2026)
+
+Kod commit: `6f4fd191bb356607489ccf377a5c0f2e21d4b0f9`. Önceki teslim: `a4cbf706382795c7d2de384ac959c1b6e40c1414`.
+
+5/5 JS birim testi. Açık: gerçek store/HTTP/UI kabulü, gerçek ödeme ve muhasebe mutabakatı, risk teminat/çek/senet katsayıları, tedarikçi yaşlandırma ve performans. Önceki SQLite regresyon bu tur NOT_RUN.

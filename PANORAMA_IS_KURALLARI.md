@@ -178,3 +178,9 @@ Yeni tedarikçi ödemelerinde ortak purchasePaymentContext yardımcısı cari/fa
 Kod commit: `fcd39fba079cd7b07b2931934c86583cc1a9ce16`. Önceki teslim: `077174d0d8a9bf30b0efd129c4bfe219b9197dc8`.
 
 Çek/cari: kayıtlı cari veya ciro geçmişi. Fatura–çek: aynı şirket, fatura ve ciro cari kimliği; eski tekil ciro alanı yalnız geçmiş yoksa. Ciro ters kayıtları tarihsel bağ olarak kalır; risk toplamı değildir. Fiş kaynak anahtarı kayıtlı ciro sayısına göre kurulur. Döviz–kasa: iki yönlü kesin id ve kaynak türü; cari kaydı kasadaki party_id ile. Çek tahsil/ödeme party_id aktarımı eklenir, muhasebe hesapları değişmez.
+
+## Panorama Paket 01 — aşama 26 (6 Aralık 2026)
+
+Kod commit: `6f4fd191bb356607489ccf377a5c0f2e21d4b0f9`. Önceki teslim: `a4cbf706382795c7d2de384ac959c1b6e40c1414`.
+
+Ortak invoiceBalance: brüt−tahsil−iade+geri ödeme, BigInt. Rapor, cari ekstre yaşlandırması ve sipariş risk hesaplaması aynı formülü çağırır. Sipariş onayının mevcut 30 günlük kontrolü değiştirilmedi. Belirsiz vade raporda ayrı, negatif açık bakiye mevcut mutabakat uyarısı; yaşlandırma 1 günden başlar. Cari limit ve açık sipariş politikası değişmedi. Toplamlar sunucuda, CSV aynı filtreli detay kapsamından. Risk teminat/kur/muhasebe mutabakatı değildir.

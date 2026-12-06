@@ -91,3 +91,9 @@ development/panorama-ilk-toplu dalı. 9 kaynak/model/test dosyası; 13/13 hedefl
 Kod commit: `fcd39fba079cd7b07b2931934c86583cc1a9ce16`. Önceki teslim: `077174d0d8a9bf30b0efd129c4bfe219b9197dc8`.
 
 development/panorama-ilk-toplu dalı. 5 kaynak/test dosyası; 14/14 SQLite, SHA 6/6. Çek/ciro/döviz bağlantıları. 11 zorunlu MD + paket, toplu liste, devir ve kanıt güncellendi. Aday 047, main/canlı korunur; ara kurulum yok. Tam mali ve görsel kabul NOT_RUN. Ayrıntı EFE_ERP_DURUM_DEVIR.md ve audit/evidence/PANORAMA_ASAMA_25_TEST.md.
+
+## Panorama Paket 01 — aşama 26 (6 Aralık 2026)
+
+Kod commit: `6f4fd191bb356607489ccf377a5c0f2e21d4b0f9`. Önceki teslim: `a4cbf706382795c7d2de384ac959c1b6e40c1414`.
+
+development/panorama-ilk-toplu. 7 kaynak/test/paket dosyası, 5/5 JS ve SHA 5/5. Ortak bakiye/yaşlandırma, CSV ve belge ilişkileri. 11 zorunlu MD + paket, toplu liste, devir, ana plan, eksikler ve kanıt güncellendi. Aday 047; main/canlı korunur; ara kurulum yok. Tam kabul NOT_RUN.

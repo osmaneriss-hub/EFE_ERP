@@ -156,3 +156,9 @@ Mevcut cari ve alış belgesi zinciri için yeni ödeme kaynak kimliği ve çift
 Kod commit: `fcd39fba079cd7b07b2931934c86583cc1a9ce16`. Önceki teslim: `077174d0d8a9bf30b0efd129c4bfe219b9197dc8`.
 
 Mevcut cari ve alış belgesi ilişkilerine çek/senet ve döviz kapsamı. 14/14 hedefli test; gerçek mali kayıt ve görsel kabul açık. 38/88 kısmi, kesin 0.
+
+## Panorama Paket 01 — aşama 26 (6 Aralık 2026)
+
+Kod commit: `6f4fd191bb356607489ccf377a5c0f2e21d4b0f9`. Önceki teslim: `a4cbf706382795c7d2de384ac959c1b6e40c1414`.
+
+Cari mali panel/risk/açık fatura/yaşlandırma ortak bakiye, filtreli toplam ve CSV adayları. 5/5 birim testi; gerçek entegrasyon ve görsel açık. 38/88 kısmi, 0 kesin.

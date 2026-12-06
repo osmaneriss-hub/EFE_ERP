@@ -218,3 +218,9 @@ Mevcut kompakt belge tablosu; alış faturası ödeme sekmesinde kimliksiz eski 
 Kod commit: `fcd39fba079cd7b07b2931934c86583cc1a9ce16`. Önceki teslim: `077174d0d8a9bf30b0efd129c4bfe219b9197dc8`.
 
 Mevcut kompakt ilişki tablosuna çek ve döviz kolonları, tarihsel bağ ve kapsam açıklamaları. Görsel ve üç çözünürlük NOT_RUN.
+
+## Panorama Paket 01 — aşama 26 (6 Aralık 2026)
+
+Kod commit: `6f4fd191bb356607489ccf377a5c0f2e21d4b0f9`. Önceki teslim: `a4cbf706382795c7d2de384ac959c1b6e40c1414`.
+
+Mevcut kompakt açık fatura tablosuna filtreli toplam satırı ve CSV, seçili fatura belge ilişkileri. 1 gün ve 30 gün farkı açıklanır. Görsel ve üç çözünürlük NOT_RUN.

@@ -245,3 +245,9 @@ Mevcut finans/ödeme ve cari kart referansları korunur. Şartname §14, §19, �
 Kod commit: `fcd39fba079cd7b07b2931934c86583cc1a9ce16`. Önceki teslim: `077174d0d8a9bf30b0efd129c4bfe219b9197dc8`.
 
 Mevcut cari, çek/senet ve döviz referansları korunur; §8, §14, §19, §20, §22 ilgili kapsam. Bu tur yeni resmi görsel karşılaştırması yok.
+
+## Panorama Paket 01 — aşama 26 (6 Aralık 2026)
+
+Kod commit: `6f4fd191bb356607489ccf377a5c0f2e21d4b0f9`. Önceki teslim: `a4cbf706382795c7d2de384ac959c1b6e40c1414`.
+
+Mevcut müşteri/risk/yaşlandırma referansları korunur; §8, §14, §17, §19–22 hedefleri. Yeni resmi referans görseli veya karşılaştırma yok.

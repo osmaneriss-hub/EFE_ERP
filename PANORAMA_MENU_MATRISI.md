@@ -522,3 +522,9 @@ Mevcut alış faturası ve kasa/banka ilişkili kayıtlarına çift yönlü öde
 Kod commit: `fcd39fba079cd7b07b2931934c86583cc1a9ce16`. Önceki teslim: `077174d0d8a9bf30b0efd129c4bfe219b9197dc8`.
 
 Mevcut cari ve alış faturası kartı ilişkili kayıtlarında çek/senet; cari ve kasa hareketi ilişkilerinde döviz; çek ve döviz için bağlı belge gezinmesi. Yeni menü/bağımsız rota yok.
+
+## Panorama Paket 01 — aşama 26 (6 Aralık 2026)
+
+Kod commit: `6f4fd191bb356607489ccf377a5c0f2e21d4b0f9`. Önceki teslim: `a4cbf706382795c7d2de384ac959c1b6e40c1414`.
+
+Mevcut cari mali panel ve alacak risk merkezi korunur; açık fatura detayına bağlı belge görünümü ve CSV eklenir. Yeni menü/rota yok.

@@ -260,3 +260,9 @@ CashMovement için opsiyonel party_id ve purchase_invoice_id model alanı. Yeni 
 Kod commit: `fcd39fba079cd7b07b2931934c86583cc1a9ce16`. Önceki teslim: `077174d0d8a9bf30b0efd129c4bfe219b9197dc8`.
 
 Çek/senet: belge, cari, durum, tür, yön, banka, vade, TL tutarı. Döviz: belge, tarih, hesap, yön, döviz türü/tutarı, kur, TL karşılığı ve referans. Mevcut kayıtlı alanlar. Yeni çek tahsil/ödeme kaydında cari kimliği aktarılır.
+
+## Panorama Paket 01 — aşama 26 (6 Aralık 2026)
+
+Kod commit: `6f4fd191bb356607489ccf377a5c0f2e21d4b0f9`. Önceki teslim: `a4cbf706382795c7d2de384ac959c1b6e40c1414`.
+
+Açık fatura brüt, tahsil, iade, geri ödeme, kalan TL alanları ortak kuruş motoru. API detailTotals tümü ve altı vade dilimi için filtreli toplam döndürür. Yeni kalıcı alan yok.
