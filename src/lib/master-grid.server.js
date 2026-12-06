@@ -75,7 +75,7 @@ export function readMasterGrid(db,user,criteria){
  if(!Number.isInteger(limit)||limit<1||limit>500||!Number.isSafeInteger(offset)||offset<0)throw Error("Sayfa geçersiz.");
  const total=db.prepare("SELECT count(*) AS total"+q.source).get(...q.params).total;
  const start=Math.min(offset,Math.max(0,Math.ceil(total/limit)-1)*limit);
- const rows=db.prepare("SELECT *"+q.source+" ORDER BY "+q.order+" LIMIT ? OFFSET ?").all(...q.params,limit,start).map(row=>q.unpack(row));
+ let rows;try{rows=db.prepare("SELECT *"+q.source+" ORDER BY "+q.order+" LIMIT ? OFFSET ?").all(...q.params,limit,start).map(row=>q.unpack(row));}catch(error){if(["ProductInvoiceSummaryReport","ProductInvoiceLineReport","ProductPartyPerformanceReport","ProductRepresentativePerformanceReport"].includes(criteria.entity))console.error("B11_GRID_DEBUG",criteria.entity,q.order,JSON.stringify(q.params),q.source);throw error;}
  return {rows,total,offset:start};
 }
 export function masterExportBatches(db,user,criteria){
