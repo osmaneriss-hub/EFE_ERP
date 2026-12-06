@@ -197,3 +197,9 @@ Mevcut CRM-004/FIN-009 tasarım hedefleri; yeni resmi ekran referansı doğrulan
 Kod commit: `c1388067c671ef2ebce4e5b472a8432a9fd7741e`.
 
 88 hedefin ayrıntılı iş listesi PANORAMA_PAKET_01_URUN_CARI.md. Önceki resmi ürün/müşteri referansları korunur; yeni resmi ekran görüntüsü doğrulanmadı.
+
+## Panorama Paket 01 — aşama 18 (6 Aralık 2026)
+
+Kod commit: `b5c2e31098d16e58c9a54535bfdb2dde97f33e22`. Önceki teslim: `0f29cd0fc365a237e6b669f9cc15ec403b741fad`.
+
+URN-001 ve CRM-001 için mevcut referanslar korunuyor: https://yardim.univera.com.tr/Help/tr-TR/Urun.html ve https://yardim.univera.com.tr/Help/tr-TR/Musteri.html; yeni referans başlığı veya görsel doğrulaması yok. Çoklu filtre şartname bölüm 4 uyarınca geliştirildi. Gerçek EFE görseli NOT_RUN.

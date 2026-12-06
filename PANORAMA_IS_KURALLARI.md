@@ -130,3 +130,9 @@ CRM-004 mali bilgiler: nakit/havale/kart TL tahsilat izinleri ve varsayılan uyu
 Kod commit: `c1388067c671ef2ebce4e5b472a8432a9fd7741e`.
 
 Şirket/rol kapsamlı grid, yetkili kolonlar, 2048 parçalı CSV. Grup koşulları AND, 1–5; sayısal aralık ve metin eşleşmeleri. Etkin grup ve uygun etkin ana veri, seçili üyelik yazmada yeniden kontrol; gerekçeli tek transaction mevcut adminWrite ile. Otomatik fiyat/kampanya hedefleme yok. Fatura/diğer adres teslimat seçilemez; eski adresler teslimat; mali fatura adresi değişmez. Müşteriye özel fiyat mevcut ProductPrice ve aynı fiyat kuralları, müşteri/ürün sahipliği kontrolü.
+
+## Panorama Paket 01 — aşama 18 (6 Aralık 2026)
+
+Kod commit: `b5c2e31098d16e58c9a54535bfdb2dde97f33e22`. Önceki teslim: `0f29cd0fc365a237e6b669f9cc15ec403b741fad`.
+
+Uygulanmış 0–5 koşul AND; arama ve mevcut tekil filtre ile AND; sayım, sayfalama ve CSV aynı SQL kriteri. Sütunlar server masterGridScope ile yeniden doğrulanır. Non-master CSV isteğinde dolu filters reddedilir. Sayısal alt/üst sınır boş/metin değerleri dışlar. Eski kayıtlı görünüm geçerli kapsamda kalır; hatalı/izin dışı filtre dizisi temizlenir. Yazma ve mali hareket yok.

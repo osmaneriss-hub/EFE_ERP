@@ -507,3 +507,8 @@ MIGRATION_047_INDEX=PASS; duplicate rejected, cross-company and target type allo
 
 3 gerçek SQLite ana veri grid testi (5205 kayıt, 2048 parçalı dışa aktarım veri akışı, şirket/rol ve izinli alanlar), 2 fixture adres testi, 1 fixture gerçek fiyat motoru testi, 1 gerçek SQLite fiyat sorgusu, 2 gerçek SQLite grup üyeliği/fixture store testleri. Bulk writer fixture; gerçek saveCatalogMaster/transaction rollback entegrasyonu henüz NOT_RUN. Ayrı gerçek in-memory SQLite 047 indeks testi (mükerrer aynı şirket/tür kodu engellendi, diğer şirket/tür kabul edildi, iki indeks mevcut). Gerçek CSV HTTP akışı, tam migration zinciri, gerçek ERP store ve auth, lint/build/HTTP/Chrome, tam ekran kabulü NOT_RUN; gerçek ERP görseli 0. Bir kaynak marker eşleştirmesi ikinci blok ilk denemesinde yazma öncesi durdu, düzeltildi ve sonraki commit başarılı. İşletme verisi açılmadı.
 
+## Panorama Paket 01 — aşama 18 (6 Aralık 2026)
+
+Kod commit: `b5c2e31098d16e58c9a54535bfdb2dde97f33e22`. Önceki teslim: `0f29cd0fc365a237e6b669f9cc15ec403b741fad`.
+
+5/5 hedefli test, GitHub blob SHA 6/6. Dört gerçek in-memory SQLite testi, bir görünüm normalizasyon testi. [Ayrıntılı kanıt](audit/evidence/PANORAMA_ASAMA_18_TEST.md). Tam ERP/HTTP/Chrome/build/lint NOT_RUN; gerçek ekran görüntüsü 0.

@@ -212,3 +212,9 @@ Party allow_tl_cash, allow_tl_bank_transfer, allow_tl_card opsiyonel boolean. Va
 Kod commit: `c1388067c671ef2ebce4e5b472a8432a9fd7741e`.
 
 Product manufacturer_id/extra_product_group_id; Party segment_id/chain_id; tanım türleri manufacturer, extra_product_group, segment, chain; PartyAddress address_type/neighborhood; belge adres kopyası neighborhood; CatalogDynamicGroup target_entity/code/name/is_active/filters, CatalogBulkChange field/definition_id/changes/reason/actor, kart batch/reason izi. Mevcut fiyat kayıtları yeniden kullanılır.
+
+## Panorama Paket 01 — aşama 18 (6 Aralık 2026)
+
+Kod commit: `b5c2e31098d16e58c9a54535bfdb2dde97f33e22`. Önceki teslim: `0f29cd0fc365a237e6b669f9cc15ec403b741fad`.
+
+Yeni kalıcı kart alanı yok. Filtre isteği: filters[] {field,operator,value}; en çok 5, 150 karakter değer, izinli sütun, metin içerir/eşittir, sayı alt/üst sınır, boolean eşitlik. Sayısal aralıkta SQLite integer/real şartı. Mevcut ürün/cari/tanım projeksiyonları ve role maskesi korunur. Kayıtlı görünüm tarayıcı yerel tercihidir.

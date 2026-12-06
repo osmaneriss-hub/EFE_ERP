@@ -237,3 +237,9 @@ Yeni migration yok; aday SQLite 046. Üç opsiyonel JSON alanı, şema güncelle
 Kod commit: `c1388067c671ef2ebce4e5b472a8432a9fd7741e`.
 
 047_catalog_dynamic_groups.sql: iki yeni kayıt türü, grup kodu benzersizliği şirket/hedef türü/kod; işlem geçmişi indeksi. Diğer alanlar mevcut JSON, geçmiş migration 001–046 korunur. İzole 047 indeks PASS; tüm zincir/canlı NOT_RUN.
+
+## Panorama Paket 01 — aşama 18 (6 Aralık 2026)
+
+Kod commit: `b5c2e31098d16e58c9a54535bfdb2dde97f33e22`. Önceki teslim: `0f29cd0fc365a237e6b669f9cc15ec403b741fad`.
+
+Yeni migration yok. Aday SQLite 047, son bilinen canlı 043. Sorgu sayısal aralıkta typeof integer/real doğrulaması yapar; veri değişmez. Tam migration zinciri NOT_RUN.

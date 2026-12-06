@@ -124,3 +124,9 @@ Kod ce49d1e075d77e4d4c306ae028682e1af8cb4eec; 11 kaynak/test/model dosyası. 7/7
 Kod commit: `c1388067c671ef2ebce4e5b472a8432a9fd7741e`.
 
 Paket 01 (88 hedef) tek toplu geliştirme teslimi. Önceki a69eea60771b39010008d131bdaec3e0d012b59c; kod c1388067c671ef2ebce4e5b472a8432a9fd7741e. 42 farklı kod/model/migration/test dosyası, dört kod commit, 11 zorunlu MD ve ayrı kanıt/paket/446 iş listesi. 9/9 hedefli test + 047 indeks kontrolü, SHA 15/15. 38/88 kısmi, 50/446 genel, kesin 0. Aday SQLite 047, canlı son bilinen 043. Ana dal ve canlı veri korunur, ara kurulum yok. Kararlar: 1–5 AND koşulu, sınıflandırmada seçili kayıt ve gerekçe (API 100), otomatik tüm grup güncelleme veya kampanya yok; fiyat aynı motor, fatura adresi mali kopyayı değiştirmez. Açık gerçek transaction/HTTP/build/lint/Chrome ve görsel kabul; 88 ekran kapanmadı. Bir sonraki geliştirme aynı paket açık işleri üzerinden.
+
+## Panorama Paket 01 — aşama 18 (6 Aralık 2026)
+
+Kod commit: `b5c2e31098d16e58c9a54535bfdb2dde97f33e22`. Önceki teslim: `0f29cd0fc365a237e6b669f9cc15ec403b741fad`.
+
+7 kaynak/test dosyası (2 JSX, 4 JS kaynak, 1 test); mevcut ortak sorgu motorunun filtre isteklerine açılması, kayıtlı görünüm ve sayısal aralık düzeltmesi. 5/5 gerçek hedefli test, SHA 6/6; kesin ekran 0/446, kısmi 50/446, Paket 01 kısmi 38/88. Aday 047; canlı son bilinen 043. Kararlar: VE, en fazla 5, yalnız izinli ana veri sütunu, filtre taslağı Uygula ile etkin, numeric aralık sayı türü, geçersiz kayıtlı koşullar temizlenir. Gerçek görüntü 0, yeni resmi görüntü yok; build/lint/HTTP/Chrome ve tam kabul NOT_RUN; Node tam proje gereği >=22.22.0, izole test 22.16.0. Main/canlı veri korunur, ara kurulum yok. Devam: ortak kolon yönetimi ve seçim, kartlar ve kalan 88 hedefin açık işleri. [Kanıt](audit/evidence/PANORAMA_ASAMA_18_TEST.md).

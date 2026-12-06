@@ -133,3 +133,9 @@ Cari düzenleme/Kaydet; izinli tahsilat yöntemleri seçimde, tamamı kapalıysa
 Kod commit: `c1388067c671ef2ebce4e5b472a8432a9fd7741e`.
 
 Arama, tam filtre, sıralama, CSV, Yeni/Düzenle, koşul ekle/kaldır, canlı üyeleri izle, seçili kartları güncelle, toplu işlem geçmişi, fiyat düzenleme ve adres türü; 50 satır UI seçimi, API en çok 100 kart. Toplu otomatik tüm üyeler yok.
+
+## Panorama Paket 01 — aşama 18 (6 Aralık 2026)
+
+Kod commit: `b5c2e31098d16e58c9a54535bfdb2dde97f33e22`. Önceki teslim: `0f29cd0fc365a237e6b669f9cc15ec403b741fad`.
+
+Gelişmiş filtre paneli: Koşul ekle, Kaldır, Uygula, Koşulları temizle; alan türüne göre operatör seçimi; 5 sınırı, doğrulama. Mevcut görünüm Kaydet/Sil ve sonuçları CSV aktar aktif koşulları kullanır. Çalışan tarayıcı doğrulaması NOT_RUN. Kolon sırası/genişliği/sabitleme ve çoklu seçim açık.

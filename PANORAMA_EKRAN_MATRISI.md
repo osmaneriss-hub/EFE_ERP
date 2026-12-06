@@ -369,3 +369,9 @@ Sayım: 39/446 doğrudan kısmi; 0 kesin; 407 diğer. Tam satır listesi PANORAM
 Kod commit: `c1388067c671ef2ebce4e5b472a8432a9fd7741e`.
 
 Toplu paket 45 URN +43 CRM. 38/88 birikimli kısmi, 50 diğer. Yeni 11 hedef: URN-001, URN-024, URN-027, URN-028, URN-044, CRM-001, CRM-003, CRM-008, CRM-030, CRM-031, CRM-032. 50/446 genel birikimli kısmi, 0 kesin. 88 satır ve kalan iş PANORAMA_PAKET_01_URUN_CARI.md.
+
+## Panorama Paket 01 — aşama 18 (6 Aralık 2026)
+
+Kod commit: `b5c2e31098d16e58c9a54535bfdb2dde97f33e22`. Önceki teslim: `0f29cd0fc365a237e6b669f9cc15ec403b741fad`.
+
+URN-001 ve CRM-001: 0–5 VE koşulu, kayıtlı görünüm, sunucu sayım ve filtreli dışa aktarım kriteri adaylandı. /tanimlar ortak bileşen etkisi ayrı ekran sayılmadı. Bu iki hedef zaten kısmi: 38/88 ve 50/446 değişmedi; 0 kesin. Görseller ve üç çözünürlük kabulü NOT_RUN.

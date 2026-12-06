@@ -43,3 +43,9 @@ R86 temiz GitHub başlangıcı: 6bfaf4d1eb5ef7ba97c6dcf5f39ebfc8644301ce. Bütç
 ## R85-R86 toplu finans teknik kabulü
 
 Nakit bütçesi, bağımsız onay, revizyon, dönem kilidi ve yıllık entegrasyon teknik kabulden geçti. Chrome, iç transfer ayrımı ve tam banka/mizan mutabakatı açık. F PARTIAL. Ayrıntılar DURUM_DEVIR_R86.md; kanıt audit/evidence/r85-r86-20261205_153536/acceptance.log.gz.
+
+## Panorama Paket 01 — aşama 18 (6 Aralık 2026)
+
+Kod commit: `b5c2e31098d16e58c9a54535bfdb2dde97f33e22`. Önceki teslim: `0f29cd0fc365a237e6b669f9cc15ec403b741fad`.
+
+Mevcut geliştirme dalı development/panorama-ilk-toplu. Kaynak 7 dosya; 5/5 hedefli test, 6/6 SHA. Ana veri çoklu filtre, kayıtlı görünüm, CSV kapsamı ve sayısal aralık. Tam ERP ve gerçek ekran kabulü NOT_RUN. 11 zorunlu MD, paket ve toplu liste güncellendi. Aday şema 047, main/canlı korunur; kurulum yok. Ayrıntı EFE_ERP_DURUM_DEVIR.md ve audit/evidence/PANORAMA_ASAMA_18_TEST.md.

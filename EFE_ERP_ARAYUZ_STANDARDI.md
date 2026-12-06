@@ -170,3 +170,9 @@ Kompakt cari ödeme izin grubu ve manuel tahsilat seçimi. Gerçek ekran görün
 Kod commit: `c1388067c671ef2ebce4e5b472a8432a9fd7741e`.
 
 Ortak kart çalışma alanı rol/kart kapsamlı; ziyaret edilen sekme state'i korunacak şekilde gizlenir, ilk sekme dışında lazy mount. Kompakt grid, arama rehberleri ve grup çalışma paneli; tam 18/24 hedef sekme, çoklu filtre ve üç çözünürlük kabulü henüz yok. Ekran PNG 0.
+
+## Panorama Paket 01 — aşama 18 (6 Aralık 2026)
+
+Kod commit: `b5c2e31098d16e58c9a54535bfdb2dde97f33e22`. Önceki teslim: `0f29cd0fc365a237e6b669f9cc15ec403b741fad`.
+
+Ortak kompakt açılır filtre paneli; aktif koşul sayısı ve AND açıklaması, 5 koşul sınırı, açık Uygula işlemi. Kayıtlı görünüm kullanıcı/şirket/rol/ekran bazlı yerel kalır. Görsel ölçüm ve 1366×768/1440×900/1920×1080 NOT_RUN. Gerçek görüntü üretilmedi.

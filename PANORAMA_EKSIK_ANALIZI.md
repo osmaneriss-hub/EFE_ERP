@@ -231,3 +231,9 @@ Kod commit: `ce49d1e075d77e4d4c306ae028682e1af8cb4eec`.
 Kod commit: `c1388067c671ef2ebce4e5b472a8432a9fd7741e`.
 
 88 ekran için açık işler PANORAMA_PAKET_01_URUN_CARI.md. Kalan 50 hedef ve 38 kısmi ekranın kabulü açık; ürün tipi, vergi, depozito, kampanya/portföy, hiyerarşi, ek alan/dosya, raporlar ve tam kart/işlem/test kapsamı. 396 diğer genel hedef sıfırdan yazılacak sayısı değildir.
+
+## Panorama Paket 01 — aşama 18 (6 Aralık 2026)
+
+Kod commit: `b5c2e31098d16e58c9a54535bfdb2dde97f33e22`. Önceki teslim: `0f29cd0fc365a237e6b669f9cc15ec403b741fad`.
+
+Çoklu filtre ekran/API/CSV bağlantısı ve kayıtlı görünüm kaynak düzeyinde adaylandı; 5/5 hedefli test. Kalan: gerçek HTTP/Chrome, kolon sırası/genişliği/sabitleme, çoklu seçim, toplu işlemler, kart geçişleri, tüm alanlar ve ekran kabulü. URN-001/CRM-001 KISMİ; kesin 0/446.

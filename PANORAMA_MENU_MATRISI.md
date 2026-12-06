@@ -474,3 +474,9 @@ Mevcut /cariler, /tahsilatlar, /pos. Yeni rota yok.
 Kod commit: `c1388067c671ef2ebce4e5b472a8432a9fd7741e`.
 
 Mevcut /urunler, /cariler, /tanimlar. Dinamik grup ve toplu işlem paneli /tanimlar altında. Yeni bağımsız rota yok; önceki rota ve yetkiler korunur.
+
+## Panorama Paket 01 — aşama 18 (6 Aralık 2026)
+
+Kod commit: `b5c2e31098d16e58c9a54535bfdb2dde97f33e22`. Önceki teslim: `0f29cd0fc365a237e6b669f9cc15ec403b741fad`.
+
+Mevcut /urunler, /cariler ve /tanimlar RecordScreen üzerinden ortak gelişmiş filtre paneli kullanır. Yeni rota veya menü eklenmedi; önceki yetki kapsamı korunur.

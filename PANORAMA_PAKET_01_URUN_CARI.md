@@ -12,7 +12,7 @@
 
 | Hedef | Ekran | Kaynak geliştirme izi | Kalan iş (20 kabul maddesi ayrıca zorunlu) |
 |---|---|---|---|
-| [URN-001](https://github.com/osmaneriss-hub/EFE_ERP/blob/c1c0af3fd59a7df7cd21afb9a06656381db9ed8e/PANORAMA_TASARIM/02_URUNLER/URN-001_URUN_KARTLARI/REFERANS.md) | Ürün kartları | 17: tüm ürün listesinde arama/filtre/sıralama, tam CSV akışı | Çoklu filtre, kolon genişliği/sırası/sabitleme, çoklu seçim, toplu işlem ve üç çözünürlük kabulü. |
+| [URN-001](https://github.com/osmaneriss-hub/EFE_ERP/blob/c1c0af3fd59a7df7cd21afb9a06656381db9ed8e/PANORAMA_TASARIM/02_URUNLER/URN-001_URUN_KARTLARI/REFERANS.md) | Ürün kartları | 17: tüm ürün listesinde arama/filtre/sıralama, tam CSV akışı | 18: Çoklu filtre aday; kalan kolon genişliği/sırası/sabitleme, çoklu seçim, toplu işlem ve üç çözünürlük kabulü. |
 | [URN-002](https://github.com/osmaneriss-hub/EFE_ERP/blob/c1c0af3fd59a7df7cd21afb9a06656381db9ed8e/PANORAMA_TASARIM/02_URUNLER/URN-002_URUN_KARTI/REFERANS.md) | Ürün kartı | 1–2, 4–12: kart temsilcisi/kısa ad/ilişkiler; 17: ortak çalışma sekmeleri ve sınıflandırma | 18 hedef sekmeyi tam bağımsız düzenle; kayıt kopyalama, dosya, yazdırma, tüm kart alanları ve bütünleşik kabul. |
 | [URN-003](https://github.com/osmaneriss-hub/EFE_ERP/blob/c1c0af3fd59a7df7cd21afb9a06656381db9ed8e/PANORAMA_TASARIM/02_URUNLER/URN-003_GENEL_BILGILER/REFERANS.md) | Genel bilgiler | 11: fiziksel özellikler; 17: üretici ve ek grup | Takip/özel kod, üretici kimliği, ürün tipi ve doğrulanan diğer genel alanlar; işlem motorlarıyla eşleme. |
 | [URN-004](https://github.com/osmaneriss-hub/EFE_ERP/blob/c1c0af3fd59a7df7cd21afb9a06656381db9ed8e/PANORAMA_TASARIM/02_URUNLER/URN-004_BIRIMLER_VE_BARKODLAR/REFERANS.md) | Birimler ve barkodlar | 12–13: alternatif birim ölçüleri ve satış; 17: ticari kart ve rehber kapsamı | Paket/koli/palet hiyerarşisi, tüm satış/alış/sevk ve döviz kanallarında birim mutabakatı. |
@@ -57,7 +57,7 @@
 | [URN-043](https://github.com/osmaneriss-hub/EFE_ERP/blob/c1c0af3fd59a7df7cd21afb9a06656381db9ed8e/PANORAMA_TASARIM/02_URUNLER/URN-043_URUN_HAREKETLERI/REFERANS.md) | Ürün hareketleri | Yeni doğrudan geliştirme kaydı yok; inceleme açık | Ürün hareketleri tüm depolar/işlem türleri, kaynak belge ve rapor mutabakatı. |
 | [URN-044](https://github.com/osmaneriss-hub/EFE_ERP/blob/c1c0af3fd59a7df7cd21afb9a06656381db9ed8e/PANORAMA_TASARIM/02_URUNLER/URN-044_TOPLU_URUN_GUNCELLEME/REFERANS.md) | Toplu ürün güncelleme | 17: seçili ürünlerin gerekçeli toplu sınıflandırılması | Seçili sınıflandırma var; diğer güvenli toplu alanlar, işlem önizleme, geri alma ve transaction kabulü. |
 | [URN-045](https://github.com/osmaneriss-hub/EFE_ERP/blob/c1c0af3fd59a7df7cd21afb9a06656381db9ed8e/PANORAMA_TASARIM/02_URUNLER/URN-045_URUN_RAPORLARI/REFERANS.md) | Ürün raporları | Yeni doğrudan geliştirme kaydı yok; inceleme açık | Stok, satış, alış, maliyet ve ürün performans raporlarının mutabakatlı tamamlanması. |
-| [CRM-001](https://github.com/osmaneriss-hub/EFE_ERP/blob/c1c0af3fd59a7df7cd21afb9a06656381db9ed8e/PANORAMA_TASARIM/03_MUSTERILER/CRM-001_MUSTERI_KARTLARI/REFERANS.md) | Müşteri kartları | 17: tüm cari listesinde arama/filtre/sıralama ve tam CSV | Çoklu filtre, tam kolon yönetimi, seçim ve kart navigasyonu. |
+| [CRM-001](https://github.com/osmaneriss-hub/EFE_ERP/blob/c1c0af3fd59a7df7cd21afb9a06656381db9ed8e/PANORAMA_TASARIM/03_MUSTERILER/CRM-001_MUSTERI_KARTLARI/REFERANS.md) | Müşteri kartları | 17: tüm cari listesinde arama/filtre/sıralama ve tam CSV | 18: Çoklu filtre aday; kalan tam kolon yönetimi, seçim ve kart navigasyonu. |
 | [CRM-002](https://github.com/osmaneriss-hub/EFE_ERP/blob/c1c0af3fd59a7df7cd21afb9a06656381db9ed8e/PANORAMA_TASARIM/03_MUSTERILER/CRM-002_MUSTERI_KARTI/REFERANS.md) | Müşteri kartı | 2, 4–8, 12, 16: kart ilişkileri, mali/iletişim ve TL izinleri; 17: ortak çalışma sekmeleri, özel fiyatlar ve sınıflandırma | 24 hedef sekme, eksik kart alanları, tam bağımsız kart ve kabul. |
 | [CRM-003](https://github.com/osmaneriss-hub/EFE_ERP/blob/c1c0af3fd59a7df7cd21afb9a06656381db9ed8e/PANORAMA_TASARIM/03_MUSTERILER/CRM-003_GENEL_BILGILER/REFERANS.md) | Genel bilgiler | 17: segment ve zincir bağlantıları, genel kart altyapısı | Müşteri kimliği ve genel ticari alanlar, mağaza/şube/kanal bağlantıları. |
 | [CRM-004](https://github.com/osmaneriss-hub/EFE_ERP/blob/c1c0af3fd59a7df7cd21afb9a06656381db9ed8e/PANORAMA_TASARIM/03_MUSTERILER/CRM-004_MALI_BILGILER/REFERANS.md) | Mali bilgiler | 5–7, 16: mali özet/tercihler/TL tahsilat izinleri | Cari muhasebe hesabı, teminat/çek riski, mükellefiyet, döviz/çek/senet politikası. |
@@ -108,3 +108,9 @@ Gerçek ERP PNG = 0; resmi Panorama [Ürün](https://yardim.univera.com.tr/Help/
 ## Devam koşulu
 
 Aynı 88 ekran paketi içinde kalan vergi/depozito, ürün tipleri, kampanya/portföy, hiyerarşi, dosya/ek alan, rapor ve iş akışları; toplu kabul ve gerçek görsel karşılaştırma. Ara kurulum yok. Main korunur.
+
+## Panorama Paket 01 — aşama 18 (6 Aralık 2026)
+
+Kod commit: `b5c2e31098d16e58c9a54535bfdb2dde97f33e22`. Önceki teslim: `0f29cd0fc365a237e6b669f9cc15ec403b741fad`.
+
+URN-001/CRM-001 çoklu koşul paneli, sunucu ve CSV kapsamı, kayıtlı görünüm, sayısal aralık adaylandı. /tanimlar ortak bileşen kapsamı. 5/5 hedefli test; tam HTTP ve tarayıcı NOT_RUN. Önceden kısmi olan hedefler, sayım değişmedi: 38/88; kesin 0/88. Kolon yönetimi, seçim, gerçek görsel ve tüm ekran kabulü açık. [Kanıt](audit/evidence/PANORAMA_ASAMA_18_TEST.md).
