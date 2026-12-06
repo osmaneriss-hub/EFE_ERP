@@ -3,7 +3,7 @@ import {permits} from "./permissions.js";
 
 const key=(invoice,line,component)=>JSON.stringify([invoice,line,component]);
 const units=n=>{if(typeof n!=="number"||!Number.isSafeInteger(n)||n<1||n>10000000)throw Error("Miktar pozitif tam sayı olmalı.");return BigInt(n);};
-function sourceRows(invoice){
+function sourceRows(invoice,issues){
  const rows=[];
  for(const [line_index,line] of (invoice.lines??[]).entries()){
   const snap=line.composition_snapshot;
@@ -14,7 +14,7 @@ function sourceRows(invoice){
    if(!e.component_id||seen.has(e.component_id)||!Number.isSafeInteger(e.qty_per_base)||e.qty_per_base<1)throw Error("Depozito kaynak tanımı mutabakat gerektiriyor.");
    seen.add(e.component_id);
    const milli=scaled(line.qty,3)*BigInt(e.qty_per_base);
-   if(milli<=0n||milli%1000n!==0n||milli/1000n>10000000n)continue;
+   if(milli<=0n||milli%1000n!==0n||milli/1000n>10000000n){issues?.push({invoice_no:invoice.doc_no,reason:"Depozito kaynak miktarı tam sayı veya izinli sınırda değil."});continue;}
    rows.push({invoice_id:invoice.id,invoice_no:invoice.doc_no,invoice_status:invoice.status,line_index,component_id:e.component_id,code:e.code,name:e.name,unit:e.unit,source_active:e.active===true,maximum:fmt(milli/1000n,0)});
   }
  }
@@ -41,7 +41,7 @@ export async function depositCustodyReport(store,user,partyId){
  for(const invoice of invoices){
   if(invoice.status==="posted")legacy+=(invoice.lines??[]).filter(l=>l.composition_snapshot?.version!==1).length;
   let candidates;
-  try{candidates=sourceRows(invoice);}catch(error){issues.push({invoice_no:invoice.doc_no,reason:error.message});continue;}
+  try{candidates=sourceRows(invoice,issues);}catch(error){issues.push({invoice_no:invoice.doc_no,reason:error.message});continue;}
   for(const source of candidates){
    const k=key(source.invoice_id,source.line_index,source.component_id),list=groups.get(k)??[];
    if(invoice.status!=="posted"&&!list.length)continue;
