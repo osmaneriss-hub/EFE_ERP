@@ -54,3 +54,19 @@ test("level names support existing dynamic group query without changing other pr
  const group=await write(s=>saveDynamicGroup(s,{entity:"Product",code:"D",name:"Dinamik",is_active:true,filters:[{field:"product_level2_name",operator:"eq",value:c.name}]}));
  await read(async db=>{const page=await dynamicGroupPage(db,companyStore(db,a),a,{id:group.id});assert.equal(page.total,1);assert.equal(page.rows[0].id,p.id);});
 });
+
+test("typed product workspaces pin exact type across paging and CSV, independently of mutable filters",async t=>{
+ const {product,read}=await fixture(t);
+ const x=await product("S1",{product_type:"Hizmet"}),y=await product("S2",{product_type:"Hizmet",is_active:false});
+ await product("N",{product_type:"Normal"});await product("F",{product_type:"Hizmet"},b);
+ await read(db=>{
+  const c={...criteria,entity:"Product",product_type_scope:"Hizmet",limit:1};
+  const first=readMasterGrid(db,a,c),second=readMasterGrid(db,a,{...c,offset:1});
+  assert.equal(first.total,2);assert.equal(first.rows[0].id,x.id);assert.equal(second.rows[0].id,y.id);
+  assert.deepEqual(masterExportBatches(db,a,c)(2048).map(r=>r.code),["S1","S2"]);
+  assert.equal(readMasterGrid(db,a,{...c,filters:[{field:"product_type",operator:"eq",value:"Normal"}]}).total,0);
+  assert.throws(()=>readMasterGrid(db,{...a,role:"sales"},c),/kapsam/);
+  assert.throws(()=>readMasterGrid(db,a,{...c,product_type_scope:"bad"}),/kapsam/);
+  assert.throws(()=>readMasterGrid(db,a,{...c,entity:"Party"}),/kapsam/);
+ });
+});

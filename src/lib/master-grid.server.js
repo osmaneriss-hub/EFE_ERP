@@ -1,3 +1,4 @@
+import {productTypes} from "./product-types.js";
 import {productDefinitionKinds,productDefinitionFields} from "./product-definition-model.js";
 import {masterGridScope,definitionNames} from "./master-grid.js";
 import {validateGroupFilters} from "./catalog-groups.js";
@@ -15,6 +16,10 @@ function query(db,user,criteria){
   return value+" AS "+quote(key);
  });
  const fixed=[],fixedParams=[];
+ if(criteria.product_type_scope!==undefined){
+  if(entity!=="Product"||!admin||!productTypes.includes(criteria.product_type_scope))throw Error("Ürün tipi kapsamı geçersiz.");
+  fixed.push("json_extract(r.data,'$.product_type')=?");fixedParams.push(criteria.product_type_scope);
+ }
  if(criteria.definition_kind){if(entity!=="CatalogDefinition"||!admin||!Object.hasOwn(productDefinitionKinds,criteria.definition_kind))throw Error("Ürün tanım kapsamı geçersiz.");fixed.push("json_extract(r.data,'$.kind')=?");fixedParams.push(criteria.definition_kind);}
  if(criteria.product_definition_id){
   if(entity!=="Product"||!admin)throw Error("Ürün tanım kapsamı geçersiz.");

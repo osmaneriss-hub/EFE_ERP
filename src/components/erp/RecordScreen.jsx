@@ -50,7 +50,7 @@ function Cell({ column, row }) {
   return typeof value === "boolean" ? (value ? "Evet" : "Hayır") : String(value);
 }
 
-export function RecordScreen({ title, entity, columns: allColumns, create, actions = [], custom: Custom, read, pageReader, readonly = false, writePermission, organizationKind, definitionKind, productDefinitionId, detailPanels, detailComponent: DetailComponent }) {
+export function RecordScreen({ title, entity, columns: allColumns, create, actions = [], custom: Custom, read, pageReader, readonly = false, writePermission, organizationKind, definitionKind, productDefinitionId, productTypeScope, disableBulk=false, detailPanels, detailComponent: DetailComponent }) {
   const [page, setPage] = useState(0);
   const [search, setSearch] = useState("");
   const [sort,setSort]=useState({key:"",descending:false});
@@ -123,7 +123,7 @@ export function RecordScreen({ title, entity, columns: allColumns, create, actio
     return () => clearTimeout(timer);
   }, [serverGrid, search, filterValue]);
   const waitingForText = serverGrid && (search !== delayedText.search || filterValue !== delayedText.filterValue);
-  const criteria = { entity, ...(organizationKind?{organization_kind:organizationKind}:{}),...(definitionKind?{definition_kind:definitionKind}:{}),...(productDefinitionId?{product_definition_id:productDefinitionId}:{}), ...delayedText, filterKey, sortKey: sort.key, descending: sort.descending, ...(masterFields?{filters:advancedFilters}:{}) };
+  const criteria = { entity, ...(organizationKind?{organization_kind:organizationKind}:{}),...(definitionKind?{definition_kind:definitionKind}:{}),...(productDefinitionId?{product_definition_id:productDefinitionId}:{}),...(productTypeScope?{product_type_scope:productTypeScope}:{}), ...delayedText, filterKey, sortKey: sort.key, descending: sort.descending, ...(masterFields?{filters:advancedFilters}:{}) };
   const grid = useQuery({
     queryKey: ["purchase-grid", user?.company_id, user?.id, user?.role, criteria, page, size],
     queryFn: () => (pageReader??(masterGrid?listMasterGrid:salesGrid?listSalesGrid:listPurchaseGrid))({ data: { ...criteria, offset: page * size, limit: size } }),
@@ -139,7 +139,7 @@ export function RecordScreen({ title, entity, columns: allColumns, create, actio
   const lastPage = Math.max(0, Math.ceil(total / size) - 1);
   const layout=(masterGrid||columnLayout)?resolveColumnLayout(columns,columnLayout,hidden):null;
   const visibleColumns=layout?.columns??columns.filter(c=>!hidden.includes(c.key));
-  const bulkEnabled=masterGrid&&["Product","Party"].includes(entity)&&!readonly&&permits(user,"system:admin");
+  const bulkEnabled=!disableBulk&&masterGrid&&["Product","Party"].includes(entity)&&!readonly&&permits(user,"system:admin");
   const pinned=key=>Boolean(layout&&Object.hasOwn(layout.offsets,key));
   const pinStyle=key=>pinned(key)?{position:"sticky",left:layout.offsets[key]+(bulkEnabled?44:0),zIndex:1}:undefined;
   const visible=serverGrid ? items : filterGrid(items,columns,{search,filterKey,filterValue,sortKey:sort.key,descending:sort.descending});

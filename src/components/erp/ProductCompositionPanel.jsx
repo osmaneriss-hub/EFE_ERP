@@ -5,9 +5,9 @@ import {useAuth} from "@/lib/AuthContext";
 import EntityFormDialog from "@/components/EntityFormDialog";
 import {getProductComposition,putProductComposition} from "@/lib/product-trade-fns";
 const labels={deposit:"Depozito / iade edilebilir ambalaj",bundle:"Karma koli / paket bileşeni"};
-export default function ProductCompositionPanel({productId}){
+export default function ProductCompositionPanel({productId,initialKind="deposit"}){
   const {user}=useAuth(),cache=useQueryClient();
-  const [kind,setKind]=useState("deposit"),[edit,setEdit]=useState(null),[page,setPage]=useState(0);
+  const [kind,setKind]=useState(initialKind),[edit,setEdit]=useState(null),[page,setPage]=useState(0);
   const key=["product-composition",user?.company_id,user?.id,user?.role,productId];
   const q=useQuery({queryKey:key,queryFn:()=>getProductComposition({data:{product_id:productId}}),enabled:Boolean(user)});
   const rows=(q.data??[]).filter(r=>r.kind===kind),last=Math.max(0,Math.ceil(rows.length/50)-1),current=Math.min(page,last);
