@@ -688,3 +688,7 @@ B02: ortak filtre ve gerçek CI onarım adayı. 50/446 önceki doğrudan kısmi;
 Taban `30b399316f3fe98bc6a7767011b34ca9e12cc00e`; kaynak `9b3494015525e71e8ca7502a8f26ec310a2402d4`.
 
 B03 T01: ORG-002, ORG-003, ORG-004, ORG-005, ORG-007, ORG-009, ORG-010, ORG-013, ORG-014, ORG-016 kaynak adayı KISMİ; ORG-001, ORG-006, ORG-008, ORG-011, ORG-012, ORG-015 mevcut bağlantıları korunur, yeni kabul yok; ORG-017 açık. Önceki 50/446 + 10 kaynak adayı, kesin 0. Teknik ve görsel kabul ayrı.
+
+## B03 — gerçek teknik kabul sonucu
+
+Kaynak 9b3494015525e71e8ca7502a8f26ec310a2402d4, GitHub Actions run 47703399125, job 146252321040: https://github.com/osmaneriss-hub/EFE_ERP/actions/runs/47703399125 . Gerçek job logu doğrulandı: 328/328 yerel test PASS, 0 FAIL, 0 SKIP. Yeni organization.test.js üç testi (279–281) PASS; HTTP kabulü 1/1 PASS ve organizasyon şirket/rol izolasyonu senaryosu logda mevcut. Lint PASS; üretim derlemesi PASS. Önceki 50 doğrudan kısmi + 10 B03 teknik kaynak kapsamı, toplam 60/446 KISMİ; 38/88 ürün/cari korunur. Kesin ekran kabulü 0/446; görsel karşılaştırma NOT_RUN. T01 kapsamı 10 kısmi, 6 mevcut bağlantı, ORG-017 açık; operasyon bağlantıları ve parametre etkileri açık. Canlı/ara kurulum yok.
