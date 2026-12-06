@@ -20,7 +20,7 @@ function query(db,user,criteria){
  if(term){const terms=Object.keys(fields).flatMap(expressions);where.push("("+terms.map(c=>"instr("+c+",?)>0").join(" OR ")+")");params.push(...terms.map(()=>term));}
  if(filterKey&&filter){const terms=expressions(filterKey);where.push("("+terms.map(c=>c+"=?").join(" OR ")+")");params.push(...terms.map(()=>filter));}
  for(const {field,operator,value} of validateGroupFilters(entity,criteria.filters??[],fields,{allowEmpty:true})){
-  if(operator==="gte"||operator==="lte"){where.push(quote(field)+(operator==="gte"?">=":"<=")+"?");params.push(Number(value));}
+  if(operator==="gte"||operator==="lte"){const col=quote(field);where.push(`(typeof(${col}) IN ('integer','real') AND ${col}${operator==="gte"?">=":"<="}?)`);params.push(Number(value));}
   else {const terms=expressions(field);where.push("("+terms.map(c=>operator==="contains"?"instr("+c+",?)>0":c+"=?").join(" OR ")+")");params.push(...terms.map(()=>fold(value)));}
  }
  const source=" FROM ("+base+")"+(where.length?" WHERE "+where.join(" AND "):"");

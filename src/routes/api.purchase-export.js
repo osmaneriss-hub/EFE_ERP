@@ -12,6 +12,7 @@ import { purchaseCsvStream, salesCsvStream, masterCsvStream, reservePurchaseExpo
 const input = z.object({
   entity:z.enum([...Object.keys(purchaseGridFields),...Object.keys(salesGridFields),...Object.keys(masterGridFields)]), search:z.string().max(200),filterKey:z.string().max(40),
   filterValue:z.string().max(200),sortKey:z.string().max(40),descending:z.boolean(),
+  filters:z.array(z.object({field:z.string().max(60),operator:z.enum(["eq","contains","gte","lte"]),value:z.string().trim().min(1).max(150)})).max(5).optional(),
   columns:z.array(z.object({key:z.string().max(40),label:z.string().max(100)})).min(1).max(32),
 });
 const headers = { "cache-control":"no-store", "x-content-type-options":"nosniff" };
@@ -55,6 +56,7 @@ export const Route = createFileRoute("/api/purchase-export")({
         db.close();db=null;
         return new Response("Erişim yetkisi gerekli.",{status:403,headers});
       }
+      if(!master&&criteria.filters?.length)throw new Error("Çoklu filtre yalnız ana veri listelerinde kullanılabilir.");
       if(purchase)validatePurchaseColumns(criteria.entity,columns);
       const fields=purchase?purchaseGridFields[criteria.entity]:master?masterGridScope(user,criteria.entity).fields:salesGridScope(user,criteria.entity).fields;
       if(!purchase&&(new Set(columns.map(c=>c.key)).size!==columns.length||columns.some(c=>!Object.hasOwn(fields,c.key))))throw new Error("CSV sütunları geçersiz.");

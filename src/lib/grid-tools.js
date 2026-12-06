@@ -17,21 +17,29 @@ export function gridViewKey(user,screen){
   if(!user?.id||!user.company_id||!user.role||!screen)return null;
   return 'efe:grid:1:'+JSON.stringify([user.company_id,user.id,user.role,screen]);
 }
-export function normalizeGridView(value,columns){
+import {validateGroupFilters} from "./catalog-groups.js";
+
+export function normalizeGridView(value,columns,masterFields){
   const keys=new Set(columns.map(c=>c.key));
   const v=value&&typeof value==='object'?value:{};
   const filterKey=keys.has(v.filterKey)?v.filterKey:'';
   const hidden=[...new Set(Array.isArray(v.hidden)?v.hidden.filter(k=>keys.has(k)):[])];
-  return {search:typeof v.search==='string'?v.search.slice(0,200):'',filterKey,
+  let filters;
+  if(masterFields){
+    const allowed=Object.fromEntries(Object.entries(masterFields).filter(([key])=>keys.has(key)));
+    try{filters=validateGroupFilters("",v.filters??[],allowed,{allowEmpty:true});}
+    catch{filters=[];}
+  }
+  return {...(masterFields?{filters}:{}),search:typeof v.search==='string'?v.search.slice(0,200):'',filterKey,
     filterValue:filterKey&&typeof v.filterValue==='string'?v.filterValue.slice(0,200):'',
     sortKey:keys.has(v.sortKey)?v.sortKey:'',descending:v.descending===true,
     hidden:hidden.length===keys.size?[]:hidden,size:[25,50,100,250,500].includes(v.size)?v.size:50};
 }
-export function parseGridViews(raw,columns){
+export function parseGridViews(raw,columns,masterFields){
   try{
     const items=JSON.parse(raw??'[]');
     if(!Array.isArray(items))return [];
     return items.filter(v=>v&&typeof v.name==='string'&&v.name.trim()&&v.name.length<=60)
-      .slice(0,20).map(v=>({name:v.name,view:normalizeGridView(v.view,columns)}));
+      .slice(0,20).map(v=>({name:v.name,view:normalizeGridView(v.view,columns,masterFields)}));
   }catch{return [];}
 }

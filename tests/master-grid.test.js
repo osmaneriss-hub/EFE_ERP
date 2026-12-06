@@ -1,3 +1,4 @@
+import {normalizeGridView,parseGridViews} from "../src/lib/grid-tools.js";
 import test from "node:test";
 import assert from "node:assert/strict";
 import {DatabaseSync} from "node:sqlite";
@@ -48,4 +49,32 @@ test("party filters and admin edit data, definition parents, invalid SQL keys",t
  assert(!("tax_number" in masterExportBatches(db,admin,c)(10)[0]));
  assert.equal(readMasterGrid(db,admin,{entity:"CatalogDefinition",offset:0,limit:50,filterKey:"parent_name",filterValue:"zincir"}).rows[0].id,"x");
  assert.throws(()=>readMasterGrid(db,admin,{...c,sortKey:"name); DROP TABLE records;"}),/yetkisi/);
+});
+
+test("advanced filters combine search, exact filter, numeric range and export scope",t=>{
+ const {db,add}=setup(t);
+ add("a","Product","a",{code:"A",name:"İçecek A",selling_price:10,is_active:true});
+ add("a","Product","b",{code:"B",name:"İçecek B",selling_price:20,is_active:true});
+ add("a","Product","c",{code:"C",name:"İçecek C",selling_price:"",is_active:true});
+ add("a","Product","d",{code:"D",name:"İçecek D",selling_price:20,is_active:false});
+ add("a","Product","e",{code:"E",name:"Gıda",selling_price:20,is_active:true});
+ add("b","Product","f",{code:"F",name:"İçecek F",selling_price:20,is_active:true});
+ const c={entity:"Product",search:"içecek",filterKey:"is_active",filterValue:"Evet",filters:[{field:"selling_price",operator:"gte",value:"15"},{field:"selling_price",operator:"lte",value:"25"}],offset:0,limit:50};
+ assert.deepEqual(readMasterGrid(db,admin,c).rows.map(r=>r.code),["B"]);
+ assert.deepEqual(masterExportBatches(db,admin,c)(10).map(r=>r.code),["B"]);
+ assert.equal(readMasterGrid(db,admin,{...c,filters:c.filters.slice(0,1)}).total,1);
+ assert.throws(()=>readMasterGrid(db,sales,{...c,filters:[{field:"purchase_price",operator:"gte",value:"0"}]}),/Geçersiz/);
+ assert.throws(()=>masterExportBatches(db,sales,{...c,filters:[{field:"purchase_price",operator:"gte",value:"0"}]}),/Geçersiz/);
+ assert.throws(()=>readMasterGrid(db,admin,{...c,filters:Array(6).fill(c.filters[0])}),/1–5/);
+});
+
+test("saved advanced views retain allowed criteria and drop invalid or out-of-scope rules",()=>{
+ const columns=[{key:"name"},{key:"selling_price"}],fields={name:"text",selling_price:"number",purchase_price:"number"};
+ const filters=[{field:"name",operator:"contains",value:" çay "},{field:"selling_price",operator:"gte",value:"10"}];
+ const v=normalizeGridView({filters},columns,fields);
+ assert.equal(v.filters[0].value,"çay");
+ assert.deepEqual(parseGridViews(JSON.stringify([{name:"Çay",view:v}]),columns,fields)[0].view,v);
+ assert.deepEqual(normalizeGridView({filters:[{field:"purchase_price",operator:"gte",value:"0"}]},columns,fields).filters,[]);
+ assert.deepEqual(normalizeGridView({filters:[{field:"name",operator:"gte",value:"10"}]},columns,fields).filters,[]);
+ assert.equal(Object.hasOwn(normalizeGridView({},columns),"filters"),false);
 });

@@ -13,6 +13,7 @@ import CustomerReceivables from "@/components/erp/CustomerReceivables";
 import CustomerStatement from "@/components/erp/CustomerStatement";
 import CustomerDirectory from "@/components/erp/CustomerDirectory";
 import CardAuditPanel from "@/components/erp/CardAuditPanel";
+import MasterFilterPanel from "@/components/erp/MasterFilterPanel";
 import CardWorkspace from "@/components/erp/CardWorkspace";
 import CustomerPrices from "@/components/erp/CustomerPrices";
 import {relatedTargets} from "@/lib/related-records";
@@ -50,6 +51,7 @@ export function RecordScreen({ title, entity, columns: allColumns, create, actio
   const [sort,setSort]=useState({key:"",descending:false});
   const [filterKey,setFilterKey]=useState("");
   const [filterValue,setFilterValue]=useState("");
+  const [advancedFilters,setAdvancedFilters]=useState([]);
   const [hidden,setHidden]=useState([]);
   const [selected,setSelected]=useState(null);
   const [size,setSize]=useState(50);
@@ -66,6 +68,7 @@ export function RecordScreen({ title, entity, columns: allColumns, create, actio
     catch{columns=[];}
   }
   if(masterGrid){try{const {fields}=masterGridScope(user,entity);columns=allColumns.filter(c=>Object.hasOwn(fields,c.key));}catch{columns=[];}}
+  const masterFields=masterGrid?Object.fromEntries(columns.map(c=>[c.key,masterGridFields[entity][c.key]])):undefined;
   const viewKey=gridViewKey(user,`${entity??""}:${title}`);
   const [viewState,setViewState]=useState({key:null,items:[]});
   const [viewName,setViewName]=useState("");
@@ -73,9 +76,9 @@ export function RecordScreen({ title, entity, columns: allColumns, create, actio
   const savedViews=viewState.key===viewKey?viewState.items:[];
   useEffect(()=>{
     let items=[];
-    try{if(viewKey)items=parseGridViews(window.localStorage.getItem(viewKey),columns);}catch{/* Storage may be disabled. */}
+    try{if(viewKey)items=parseGridViews(window.localStorage.getItem(viewKey),columns,masterFields);}catch{/* Storage may be disabled. */}
     setViewState({key:viewKey,items});setChosenView("");setViewName("");
-    setSearch("");setFilterKey("");setFilterValue("");setSort({key:"",descending:false});setHidden([]);setPage(0);setSize(50);setSelected(null);
+    setSearch("");setFilterKey("");setFilterValue("");setAdvancedFilters([]);setSort({key:"",descending:false});setHidden([]);setPage(0);setSize(50);setSelected(null);
     // The storage scope changes only with user, role or screen, not column array identity.
   },[viewKey]);
   function storeViews(items){
@@ -88,12 +91,12 @@ export function RecordScreen({ title, entity, columns: allColumns, create, actio
     const previous=savedViews.find(v=>v.name===name);
     if(previous&&!window.confirm(name+" görünümü güncellensin mi?"))return;
     if(!previous&&savedViews.length>=20){setWarning("En fazla 20 görünüm kaydedilebilir.");return;}
-    const view=normalizeGridView({search,filterKey,filterValue,sortKey:sort.key,descending:sort.descending,hidden,size},columns);
+    const view=normalizeGridView({search,filterKey,filterValue,sortKey:sort.key,descending:sort.descending,hidden,size,filters:advancedFilters},columns,masterFields);
     storeViews([...savedViews.filter(v=>v.name!==name),{name,view}]);setChosenView(name);
   }
   function applyView(name){
     setChosenView(name);const entry=savedViews.find(v=>v.name===name);if(!entry)return;
-    const v=normalizeGridView(entry.view,columns);setViewName(name);setSearch(v.search);setFilterKey(v.filterKey);setFilterValue(v.filterValue);
+    const v=normalizeGridView(entry.view,columns,masterFields);setAdvancedFilters(v.filters??[]);setViewName(name);setSearch(v.search);setFilterKey(v.filterKey);setFilterValue(v.filterValue);
     setSort({key:v.sortKey,descending:v.descending});setHidden(v.hidden);setSize(v.size);setPage(0);setSelected(null);
   }
   function deleteView(){if(chosenView&&window.confirm("Kayıtlı görünüm silinsin mi?")){storeViews(savedViews.filter(v=>v.name!==chosenView));setChosenView("");setViewName("");}}
@@ -109,7 +112,7 @@ export function RecordScreen({ title, entity, columns: allColumns, create, actio
     return () => clearTimeout(timer);
   }, [serverGrid, search, filterValue]);
   const waitingForText = serverGrid && (search !== delayedText.search || filterValue !== delayedText.filterValue);
-  const criteria = { entity, ...delayedText, filterKey, sortKey: sort.key, descending: sort.descending };
+  const criteria = { entity, ...delayedText, filterKey, sortKey: sort.key, descending: sort.descending, ...(masterGrid?{filters:advancedFilters}:{}) };
   const grid = useQuery({
     queryKey: ["purchase-grid", user?.company_id, user?.id, user?.role, criteria, page, size],
     queryFn: () => (pageReader??(masterGrid?listMasterGrid:salesGrid?listSalesGrid:listPurchaseGrid))({ data: { ...criteria, offset: page * size, limit: size } }),
@@ -127,8 +130,8 @@ export function RecordScreen({ title, entity, columns: allColumns, create, actio
   const visible=serverGrid ? items : filterGrid(items,columns,{search,filterKey,filterValue,sortKey:sort.key,descending:sort.descending});
   const detail=visible.find(r=>r.id&&r.id===selected);
   const filterOptions=[...new Set([...items.map(r=>String(r[filterKey]??'')),filterValue].filter(Boolean))].sort((a,b)=>a.localeCompare(b,'tr',{numeric:true}));
-  const reset=()=>{setPage(0);setSearch("");setFilterKey("");setFilterValue("");setSort({key:"",descending:false});setHidden([]);};
-  useEffect(()=>{setSelected(null);},[page,title,search,filterKey,filterValue,sort.key,sort.descending]);
+  const reset=()=>{setPage(0);setSearch("");setFilterKey("");setFilterValue("");setAdvancedFilters([]);setSort({key:"",descending:false});setHidden([]);};
+  useEffect(()=>{setSelected(null);},[page,title,search,filterKey,filterValue,sort.key,sort.descending,advancedFilters]);
   function exportRows() {
     if (fullExport) {
       const form=document.createElement("form");
@@ -199,6 +202,7 @@ export function RecordScreen({ title, entity, columns: allColumns, create, actio
       <Button size="sm" variant="ghost" onClick={reset}>Temizle</Button>
       <span className="ml-auto text-muted-foreground">{fullExport?"CSV tüm eşleşmeleri içerir":serverGrid?"CSV mevcut sayfayı içerir":read?"Tüm yüklenen sonuç":"Arama, filtre ve sıralama mevcut sayfada"}</span>
     </div>
+    {masterGrid&&columns.length>0&&<MasterFilterPanel key={JSON.stringify([viewKey,advancedFilters])} columns={columns} fields={masterFields} applied={advancedFilters} onApply={filters=>{setAdvancedFilters(filters);setPage(0);setSelected(null);}}/>}
     {viewKey&&<div className="flex flex-wrap items-center gap-1 rounded border bg-card px-2 py-1 text-xs">
       <span className="font-medium">Kayıtlı görünümler</span>
       <select aria-label="Kayıtlı görünüm" className="h-7 rounded border bg-card px-2" value={chosenView} onChange={e=>applyView(e.target.value)}><option value="">Görünüm seç</option>{savedViews.map(v=><option key={v.name}>{v.name}</option>)}</select>
