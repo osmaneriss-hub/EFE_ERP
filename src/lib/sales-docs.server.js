@@ -4,6 +4,7 @@ import {confirmedSalesPrice} from "./product-trade.server.js";
 import { recordCash } from "./cash.server.js";
 // Teklif, sevk irsaliyesi ve satış iadesi akışları. Mevcut stok/muhasebe çekirdeğine bağlanır.
 import { scaled, fmt, lineAmounts, lineToRecord, divRound } from "./money.server.js";
+import {cumulativePortion} from "./sales-partition.js";
 import {
   istanbulToday, addDays, nextNo, warehouseByKind, issueLots, avgCost, allocateFefo, costTotal,
 } from "./stock.server.js";
@@ -192,9 +193,7 @@ export async function createReturnImpl(sr, input, {posSessionId, allocateRefund}
     const originalCost=invLine.line_cost_total==null?costTotal(original,unitCost):scaled(invLine.line_cost_total,2);
     function portion(total,field,defaultOf) {
       const used=earlier.reduce((sum,line)=>sum+(line[field]==null?defaultOf(line):scaled(line[field],2)),0n);
-      const value=divRound(total*(returned+qtyM),original)-used;
-      if(value<0n) throw new Error("Önceki iadenin tutarı satırla uyumsuz. Mutabakat gerekir.");
-      return value;
+      return cumulativePortion(total,returned,qtyM,original,used);
     }
     const lineNet=portion(invLine.line_net==null?fallback.net:scaled(invLine.line_net,2),"line_net",l=>lineAmounts(l).net);
     const lineVat=portion(invLine.line_vat==null?fallback.vat:scaled(invLine.line_vat,2),"line_vat",l=>lineAmounts(l).vat);
@@ -224,6 +223,7 @@ export async function createReturnImpl(sr, input, {posSessionId, allocateRefund}
     lines.push({
       serials:serials.length ? serials : undefined,invoice_line_index:index,product_id:invLine.product_id,product_name:invLine.product_name,qty:fmt(qtyM,3),
       unit_price:invLine.unit_price,discount_rate:invLine.discount_rate||0,vat_rate:invLine.vat_rate,
+      ...(invLine.sales_unit_snapshot?{sales_unit_snapshot:invLine.sales_unit_snapshot}:{}),
       line_net:fmt(lineNet),line_vat:fmt(lineVat),line_gross:fmt(lineNet+lineVat),unit_cost:invLine.unit_cost,line_cost_total:fmt(lineCost),
     });
     const product = await sr.entities.Product.get(invLine.product_id);
@@ -367,8 +367,8 @@ export function returnInvoicePage(db,company,{offset,number}) {
   const rows=db.prepare(`SELECT id,data FROM records WHERE ${where} ORDER BY created_date DESC,id LIMIT ? OFFSET ?`)
     .all(...params,size,start).map(({id,data})=>{
       const {doc_no,party_name,total_gross,lines}=JSON.parse(data);
-      return {id,doc_no,party_name,total_gross,lines:lines.map(({product_id,product_name,qty,unit_price,discount_rate,vat_rate})=>
-        ({product_id,product_name,qty,unit_price,discount_rate,vat_rate}))};
+      return {id,doc_no,party_name,total_gross,lines:lines.map(({product_id,product_name,qty,unit_price,discount_rate,vat_rate,sales_unit_snapshot})=>
+        ({product_id,product_name,qty,unit_price,discount_rate,vat_rate,...(sales_unit_snapshot?{sales_unit_snapshot}:{})}))};
     });
   return {rows,total,start,size};
 }

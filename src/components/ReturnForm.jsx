@@ -14,7 +14,7 @@ import { formatTRY, formatQty } from "@/lib/format";
 export default function ReturnForm({ open, onOpenChange, onDone }) {
   const {user}=useAuth();
   const canRefund=permits(user,"sales:refund");
-  const {data:accounts=[]}=useQuery({queryKey:["refund-accounts"],queryFn:()=>refundAccounts(),enabled:open&&canRefund});
+  const {data:accounts=[]}=useQuery({queryKey:["refund-accounts",user?.company_id,user?.id,user?.role],queryFn:()=>refundAccounts(),enabled:open&&canRefund});
   const [account,setAccount]=useState("");
   const fn = useServerFn(createReturn);
   const [invoice,setInvoice]=useState(null);
@@ -24,7 +24,7 @@ export default function ReturnForm({ open, onOpenChange, onDone }) {
   const [qty, setQty] = useState({});
   const [err, setErr] = useState("");
   const [busy, setBusy] = useState(false);
-  const invoices=useQuery({queryKey:["return-invoices",user?.company_id,user?.id,number,offset],
+  const invoices=useQuery({queryKey:["return-invoices",user?.company_id,user?.id,user?.role,number,offset],
     queryFn:()=>returnInvoices({data:{number,offset}}),enabled:open});
   const page=invoices.data;
   const options=page?.rows??[];
@@ -99,16 +99,16 @@ export default function ReturnForm({ open, onOpenChange, onDone }) {
                 <thead className="bg-secondary">
                   <tr>
                     <th className="px-3 py-2 text-left text-[11px] font-semibold uppercase tracking-[0.04em] text-muted-foreground">Ürün</th>
-                    <th className="px-3 py-2 text-right text-[11px] font-semibold uppercase tracking-[0.04em] text-muted-foreground">Fatura mik.</th>
-                    <th className="px-3 py-2 text-right text-[11px] font-semibold uppercase tracking-[0.04em] text-muted-foreground">İade mik.</th>
+                    <th className="px-3 py-2 text-right text-[11px] font-semibold uppercase tracking-[0.04em] text-muted-foreground">Fatura (temel birim)</th>
+                    <th className="px-3 py-2 text-right text-[11px] font-semibold uppercase tracking-[0.04em] text-muted-foreground">İade (temel birim)</th>
                     <th className="px-3 py-2 text-left">Seri numaraları ve kaynak lotlar</th>
                   </tr>
                 </thead>
                 <tbody key={invoiceId}>
                   {lines.map((l) => (
                     <tr key={l.index} className="border-t border-border">
-                      <td className="px-3 py-1.5 font-medium">{l.index+1}. {l.product_name}</td>
-                      <td className="px-3 py-1.5 text-right font-mono text-[12px]">{formatQty(l.qty)}</td>
+                      <td className="px-3 py-1.5 font-medium">{l.index+1}. {l.product_name}{l.sales_unit_snapshot&&<p className="text-xs font-normal text-muted-foreground">Kaynak sipariş: {formatQty(l.sales_unit_snapshot.order_qty)} {l.sales_unit_snapshot.unit} · 1 {l.sales_unit_snapshot.unit} = {formatQty(l.sales_unit_snapshot.factor)} {l.sales_unit_snapshot.base_unit}</p>}</td>
+                      <td className="px-3 py-1.5 text-right font-mono text-[12px]">{formatQty(l.qty)} {l.sales_unit_snapshot?.base_unit??""}</td>
                       <td className="px-3 py-1.5 text-right">
                         <Input
                           type="number" step="any" min="0" max={l.qty}
@@ -131,7 +131,7 @@ export default function ReturnForm({ open, onOpenChange, onDone }) {
 
           {invoice && (
             <p className="text-right font-mono text-[13px]">
-              Tahmini iade tutarı (KDV dahil): <b className="text-primary">{formatTRY(preview)}</b>
+              Tahmini iade tutarı (KDV dahil; kesin tutar sunucuda hesaplanır): <b className="text-primary">{formatTRY(preview)}</b>
             </p>
           )}
           {invoice&&canRefund&&<fieldset className="grid gap-2 rounded border p-3">

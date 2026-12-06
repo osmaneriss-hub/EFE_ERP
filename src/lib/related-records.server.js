@@ -42,7 +42,7 @@ function safeRelated(target,row,scope){
   const fields=scope?Object.keys(scope.fields):summaries[target];
   const result=pick(row,["id",...fields]);
   if(["SalesOrder","DeliveryNote","SalesInvoice"].includes(target)&&row.delivery_address_snapshot)result.delivery_address_snapshot=pick(row.delivery_address_snapshot,["id","label","address","country","city","district","postal_code","is_default"]);
-  if(scope&&!scope.masked){
+  if((scope&&!scope.masked)||target==="SalesReturn"){
     if(Array.isArray(row.lines)){
       result.lines=row.lines.map(line=>{
         const item=pick(line,["product_name","qty","delivered_qty","unit_price","discount_rate","vat_rate","line_net","line_vat","line_gross"]);

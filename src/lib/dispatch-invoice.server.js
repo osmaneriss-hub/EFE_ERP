@@ -1,6 +1,7 @@
 import {requireOpenForeignBatch} from "./foreign-valuation-batch.server.js";
 import {billCurrencyLine,confirmDocumentCurrency,currencyTotals} from "./document-currency.server.js";
-import { scaled,fmt,divRound,lineAmounts } from "./money.server.js";
+import { scaled,fmt,lineAmounts } from "./money.server.js";
+import {cumulativePortion} from "./sales-partition.js";
 import { addDays,istanbulToday,nextNo } from "./stock.server.js";
 import { postSalesInvoice } from "./accounting.server.js";
 
@@ -30,7 +31,7 @@ export async function invoiceDelivery(sr,id,rate) {
     const totalQty=scaled(original.qty,3);
     if(qty<=0n||before+qty>totalQty) throw new Error("İrsaliye miktarı siparişle tutarsız.");
     const initial=lineAmounts(original);
-    const portion=value=>divRound(value*(before+qty),totalQty)-divRound(value*before,totalQty);
+    const portion=value=>cumulativePortion(value,before,qty,totalQty);
     const n=portion(original.line_net==null?initial.net:scaled(original.line_net,2));
     const v=portion(original.line_vat==null?initial.vat:scaled(original.line_vat,2));
     net+=n;vat+=v;

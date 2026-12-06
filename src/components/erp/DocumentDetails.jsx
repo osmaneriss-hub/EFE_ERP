@@ -5,6 +5,7 @@ const configs = {
   SalesOrder: { title: "Sipariş kalemleri", fields: [["product_name","Ürün"],["sales_unit_snapshot","Kaynak sipariş birimi"],["qty","Temel sipariş miktarı"],["delivered_qty","Kayıtlı sevk miktarı"],["unit_price","Birim fiyat"],["discount_rate","İskonto %"],["vat_rate","KDV %"],["line_gross","Brüt tutar"]] },
   DeliveryNote: { title: "Sevk kalemleri", fields: [["product_name","Ürün"],["sales_unit_snapshot","Kaynak sipariş birimi"],["qty","Temel sevk miktarı"],["lots","Lot / SKT / miktar"]] },
   SalesInvoice: { title: "Fatura kalemleri", fields: [["product_name","Ürün"],["sales_unit_snapshot","Kaynak sipariş birimi"],["qty","Temel miktar"],["unit_price","Birim fiyat"],["discount_rate","İskonto %"],["vat_rate","KDV %"],["line_net","Matrah"],["line_vat","KDV"],["line_gross","Brüt tutar"]] },
+  SalesReturn: {title:"Satış iadesi kalemleri",fields:[["product_name","Ürün"],["sales_unit_snapshot","Kaynak sipariş birimi"],["qty","Temel iade miktarı"],["unit_price","Temel birim fiyat"],["line_net","Matrah"],["line_vat","KDV"],["line_gross","Brüt tutar"]]},
   Collection: { title: "Fatura eşleştirmeleri", fields: [["invoice_no","Fatura"],["amount","Eşleştirilen tutar"]] },
 };
 function display(value,key) {

@@ -4363,7 +4363,7 @@ test("Panorama ilişkili kayıtlar: gerçek ID, kısmi sevk, tahsilat, şirket v
   assert.equal((await page("Collection",collection.id,"CashMovement")).total,1);
   assert.equal((await page("Product",product.id,"SalesInvoice")).rows[0].id,invoice.id);
   const owned=await page("Party",party.id,"SalesOrder",sales);assert.equal(owned.total,1);assert.equal(owned.rows[0].id,order.id);assert(!("lines" in owned.rows[0]));
-  assert.equal((await page("SalesOrder",second.id,"SalesInvoice")).total,0);
+  await assert.rejects(page("SalesOrder",second.id,"SalesInvoice"),/bulunamadı/);
   await assert.rejects(page("Party",party.id,"SalesInvoice",sales),/yetkiniz/);
   await assert.rejects(page("Party",party.id,"SalesOrder",outsider),/bulunamadı/);
   const invoiceRow=(await page("Collection",collection.id,"SalesInvoice")).rows[0];assert(!("billing_party" in invoiceRow));assert(!("unit_cost" in invoiceRow.lines[0]));
@@ -4455,4 +4455,39 @@ test("Panorama müşteri adresi: tek varsayılan, sahiplik, pasifleştirme ve ta
   const contact=(name)=>write(sr=>saveCustomerDirectory(sr,{party_id:party.id,kind:"contact",data:{full_name:name,is_active:true,is_primary:true}}));
   const c1=await contact("Birinci");await contact("İkinci");
   assert.equal((await read(sr=>sr.entities.PartyContact.get(c1.id))).is_primary,false);
+});
+
+
+test("Panorama alternatif birim: gerçek store kısmi sevk, fatura, iade, tahsilat ve yevmiye",async t=>{
+ const {party,product,admin,write,read}=await setup(t);
+ const {saveProductTrade}=await import("../src/lib/product-trade.server.js");
+ const {createOrderImpl}=await import("../src/lib/sales.server.js");
+ const {deliverOrderImpl,createReturnImpl}=await import("../src/lib/sales-docs.server.js");
+ const {invoiceDelivery}=await import("../src/lib/dispatch-invoice.server.js");
+ const {createCollectionImpl}=await import("../src/lib/finance.server.js");
+ const unit=await write(sr=>saveProductTrade(sr,"unit",product.id,{unit:"paket",factor:6,is_active:true}));
+ const order=await write(sr=>createOrderImpl(sr,admin,{party_id:party.id,lines:[{product_id:product.id,unit_id:unit.id,unit_factor:6,qty:2,unit_price:300,discount_rate:0}]}));
+ assert.equal(order.status,"approved");assert.equal(order.lines[0].qty,12);assert.equal(order.total_gross,720);
+ await assert.rejects(write(sr=>createOrderImpl(sr,admin,{party_id:party.id,lines:[{product_id:product.id,unit_id:unit.id,unit_factor:7,qty:1,unit_price:300,discount_rate:0}]})),/katsayısı değişti/);
+ const first=await write(sr=>deliverOrderImpl(sr,order.id,[{line_index:0,qty:5}]));
+ assert.equal(first.lines[0].qty,5);assert.equal(first.lines[0].sales_unit_snapshot.factor,6);
+ const a=await write(sr=>invoiceDelivery(sr,first.id));
+ const second=await write(sr=>deliverOrderImpl(sr,order.id));
+ const b=await write(sr=>invoiceDelivery(sr,second.id));
+ const invoices=await read(sr=>sr.entities.SalesInvoice.filter({order_id:order.id}));
+ assert.equal(invoices.length,2);assert.equal(invoices.reduce((s,r)=>s+r.total_gross,0),720);
+ assert.equal(invoices.find(r=>r.id===a.id).lines[0].qty,5);
+ assert.equal(invoices.find(r=>r.id===b.id).lines[0].qty,7);
+ assert.equal((await read(sr=>sr.entities.SalesOrder.get(order.id))).status,"invoiced");
+ const ret=await write(sr=>createReturnImpl(sr,{invoice_id:a.id,lines:[{product_id:product.id,qty:2}]}));
+ assert.equal(ret.total_gross,120);assert.equal(ret.lines[0].sales_unit_snapshot.order_qty,2);
+ const collection=await write(sr=>createCollectionImpl(sr,{party_id:party.id,method:"cash",amount:60,allocations:[{invoice_id:a.id,amount:60}]}));
+ assert.equal(collection.unallocated,0);
+ const inv=await read(sr=>sr.entities.SalesInvoice.get(a.id));
+ assert.equal(inv.total_gross-inv.returned_amount-inv.paid_amount,120);
+ const stock=await read(sr=>sr.entities.StockMovement.filter({product_id:product.id}));
+ assert.equal(stock.filter(m=>m.movement_type==="sale_issue").reduce((sum,m)=>sum+m.qty,0),-12);
+ assert.equal(stock.filter(m=>m.movement_type==="customer_return_in").reduce((sum,m)=>sum+m.qty,0),2);
+ const journal=await read(sr=>sr.entities.JournalEntry.filter({source_id:{$in:[a.id,b.id,ret.id,collection.id]}}));
+ assert.equal(journal.length,4);assert(journal.every(j=>j.total_debit===j.total_credit));
 });
