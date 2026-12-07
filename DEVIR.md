@@ -448,3 +448,11 @@ B11.15 CI devam incelemesi (7 Aralık 2026):
   2. `tests/vehicle-load.test.js`: FEFO tahsis miktarı kayıt modeli tarafından sayısal 12.5 olarak döndürülüyor; test metin "12.500" bekliyordu. Test, gerçek sayısal sözleşmeye göre 12.5 olarak düzeltildi. Üretim hesaplaması değiştirilmedi.
 - İlgili test dosyaları güncellendi. Son commitlerin Actions sonuçları henüz doğrulanmadı; PASS iddiası yok.
 - Lint, üretim derlemesi ve HTTP kabulü önceki run'da PASS. Main/canlı/deploy korunuyor.
+
+
+B11.15 kabul sonucu (7 Aralık 2026 11:05 UTC):
+- Düzeltme commit zinciri: ürün test düzeltmesi `ecd0aa4c64ceb66c4405c4c5545a5466e680eb3e`; FEFO tip beklentisi `4a1cc6e08a84b2815336f875b42e913f8a7afd80`; CI inceleme/devir `7f3fc93924dd25395f38e60da51ecdf0b58238b3`; B11.15 MD `1c5a876878f30475c2617dbd4b13d9277a8c54f2`.
+- GitHub Actions run 47806454346 / job 146585535862: **SUCCESS**. Yerel test 355/355 PASS, lint PASS, üretim derlemesi PASS, HTTP kabulü 1/1 PASS.
+- Bu run, test dosyalarındaki iki düzeltmeyi içeren commit `4a1cc6e08a84b2815336f875b42e913f8a7afd80` üzerinde çalıştı.
+- Tarayıcıda gerçek ekran/görsel kabulü bu workflow kapsamında çalıştırılmıyor; bu nedenle Panorama ekran benzerliği veya araç yükleme ekranı tamamlandı sayılmaz.
+- Araç yükleme backend manifestosu oluşturma katmanı mevcut; `araclar.jsx` ve dağıtım rota sayfaları RecordScreen tanımları kullanıyor. Açık geliştirme: manifest liste/detay/oluşturma ekranı, onayla birlikte kaynak depodan araç deposuna atomik lot-seri transferi, teslimat/iadeler ve mutabakat. Bunlar ayrı gerçek testlerle tamamlanmalıdır.
