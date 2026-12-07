@@ -98,7 +98,7 @@ export async function createOrderImpl(sr, user, input, acceptedQuote = null) {
   const delivery_address_snapshot=await resolveDeliveryAddress(sr,party,input.delivery_address_id);
   const doc_no = await nextNo(sr, "SalesOrder", `SO-${today.slice(0, 4)}-`, 6);
   return sr.entities.SalesOrder.create({
-    doc_no, order_date: input.order_date || today, party_id: party.id, party_name: party.legal_name, ...(input.delivery_address_id?{delivery_address_id:input.delivery_address_id}:{}), delivery_address_snapshot,
+    doc_no, order_date: input.order_date || today, party_id: party.id, party_name: party.legal_name, ...(delivery_address_snapshot?.id?{delivery_address_id:delivery_address_snapshot.id}:{}), delivery_address_snapshot,
     representative_snapshot: acceptedQuote ? (acceptedQuote.representative_snapshot??null) : await representativeSnapshot(sr,party,today),
     created_by_user_id: user.id, status: reasons.length ? "pending_approval" : "approved", approval_reason: reasons.join("; ") || undefined,
     lines, total_net: fmt(net), total_vat: fmt(vat), total_gross: fmt(gross), ...currencyTotals(lines,currency), note: input.note || undefined,
