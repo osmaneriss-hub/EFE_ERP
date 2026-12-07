@@ -24,7 +24,7 @@ export function permits(user, ...permissions) {
 export const routePermissions = {
   "/urun-tanimlari":"system:admin", "/organizasyon":"system:admin", "/tanimlar":"system:admin", "/cariler":"catalog:read", "/urunler":["catalog:read","products:read"], "/stok":"warehouse:read", "/depo-barkod":"warehouse:read", "/stok-sayim":"inventory:count:read", "/stok-planlama":"inventory:plan:read",
   "/depolar":"warehouse:read", "/araclar":"system:admin", "/suruculer":"system:admin", "/dagitim-rutlari":"system:admin", "/dagitim-rut-duraklari":"system:admin", "/siparisler":["orders:read","orders:own"], "/teklifler":"quotes:read",
-  "/irsaliye":"dispatch:read", "/faturalar":"invoices:read", "/iadeler":"invoices:read", "/depozito-iade":"system:admin",
+  "/irsaliye":"dispatch:read", "/arac-yukleme":"dispatch:read", "/faturalar":"invoices:read", "/iadeler":"invoices:read", "/depozito-iade":"system:admin",
   "/tahsilatlar":"collections:read", "/satin-alma":"purchase:read", "/tedarik-merkezi":"purchase:read", "/teslim-performansi":"purchase:read", "/tedarikci-teklifleri":"purchase:read", "/satin-alma/faturalar":"purchase:read", "/satin-alma/iadeler":"purchase:read",
   "/butce-kontrol":"budget:read", "/nakit-planlama":"finance:plan:read", "/kasa":"cash:read", "/doviz":"cash:read", "/giderler":"cash:read", "/cek-senet":"cash:read", "/sabit-kiymet":"assets:read", "/amortisman-cetveli":"assets:read",
   "/muhasebe":"ledger:read", "/muhasebe/yevmiye":"ledger:read", "/muhasebe/doviz-degerleme":"ledger:read", "/muhasebe/kdv-kapanisi":"ledger:read", "/muhasebe/muavin":"ledger:read",
