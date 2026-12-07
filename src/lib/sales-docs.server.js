@@ -85,7 +85,9 @@ export async function deliverOrderImpl(sr, orderId, quantities, transport = {}) 
   const driver=driverId?await sr.entities.Driver.get(driverId):null;
   if(driver&&!driver.is_active)throw new Error("Etkin şoför seçilmelidir.");
   if(driver?.license_expiry&&driver.license_expiry<today)throw new Error("Ehliyet geçerlilik süresi dolmuş şoför sevke atanamaz.");
-  if(route?.stops?.length&&!route.stops.some(stop=>stop.party_id===order.party_id))throw new Error("Sipariş müşterisi seçilen dağıtım rotasında durak olarak bulunmuyor.");
+  const relationalStops=route?await sr.entities.DistributionRouteStop.filter({route_id:route.id,is_active:true}):[];
+  const plannedStops=relationalStops.length?relationalStops:(route?.stops??[]);
+  if(plannedStops.length&&!plannedStops.some(stop=>stop.party_id===order.party_id))throw new Error("Sipariş müşterisi seçilen dağıtım rotasında durak olarak bulunmuyor.");
   const distributors=[order.distributor_id,route?.distributor_id,vehicle?.distributor_id,driver?.distributor_id].filter(Boolean);
   if(new Set(distributors).size>1)throw new Error("Sipariş, rota, araç ve şoför aynı distribütör kapsamına ait olmalıdır.");
   const transportSnapshot={
