@@ -121,6 +121,39 @@ test("Raf transferi ve FEFO sevk stok hareketinde konumu korur",async t=>{
   assert.equal(lot.qtyM,18000n);
 });
 
+test("sevk anında rota varsayılan araç ve şoförü snapshot olarak irsaliyeye kaydeder",async t=>{
+  const {party,product,admin,write,read}=await setup(t);
+  const {addWarehouseLocation}=await import("../src/lib/location.server.js");
+  const {warehouseTransfer}=await import("../src/lib/operations.server.js");
+  const {createOrderImpl}=await import("../src/lib/sales.server.js");
+  const {deliverOrderImpl}=await import("../src/lib/sales-docs.server.js");
+  const {saveCatalogMaster}=await import("../src/lib/master-data.server.js");
+  const main=(await read(sr=>sr.entities.Warehouse.filter({kind:"main"})))[0];
+  await write(sr=>warehouseTransfer(sr,{product_id:product.id,from_id:main.id,to_id:main.id,lot_no:"TR-LOG",qty:20,reference:"TR-LOG-1"}));
+  const driver=await write(sr=>saveCatalogMaster(sr,"Driver",{code:"DRV-TR",full_name:"Rota Şoförü",is_active:true}));
+  const vehicle=await write(sr=>saveCatalogMaster(sr,"Vehicle",{code:"AR-TR",plate:"42 TR 042",vehicle_type:"van",default_driver_id:driver.id,status:"active",is_active:true}));
+  const route=await write(sr=>saveCatalogMaster(sr,"DistributionRoute",{code:"RUT-TR",name:"Konya Merkez",default_vehicle_id:vehicle.id,default_driver_id:driver.id,stops:[{sequence:1,party_id:party.id}],is_active:true}));
+  const order=await write(sr=>createOrderImpl(sr,admin,{party_id:party.id,lines:[{product_id:product.id,qty:2,unit_price:50,discount_rate:0}]}));
+  const result=await write(sr=>deliverOrderImpl(sr,order.id,undefined,{route_id:route.id}));
+  assert.equal(result.vehicle_id,vehicle.id);assert.equal(result.vehicle_plate_snapshot,"42 TR 042");
+  assert.equal(result.driver_id,driver.id);assert.equal(result.driver_name_snapshot,"Rota Şoförü");
+  assert.equal(result.route_id,route.id);assert.equal(result.route_code_snapshot,"RUT-TR");
+  assert.equal(result.delivery_result,"delivered");assert.ok(result.dispatch_at);
+});
+test("süresi dolmuş ehliyetli sürücü sevk emrine atanamaz",async t=>{
+  const {party,product,admin,write,read}=await setup(t);
+  const {warehouseTransfer}=await import("../src/lib/operations.server.js");
+  const {createOrderImpl}=await import("../src/lib/sales.server.js");
+  const {deliverOrderImpl}=await import("../src/lib/sales-docs.server.js");
+  const {saveCatalogMaster}=await import("../src/lib/master-data.server.js");
+  const main=(await read(sr=>sr.entities.Warehouse.filter({kind:"main"})))[0];
+  await write(sr=>warehouseTransfer(sr,{product_id:product.id,from_id:main.id,to_id:main.id,lot_no:"TR-OLD",qty:20,reference:"TR-OLD-1"}));
+  const driver=await write(sr=>saveCatalogMaster(sr,"Driver",{code:"DRV-OLD",full_name:"Süresi Dolmuş",license_expiry:"2025-01-01",is_active:true}));
+  const vehicle=await write(sr=>saveCatalogMaster(sr,"Vehicle",{code:"AR-OLD",plate:"42 OLD 042",vehicle_type:"van",default_driver_id:driver.id,status:"active",is_active:true}));
+  const route=await write(sr=>saveCatalogMaster(sr,"DistributionRoute",{code:"RUT-OLD",name:"Eski Rut",default_vehicle_id:vehicle.id,default_driver_id:driver.id,stops:[{sequence:1,party_id:party.id}],is_active:true}));
+  const order=await write(sr=>createOrderImpl(sr,admin,{party_id:party.id,lines:[{product_id:product.id,qty:1,unit_price:50,discount_rate:0}]}));
+  await assert.rejects(write(sr=>deliverOrderImpl(sr,order.id,undefined,{route_id:route.id})),/Ehliyet geçerlilik/);
+});
 test("Satış analizi iadeyi doğru düşer ve müşteri/ay kırılımında aynı toplamı verir",async t=>{
   const {party,product,admin,write,read}=await setup(t);
   const {salesAnalysis}=await import("../src/lib/bi.server.js");
