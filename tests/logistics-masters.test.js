@@ -6,6 +6,7 @@ import {join} from "node:path";
 import {inTransaction,inSnapshot,companyStore} from "../src/lib/database.server.js";
 import {saveCatalogMaster} from "../src/lib/master-data.server.js";
 import {readMasterGrid} from "../src/lib/master-grid.server.js";
+import {masterGridScope} from "../src/lib/master-grid.js";
 
 const admin={id:"logistics-admin",role:"admin",company_id:"a"};
 const other={id:"other-admin",role:"admin",company_id:"b"};
@@ -54,6 +55,7 @@ test("vehicle, driver and route masters enforce company-scoped references and no
   const routes=readMasterGrid(db,admin,{entity:"DistributionRoute",limit:50,offset:0});
   assert.equal(routes.total,1);
   assert.deepEqual([routes.rows[0].default_vehicle_plate,routes.rows[0].default_driver_name,routes.rows[0].stop_count],["34 ABC 123","Deneme Şoförü",1]);
+  assert.throws(()=>masterGridScope({id:"warehouse-user",role:"warehouse",company_id:"a"},"DistributionRouteStop"),/Ana veri erişim yetkisi/);
   assert.equal(readMasterGrid(db,other,{entity:"Vehicle",limit:50,offset:0}).total,0);
  });
 });
