@@ -42,6 +42,21 @@
         }
       }
     },
+    "vehicle_id": {"type":"string"},
+    "vehicle_code_snapshot": {"type":"string"},
+    "vehicle_plate_snapshot": {"type":"string"},
+    "driver_id": {"type":"string"},
+    "driver_code_snapshot": {"type":"string"},
+    "driver_name_snapshot": {"type":"string"},
+    "route_id": {"type":"string"},
+    "route_code_snapshot": {"type":"string"},
+    "route_name_snapshot": {"type":"string"},
+    "loading_id": {"type":"string"},
+    "loading_no_snapshot": {"type":"string"},
+    "dispatch_at": {"type":"string","format":"date-time"},
+    "delivery_result": {"type":"string","enum":["delivered","partial","refused","failed"],"default":"delivered"},
+    "recipient_name": {"type":"string","maxLength":160},
+    "delivery_note": {"type":"string","maxLength":500},
     "doc_no": {
       "type": "string"
     },
