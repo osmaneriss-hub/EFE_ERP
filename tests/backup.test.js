@@ -38,7 +38,6 @@ test("054 yedeği 055 lojistik benzersiz indekslerine yükselir ve eski kayıtla
     assert.deepEqual(upgraded.prepare("SELECT * FROM records ORDER BY id").all(),before);
     for(const name of ["vehicle_code_company_unique","vehicle_plate_company_unique","driver_code_company_unique","distribution_route_code_company_unique"])
       assert.equal(upgraded.prepare("SELECT name FROM sqlite_master WHERE type='index' AND name=?").get(name)?.name,name);
-    insert;
     const add=upgraded.prepare("INSERT INTO records VALUES(?,?,?,?,?,?)");
     add.run("demo","Vehicle","v1","2026-01-01","2026-01-01",JSON.stringify({code:"V1",plate:"06 AB 006"}));
     assert.throws(()=>add.run("demo","Vehicle","v2","2026-01-01","2026-01-01",JSON.stringify({code:"V2",plate:"06-AB-006"})),/UNIQUE/);
