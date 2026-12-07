@@ -32,7 +32,7 @@ test("manifest snapshots vehicle, driver, route, FEFO stock and exact weight/vol
  assert.equal(manifest.driver_name_snapshot,"Test Sürücü");
  assert.equal(manifest.total_weight_kg,12.5);
  assert.equal(manifest.total_volume_m3,0.0125);
- assert.deepEqual(manifest.lines[0].allocations.map(x=>[x.lot_no,x.qty]),[["LOT-1","12.500"]]);
+ assert.deepEqual(manifest.lines[0].allocations.map(x=>[x.lot_no,x.qty]),[["LOT-1",12.5]]);
 });
 test("manifest rejects over-capacity loads and products without physical dimensions",async t=>{
  const {write,base}=await fixture(t);
