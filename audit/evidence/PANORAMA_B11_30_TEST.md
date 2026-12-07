@@ -1,23 +1,23 @@
-# B11.30 test kanıtı — araç dönüş stok mutabakatı
+# B11.30–B11.31 kabul kanıtı
 
-- Kabul edilen kaynak SHA: 67547ec3cfd83d65f958cdb17bbf5f94a059f39f
-- GitHub Actions run: 47905726372 — SUCCESS
-- Yerel testler: 375 PASS, 0 FAIL
+- Kabul edilen kaynak SHA: 64993c7c05c214e273c2ee46992b60c9042e1bad
+- GitHub Actions run: 47907890394 — SUCCESS
+- Yerel testler: 376 PASS, 0 FAIL
 - Lint: PASS
 - Üretim derlemesi: PASS
 - HTTP kabulü: 1 PASS, 0 FAIL
-- Artifact adı: `panorama-acceptance-67547ec3cfd83d65f958cdb17bbf5f94a059f39f`
-- Artifact ID: 16097397877
+- Artifact: `panorama-acceptance-64993c7c05c214e273c2ee46992b60c9042e1bad`
+- Artifact ID: 16099338556
 
-## Kapsam
-- Fiziki teslim teyidinin sunucu tarafında zorunlu olması
-- Kayıtlı dönüş sayımı ile canlı araç depo bakiyesinin lot/seri/SKT/raf/miktar karşılaştırması
-- Pozitif bakiyelerin standart transfer belgesiyle ana depoya aktarılması
-- Transfer kayıtları, kullanıcı/zaman/gerekçe denetim izi
-- Mükerrer mutabakat engeli
-- Sayımdan sonra değişen stokta işlemin reddi ve stok hareketi oluşturmama
-- Seri kimliğinin transfer sırasında defterde korunması
-- Negatif bakiyeli stok mutabakatının reddedilmesi ve transfer üretmemesi
+## Test kapsamı
+- Araç dönüş sayımı ve odometre/fuel validation
+- Kalan stok için fiziki teslim teyidi, sayım snapshot eşleşmesi ve standart depo transferi
+- Seri numaralarının transfer defterinde korunması
+- Negatif/stale stok bakiyesinin reddi ve transfer oluşturmaması
+- Yakıt tutarı için kasa/banka hesabı zorunluluğu
+- Expense + CashMovement + JournalEntry atomik oluşturulması
+- Gider fişinin VehicleReturnCheck ile ilişkilendirilmesi
+- Lint, üretim derlemesi ve HTTP session/permission/idempotency/isolation kabulü
 
-## Henüz yapılmayan kabul
+## Açık kabul
 Gerçek tarayıcıda 1366×768, 1440×900, 1920×1080 ekran doğrulaması ve Panorama referans ekranlarıyla piksel/alan/işlev karşılaştırması.
