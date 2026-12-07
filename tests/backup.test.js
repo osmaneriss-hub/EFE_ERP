@@ -6,7 +6,7 @@ import { join } from "node:path";
 import { DatabaseSync } from "node:sqlite";
 import { openDatabase } from "../src/lib/database.server.js";
 import { createBackup,restoreBackup,verifySqlite } from "../src/lib/backup.server.js";
-const CURRENT_SCHEMA=55;
+const CURRENT_SCHEMA=56;
 function fixture(t, version){
   const dir=mkdtempSync(join(tmpdir(),"efe-safe-backup-"));
   t.after(()=>rmSync(dir,{recursive:true,force:true}));
@@ -24,7 +24,7 @@ function fixture(t, version){
   t.after(()=>db.close());
   return {dir,source,db};
 }
-test("054 yedeği 055 lojistik benzersiz indekslerine yükselir ve eski kayıtlar korunur",async t=>{
+test("054 yedeği güncel şemaya yükselir, eski kayıtları ve lojistik indeksleri korur",async t=>{
   const {dir,source,db}=fixture(t,54);
   const insert=db.prepare("INSERT INTO records VALUES(?,?,?,?,?,?)");
   insert.run("demo","Vehicle","legacy-vehicle","2026-01-01","2026-01-01",JSON.stringify({code:"OLD",plate:"34 OLD 034",is_active:true}));
