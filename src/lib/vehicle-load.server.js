@@ -38,7 +38,7 @@ async function planVehicleLoad(sr, input) {
   if(input.order_id){
     const order=await sr.entities.SalesOrder.get(input.order_id);
     if(!["approved","partially_delivered"].includes(order.status))throw new Error("Araç yüklemesine yalnız açık onaylı sipariş aktarılabilir.");
-    const open=await sr.entities.VehicleLoadManifest.filter({order_id:order.id,status:{$in:["draft","loaded","in_transit"]}});
+    const open=(await sr.entities.VehicleLoadManifest.filter({order_id:order.id,status:{$in:["draft","loaded","in_transit"]}})).filter(row=>row.id!==input.id);
     if(open.length)throw new Error("Siparişin açık araç yükleme manifestosu zaten var.");
     orderSnapshot={id:order.id,doc_no:order.doc_no,party_id:order.party_id,party_name:order.party_name};
     const outstanding=(order.lines??[]).map((line,index)=>({product_id:line.product_id,qty:fmt(scaled(line.qty,3)-scaled(line.delivered_qty??0,3),3),order_line_index:index})).filter(line=>Number(line.qty)>0);
