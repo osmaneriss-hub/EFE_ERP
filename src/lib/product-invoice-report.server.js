@@ -179,19 +179,20 @@ function reportEventSource(user,filters={}){
  const where=[],params=[user.company_id,user.company_id];
  const contains=(expression,value)=>{where.push("instr(efe_master_fold(coalesce("+expression+",'')),efe_master_fold(?))>0");params.push(value.trim());};
  const exact=(expression,value)=>{where.push(expression+"=?");params.push(value);};
+ const exactFold=(expression,value)=>{where.push("efe_master_fold(coalesce("+expression+",''))=efe_master_fold(?)");params.push(value.trim());};
  const definition=(alias,field,kind,value)=>{
   where.push("EXISTS (SELECT 1 FROM records d WHERE d.company_id="+alias+".company_id AND d.entity='CatalogDefinition' AND d.id=json_extract("+alias+".data,'$."+field+"') AND json_extract(d.data,'$.kind')='"+kind+"' AND (instr(efe_master_fold(coalesce(json_extract(d.data,'$.code'),'')),efe_master_fold(?))>0 OR instr(efe_master_fold(coalesce(json_extract(d.data,'$.name'),'')),efe_master_fold(?))>0))");
   params.push(value.trim(),value.trim());
  };
  const f=filters;
- if(f.party_code)contains("json_extract(fc.data,'$.code')",f.party_code);
+ if(f.party_code)exactFold("json_extract(fc.data,'$.code')",f.party_code);
  if(f.party_type)exact("json_extract(fc.data,'$.party_type')",f.party_type);
  for(const [key,field,kind] of [["party_group","party_group_id","party_group"],["segment","segment_id","segment"],["chain","chain_id","chain"],["region","region_id","region"]])if(f[key])definition("fc",field,kind,f[key]);
  if(f.representative){
   where.push("(instr(efe_master_fold(coalesce(ev.representative_name,'')),efe_master_fold(?))>0 OR EXISTS (SELECT 1 FROM records d WHERE d.company_id=fp.company_id AND d.entity='CatalogDefinition' AND d.id=ev.representative_id AND json_extract(d.data,'$.kind')='representative' AND (instr(efe_master_fold(coalesce(json_extract(d.data,'$.code'),'')),efe_master_fold(?))>0 OR instr(efe_master_fold(coalesce(json_extract(d.data,'$.name'),'')),efe_master_fold(?))>0)))");
   params.push(f.representative.trim(),f.representative.trim(),f.representative.trim());
  }
- if(f.product_code)contains("json_extract(fp.data,'$.code')",f.product_code);
+ if(f.product_code)exactFold("json_extract(fp.data,'$.code')",f.product_code);
  if(f.product_type)exact("json_extract(fp.data,'$.product_type')",f.product_type);
  for(const [key,field,kind] of [["category","category_id","category"],["subcategory","subcategory_id","subcategory"],["product_group","product_group_id","product_group"],["brand","brand_id","brand"],["manufacturer","manufacturer_id","manufacturer"]])if(f[key])definition("fp",field,kind,f[key]);
  if(f.distributor){
