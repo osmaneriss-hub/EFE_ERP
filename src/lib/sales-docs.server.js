@@ -1,4 +1,5 @@
 import { randomUUID } from "node:crypto";
+import { normalizeDeliveryProof } from "./delivery-proof.js";
 import { serialKey } from "./stock-serial.server.js";
 import { representativeSnapshot } from "./representatives.server.js";
 import {confirmedSalesPrice} from "./product-trade.server.js";
@@ -190,6 +191,7 @@ export async function confirmDeliveryImpl(sr,deliveryNoteId,input,user){
   const note=await sr.entities.DeliveryNote.get(deliveryNoteId);
   if(note.delivery_confirmed_at&&note.delivery_result!=="partial")throw new Error("Bu irsaliye yeniden teyit edilemez; teslimat teyidi daha önce işlendi.");
   const result=input.result,recipient=String(input.recipient_name??"").trim(),reason=String(input.reason??"").trim();
+  const proof=input.evidence?normalizeDeliveryProof(input.evidence,{delivery_note_id:note.id,doc_no:note.doc_no,result,actor_id:user?.id}):null;
   if(["delivered","partial"].includes(result)&&!recipient)throw new Error("Teslim alan kişi zorunludur.");
   if(["partial","failed"].includes(result)&&!reason)throw new Error("Kısmi/başarısız teslimat için açıklama zorunludur.");
   let confirmedLines=note.lines??[],returnedQty=0n;
@@ -259,6 +261,8 @@ export async function confirmDeliveryImpl(sr,deliveryNoteId,input,user){
   const confirmedAt=new Date().toISOString();
   const event={id:randomUUID(),result,confirmed_at:confirmedAt,recipient:recipient||undefined,reason:reason||undefined,
     note:String(input.note??"").trim()||undefined,actor_id:user?.id||undefined,returned_qty:fmt(returnedQty,3)};
+  const evidence=proof?await sr.entities.DeliveryEvidence.create(proof):null;
+  if(evidence)event.evidence_id=evidence.id;
   const history=[...(note.delivery_history??[]),event].slice(-1000);
   return sr.entities.DeliveryNote.update(deliveryNoteId,{lines:confirmedLines,delivery_result:result,delivery_confirmed_at:confirmedAt,
     delivery_recipient:recipient||undefined,delivery_confirmation_note:String(input.note??"").trim()||undefined,

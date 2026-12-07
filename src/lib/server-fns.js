@@ -394,8 +394,15 @@ export const deliverOrder = createServerFn({ method: "POST" })
     return deliverOrderImpl(sr(context), data.id,data.lines,data).then((d) => ({ doc_no: d.doc_no }));
   });
 
+export const getDeliveryEvidence=createServerFn({method:"GET"}).middleware([permissionRead("dispatch:read")])
+  .validator(z.object({id}))
+  .handler(async({data,context})=>{
+    const note=await sr(context).entities.DeliveryNote.get(data.id);
+    return sr(context).entities.DeliveryEvidence.filter({delivery_note_id:note.id},{sort:"recorded_at"});
+  });
+
 export const confirmDelivery=createServerFn({method:"POST"}).middleware([permissionWrite("dispatch:write")])
-  .validator(z.object({id,result:z.enum(["delivered","partial","failed"]),recipient_name:z.string().trim().max(120).optional(),reason:z.string().trim().max(500).optional(),note:z.string().trim().max(500).optional(),delivered_lines:z.array(z.object({line_index:z.number().int().min(0).max(99),qty:z.number().min(0).max(1e7)})).max(100).optional()}))
+  .validator(z.object({id,result:z.enum(["delivered","partial","failed"]),recipient_name:z.string().trim().max(120).optional(),reason:z.string().trim().max(500).optional(),note:z.string().trim().max(500).optional(),delivered_lines:z.array(z.object({line_index:z.number().int().min(0).max(99),qty:z.number().min(0).max(1e7)})).max(100).optional(),evidence:z.object({signer_name:z.string().trim().min(2).max(120).optional(),signature_strokes:z.array(z.array(z.object({x:z.number().min(0).max(1),y:z.number().min(0).max(1)}).strict()).min(2).max(100)).max(20).optional(),latitude:z.number().min(-90).max(90).optional(),longitude:z.number().min(-180).max(180).optional(),accuracy_m:z.number().min(0).max(1000).optional()}).strict().optional()}))
   .handler(({data,context})=>confirmDeliveryImpl(sr(context),data.id,data,context.user));
 
 export const invoiceDispatch=createServerFn({method:"POST"}).middleware([permissionWrite("invoices:post")])

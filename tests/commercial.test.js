@@ -4570,3 +4570,35 @@ test("Panorama cari TL tahsilat izni: reddedilen kayıt mali hareket üretmez",a
  const allowed=await write(sr=>createCollectionImpl(sr,{party_id:party.id,amount:10,method:"bank_transfer"}));
  assert.equal(allowed.unallocated,10);assert.equal(allowed.method,"bank_transfer");
 });
+
+
+test("teslimat kanıtı imza ve GPS verisini değiştirilemez şirket kapsamlı kayda bağlar",async t=>{
+  const {write,read,user}=await setup(t);
+  const {confirmDeliveryImpl}=await import("../src/lib/sales-docs.server.js");
+  const note=await write(sr=>sr.entities.DeliveryNote.create({doc_no:"IRS-KANIT-1",status:"delivered",delivery_result:"in_transit"}));
+  const evidence={signer_name:"Teslim Alan",signature_strokes:[[{x:0.1,y:0.8},{x:0.35,y:0.4},{x:0.6,y:0.7},{x:0.9,y:0.2}]],latitude:37.871,longitude:32.484,accuracy_m:18};
+  const partial=await write(sr=>confirmDeliveryImpl(sr,note.id,{result:"partial",recipient_name:"Teslim Alan",reason:"Bir koli eksik",evidence},{id:"driver-user"}));
+  const first=await read(sr=>sr.entities.DeliveryEvidence.filter({delivery_note_id:note.id}));
+  assert.equal(first.length,1);
+  assert.deepEqual([first[0].evidence_type,first[0].signer_name,first[0].latitude,first[0].longitude,first[0].accuracy_m,first[0].actor_id],["signature_and_location","Teslim Alan",37.871,32.484,18,"driver-user"]);
+  assert.match(first[0].signature_sha256,/^[a-f0-9]{64}$/);
+  assert.equal(partial.delivery_history[0].evidence_id,first[0].id);
+  const second=await write(sr=>confirmDeliveryImpl(sr,note.id,{result:"delivered",recipient_name:"Teslim Alan",evidence:{latitude:37.872,longitude:32.485,accuracy_m:12}},{id:"driver-user"}));
+  const all=await read(sr=>sr.entities.DeliveryEvidence.filter({delivery_note_id:note.id}));
+  assert.equal(all.length,2);
+  assert.equal(all[0].signature_sha256,first[0].signature_sha256);
+  assert.equal(second.delivery_history[1].evidence_id,all[1].id);
+  const other=await user("b","admin","other-company@b.test");
+  assert.equal((await read(sr=>sr.entities.DeliveryEvidence.filter({delivery_note_id:note.id}),other)).length,0);
+  await assert.rejects(write(sr=>confirmDeliveryImpl(sr,note.id,{result:"delivered",recipient_name:"Teslim Alan",evidence:{latitude:91,longitude:32,accuracy_m:10}},{id:"driver-user"})),/yeniden teyit edilemez/);
+});
+
+test("teslimat kanıtında imza koordinatları ve GPS doğruluğu güvenli sınırlar içinde olmalıdır",async t=>{
+  const {write,read}=await setup(t);
+  const {confirmDeliveryImpl}=await import("../src/lib/sales-docs.server.js");
+  const note=await write(sr=>sr.entities.DeliveryNote.create({doc_no:"IRS-KANIT-2",status:"delivered",delivery_result:"in_transit"}));
+  await assert.rejects(write(sr=>confirmDeliveryImpl(sr,note.id,{result:"delivered",recipient_name:"Teslim Alan",evidence:{latitude:37,accuracy_m:10}},{id:"driver-user"})),/GPS koordinatları/);
+  await assert.rejects(write(sr=>confirmDeliveryImpl(sr,note.id,{result:"delivered",recipient_name:"Teslim Alan",evidence:{latitude:37,longitude:32,accuracy_m:1001}},{id:"driver-user"})),/GPS doğruluğu/);
+  await assert.rejects(write(sr=>confirmDeliveryImpl(sr,note.id,{result:"delivered",recipient_name:"Teslim Alan",evidence:{signer_name:"Teslim Alan",signature_strokes:[[{x:1.2,y:0.5},{x:0.2,y:0.5}]]}},{id:"driver-user"})),/imza koordinatları/);
+  assert.equal((await read(sr=>sr.entities.DeliveryEvidence.filter({delivery_note_id:note.id}))).length,0);
+});
