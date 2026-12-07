@@ -107,6 +107,7 @@ test("Ekstre CSV tekrarında çift kayıt yok ve kısmi hata geri alınır",asyn
 test("Raf transferi ve FEFO sevk stok hareketinde konumu korur",async t=>{
   const {party,product,admin,write,read}=await setup(t);
   const {warehouseTransfer}=await import("../src/lib/operations.server.js");
+  const {addWarehouseLocation}=await import("../src/lib/location.server.js");
   const {createOrderImpl}=await import("../src/lib/sales.server.js");
   const {deliverOrderImpl}=await import("../src/lib/sales-docs.server.js");
   const {stockLotsRaw}=await import("../src/lib/stock.server.js");
@@ -124,7 +125,6 @@ test("sevk anında rota varsayılan araç ve şoförü snapshot olarak irsaliyey
   const {party,product,admin,write,read}=await setup(t);
   const {addWarehouseLocation}=await import("../src/lib/location.server.js");
   const {warehouseTransfer}=await import("../src/lib/operations.server.js");
-  const {addWarehouseLocation}=await import("../src/lib/location.server.js");
   const {createOrderImpl}=await import("../src/lib/sales.server.js");
   const {deliverOrderImpl}=await import("../src/lib/sales-docs.server.js");
   const {saveCatalogMaster}=await import("../src/lib/master-data.server.js");
@@ -144,6 +144,7 @@ test("sevk anında rota varsayılan araç ve şoförü snapshot olarak irsaliyey
 test("süresi dolmuş ehliyetli sürücü sevk emrine atanamaz",async t=>{
   const {party,product,admin,write,read}=await setup(t);
   const {warehouseTransfer}=await import("../src/lib/operations.server.js");
+  const {addWarehouseLocation}=await import("../src/lib/location.server.js");
   const {createOrderImpl}=await import("../src/lib/sales.server.js");
   const {deliverOrderImpl}=await import("../src/lib/sales-docs.server.js");
   const {saveCatalogMaster}=await import("../src/lib/master-data.server.js");
