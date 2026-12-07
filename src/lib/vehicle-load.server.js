@@ -124,7 +124,7 @@ export async function confirmVehicleLoadManifest(sr, actor, id) {
   const transfers=[];
   for(const [i,line] of plan.lines.entries()) {
     for(const [j,a] of line.allocations.entries()) {
-      const transfer=await warehouseTransfer(sr,{product_id:line.product_id,from_id:plan.source_warehouse_id,to_id:plan.vehicle_warehouse_id,lot_no:a.lot_no,expiry_date:a.expiry_date??undefined,from_location_id:a.location_id??undefined,qty:a.qty,reference:"YKM:"+id+":"+i+":"+j});
+      const transfer=await warehouseTransfer(sr,{product_id:line.product_id,from_id:plan.source_warehouse_id,to_id:plan.vehicle_warehouse_id,lot_no:a.lot_no,expiry_date:a.expiry_date??undefined,from_location_id:a.location_id??undefined,qty:a.qty,serial_no:a.serial_no??undefined,reference:"YKM:"+id+":"+i+":"+j});
       transfers.push({id:transfer.id,doc_no:transfer.doc_no,product_id:line.product_id,lot_no:a.lot_no,serial_no:a.serial_no,qty:a.qty});
     }
   }

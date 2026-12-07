@@ -10,3 +10,7 @@
 - 6a8f7cc kabul koşusu 368 testten 367 PASS / 1 FAIL: `commercial.test.js` eski (manifestosuz) irsaliyede kısmi teyitten sonra teslim edildi teyidini tekrar işleyemedi.
 - Tekrar teyit kilidi yalnız araç yükleme manifestosuna bağlı yeni akışta uygulanacak şekilde daraltıldı. Eski manifestosuz irsaliyelerin geçmiş davranışı ve teslimat geçmişi korunuyor; yeni araçlı sevklerde tek seferlik teyit kuralı devam ediyor.
 - Ekran aksiyon görünürlüğü de aynı kurala bağlandı. Yeni commit için CI tekrar bekleniyor.
+
+## B11.28 ek kontrol — seri numaralı araç yüklemesi
+- Kaynak incelemesinde FEFO tahsisinin seri numarasını manifestoya yazdığı, fakat kesin depo transferi çağrısına aktarmadığı saptandı. Transfer çağrısına seri numarası eklendi; kaynak lot/seri eşleşmesi warehouseTransfer içinde doğrulanıyor.
+- B11.29 için araç dönüşünde eksik/fazla, hasarlı, yakıt ve kilometre kayıtları ayrı ayrı ele alınacak; fiziksel sayım ve onay olmadan otomatik stok düzeltmesi yapılmayacak.
