@@ -3,6 +3,7 @@ import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
+import VehicleLoadForm from "./VehicleLoadForm";
 import StatusBadge from "@/components/StatusBadge";
 import { useAuth } from "@/lib/AuthContext";
 import { permits } from "@/lib/permissions";
@@ -22,6 +23,8 @@ export default function VehicleLoadScreen(){
  const [to,setTo]=useState("");
  const [selected,setSelected]=useState(null);
  const [busy,setBusy]=useState(false);
+ const [creating,setCreating]=useState(false);
+ const canCreate=permits(user,"dispatch:write");
  const [actionError,setActionError]=useState("");
  const canConfirm=permits(user,"dispatch:write")&&permits(user,"warehouse:write");
  const query=useQuery({
@@ -43,9 +46,10 @@ export default function VehicleLoadScreen(){
  return <main className="grid gap-3 p-3 text-sm">
   <header className="flex flex-wrap items-center justify-between gap-2 border-b pb-2">
    <div><h1 className="text-xl font-semibold">Araç yükleme listeleri</h1><p className="text-xs text-muted-foreground">LOJ-009 / LOJ-011 · Manifesto kayıtları ve FEFO ön tahsisleri</p></div>
-   <div className="flex gap-2"><Button size="sm" variant="outline" onClick={reload} disabled={query.isFetching}>Yenile</Button><Button size="sm" variant="outline" onClick={clear}>Filtre temizle</Button></div>
+   <div className="flex gap-2">{canCreate&&<Button size="sm" disabled={creating} onClick={()=>setCreating(true)}>Yeni</Button>}<Button size="sm" variant="outline" onClick={reload} disabled={query.isFetching}>Yenile</Button><Button size="sm" variant="outline" onClick={clear}>Filtre temizle</Button></div>
   </header>
   {(actionError||query.error)&&<p role="alert" className="text-destructive">{actionError||query.error.message}</p>}
+  {creating&&canCreate&&<VehicleLoadForm user={user} onClose={()=>setCreating(false)} onSaved={async(saved,mode)=>{clear();await reload();setSelected(saved.id);if(mode!=="new")setCreating(false);}}/>}
   <section className="grid grid-cols-2 gap-2 rounded border bg-card p-2 md:grid-cols-3 xl:grid-cols-6" aria-label="Araç yükleme filtreleri">
    <Input aria-label="Araç kimliği" placeholder="Araç ID" value={vehicle} onChange={e=>{setVehicle(e.target.value);setPage(0);}}/>
    <Input aria-label="Şoför kimliği" placeholder="Şoför ID" value={driver} onChange={e=>{setDriver(e.target.value);setPage(0);}}/>

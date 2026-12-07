@@ -118,3 +118,16 @@ export async function confirmVehicleLoadManifest(sr, actor, id) {
   }
   return sr.entities.VehicleLoadManifest.update(id,{...plan,status:"loaded",loaded_by:actor.id,loaded_at:new Date().toISOString(),transfers});
 }
+
+export async function vehicleLoadOptions(sr) {
+  const [vehicles,drivers,routes,warehouses,products]=await Promise.all(["Vehicle","Driver","DistributionRoute","Warehouse","Product"].map(entity=>sr.entities[entity].filter()));
+  const excluded=new Set(vehicles.map(row=>row.warehouse_id).filter(Boolean));
+  const activeWarehouses=new Set(warehouses.filter(row=>row.is_active&&row.kind==="main").map(row=>row.id));
+  return {
+    vehicles:vehicles.filter(row=>row.is_active&&row.status==="active"&&activeWarehouses.has(row.warehouse_id)).map(({id,code,plate,default_driver_id,capacity_kg,capacity_m3})=>({id,code,plate,default_driver_id,capacity_kg,capacity_m3})),
+    drivers:drivers.filter(row=>row.is_active).map(({id,code,full_name})=>({id,code,full_name})),
+    routes:routes.filter(row=>row.is_active).map(({id,code,name})=>({id,code,name})),
+    warehouses:warehouses.filter(row=>activeWarehouses.has(row.id)&&!excluded.has(row.id)).map(({id,code,name})=>({id,code,name})),
+    products:products.filter(row=>row.is_active).map(({id,code,name,unit})=>({id,code,name,unit})),
+  };
+}

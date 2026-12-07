@@ -526,3 +526,8 @@ B11.15 kabul sonucu (7 Aralık 2026 11:05 UTC):
 - Mevcut LOJ-009/011 liste detayına çift yetkili fiili onay, kullanıcı teyidi, işlem hatası ve tekrar tıklama koruması; kesinleşmiş transfer belgeleri tablosu eklendi. Sunucu yetkisi ve transaction korunur.
 - Araç hedef deposunun main türü planlama aşamasında doğrulanır; taslak sonrasında bloke edilen lotun onayda reddedilmesi testi eklendi.
 - B11.22 CI 47835432626 son sorguda in_progress; B11.23 CI NOT_RUN. Görsel kabul, siparişten yükleme, kart oluşturma/düzenleme, araç iade/kapanış açık. Main/canlı değişmedi.
+
+## B11.24 — araç yükleme kartı oluşturma
+- B11.23 CI 47835821465: 362/362 yerel, lint/build/HTTP PASS.
+- dispatch:write korumalı şirket kapsamlı ana veri seçenekleri; aktif araç/şoför/rut/ürün ve merkez depo seçimi. LOJ-010 yeni kartta çoklu ürün satırı, miktar, kapasite bilgisi, taslak kaydetme ve yeni/kapat işlemleri. Sunucu FEFO ve kapasite kontrolü korunur.
+- Seçenekler regresyon testi eklendi. Büyük katalog için aramalı/sayfalı rehber, taslak düzenleme, siparişten yükleme, dönüş ve görsel kabul açık. Kaydet seçeneği kayıt sonrası kartı kapatıp detay seçer. Yeni CI NOT_RUN. Main/canlı değişmedi.

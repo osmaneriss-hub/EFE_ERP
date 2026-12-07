@@ -4,7 +4,7 @@ import {mkdtempSync,rmSync} from "node:fs";
 import {tmpdir} from "node:os";
 import {join} from "node:path";
 import {inTransaction,companyStore} from "../src/lib/database.server.js";
-import {createVehicleLoadManifest,listVehicleLoadManifests,confirmVehicleLoadManifest} from "../src/lib/vehicle-load.server.js";
+import {createVehicleLoadManifest,listVehicleLoadManifests,confirmVehicleLoadManifest,vehicleLoadOptions} from "../src/lib/vehicle-load.server.js";
 
 import {issueLots,warehouseByKind} from "../src/lib/stock.server.js";
 
@@ -127,4 +127,14 @@ test("manifest rejects inactive resources and insufficient source stock",async t
  await assert.rejects(write(s=>confirmVehicleLoadManifest(s,admin,draft.id)),/Yetersiz stok/);
  assert.equal((await write(s=>s.entities.VehicleLoadManifest.get(draft.id))).status,"draft");
  assert.equal((await write(s=>s.entities.WarehouseTransfer.filter())).length,0);
+ });
+
+ test("vehicle load options exclude vehicle depots and inactive resources",async t=>{
+ const {write,base}=await fixture(t);
+ const options=await write(s=>vehicleLoadOptions(s));
+ assert.equal(options.vehicles.some(r=>r.id===base.vehicle.id),true);
+ assert.equal(options.warehouses.some(r=>r.id===base.vehicleStock.id),false);
+ assert.equal(options.warehouses.some(r=>r.id===base.source.id),true);
+ await write(s=>s.entities.Driver.update(base.driver.id,{is_active:false}));
+ assert.equal((await write(s=>vehicleLoadOptions(s))).drivers.some(r=>r.id===base.driver.id),false);
  });
