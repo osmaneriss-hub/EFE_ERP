@@ -501,3 +501,7 @@ B11.15 kabul sonucu (7 Aralık 2026 11:05 UTC):
 - Bu ilk UI, taslak/ön tahsis okuma ekranıdır; yeni manifesto oluşturma/düzenleme, onay veya stok hareketi yapmaz. ID alanları şimdilik teknik filtrelerdir; Panorama ana veri rehberleri henüz bağlanmadı.
 - Son CI run 47807919634, head `79cc7b0bc17f24ddff9859dbe9444c035cc5f6a4`, bu yazı hazırlanırken **in_progress**; PASS/FAIL sonucu henüz iddia edilmez.
 - Panorama 1366×768, 1440×900 ve 1920×1080 gerçek tarayıcı ekran kanıtı henüz üretilmedi. Main/canlı DB/deployment değişmedi.
+
+## B11.19 — CI düzeltmesi
+- Run 47807919634: yerel test ve lint FAIL; tests/vehicle-load.test.js satır 27 mükerrer listVehicleLoadManifests importu nedeniyle SyntaxError. HTTP testi geçti. Üretim davranışı değiştirilmeden mükerrer import kaldırıldı: `88cb6735fb09cc7df8f6f4b57d5e5ba4d6062a53`.
+- Yeni CI ve gerçek Panorama görsel kabulü doğrulanmadı. Manifesto düzenleme/onay, gerçek stok transferi ve dönüş mutabakatı açık. Main ve canlı sistem değiştirilmedi.
