@@ -6,7 +6,7 @@ import { join } from "node:path";
 import { DatabaseSync } from "node:sqlite";
 import { openDatabase } from "../src/lib/database.server.js";
 import { createBackup,restoreBackup,verifySqlite } from "../src/lib/backup.server.js";
-const CURRENT_SCHEMA=54;
+const CURRENT_SCHEMA=55;
 function fixture(t, version){
   const dir=mkdtempSync(join(tmpdir(),"efe-safe-backup-"));
   t.after(()=>rmSync(dir,{recursive:true,force:true}));
@@ -24,6 +24,28 @@ function fixture(t, version){
   t.after(()=>db.close());
   return {dir,source,db};
 }
+test("054 yedeği 055 lojistik benzersiz indekslerine yükselir ve eski kayıtlar korunur",async t=>{
+  const {dir,source,db}=fixture(t,54);
+  const insert=db.prepare("INSERT INTO records VALUES(?,?,?,?,?,?)");
+  insert.run("demo","Vehicle","legacy-vehicle","2026-01-01","2026-01-01",JSON.stringify({code:"OLD",plate:"34 OLD 034",is_active:true}));
+  const before=db.prepare("SELECT * FROM records ORDER BY id").all();
+  const saved=join(dir,"v54.sqlite"),restored=join(dir,"v55.sqlite");
+  assert.equal((await createBackup(source,saved)).schemaVersion,54);
+  await restoreBackup(saved,restored);
+  const upgraded=openDatabase(restored);
+  try{
+    assert.equal(upgraded.prepare("PRAGMA user_version").get().user_version,CURRENT_SCHEMA);
+    assert.deepEqual(upgraded.prepare("SELECT * FROM records ORDER BY id").all(),before);
+    for(const name of ["vehicle_code_company_unique","vehicle_plate_company_unique","driver_code_company_unique","distribution_route_code_company_unique"])
+      assert.equal(upgraded.prepare("SELECT name FROM sqlite_master WHERE type='index' AND name=?").get(name)?.name,name);
+    insert;
+    const add=upgraded.prepare("INSERT INTO records VALUES(?,?,?,?,?,?)");
+    add.run("demo","Vehicle","v1","2026-01-01","2026-01-01",JSON.stringify({code:"V1",plate:"06 AB 006"}));
+    assert.throws(()=>add.run("demo","Vehicle","v2","2026-01-01","2026-01-01",JSON.stringify({code:"V2",plate:"06-AB-006"})),/UNIQUE/);
+    upgraded.prepare("INSERT INTO companies VALUES(?,?)").run("other","Diğer şirket");
+    add.run("other","Vehicle","v3","2026-01-01","2026-01-01",JSON.stringify({code:"V3",plate:"06 AB 006"}));
+  }finally{upgraded.close();}
+});
 test("Yedek açık WAL verisini içerir; ayrı geri yükleme ve üzerine yazmama",async t=>{
   const {dir,source,db}=fixture(t);
   const saved=join(dir,"snapshot.sqlite"),restored=join(dir,"restore.sqlite");
