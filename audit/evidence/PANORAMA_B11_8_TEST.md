@@ -32,3 +32,7 @@ Job: 146511812821
 - Gerçek Chrome ekran görüntüsü ve Panorama karşılaştırması 1366×768, 1440×900, 1920×1080 için NOT_RUN.
 - Bu kabul teknik ve veri ilişkisi testidir; 5934 raporunun tüm alanları veya ekranı TAM değildir.
 - Araç/rut/tahsilat yöntemi kriterleri açık eksik olarak kalır.
+
+## Ek HTTP sözleşme testi — commit 9fe1304c0adc316cb3513d1fa2638e6a574e28fc
+
+Rapor HTTP kabul testine geçerli `warehouse` kriteri ve sayısal tip reddi eklendi. Bu test-only takip commit'i için Actions run 47785229775 başlatıldı; belge güncellemesi sırasında çalışma sürüyordu. B11.8 özellik kodu ve 346 test + lint + build + HTTP 1/1 kabulü, önceki kaynak commit 3a44e63b4aceaff21f5601ec4f0b5beedfefa00b üzerinde zaten PASS'tir. Takip koşusu sonucu alındığında bu kanıt güncellenecektir.
