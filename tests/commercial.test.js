@@ -142,7 +142,7 @@ test("sevk anında rota varsayılan araç ve şoförü snapshot olarak irsaliyey
   assert.equal(result.driver_id,driver.id);assert.equal(result.driver_name_snapshot,"Rota Şoförü");
   assert.equal(result.route_id,route.id);assert.equal(result.route_code_snapshot,"RUT-TR");
   assert.equal(result.route_stop_sequence_snapshot,1);assert.equal(result.delivery_address_snapshot.city,"Konya");assert.equal(result.delivery_city_snapshot,"Konya");assert.equal(result.delivery_address_label_snapshot,"Merkez");
-  assert.equal(result.delivery_result,"delivered");assert.ok(result.dispatch_at);
+  assert.equal(result.delivery_result,"in_transit");assert.ok(result.dispatch_at);
   const otherParty=await write(sr=>sr.entities.Party.create({code:"OTHER-ROUTE",legal_name:"Başka müşteri",party_type:"customer",is_active:true}));
   const otherRoute=await write(sr=>saveCatalogMaster(sr,"DistributionRoute",{code:"RUT-OTHER",name:"Diğer müşteri rotası",default_vehicle_id:vehicle.id,default_driver_id:driver.id,is_active:true}));
   await write(sr=>saveCatalogMaster(sr,"DistributionRouteStop",{route_id:otherRoute.id,sequence:1,party_id:party.id,is_active:true}));
@@ -172,6 +172,17 @@ test("süresi dolmuş ehliyetli sürücü sevk emrine atanamaz",async t=>{
   const route=await write(sr=>saveCatalogMaster(sr,"DistributionRoute",{code:"RUT-OLD",name:"Eski Rut",default_vehicle_id:vehicle.id,default_driver_id:driver.id,stops:[{sequence:1,party_id:party.id}],is_active:true}));
   const order=await write(sr=>createOrderImpl(sr,admin,{party_id:party.id,lines:[{product_id:product.id,qty:1,unit_price:50,discount_rate:0}]}));
   await assert.rejects(write(sr=>deliverOrderImpl(sr,order.id,undefined,{route_id:route.id})),/Ehliyet geçerlilik/);
+});
+test("delivery confirmation records recipient and delivery outcome",async t=>{
+  const {write}=await setup(t);
+  const {confirmDeliveryImpl}=await import("../src/lib/sales-docs.server.js");
+  const note=await write(sr=>sr.entities.DeliveryNote.create({doc_no:"IRS-TEYIT-1",status:"delivered",delivery_result:"in_transit"}));
+  await assert.rejects(write(sr=>confirmDeliveryImpl(sr,note.id,{result:"delivered",recipient_name:""})),/Teslim alan kişi/);
+  const partial=await write(sr=>confirmDeliveryImpl(sr,note.id,{result:"partial",recipient_name:"Depo Yetkilisi",reason:"2 koli eksik",note:"Kalanı sonraki sevkte"}));
+  assert.deepEqual([partial.delivery_result,partial.delivery_recipient,partial.delivery_failure_reason,partial.delivery_confirmation_note],["partial","Depo Yetkilisi","2 koli eksik","Kalanı sonraki sevkte"]);
+  const delivered=await write(sr=>confirmDeliveryImpl(sr,note.id,{result:"delivered",recipient_name:"Depo Yetkilisi"}));
+  assert.equal(delivered.delivery_result,"delivered");assert.ok(delivered.delivery_confirmed_at);
+  await assert.rejects(write(sr=>confirmDeliveryImpl(sr,note.id,{result:"failed",reason:"Kapalı"})),/yeniden teyit edilemez/);
 });
 test("Satış analizi iadeyi doğru düşer ve müşteri/ay kırılımında aynı toplamı verir",async t=>{
   const {party,product,admin,write,read}=await setup(t);
