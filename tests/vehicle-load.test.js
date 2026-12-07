@@ -4,7 +4,7 @@ import {mkdtempSync,rmSync} from "node:fs";
 import {tmpdir} from "node:os";
 import {join} from "node:path";
 import {inTransaction,companyStore} from "../src/lib/database.server.js";
-import {createVehicleLoadManifest,listVehicleLoadManifests,confirmVehicleLoadManifest,recordVehicleReturnCheck,vehicleLoadOptions} from "../src/lib/vehicle-load.server.js";
+import {createVehicleLoadManifest,listVehicleLoadManifests,confirmVehicleLoadManifest,recordVehicleReturnCheck,reconcileVehicleReturnStock,vehicleLoadOptions} from "../src/lib/vehicle-load.server.js";
 
 import {issueLots,warehouseByKind,stockLotsRaw} from "../src/lib/stock.server.js";
 
