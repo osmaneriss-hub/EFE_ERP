@@ -514,6 +514,7 @@ test("057 → 058 araç dönüş kontrolü indeksini ekler, eski kayıtları ve 
     assert.equal(upgraded.prepare("PRAGMA user_version").get().user_version,CURRENT_SCHEMA);
     assert.deepEqual(upgraded.prepare("SELECT * FROM records").all(),before);
     assert.throws(()=>insert(upgraded,"demo","duplicate",{manifest_id:"manifest-1",status:"review_required"}),/UNIQUE/);
+    upgraded.prepare("INSERT INTO companies VALUES(?,?)").run("other","Diğer şirket");
     insert(upgraded,"other","other-company",{manifest_id:"manifest-1",status:"matched"});
     assert.equal(db.prepare("PRAGMA user_version").get().user_version,57);
     assert.deepEqual(db.prepare("SELECT * FROM records").all(),before);

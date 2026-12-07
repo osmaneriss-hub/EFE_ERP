@@ -590,3 +590,5 @@ B11.15 kabul sonucu (7 Aralık 2026 11:05 UTC):
 - Ek veri bütünlüğü: dönüş sayımı lot + seri + SKT + raf bazında ham stok hareketlerini ayrı toplar; aynı lot altındaki farklı seri numaraları birleştirilmez. Hasarlı/bakım gerekli dönüşte araç durumu `maintenance` yapılır ve sonraki yükleme seçeneğinden çıkarılır.
 
 - CI run 47883684654: 372 testten 370 PASS / 2 FAIL; lint, build ve HTTP PASS. Kök nedenler: 057→058 testinde mükerrer aynı-şirket kaydının beklenmeden eklenmesi ve ürün özellik regresyonunda eski `user_version=57` beklentisi. İkisi test beklentisi olarak 058'e göre düzeltildi; üretim iş mantığı değişmedi. Yeni CI bekleniyor.
+
+- CI 47884179638 kök nedenleri: şirket izolasyonu testinde `other` şirketinin FK kaydı eksikti; seri stok testinde seri takip protokolüne uymayan genel lot/seri hareketi kullanılmıştı. Testler gerçek şirket ve `SER-<seri>` giriş akışına göre düzeltildi. Üretim kodunda bu iki test hatası nedeniyle değişiklik yapılmadı.
