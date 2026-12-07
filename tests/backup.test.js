@@ -467,7 +467,7 @@ test("042 e-belge yedeği 043 arama indekslerine geçer ve asıl XML geri yükle
   } finally {upgraded.close();}
 });
 
-test("053 → 054 upgrade preserves old records and audit and enforces attribute uniqueness within company",async t=>{
+test("053 backup upgrades to current schema while preserving records and audit and enforcing attribute uniqueness",async t=>{
   const {dir,source,db}=fixture(t,53);
   const insert=(connection,company,entity,id,data)=>connection.prepare("INSERT INTO records VALUES(?,?,?,?,?,?)").run(company,entity,id,"2026-12-01","2026-12-01",JSON.stringify(data));
   insert(db,"demo","Product","legacy",{code:"P-053",name:"Eski ürün",unit:"adet",is_active:true});
@@ -478,7 +478,7 @@ test("053 → 054 upgrade preserves old records and audit and enforces attribute
   await restoreBackup(saved,candidate);
   const upgraded=openDatabase(candidate);
   try{
-    assert.equal(verifySqlite(candidate).schemaVersion,54);
+    assert.equal(verifySqlite(candidate).schemaVersion,CURRENT_SCHEMA);
     assert.deepEqual(upgraded.prepare("SELECT * FROM records").all(),before);
     assert.deepEqual(upgraded.prepare("SELECT * FROM audit_log").all(),audit);
     const def={code:"COLOR",name:"Renk",value_type:"choice",options_text:"Mavi",is_active:true,reason:"Sentetik tanım"};
