@@ -71,3 +71,18 @@ export async function createVehicleLoadManifest(sr, actor, input) {
     lines: normalized, line_count: normalized.length,
   });
 }
+
+
+export async function listVehicleLoadManifests(sr, filters = {}) {
+  const { vehicle_id, driver_id, route_id, status, from, to, offset = 0, limit = 50 } = filters;
+  const rows = await sr.entities.VehicleLoadManifest.filter();
+  const matched = rows.filter(row =>
+    (!vehicle_id || row.vehicle_id === vehicle_id) &&
+    (!driver_id || row.driver_id === driver_id) &&
+    (!route_id || row.route_id === route_id) &&
+    (!status || row.status === status) &&
+    (!from || row.load_date >= from) &&
+    (!to || row.load_date <= to)
+  ).sort((a, b) => (b.load_date ?? "").localeCompare(a.load_date ?? "") || (b.doc_no ?? "").localeCompare(a.doc_no ?? ""));
+  return { items: matched.slice(offset, offset + limit), total: matched.length, offset, limit };
+}
