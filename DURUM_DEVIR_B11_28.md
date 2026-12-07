@@ -22,3 +22,8 @@
 ## CI regresyon düzeltmesi
 - 7 Aralık CI: 368 testten 367 PASS / 1 FAIL. `commercial.test.js` legacy irsaliyede ikinci teslimat teyidinin reddedilmesini bekliyordu. Tek-sefer teyit koruması manifestolu ve eski irsaliyeler için ortak hale getirildi; stok iade/transfer mantığı yalnız manifestolu akışta kalır.
 - Lint, üretim derlemesi ve HTTP kabulü PASS; yerel testteki tek regresyon giderilmek üzere commit edildi. Yeni CI sonucu bekleniyor.
+
+## B11.28 CI ikinci regresyon düzeltmesi
+- 0052dc5 CI sonucu: 368 testten 367 PASS / 1 FAIL. Mevcut senaryo eski irsaliyede kısmi teslimat teyidinden sonra kalan teslimatın `delivered` olarak teyit edilmesine izin verilmesini, bu son teyitten sonra üçüncü teyidin reddedilmesini bekliyor.
+- Koruma artık önceki sonuç `partial` ise bir tamamlayıcı teyide izin verir; `delivered` veya `failed` kesin teyidinden sonra tekrar işlemi engeller. Araç manifestolu akışın stok iade kontrolü ayrıca manifestonun durumunu denetlemeye devam eder.
+- Yeni CI sonucu bekleniyor; test çalıştırılmadan PASS beyan edilmeyecek.
