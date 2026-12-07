@@ -4623,6 +4623,7 @@ test("teslimat fotoğrafı şirket kapsamlı BLOB deposunda doğrulanmış içer
   assert.equal(stored.data_url,png);
   assert.equal(stored.file_name,"teslim.png");
   assert.equal(stored.mime_type,"image/png");
+  assert.match(stored.sha256,/^[a-f0-9]{64}$/);
   const other=await user("b","admin","photo-other@b.test");
   await assert.rejects(read((sr,db)=>readDeliveryEvidencePhoto(db,other.company_id,evidence.photo_file_id),other),/bulunamadı/);
   const badNote=await write(sr=>sr.entities.DeliveryNote.create({doc_no:"IRS-FOTO-2",status:"delivered",delivery_result:"in_transit"}));

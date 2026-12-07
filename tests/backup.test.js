@@ -6,7 +6,7 @@ import { join } from "node:path";
 import { DatabaseSync } from "node:sqlite";
 import { openDatabase } from "../src/lib/database.server.js";
 import { createBackup,restoreBackup,verifySqlite } from "../src/lib/backup.server.js";
-const CURRENT_SCHEMA=58;
+const CURRENT_SCHEMA=59;
 function fixture(t, version){
   const dir=mkdtempSync(join(tmpdir(),"efe-safe-backup-"));
   t.after(()=>rmSync(dir,{recursive:true,force:true}));
@@ -500,7 +500,7 @@ test("053 backup upgrades to current schema while preserving records and audit a
   }finally{upgraded.close();}
 });
 
-test("057 → 058 araç dönüş kontrolü indeksini ekler, eski kayıtları ve şirket izolasyonunu korur",async t=>{
+test("057 → 059 araç dönüş ve teslimat kanıtı dosya şemasını yükseltir, şirket izolasyonu ve değişmezliği korur",async t=>{
   const {dir,source,db}=fixture(t,57);
   const insert=(connection,company,id,data)=>connection.prepare("INSERT INTO records VALUES(?,?,?,?,?,?)")
     .run(company,"VehicleReturnCheck",id,"2026-12-07","2026-12-07",JSON.stringify(data));
@@ -513,7 +513,12 @@ test("057 → 058 araç dönüş kontrolü indeksini ekler, eski kayıtları ve 
   try{
     assert.equal(upgraded.prepare("PRAGMA user_version").get().user_version,CURRENT_SCHEMA);
     assert.deepEqual(upgraded.prepare("SELECT * FROM records").all(),before);
+    assert.ok(upgraded.prepare("SELECT name FROM sqlite_master WHERE type='table' AND name='delivery_evidence_files'").get());
     assert.throws(()=>insert(upgraded,"demo","duplicate",{manifest_id:"manifest-1",status:"review_required"}),/UNIQUE/);
+    upgraded.prepare("INSERT INTO delivery_evidence_files VALUES(?,?,?,?,?,?,?,?,?)")
+      .run("photo-a","demo","evidence-a","proof.png","image/png",8,"a".repeat(64),Buffer.from("12345678"),"2026-12-08T00:00:00.000Z");
+    assert.throws(()=>upgraded.prepare("UPDATE delivery_evidence_files SET file_name='changed' WHERE id='photo-a'").run(),/değiştirilemez/);
+    assert.throws(()=>upgraded.prepare("DELETE FROM delivery_evidence_files WHERE id='photo-a'").run(),/silinemez/);
     upgraded.prepare("INSERT INTO companies VALUES(?,?)").run("other","Diğer şirket");
     insert(upgraded,"other","other-company",{manifest_id:"manifest-1",status:"matched"});
     assert.equal(db.prepare("PRAGMA user_version").get().user_version,57);
