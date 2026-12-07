@@ -595,7 +595,7 @@ export const getVehicleLoadManifests = createServerFn({ method: "GET" })
 export const createVehicleLoadManifest = createServerFn({ method: "POST" })
   .middleware([permissionWrite("dispatch:write")])
   .validator(z.object({
-    vehicle_id: id, driver_id: id, source_warehouse_id: id, route_id: id.optional(),
+    vehicle_id: id, driver_id: id, source_warehouse_id: id, route_id: id.optional(), order_id:id.optional(),
     load_date: date.optional(),
     lines: z.array(z.object({ product_id: id, qty: z.number().positive().max(10000000) })).min(1).max(200),
   }))

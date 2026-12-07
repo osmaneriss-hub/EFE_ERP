@@ -536,3 +536,8 @@ B11.15 kabul sonucu (7 Aralık 2026 11:05 UTC):
 - B11.24 CI 47865040147: 363/363 yerel test, lint, üretim derlemesi ve HTTP kabul PASS.
 - LOJ-010 araç, şoför, rota, kaynak depo ve ürün seçim alanlarına Türkçe büyük/küçük harf uyumlu anlık arama eklendi; kod/ad eşleşmesi ve boş sonuç mesajı var. Ana veri kaynağı ve sunucu doğrulamaları değişmedi.
 - Büyük hacimli kataloglarda sunucu tarafı arama/sayfalama sonraki aşama; sipariş bağlantısı, taslak düzenleme, teslimat/iade ve Panorama gerçek ekran karşılaştırması açık. Yeni CI NOT_RUN. Main/canlı değişmedi.
+
+## B11.26 — satış siparişinden araç yükleme
+- B11.25 CI 47865560861: 363/363 test, lint/build/HTTP PASS.
+- LOJ-010 sipariş seçimi eklendi. Yalnız approved/partially_delivered siparişler listelenir; kalan miktarlar hesaplanıp ürün satırlarına aktarılır. Sunucu sipariş durumu, kalan miktar ve aynı sipariş için açık manifesto tekrarını doğrular; belgeye sipariş/cari snapshot kaydeder.
+- Tek manifesto tek satış siparişiyle sınırlıdır; çoklu sipariş konsolidasyonu ve sipariş satırı bazlı teslimat bağlama sonraki kapsamdır. Yeni CI NOT_RUN. Main/canlı değişmedi.

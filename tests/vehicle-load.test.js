@@ -10,6 +10,8 @@ import {issueLots,warehouseByKind} from "../src/lib/stock.server.js";
 
 import {saveCatalogMaster} from "../src/lib/master-data.server.js";
 
+import {createOrderImpl} from "../src/lib/sales.server.js";
+
 const admin={id:"load-admin",role:"admin",company_id:"load-a"};
 async function fixture(t){
  const dir=mkdtempSync(join(tmpdir(),"efe-load-")),path=join(dir,"fixture.sqlite");
@@ -137,4 +139,17 @@ test("manifest rejects inactive resources and insufficient source stock",async t
  assert.equal(options.warehouses.some(r=>r.id===base.source.id),true);
  await write(s=>s.entities.Driver.update(base.driver.id,{is_active:false}));
  assert.equal((await write(s=>vehicleLoadOptions(s))).drivers.some(r=>r.id===base.driver.id),false);
+ });
+
+ test("manifesto can be sourced from an approved order remaining quantities",async t=>{
+ const {write,base}=await fixture(t);
+ const order=await write(s=>createOrderImpl(s,admin,{party_id:base.party.id,lines:[{product_id:base.product.id,qty:100,unit_price:10,discount_rate:0}]}));
+ const draft=await write(s=>createVehicleLoadManifest(s,admin,{vehicle_id:base.vehicle.id,driver_id:base.driver.id,source_warehouse_id:base.source.id,order_id:order.id,lines:[{product_id:base.product.id,qty:100}]}));
+ assert.equal(draft.order_id,order.id);assert.equal(draft.order_no_snapshot,order.doc_no);assert.equal(draft.party_name_snapshot,order.party_name);
+ await assert.rejects(write(s=>createVehicleLoadManifest(s,admin,{vehicle_id:base.vehicle.id,driver_id:base.driver.id,source_warehouse_id:base.source.id,order_id:order.id,lines:[{product_id:base.product.id,qty:100}]})),/zaten var/);
+ });
+ test("order-linked manifesto rejects changed order balance at draft creation",async t=>{
+ const {write,base}=await fixture(t);
+ const order=await write(s=>createOrderImpl(s,admin,{party_id:base.party.id,lines:[{product_id:base.product.id,qty:100,unit_price:10,discount_rate:0}]}));
+ await assert.rejects(write(s=>createVehicleLoadManifest(s,admin,{vehicle_id:base.vehicle.id,driver_id:base.driver.id,source_warehouse_id:base.source.id,order_id:order.id,lines:[{product_id:base.product.id,qty:99}]})),/kalan miktarlarıyla eşleşmiyor/);
  });

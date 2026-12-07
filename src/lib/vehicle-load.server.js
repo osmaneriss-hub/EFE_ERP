@@ -34,6 +34,17 @@ async function planVehicleLoad(sr, input) {
   positive(vehicle.capacity_kg, "Araç azami ağırlık kapasitesi");
   positive(vehicle.capacity_m3, "Araç azami hacim kapasitesi");
   if (!Array.isArray(input.lines) || input.lines.length < 1 || input.lines.length > 200) throw new Error("Manifestoda 1–200 ürün satırı bulunmalıdır.");
+  let orderSnapshot=null;
+  if(input.order_id){
+    const order=await sr.entities.SalesOrder.get(input.order_id);
+    if(!["approved","partially_delivered"].includes(order.status))throw new Error("Araç yüklemesine yalnız açık onaylı sipariş aktarılabilir.");
+    const open=await sr.entities.VehicleLoadManifest.filter({order_id:order.id,status:{$in:["draft","loaded","in_transit"]}});
+    if(open.length)throw new Error("Siparişin açık araç yükleme manifestosu zaten var.");
+    orderSnapshot={id:order.id,doc_no:order.doc_no,party_id:order.party_id,party_name:order.party_name};
+    const outstanding=(order.lines??[]).map((line,index)=>({product_id:line.product_id,qty:fmt(scaled(line.qty,3)-scaled(line.delivered_qty??0,3),3),order_line_index:index})).filter(line=>Number(line.qty)>0);
+    if(!outstanding.length)throw new Error("Siparişte yüklenebilir bakiye bulunmuyor.");
+    if(input.lines.length!==outstanding.length||outstanding.some((line,index)=>line.product_id!==input.lines[index].product_id||scaled(line.qty,3)!==scaled(input.lines[index].qty,3)))throw new Error("Manifesto satırları siparişin kalan miktarlarıyla eşleşmiyor.");
+  }
   const today = input.load_date ?? istanbulToday();
   let totalGrams = 0n, totalCubicMm = 0n;
   const normalized = [];
@@ -72,6 +83,7 @@ async function planVehicleLoad(sr, input) {
     total_weight_kg: Number(totalKg.toFixed(3)), total_volume_m3: Number(totalM3.toFixed(6)),
     capacity_weight_kg: vehicle.capacity_kg, capacity_volume_m3: vehicle.capacity_m3,
     lines: normalized, line_count: normalized.length,
+    ...(orderSnapshot?{order_id:orderSnapshot.id,order_no_snapshot:orderSnapshot.doc_no,party_id_snapshot:orderSnapshot.party_id,party_name_snapshot:orderSnapshot.party_name}:{}),
   };
 }
 
@@ -129,5 +141,6 @@ export async function vehicleLoadOptions(sr) {
     routes:routes.filter(row=>row.is_active).map(({id,code,name})=>({id,code,name})),
     warehouses:warehouses.filter(row=>activeWarehouses.has(row.id)&&!excluded.has(row.id)).map(({id,code,name})=>({id,code,name})),
     products:products.filter(row=>row.is_active).map(({id,code,name,unit})=>({id,code,name,unit})),
+    orders:(await sr.entities.SalesOrder.filter({status:{$in:["approved","partially_delivered"]}})).filter(row=>!(row.lines??[]).every(line=>scaled(line.qty,3)<=scaled(line.delivered_qty??0,3))).map(row=>({id:row.id,doc_no:row.doc_no,party_name:row.party_name,lines:(row.lines??[]).map((line,index)=>({product_id:line.product_id,product_name:line.product_name,qty:fmt(scaled(line.qty,3)-scaled(line.delivered_qty??0,3),3),order_line_index:index})).filter(line=>Number(line.qty)>0)})),
   };
 }

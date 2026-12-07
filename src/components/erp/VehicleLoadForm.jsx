@@ -3,7 +3,7 @@ import { useQuery } from "@tanstack/react-query";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { createVehicleLoadManifest,getVehicleLoadOptions } from "@/lib/server-fns";
-const blank=()=>({vehicle_id:"",driver_id:"",route_id:"",source_warehouse_id:"",load_date:new Date().toLocaleDateString("sv-SE",{timeZone:"Europe/Istanbul"})});
+const blank=()=>({vehicle_id:"",driver_id:"",route_id:"",source_warehouse_id:"",order_id:"",load_date:new Date().toLocaleDateString("sv-SE",{timeZone:"Europe/Istanbul"})});
 const line=()=>({key:crypto.randomUUID(),product_id:"",qty:""});
 function Select({label,value,onChange,rows,display,required=true}){
  const [search,setSearch]=useState("");
@@ -14,6 +14,7 @@ export default function VehicleLoadForm({user,onClose,onSaved}){
  const [data,setData]=useState(blank);const [lines,setLines]=useState(()=>[line()]);const [busy,setBusy]=useState(false);const [error,setError]=useState("");
  const options=useQuery({queryKey:["vehicle-load-options",user?.company_id,user?.id,user?.role],queryFn:()=>getVehicleLoadOptions()});
  const set=(key,value)=>setData(old=>({...old,[key]:value}));
+ function chooseOrder(id){const order=options.data?.orders.find(row=>row.id===id);setData(old=>({...old,order_id:id}));if(order)setLines(order.lines.map(line=>({key:crypto.randomUUID(),product_id:line.product_id,qty:line.qty,order_line_index:line.order_line_index})));}
  const patch=(key,field,value)=>setLines(old=>old.map(row=>row.key===key?{...row,[field]:value}:row));
  async function save(e){e.preventDefault();if(busy)return;const mode=e.nativeEvent.submitter?.value;setBusy(true);setError("");
   try{const saved=await createVehicleLoadManifest({data:{...data,route_id:data.route_id||undefined,lines:lines.map(({product_id,qty})=>({product_id,qty:Number(qty)}))}});await onSaved(saved,mode);if(mode==="new"){setData(blank());setLines([line()]);}}
@@ -22,7 +23,8 @@ export default function VehicleLoadForm({user,onClose,onSaved}){
  const o=options.data;const vehicle=o?.vehicles.find(row=>row.id===data.vehicle_id);
  return <section className="rounded border bg-card p-3 grid gap-3"><header className="flex justify-between"><strong>LOJ-010 · Yeni araç yükleme kartı</strong><Button size="sm" variant="outline" disabled={busy} onClick={()=>{if(window.confirm("Kart kapatılsın mı? Kaydedilmemiş bilgiler silinir."))onClose();}}>Kapat</Button></header>
  {(error||options.error)&&<p role="alert" className="text-destructive">{error||options.error.message}</p>}
- {!o?<p>Ana veriler yükleniyor…</p>:<form onSubmit={save} className="grid gap-3"><fieldset disabled={busy} className="grid gap-3"><div className="grid grid-cols-2 gap-2 xl:grid-cols-5">
+ {!o?<p>Ana veriler yükleniyor…</p>:<form onSubmit={save} className="grid gap-3"><fieldset disabled={busy} className="grid gap-3"><div className="grid grid-cols-2 gap-2 xl:grid-cols-6">
+ <Select label="Satış siparişi (isteğe bağlı)" rows={o.orders} value={data.order_id} onChange={chooseOrder} display={row=>row.doc_no+" · "+row.party_name} required={false}/>
  <Select label="Araç" rows={o.vehicles} value={data.vehicle_id} onChange={id=>{const selected=o.vehicles.find(row=>row.id===id);setData(old=>({...old,vehicle_id:id,driver_id:o.drivers.some(row=>row.id===selected?.default_driver_id)?selected.default_driver_id:""}));}} display={row=>row.code+" · "+row.plate}/>
  <Select label="Şoför" rows={o.drivers} value={data.driver_id} onChange={v=>set("driver_id",v)} display={row=>row.code+" · "+row.full_name}/>
  <Select label="Rut" rows={o.routes} value={data.route_id} onChange={v=>set("route_id",v)} display={row=>row.code+" · "+row.name} required={false}/>
