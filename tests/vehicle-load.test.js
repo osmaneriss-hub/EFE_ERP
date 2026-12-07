@@ -221,9 +221,10 @@ test("vehicle return check flags residual vehicle stock and leaves it unchanged 
  const loaded=await write(s=>confirmVehicleLoadManifest(s,admin,draft.id));
  const note=await write(s=>deliverOrderImpl(s,order.id,undefined,{vehicle_load_id:loaded.id}));
  await write(s=>confirmDeliveryImpl(s,note.id,{result:"failed",reason:"Teslim edilemedi"},admin));
- await write(s=>s.entities.StockMovement.create({product_id:base.product.id,product_name:base.product.name,warehouse_id:base.vehicleStock.id,warehouse_name:base.vehicleStock.name,lot_no:"EXTRA",movement_type:"goods_receipt",qty:2,unit_cost:10,total_cost:20,movement_date:"2026-12-07"}));
+ await write(s=>s.entities.StockMovement.bulkCreate(["SN-001","SN-002"].map(serial_no=>({product_id:base.product.id,product_name:base.product.name,warehouse_id:base.vehicleStock.id,warehouse_name:base.vehicleStock.name,lot_no:"EXTRA",serial_no,movement_type:"goods_receipt",qty:1,unit_cost:10,total_cost:10,movement_date:"2026-12-07"}))));
  const check=await write(s=>recordVehicleReturnCheck(s,admin,{manifest_id:loaded.id,odometer_km:100,return_condition:"damaged",damage_note:"Sağ kapıda hasar"}));
- assert.equal(check.status,"review_required");assert.equal(check.unexpected_stock_line_count,1);assert.equal(check.stock_adjustment_posted,false);
+ assert.equal(check.status,"review_required");assert.equal(check.unexpected_stock_line_count,2);assert.deepEqual(check.actual_stock_lines.map(row=>row.serial_no).sort(),["SN-001","SN-002"]);assert.equal(check.stock_adjustment_posted,false);
+ assert.equal((await write(s=>s.entities.Vehicle.get(base.vehicle.id))).status,"maintenance");
  const remaining=await write(s=>stockLotsRaw(s,{warehouse_id:base.vehicleStock.id,product_id:base.product.id}));
  assert.equal(remaining.reduce((n,l)=>n+l.qtyM,0n),2000n);
 });

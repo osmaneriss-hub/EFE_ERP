@@ -146,12 +146,15 @@ export async function recordVehicleReturnCheck(sr,actor,input){
   if(input.fuel_added_liters!=null&&input.fuel_added_liters<0)throw new Error("Yakıt miktarı negatif olamaz.");
   if(input.fuel_cost!=null&&input.fuel_cost<0)throw new Error("Yakıt tutarı negatif olamaz.");
   if(input.return_condition!=="good"&&!input.damage_note?.trim())throw new Error("Hasar veya bakım durumu için açıklama zorunludur.");
-  const lots=await stockLotsRaw(sr,{warehouse_id:manifest.vehicle_warehouse_id});
-  const actual=lots.filter(row=>row.qtyM!==0n).map(row=>({
-    product_id:row.product_id,product_name:row.product_name,lot_no:row.lot_no,
-    serial_no:row.serial_no??null,expiry_date:row.expiry_date??null,
-    location_id:row.location_id??null,qty:fmt(row.qtyM,3),
-  }));
+  const movementResult=await sr.entities.StockMovement.filter({warehouse_id:manifest.vehicle_warehouse_id});
+  const movements=movementResult.items??movementResult;
+  const balances=new Map();
+  for(const movement of movements){
+    const key=JSON.stringify([movement.product_id,movement.lot_no,movement.expiry_date??"",movement.location_id??"",movement.serial_no??""]);
+    const row=balances.get(key)??{product_id:movement.product_id,product_name:movement.product_name,lot_no:movement.lot_no,serial_no:movement.serial_no??null,expiry_date:movement.expiry_date??null,location_id:movement.location_id??null,qtyM:0n};
+    row.qtyM+=scaled(movement.qty,3);balances.set(key,row);
+  }
+  const actual=[...balances.values()].filter(row=>row.qtyM!==0n).map(({qtyM,...row})=>({...row,qty:fmt(qtyM,3)}));
   const status=actual.length?"review_required":"matched";
   const check=await sr.entities.VehicleReturnCheck.create({
     manifest_id:manifest.id,manifest_no:manifest.doc_no,vehicle_id:vehicle.id,
@@ -164,7 +167,7 @@ export async function recordVehicleReturnCheck(sr,actor,input){
     unexpected_stock_line_count:actual.length,status,recorded_by:actor.id,
     stock_adjustment_posted:false,expense_posted:false,
   });
-  await sr.entities.Vehicle.update(vehicle.id,{odometer_km:input.odometer_km});
+  await sr.entities.Vehicle.update(vehicle.id,{odometer_km:input.odometer_km,...(input.return_condition==="good"?{}:{status:"maintenance"})});
   await sr.entities.VehicleLoadManifest.update(manifest.id,{return_check_id:check.id,return_check_status:status});
   return check;
 }

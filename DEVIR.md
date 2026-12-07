@@ -586,3 +586,5 @@ B11.15 kabul sonucu (7 Aralık 2026 11:05 UTC):
 - Yeni 057→058 yedek/geri yükleme testi eklendi. CI, lint, build, HTTP ve tarayıcı/Panorama görsel kabulü henüz NOT_RUN.
 
 - CI 47882576004: 368 testten 367 PASS / 1 FAIL; tek fark, üçüncü teslimat teyidi testinin beklediği `yeniden teyit edilemez` hata metniydi. İş kuralı doğruydu; hata metni test/işlem diliyle uyumlu hale getirildi. Yeni CI bekleniyor.
+
+- Ek veri bütünlüğü: dönüş sayımı lot + seri + SKT + raf bazında ham stok hareketlerini ayrı toplar; aynı lot altındaki farklı seri numaraları birleştirilmez. Hasarlı/bakım gerekli dönüşte araç durumu `maintenance` yapılır ve sonraki yükleme seçeneğinden çıkarılır.
