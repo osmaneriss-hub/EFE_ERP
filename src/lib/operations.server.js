@@ -47,7 +47,7 @@ export async function warehouseTransfer(sr, input, holdAuthorization) {
   if (prior.length) throw new Error("Transfer referansı zaten kullanılmış.");
   const quantity = scaled(qty,3);
   const lots = await stockLotsRaw(sr,{product_id,warehouse_id:from_id,lot_no});
-  const lot = lots.find(l => (l.expiry_date || "") === (expiry_date || "") && (l.location_id??null) === (source?.id??null));
+  const lot = lots.find(l => (l.expiry_date || "") === (expiry_date || "") && (l.location_id??null) === (source?.id??null) && (!serial_no || l.serial_no===serial_no));
   if (lot?.serial_no && qty !== 1) throw new Error("Seri hareketi bir adet olmalıdır.");
   if (quantity<=0n || !lot || lot.qtyM<quantity) throw new Error("Kaynak lotta yeterli miktar yok.");
   const batches=await sr.entities.PickBatch.filter({status:{$in:["picking","packed"]}});

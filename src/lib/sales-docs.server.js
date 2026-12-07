@@ -214,11 +214,12 @@ export async function confirmDeliveryImpl(sr,deliveryNoteId,input,user){
       const allocated=allocations.reduce((sum,lot)=>sum+lot.qtyM,0n);
       if(allocated!==shipped)throw new Error("İrsaliye lot tahsisi sevk miktarıyla uyuşmuyor; manuel mutabakat gerekli.");
       let left=returned;
+      const cost=scaled(line.unit_cost,6);
       for(let i=allocations.length-1;i>=0&&left>0n;i--){
         const lot=allocations[i],take=lot.qtyM<left?lot.qtyM:left;
         if(!take)continue;
         if(lot.serial_no&&take!==1000n)throw new Error("Seri numaralı ürün kısmi iadesi yapılamaz; seri bazlı teyit gerekli.");
-        const cost=scaled(line.unit_cost,6),total=costTotal(take,cost);
+        const total=costTotal(take,cost);
         await sr.entities.StockMovement.create({
           movement_date:istanbulToday(),product_id:line.product_id,product_name:line.product_name,
           warehouse_id:vehicleWarehouse.id,warehouse_name:vehicleWarehouse.name,lot_no:lot.lot_no,
