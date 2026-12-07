@@ -1,6 +1,6 @@
 import test from "node:test";
 import {inflateRawSync} from "node:zlib";
-import {productSalesGroupedWorkbook} from "../src/lib/product-sales-xlsx.server.js";
+import {productSalesDetailWorkbook,productSalesGroupedWorkbook} from "../src/lib/product-sales-xlsx.server.js";
 import {saveAttributeDefinition,saveAttributeValue,productAttributePage} from "../src/lib/product-attributes.server.js";
 import assert from "node:assert/strict";
 import {mkdtempSync,rmSync} from "node:fs";
@@ -310,8 +310,8 @@ test("daily and monthly sales performance groups by event date and reconciles re
  const distributor=await write(s=>s.entities.OrganizationUnit.create({kind:"distributor",code:"DIST-1",name:"Konya Distribütörü",is_active:true}));
  await write(s=>s.entities.Product.update(p.id,{product_type:"Hammadde",category_id:category.id,brand_id:brand.id,distributor_id:distributor.id}));
  await write(s=>s.entities.Party.update(party.id,{party_group_id:partyGroup.id,region_id:region.id}));
- const first=await write(s=>invoice(s,"PER-1","2026-12-01","posted",10,100,60,{invoice_type:"e_invoice"}));
- const second=await write(s=>invoice(s,"PER-2","2026-12-02","posted",5,50,30));
+ const first=await write(s=>invoice(s,"PER-1","2026-12-01","posted",10,100,60,{invoice_type:"e_invoice",delivery_address_snapshot:{city:"Konya",district:"Selçuklu"}}));
+ const second=await write(s=>invoice(s,"PER-2","2026-12-02","posted",5,50,30,{delivery_address_snapshot:{city:"Ankara",district:"Çankaya"}}));
  await write(st=>st.entities.SalesInvoice.create({doc_no:"PER-3",invoice_date:"2026-12-02",status:"posted",party_id:party2.id,party_name:party2.legal_name,representative_snapshot:rep,lines:[{product_id:p.id,product_name:p.name,qty:3,line_net:30,line_vat:6,line_gross:36,line_cost_total:18}]}));
  await write(s=>s.entities.SalesReturn.create({doc_no:"PER-R1",return_date:"2026-12-02",invoice_id:second.id,invoice_no:second.doc_no,party_id:party.id,party_name:party.legal_name,status:"posted",lines:[{...line(1,10,6),invoice_line_index:0}]}));
  await write(s=>s.entities.SalesReturn.create({doc_no:"PER-R2",return_date:"2026-12-02",reversal_date:"2026-12-03",invoice_id:second.id,invoice_no:second.doc_no,party_id:party.id,party_name:party.legal_name,status:"reversed",lines:[{...line(1,10,6),invoice_line_index:0}]}));
@@ -353,13 +353,20 @@ test("daily and monthly sales performance groups by event date and reconciles re
   const byRepProduct=readMasterGrid(db,a,{...c,report_granularity:"month",report_group:"representative_product"});
   const repMonth=byRepProduct.rows.find(x=>x.period_key==="2026-12");
   assert.deepEqual([repMonth.party_name,repMonth.representative_name,repMonth.product_code,repMonth.sales_qty,repMonth.net_sales_net],["Tüm cariler","Dönem temsilcisi","PERIOD-P",20,170]);
-  const filtered=readMasterGrid(db,a,{...c,report_granularity:"month",report_filters:{party_code:"M-PER",party_type:"customer",party_group:"GRP-1",region:"Konya",representative:"Dönem temsilcisi",product_code:"PERIOD-P",product_type:"Hammadde",category:"İçecek",brand:"BR-1",distributor:"DIST-1",event_type:"sale",document_status:"posted",invoice_type:"e_invoice",doc_no:"PER-1",source_doc_no:"PER-1"}});
+  const filtered=readMasterGrid(db,a,{...c,report_granularity:"month",report_filters:{party_code:"M-PER",party_type:"customer",party_group:"GRP-1",region:"Konya",representative:"Dönem temsilcisi",delivery_city:"Konya",delivery_district:"Selçuklu",product_code:"PERIOD-P",product_type:"Hammadde",category:"İçecek",brand:"BR-1",distributor:"DIST-1",event_type:"sale",document_status:"posted",invoice_type:"e_invoice",doc_no:"PER-1",source_doc_no:"PER-1"}});
   assert.equal(filtered.total,1);
   assert.deepEqual([filtered.rows[0].party_code,filtered.rows[0].product_code,filtered.rows[0].sales_qty,filtered.rows[0].net_sales_net],["M-PER","PERIOD-P",10,100]);
+  const cityRows=readMasterGrid(db,a,{...c,report_filters:{delivery_city:"Ankara"}});
+  assert.equal(cityRows.total,1);
+  assert.deepEqual([cityRows.rows[0].sales_qty,cityRows.rows[0].sales_return_qty,cityRows.rows[0].sales_return_reversal_qty,cityRows.rows[0].net_sales_net],[5,2,1,50]);
+  const districtRows=readMasterGrid(db,a,{...c,report_filters:{delivery_district:"Çankaya"}});
+  assert.equal(districtRows.total,1);
+  const cityExport=masterExportBatches(db,a,{...c,report_filters:{delivery_city:"Ankara"}})(2048);
+  assert.equal(cityExport.length,1);assert.equal(cityExport[0].net_sales_net,50);
   const filteredBeforeGrouping=readMasterGrid(db,a,{...c,report_group:"product",report_filters:{party_code:"M-PER"}});
   const filteredPeriod=filteredBeforeGrouping.rows.find(x=>x.period_key==="2026-12");
   assert.deepEqual([filteredPeriod.party_name,filteredPeriod.sales_qty,filteredPeriod.net_sales_net],["Tüm cariler",17,140]);
-  const workbook=productSalesGroupedWorkbook(db,a,{...c,report_group:"product",report_filters:{party_code:"M-PER"}},[
+  const workbook=productSalesGroupedWorkbook(db,a,{...c,report_group:"product",report_filters:{party_code:"M-PER",delivery_city:"Konya",delivery_district:"Selçuklu"}},[
    {key:"period_key",label:"Dönem"},{key:"party_name",label:"Cari"},{key:"product_code",label:"Ürün kodu"},
    {key:"sales_qty",label:"Satış miktarı"},{key:"net_sales_net",label:"Net satış TL"},{key:"gross_profit",label:"Brüt kâr TL"}
   ]);
@@ -368,8 +375,16 @@ test("daily and monthly sales performance groups by event date and reconciles re
   assert.match(workbookFiles["xl/workbook.xml"],/name="Detay"/);
   assert.match(workbookFiles["xl/workbook.xml"],/name="Gruplu"/);
   assert.match(workbookFiles["xl/worksheets/sheet2.xml"],/ALT TOPLAM/);
-  assert.match(workbookFiles["xl/worksheets/sheet2.xml"],/<v>140<\/v>/);
+  assert.match(workbookFiles["xl/worksheets/sheet2.xml"],/<v>100<\/v>/);
 
+  const detailWorkbook=productSalesDetailWorkbook(db,a,{...c,report_filters:{delivery_city:"Konya"}},[
+   {key:"period_key",label:"Dönem"},{key:"party_name",label:"Cari"},{key:"product_code",label:"Ürün kodu"},
+   {key:"sales_qty",label:"Satış miktarı"},{key:"net_sales_net",label:"Net satış TL"}
+  ]);
+  const detailFiles=unzipLocalEntries(detailWorkbook);
+  assert.match(detailFiles["xl/workbook.xml"],/name="Detay"/);
+  assert.doesNotMatch(detailFiles["xl/workbook.xml"],/name="Gruplu"/);
+  assert.equal(detailFiles["xl/worksheets/sheet2.xml"],undefined);
   assert.throws(()=>readMasterGrid(db,a,{...c,sortKey:"code",report_filters:{party_code:"M-PER"},entity:"ProductInvoiceSummaryReport"}),/filtre kapsamı/);
   assert.throws(()=>readMasterGrid(db,a,{...c,report_group:"invalid"}),/gruplaması/);
   assert.throws(()=>readMasterGrid(db,{...a,role:"sales"},{...c,report_granularity:"month"}),/yetkisi/);

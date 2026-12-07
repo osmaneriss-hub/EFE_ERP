@@ -10,14 +10,14 @@ const repName="CASE WHEN "+snap+" THEN coalesce(json_extract(i.data,'$.represent
 const repStatus="CASE WHEN "+snap+" THEN CASE WHEN json_extract(i.data,'$.representative_snapshot.representative_id') IS NULL THEN 'Temsilci atanmamış' ELSE 'Belge anı kayıtlı' END ELSE 'Eski / doğrulanmamış belge' END";
 function eventSelect(source,type,date,sign,condition,missingDate="0"){
  return "SELECT doc_id||':"+type+":'||line_index id,created_date,updated_date,'"+type+"' event_type,doc_id,doc_no,source_doc_no,"+
- date+" event_date,party_id,party_name,representative_id,representative_name,representative_status,invoice_type,document_status,currency,product_id,product_name,"+
+ date+" event_date,party_id,party_name,delivery_city,delivery_district,representative_id,representative_name,representative_status,invoice_type,document_status,currency,product_id,product_name,"+
  "qty_m,net_c,vat_c,gross_c,cost_c,"+sign+" event_sign,"+missingDate+" missing_event_date,missing_source FROM "+source+" WHERE "+condition;
 }
 function buildEvents(user,from,to){
  const salesInvoice="sales_invoice_lines AS (SELECT i.id doc_id,CAST(j.key AS TEXT) line_index,i.created_date,i.updated_date,"+
  "json_extract(i.data,'$.doc_no') doc_no,json_extract(i.data,'$.doc_no') source_doc_no,json_extract(i.data,'$.invoice_date') invoice_date,"+
  "json_extract(i.data,'$.cancel_date') cancel_date,json_extract(i.data,'$.status') status,json_extract(i.data,'$.invoice_type') invoice_type,json_extract(i.data,'$.status') document_status,json_extract(i.data,'$.party_id') party_id,"+
- "json_extract(i.data,'$.party_name') party_name,"+repId+" representative_id,"+repName+" representative_name,"+repStatus+" representative_status,"+
+ "json_extract(i.data,'$.party_name') party_name,json_extract(i.data,'$.delivery_address_snapshot.city') delivery_city,json_extract(i.data,'$.delivery_address_snapshot.district') delivery_district,"+repId+" representative_id,"+repName+" representative_name,"+repStatus+" representative_status,"+
  "coalesce(json_extract(i.data,'$.currency'),'TRY') currency,json_extract(j.value,'$.product_id') product_id,json_extract(j.value,'$.product_name') product_name,"+
  qty("j.value")+" qty_m,"+amount("j.value","line_net")+" net_c,"+amount("j.value","line_vat")+" vat_c,"+
  amount("j.value","line_gross")+" gross_c,"+amount("j.value","line_cost_total")+" cost_c,0 missing_source "+
@@ -26,7 +26,7 @@ function buildEvents(user,from,to){
  const salesReturn="sales_return_lines AS (SELECT r.id doc_id,CAST(j.key AS TEXT) line_index,r.created_date,r.updated_date,"+
  "json_extract(r.data,'$.doc_no') doc_no,coalesce(json_extract(r.data,'$.invoice_no'),json_extract(i.data,'$.doc_no')) source_doc_no,"+
  "json_extract(r.data,'$.return_date') return_date,json_extract(r.data,'$.reversal_date') reversal_date,json_extract(r.data,'$.status') status,json_extract(i.data,'$.invoice_type') invoice_type,json_extract(r.data,'$.status') document_status,"+
- "json_extract(r.data,'$.party_id') party_id,json_extract(r.data,'$.party_name') party_name,"+
+ "json_extract(r.data,'$.party_id') party_id,json_extract(r.data,'$.party_name') party_name,json_extract(i.data,'$.delivery_address_snapshot.city') delivery_city,json_extract(i.data,'$.delivery_address_snapshot.district') delivery_district,"+
  "CASE WHEN i.id IS NULL THEN '__legacy__' ELSE "+repId+" END representative_id,"+
  "CASE WHEN i.id IS NULL THEN 'Eski / doğrulanmamış belge' ELSE "+repName+" END representative_name,"+
  "CASE WHEN i.id IS NULL THEN 'Kaynak fatura yok' ELSE "+repStatus+" END representative_status,"+
@@ -38,7 +38,7 @@ function buildEvents(user,from,to){
  "AND json_extract(r.data,'$.status') IN ('posted','reversed') AND j.type='object')";
  const purchaseInvoice="purchase_invoice_lines AS (SELECT i.id doc_id,CAST(j.key AS TEXT) line_index,i.created_date,i.updated_date,"+
  "json_extract(i.data,'$.doc_no') doc_no,json_extract(i.data,'$.doc_no') source_doc_no,json_extract(i.data,'$.invoice_date') invoice_date,"+
- "json_extract(i.data,'$.status') status,json_extract(i.data,'$.invoice_type') invoice_type,json_extract(i.data,'$.status') document_status,json_extract(i.data,'$.party_id') party_id,json_extract(i.data,'$.party_name') party_name,"+
+ "json_extract(i.data,'$.status') status,json_extract(i.data,'$.invoice_type') invoice_type,json_extract(i.data,'$.status') document_status,json_extract(i.data,'$.party_id') party_id,json_extract(i.data,'$.party_name') party_name,NULL delivery_city,NULL delivery_district,"+
  "'__not_applicable__' representative_id,'Uygulanmaz' representative_name,'Uygulanmaz' representative_status,coalesce(json_extract(i.data,'$.currency'),'TRY') currency,"+
  "json_extract(j.value,'$.product_id') product_id,json_extract(j.value,'$.product_name') product_name,"+qty("j.value")+" qty_m,"+
  amount("j.value","line_net")+" net_c,"+amount("j.value","line_vat")+" vat_c,"+amount("j.value","line_gross")+" gross_c,NULL cost_c,0 missing_source "+
@@ -47,7 +47,7 @@ function buildEvents(user,from,to){
  const pLine="json_extract(i.data,'$.lines[' || CAST(json_extract(r.data,'$.line_index') AS TEXT) || ']')";
  const purchaseReturn="purchase_return_lines AS (SELECT r.id doc_id,coalesce(CAST(json_extract(r.data,'$.line_index') AS TEXT),'0') line_index,r.created_date,r.updated_date,"+
  "json_extract(r.data,'$.doc_no') doc_no,coalesce(json_extract(r.data,'$.invoice_no'),json_extract(i.data,'$.doc_no')) source_doc_no,"+
- "json_extract(r.data,'$.return_date') return_date,json_extract(r.data,'$.status') status,json_extract(i.data,'$.invoice_type') invoice_type,json_extract(r.data,'$.status') document_status,json_extract(r.data,'$.party_id') party_id,json_extract(r.data,'$.party_name') party_name,"+
+ "json_extract(r.data,'$.return_date') return_date,json_extract(r.data,'$.status') status,json_extract(i.data,'$.invoice_type') invoice_type,json_extract(r.data,'$.status') document_status,json_extract(r.data,'$.party_id') party_id,json_extract(r.data,'$.party_name') party_name,NULL delivery_city,NULL delivery_district,"+
  "'__not_applicable__' representative_id,'Uygulanmaz' representative_name,'Uygulanmaz' representative_status,coalesce(json_extract(i.data,'$.currency'),'TRY') currency,"+
  "json_extract("+pLine+",'$.product_id') product_id,json_extract("+pLine+",'$.product_name') product_name,"+qty("r.data")+" qty_m,"+
  amount("r.data","total_net")+" net_c,"+amount("r.data","total_vat")+" vat_c,"+amount("r.data","total_gross")+" gross_c,NULL cost_c,"+
@@ -55,7 +55,7 @@ function buildEvents(user,from,to){
  "FROM records r LEFT JOIN records i ON i.company_id=r.company_id AND i.entity='PurchaseInvoice' AND i.id=json_extract(r.data,'$.invoice_id') "+
  "WHERE r.company_id=? AND r.entity='PurchaseReturn' AND json_extract(r.data,'$.status')='posted')";
  const issue="SELECT doc_id||':sales_cancel_date_missing:'||line_index id,created_date,updated_date,'sales_cancel_date_missing' event_type,"+
- "doc_id,doc_no,source_doc_no,invoice_date event_date,party_id,party_name,representative_id,representative_name,representative_status,invoice_type,document_status,currency,"+
+ "doc_id,doc_no,source_doc_no,invoice_date event_date,party_id,party_name,delivery_city,delivery_district,representative_id,representative_name,representative_status,invoice_type,document_status,currency,"+
  "product_id,product_name,NULL qty_m,NULL net_c,NULL vat_c,NULL gross_c,NULL cost_c,0 event_sign,1 missing_event_date,0 missing_source "+
  "FROM sales_invoice_lines WHERE status='cancelled' AND efe_period_date(cancel_date)=0 AND "+between("invoice_date");
  const events=[
@@ -199,6 +199,8 @@ function reportEventSource(user,filters={}){
   where.push("EXISTS (SELECT 1 FROM records d WHERE d.company_id=fp.company_id AND d.entity='OrganizationUnit' AND d.id=json_extract(fp.data,'$.distributor_id') AND json_extract(d.data,'$.kind')='distributor' AND (instr(efe_master_fold(coalesce(json_extract(d.data,'$.code'),'')),efe_master_fold(?))>0 OR instr(efe_master_fold(coalesce(json_extract(d.data,'$.name'),'')),efe_master_fold(?))>0))");
   params.push(f.distributor.trim(),f.distributor.trim());
  }
+ if(f.delivery_city)contains("ev.delivery_city",f.delivery_city);
+ if(f.delivery_district)contains("ev.delivery_district",f.delivery_district);
  if(f.event_type)exact("ev.event_type",f.event_type);
  if(f.document_status)exact("ev.document_status",f.document_status);
  if(f.invoice_type)contains("ev.invoice_type",f.invoice_type);

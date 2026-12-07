@@ -118,33 +118,43 @@ const styles='<?xml version="1.0" encoding="UTF-8" standalone="yes"?>'+
  '<cellXfs count="4"><xf numFmtId="0" fontId="0" fillId="0" borderId="0" xfId="0"/><xf numFmtId="0" fontId="1" fillId="2" borderId="0" xfId="0" applyFont="1" applyFill="1"/><xf numFmtId="0" fontId="1" fillId="2" borderId="0" xfId="0" applyFont="1" applyFill="1"/><xf numFmtId="0" fontId="1" fillId="3" borderId="0" xfId="0" applyFont="1" applyFill="1"/></cellXfs>'+
  '<cellStyles count="1"><cellStyle name="Normal" xfId="0" builtinId="0"/></cellStyles></styleSheet>';
 function workbookFiles(detailColumns,detailRows,groupColumns,groupData){
+ const grouped=Boolean(groupColumns&&groupData);
  const types='<?xml version="1.0" encoding="UTF-8" standalone="yes"?>'+
   '<Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/>'+
   '<Override PartName="/xl/workbook.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet.main+xml"/>'+
   '<Override PartName="/xl/worksheets/sheet1.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.worksheet+xml"/>'+
-  '<Override PartName="/xl/worksheets/sheet2.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.worksheet+xml"/>'+
+  (grouped?'<Override PartName="/xl/worksheets/sheet2.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.worksheet+xml"/>':'')+
   '<Override PartName="/xl/styles.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.styles+xml"/></Types>';
  const rootRels='<?xml version="1.0" encoding="UTF-8" standalone="yes"?>'+
   '<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="xl/workbook.xml"/></Relationships>';
  const book='<?xml version="1.0" encoding="UTF-8" standalone="yes"?>'+
-  '<workbook xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships"><sheets><sheet name="Detay" sheetId="1" r:id="rId1"/><sheet name="Gruplu" sheetId="2" r:id="rId2"/></sheets><calcPr calcId="191029"/></workbook>';
+  '<workbook xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships"><sheets><sheet name="Detay" sheetId="1" r:id="rId1"/>'+
+  (grouped?'<sheet name="Gruplu" sheetId="2" r:id="rId2"/>':'')+'</sheets><calcPr calcId="191029"/></workbook>';
  const rels='<?xml version="1.0" encoding="UTF-8" standalone="yes"?>'+
-  '<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/worksheet" Target="worksheets/sheet1.xml"/><Relationship Id="rId2" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/worksheet" Target="worksheets/sheet2.xml"/><Relationship Id="rId3" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/styles" Target="styles.xml"/></Relationships>';
+  '<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/worksheet" Target="worksheets/sheet1.xml"/>'+
+  (grouped?'<Relationship Id="rId2" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/worksheet" Target="worksheets/sheet2.xml"/><Relationship Id="rId3" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/styles" Target="styles.xml"/>':'<Relationship Id="rId2" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/styles" Target="styles.xml"/>')+'</Relationships>';
  return [
   ["[Content_Types].xml",types],["_rels/.rels",rootRels],["xl/workbook.xml",book],["xl/_rels/workbook.xml.rels",rels],["xl/styles.xml",styles],
   ["xl/worksheets/sheet1.xml",worksheet(detailColumns,detailRows,{autoFilter:true})],
-  ["xl/worksheets/sheet2.xml",worksheet(groupColumns,groupData)]
+  ...(grouped?[["xl/worksheets/sheet2.xml",worksheet(groupColumns,groupData)]]:[])
  ];
 }
-export function productSalesGroupedWorkbook(db,user,criteria,columns){
- if(criteria.entity!=="ProductSalesPeriodReport")throw Error("Gruplu Excel yalnız satış dönem raporunda kullanılabilir.");
+function productSalesRows(db,user,criteria,columns,label){
+ if(criteria.entity!=="ProductSalesPeriodReport")throw Error(label+" yalnız günlük/aylık satış raporunda kullanılabilir.");
  const {fields}=masterGridScope(user,criteria.entity);
  if(!Array.isArray(columns)||!columns.length||new Set(columns.map(c=>c.key)).size!==columns.length||columns.some(c=>!Object.hasOwn(fields,c.key)))throw Error("Excel sütunları geçersiz.");
  const next=masterExportBatches(db,user,criteria),rows=[];
- for(;;){const batch=next(2048);if(!batch.length)break;rows.push(...batch);if(rows.length>MAX_ROWS)throw Error("Excel (Gruplu) en fazla 50.000 satır oluşturabilir; daha büyük sonuçlarda CSV aktarımını kullanın.");}
+ for(;;){const batch=next(2048);if(!batch.length)break;rows.push(...batch);if(rows.length>MAX_ROWS)throw Error(label+" en fazla 50.000 satır oluşturabilir; daha büyük sonuçlarda CSV aktarımını kullanın.");}
  const detailColumns=columns.map(column=>({key:column.key,label:column.label,type:fields[column.key]}));
  const detailRows=rows.map(row=>({kind:"DETAY",values:row}));
+ return {rows,detailColumns,detailRows};
+}
+export function productSalesDetailWorkbook(db,user,criteria,columns){
+ const {detailColumns,detailRows}=productSalesRows(db,user,criteria,columns,"Excel");
+ return zip(workbookFiles(detailColumns,detailRows));
+}
+export function productSalesGroupedWorkbook(db,user,criteria,columns){
+ const {rows,detailColumns,detailRows}=productSalesRows(db,user,criteria,columns,"Excel (Gruplu)");
  const grouped=groupedRows(rows,criteria.report_group??"detail",detailColumns);
- const files=workbookFiles(detailColumns,detailRows,grouped.columns,grouped.rows);
- return zip(files);
+ return zip(workbookFiles(detailColumns,detailRows,grouped.columns,grouped.rows));
 }

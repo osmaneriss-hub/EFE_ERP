@@ -6,7 +6,7 @@ import { requestUser, SESSION_COOKIE } from "../lib/session.server.js";
 import { permits, recordPermissions } from "../lib/permissions.js";
 import {productTypes} from "../lib/product-types.js";
 import {productReportFiltersSchema} from "../lib/product-report-filters.js";
-import {productSalesGroupedWorkbook} from "../lib/product-sales-xlsx.server.js";
+import {productSalesDetailWorkbook,productSalesGroupedWorkbook} from "../lib/product-sales-xlsx.server.js";
 import {masterGridFields,masterGridScope} from "../lib/master-grid.js";
 import { purchaseGridFields } from "../lib/purchase-grid.js";
 import { salesGridFields, salesGridScope } from "../lib/sales-grid.js";
@@ -16,7 +16,7 @@ const input = z.object({
   entity:z.enum([...Object.keys(purchaseGridFields),...Object.keys(salesGridFields),...Object.keys(masterGridFields)]), search:z.string().max(200),filterKey:z.string().max(40),
   report_from:z.iso.date().optional(),report_to:z.iso.date().optional(),report_granularity:z.enum(["day","month"]).optional(),report_group:z.enum(["detail","product","customer","representative","customer_product","representative_product","customer_representative"]).optional(),report_filters:productReportFiltersSchema.optional(),organization_kind:z.string().max(40).optional(),definition_kind:z.string().max(40).optional(),product_definition_id:z.uuid().optional(),product_type_scope:z.enum(productTypes).optional(),filterValue:z.string().max(200),sortKey:z.string().max(40),descending:z.boolean(),
   filters:z.array(z.object({field:z.string().max(60),operator:z.enum(["eq","contains","gte","lte"]),value:z.string().trim().min(1).max(150)})).max(5).optional(),
-  columns:z.array(z.object({key:z.string().max(40),label:z.string().max(100)})).min(1).max(64),format:z.enum(["csv","xlsx"]).default("csv"),
+  columns:z.array(z.object({key:z.string().max(40),label:z.string().max(100)})).min(1).max(64),format:z.enum(["csv","xlsx","xlsx_grouped"]).default("csv"),
 });
 const headers = { "cache-control":"no-store", "x-content-type-options":"nosniff" };
 
@@ -72,13 +72,14 @@ export const Route = createFileRoute("/api/purchase-export")({
       const fields=purchase?purchaseGridFields[criteria.entity]:master?masterGridScope(user,criteria.entity).fields:salesGridScope(user,criteria.entity).fields;
       if(!purchase&&(new Set(columns.map(c=>c.key)).size!==columns.length||columns.some(c=>!Object.hasOwn(fields,c.key))))throw new Error("CSV sütunları geçersiz.");
       if ([criteria.filterKey,criteria.sortKey].some(key=>key&&!Object.hasOwn(fields,key))) throw new Error("Sütun geçersiz.");
-      if(format==="xlsx"){
-        if(criteria.entity!=="ProductSalesPeriodReport")throw new Error("Excel (Gruplu) yalnız günlük/aylık satış raporunda kullanılabilir.");
+      if(format==="xlsx"||format==="xlsx_grouped"){
+        if(criteria.entity!=="ProductSalesPeriodReport")throw new Error("Excel yalnız günlük/aylık satış raporunda kullanılabilir.");
         release=reservePurchaseExport(user.company_id);
         if(!release){db.close();db=null;return new Response("Devam eden dışa aktarım tamamlandıktan sonra tekrar deneyin.",{status:429,headers:{...headers,"retry-after":"5"}});}
-        const workbook=productSalesGroupedWorkbook(db,user,criteria,columns);
+        const grouped=format==="xlsx_grouped";
+        const workbook=(grouped?productSalesGroupedWorkbook:productSalesDetailWorkbook)(db,user,criteria,columns);
         db.close();db=null;release();release=null;
-        return new Response(workbook,{headers:{...headers,"content-type":"application/vnd.openxmlformats-officedocument.spreadsheetml.sheet","content-disposition":`attachment; filename="efe-${criteria.entity}-gruplu.xlsx"`}});
+        return new Response(workbook,{headers:{...headers,"content-type":"application/vnd.openxmlformats-officedocument.spreadsheetml.sheet","content-disposition":`attachment; filename="efe-${criteria.entity}${grouped?"-gruplu":""}.xlsx"`}});
       }
       release=reservePurchaseExport(user.company_id);
       if (!release) {
@@ -96,7 +97,7 @@ export const Route = createFileRoute("/api/purchase-export")({
     } catch (error) {
       try {db?.close();} finally {release?.();}
       const message=String(error?.message??"");
-      return new Response(message.startsWith("Excel (Gruplu)")?message:"Dışa aktarım isteği işlenemedi.",{status:400,headers});
+      return new Response(message.startsWith("Excel")||message.startsWith("Gruplu Excel")?message:"Dışa aktarım isteği işlenemedi.",{status:400,headers});
     }
   }}},
 });

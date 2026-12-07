@@ -50,7 +50,7 @@ function Cell({ column, row }) {
   return typeof value === "boolean" ? (value ? "Evet" : "Hayır") : String(value);
 }
 
-export function RecordScreen({ title, entity, columns: allColumns, create, actions = [], custom: Custom, read, pageReader, readonly = false, writePermission, organizationKind, definitionKind, productDefinitionId, productTypeScope, reportFrom, reportTo, reportGranularity, reportGroup, reportFilters, excelGrouped=false, disableBulk=false, detailPanels, detailComponent: DetailComponent }) {
+export function RecordScreen({ title, entity, columns: allColumns, create, actions = [], custom: Custom, read, pageReader, readonly = false, writePermission, organizationKind, definitionKind, productDefinitionId, productTypeScope, reportFrom, reportTo, reportGranularity, reportGroup, reportFilters, excelExport=false, excelGrouped=false, disableBulk=false, detailPanels, detailComponent: DetailComponent }) {
   const [page, setPage] = useState(0);
   const [search, setSearch] = useState("");
   const [sort,setSort]=useState({key:"",descending:false});
@@ -186,8 +186,8 @@ export function RecordScreen({ title, entity, columns: allColumns, create, actio
       setExporting(false);
     }
   }
-  function exportGroupedExcel() {
-    if(!excelGrouped)return;
+  function exportExcel(format) {
+    if((format==="xlsx"&&!excelExport)||(format==="xlsx_grouped"&&!excelGrouped))return;
     const form=document.createElement("form");
     form.method="POST";
     form.action="/api/purchase-export";
@@ -195,12 +195,14 @@ export function RecordScreen({ title, entity, columns: allColumns, create, actio
     const input=document.createElement("input");
     input.type="hidden";
     input.name="criteria";
-    input.value=JSON.stringify({...criteria,format:"xlsx",columns:visibleColumns.map(({key,label})=>({key,label}))});
+    input.value=JSON.stringify({...criteria,format,columns:visibleColumns.map(({key,label})=>({key,label}))});
     form.append(input);
     document.body.append(form);
     form.submit();
     form.remove();
   }
+  function exportDetailExcel(){exportExcel("xlsx");}
+  function exportGroupedExcel(){exportExcel("xlsx_grouped");}
   const cache = useQueryClient();
   const reload = () => cache.invalidateQueries({ predicate: query => query.queryKey[0] !== "auth" });
   const finishBulk=async result=>{choose([]);setBulkOpen(null);setBulkMessage({scope:bulkScope,text:result.changed+" kart güncellendi. İşlem: "+result.id});await reload();};
@@ -227,6 +229,7 @@ export function RecordScreen({ title, entity, columns: allColumns, create, actio
       {!readonly && (create || Custom) && canWrite && <Button size="sm" onClick={() => setEditor({})}>{create?.label ?? "Yeni kayıt"}</Button>}
       {(entity==="Product"||entity==="Party")&&permits(user,"system:admin")&&<Button asChild variant="outline" size="sm"><Link to="/tanimlar">Ana veri tanımları</Link></Button>}
       <Button size="sm" variant="outline" onClick={()=>{choose([]);reload();}}>Yenile</Button>
+      {excelExport&&<Button size="sm" variant="outline" onClick={exportDetailExcel} disabled={exporting||loading||!visible.length}>Excel</Button>}
       {excelGrouped&&<Button size="sm" variant="outline" onClick={exportGroupedExcel} disabled={exporting||loading||!visible.length}>Excel (Gruplu)</Button>}
       <Button size="sm" variant="outline" onClick={exportRows} disabled={exporting||loading||!visible.length}>{fullExport?"Sonuçları CSV aktar":serverGrid?"Sayfayı CSV aktar":"CSV / Excel"}</Button>
       <Button size="sm" variant="outline" onClick={()=>window.print()}>{serverGrid?"Sayfayı yazdır":"Yazdır"}</Button>
