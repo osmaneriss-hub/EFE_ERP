@@ -141,6 +141,11 @@ test("sevk anında rota varsayılan araç ve şoförü snapshot olarak irsaliyey
   assert.equal(result.driver_id,driver.id);assert.equal(result.driver_name_snapshot,"Rota Şoförü");
   assert.equal(result.route_id,route.id);assert.equal(result.route_code_snapshot,"RUT-TR");
   assert.equal(result.delivery_result,"delivered");assert.ok(result.dispatch_at);
+  const otherParty=await write(sr=>sr.entities.Party.create({code:"OTHER-ROUTE",legal_name:"Başka müşteri",party_type:"customer",is_active:true}));
+  const otherRoute=await write(sr=>saveCatalogMaster(sr,"DistributionRoute",{code:"RUT-OTHER",name:"Diğer müşteri rotası",default_vehicle_id:vehicle.id,default_driver_id:driver.id,is_active:true}));
+  await write(sr=>saveCatalogMaster(sr,"DistributionRouteStop",{route_id:otherRoute.id,sequence:1,party_id:party.id,is_active:true}));
+  const otherOrder=await write(sr=>createOrderImpl(sr,admin,{party_id:otherParty.id,lines:[{product_id:product.id,qty:1,unit_price:50,discount_rate:0}]}));
+  await assert.rejects(write(sr=>deliverOrderImpl(sr,otherOrder.id,undefined,{route_id:otherRoute.id})),/rotada durak/);
 });
 test("süresi dolmuş ehliyetli sürücü sevk emrine atanamaz",async t=>{
   const {party,product,admin,write,read}=await setup(t);
