@@ -421,3 +421,12 @@ Kaynak f79e8b470aaca6b15b2d040a952bf71b34b9b617. Sevk anında DeliveryNote'a ara
 - Teyit olayları zaman damgası, sonuç, teslim alan, açıklama ve authenticated actor_id ile geçmiş dizisine eklenir; delivered terminaldir.
 - CI run 47801629858: 352/352 test PASS, lint PASS, üretim derlemesi PASS, HTTP 1/1 PASS. Kanıt `audit/evidence/PANORAMA_B11_13_TEST.md`, devir `DURUM_DEVIR_B11_13.md`.
 - Açık: teslimat fotoğraf/imza/konum kanıtı, başarısız teslimat için araç/depoya iade ve araç dönüş mutabakatı, ayrı geçmiş ekranı. Main/canlı/deploy değişmedi; Panorama görsel kabulü NOT_RUN.
+
+
+## B11.14 — araç yükleme manifestosu ve kapasite ön kontrolü (7 Aralık 2026)
+- Kaynak aday: 91ba2d58040ad2f3f176785a311ae772a2fe7ed3 (devir dosyası commit'i); manifest servis/API/test/migration ve şirket kayıt modeli eklendi. Araç/sürücü/rota/kaynak depo ilişkileri, FEFO lot ön tahsisi, ürün fiziksel ölçülerinden ağırlık/hacim ve araç kapasite sınırları doğrulanır.
+- Manifesto yalnız `draft` oluşturur; bu aşamada fiili stok hareketi oluşturulmaz. Stok çıkışı/araç deposu girişi yükleme teyidi aşamasına bırakıldı.
+- Yeni test `tests/vehicle-load.test.js` ve `test:local` kapsamına eklendi. CI, lint, build, HTTP ve tarayıcı kabulü bu devir anında NOT_RUN; PASS ilan edilmez.
+- SQLite migration 057; `VehicleLoadManifest` şirket kapsamlı kayıt modeli. `main`, canlı ve deploy korunur.
+- Açık: Panorama manifest ekranı, yükleme teyidi ile atomik stok transferi, araç içi stok, teslimat bazlı iade/başarısız teslimat dönüşü, araç kapanış mutabakatı ve üç çözünürlük görsel kabulü.
+- Ayrıntı: `DURUM_DEVIR_B11_14.md`.
