@@ -1,4 +1,5 @@
 name: Panorama toplu kabul
+run-name: Panorama kabul — ${{ github.sha }}
 on:
   push:
     branches: [development/panorama-ilk-toplu]
