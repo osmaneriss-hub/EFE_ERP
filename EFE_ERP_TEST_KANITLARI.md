@@ -844,3 +844,7 @@ B11.6 testleri: workbook PK imzası, ZIP local entry decompress, workbook sheet 
 ## B11.8 — 5934 kaynak depo kriteri (7 Aralık 2026)
 
 Kaynak commit: 3a44e63b4aceaff21f5601ec4f0b5beedfefa00b. 5934 Günlük/Aylık Satış kırılımına kaynak depo kod/ad filtresi eklendi. Fatura doğrudan stok hareketi ve kaynak irsaliye/irsaliye stok hareketi ilişkileri şirket kapsamında eşleştirilir; iade, ters kayıt ve iptal olayları kaynak fatura numarasıyla aynı depoya bağlanır. EXISTS sorgusu olay satırlarını çoğaltmaz. UI + Zod şeması + sunucu rapor filtresi + sentetik fixture testleri güncellendi. Kanıt: audit/evidence/PANORAMA_B11_8_TEST.md. CI run 47784664046: 346/346 test PASS, lint PASS, build PASS, HTTP 1/1 PASS. Şema 054, migration yok; main/deploy yok. Araç, rut ve tahsilat yöntemi filtreleri veri ilişkileri doğrulanmadığı için kapsam dışı ve açık eksiktir. Gerçek tarayıcı/Panorama ekran karşılaştırması üç çözünürlükte NOT_RUN; ekran TAM değildir.
+
+### Ek HTTP sözleşme testi — 7 Aralık 2026
+
+Commit `9fe1304c0adc316cb3513d1fa2638e6a574e28fc`, run 47785229775: 5934 raporunun HTTP kabulüne `warehouse` kriterinin kabulü ve geçersiz sayısal tipin reddi eklendi. Bu takip koşusu son devir anında IN_PROGRESS. B11.8 özellik kodunun önceki tam kabulü commit 3a44e63b4aceaff21f5601ec4f0b5beedfefa00b üzerinde 346/346 test, lint, build ve HTTP 1/1 PASS'tir. Yeni HTTP takip koşusunun sonucu alınmadan son commit için PASS beyanı verilmez.
