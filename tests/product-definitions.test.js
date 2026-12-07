@@ -310,8 +310,8 @@ test("daily and monthly sales performance groups by event date and reconciles re
  const distributor=await write(s=>s.entities.OrganizationUnit.create({kind:"distributor",code:"DIST-1",name:"Konya Distribütörü",is_active:true}));
  const warehouse=await write(s=>s.entities.Warehouse.create({code:"WH-PER",name:"Merkez Depo",is_active:true}));
  const warehouse2=await write(s=>s.entities.Warehouse.create({code:"WH-ANK",name:"Ankara Depo",is_active:true}));
- const firstDelivery=await write(s=>s.entities.DeliveryNote.create({doc_no:"IRS-PER-1",status:"invoiced"}));
- const secondDelivery=await write(s=>s.entities.DeliveryNote.create({doc_no:"IRS-PER-2",status:"invoiced"}));
+ const firstDelivery=await write(s=>s.entities.DeliveryNote.create({doc_no:"IRS-PER-1",status:"invoiced",vehicle_id:"vehicle-1",vehicle_code_snapshot:"AR-01",vehicle_plate_snapshot:"34 ABC 123",driver_id:"driver-1",driver_code_snapshot:"DRV-01",driver_name_snapshot:"Deneme Şoförü",route_id:"route-1",route_code_snapshot:"RUT-KNY",route_name_snapshot:"Konya Merkez"}));
+ const secondDelivery=await write(s=>s.entities.DeliveryNote.create({doc_no:"IRS-PER-2",status:"invoiced",vehicle_id:"vehicle-2",vehicle_code_snapshot:"AR-02",vehicle_plate_snapshot:"06 XYZ 006",driver_id:"driver-2",driver_code_snapshot:"DRV-02",driver_name_snapshot:"Ankara Şoförü",route_id:"route-2",route_code_snapshot:"RUT-ANK",route_name_snapshot:"Ankara Merkez"}));
  await write(s=>s.entities.StockMovement.create({doc_type:"delivery_note",doc_no:"IRS-PER-1",movement_type:"sale_issue",warehouse_id:warehouse.id,product_id:p.id,qty:-10}));
  await write(s=>s.entities.StockMovement.create({doc_type:"delivery_note",doc_no:"IRS-PER-2",movement_type:"sale_issue",warehouse_id:warehouse2.id,product_id:p.id,qty:-5}));
  await write(s=>s.entities.Product.update(p.id,{product_type:"Hammadde",category_id:category.id,brand_id:brand.id,distributor_id:distributor.id}));
@@ -380,6 +380,16 @@ test("daily and monthly sales performance groups by event date and reconciles re
   assert.equal(readMasterGrid(db,b,{...c,report_filters:{warehouse:"WH-PER"}}).total,0);
   const warehouseExport=masterExportBatches(db,a,{...c,report_filters:{warehouse:"WH-PER"}})(2048);
   assert.equal(warehouseExport.length,1);assert.equal(warehouseExport[0].net_sales_net,100);
+  const vehicleRows=readMasterGrid(db,a,{...c,report_filters:{vehicle:"34 ABC 123"}});
+  assert.equal(vehicleRows.total,1);assert.deepEqual([vehicleRows.rows[0].sales_qty,vehicleRows.rows[0].net_sales_net],[10,100]);
+  const driverRows=readMasterGrid(db,a,{...c,report_filters:{driver:"Deneme Şoförü"}});
+  assert.equal(driverRows.total,1);assert.equal(driverRows.rows[0].net_sales_net,100);
+  const routeRows=readMasterGrid(db,a,{...c,report_filters:{route:"RUT-KNY"}});
+  assert.equal(routeRows.total,1);assert.equal(routeRows.rows[0].net_sales_net,100);
+  const routeReturnRows=readMasterGrid(db,a,{...c,report_filters:{route:"RUT-ANK"}});
+  assert.equal(routeReturnRows.total,1);assert.deepEqual([routeReturnRows.rows[0].sales_return_qty,routeReturnRows.rows[0].sales_return_reversal_qty,routeReturnRows.rows[0].net_sales_net],[2,1,40]);
+  const transportExport=masterExportBatches(db,a,{...c,report_filters:{vehicle:"34 ABC 123"}})(2048);
+  assert.equal(transportExport.length,1);assert.equal(transportExport[0].net_sales_net,100);
   const bankTransferRows=readMasterGrid(db,a,{...c,report_filters:{payment_method:"bank_transfer"}});
   assert.equal(bankTransferRows.total,1);
   assert.deepEqual([bankTransferRows.rows[0].sales_qty,bankTransferRows.rows[0].net_sales_net],[10,100]);
