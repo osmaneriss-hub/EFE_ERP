@@ -9,3 +9,9 @@
 
 ## Açık kabul
 Tam test paketi, lint, üretim derlemesi, HTTP kabulü; 1366×768, 1440×900, 1920×1080 gerçek tarayıcı ekranları ve Panorama referans karşılaştırması.
+
+## CI workflow correction — 7 Aralık 2026
+
+- Run 47905783411 failed before job creation because the new `workflow_dispatch` block was accidentally at YAML top level instead of nested under `on:`.
+- Indentation corrected. The next workflow run must be inspected before claiming acceptance.
+- Source code SHA remains 67547ec3cfd83d65f958cdb17bbf5f94a059f39f; current commit changes workflow configuration only.
