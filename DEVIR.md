@@ -456,3 +456,37 @@ B11.15 kabul sonucu (7 Aralık 2026 11:05 UTC):
 - Bu run, test dosyalarındaki iki düzeltmeyi içeren commit `4a1cc6e08a84b2815336f875b42e913f8a7afd80` üzerinde çalıştı.
 - Tarayıcıda gerçek ekran/görsel kabulü bu workflow kapsamında çalıştırılmıyor; bu nedenle Panorama ekran benzerliği veya araç yükleme ekranı tamamlandı sayılmaz.
 - Araç yükleme backend manifestosu oluşturma katmanı mevcut; `araclar.jsx` ve dağıtım rota sayfaları RecordScreen tanımları kullanıyor. Açık geliştirme: manifest liste/detay/oluşturma ekranı, onayla birlikte kaynak depodan araç deposuna atomik lot-seri transferi, teslimat/iadeler ve mutabakat. Bunlar ayrı gerçek testlerle tamamlanmalıdır.
+
+
+## B11.16 — lojistik araç yükleme ekranı kaynak/şartname eşleştirmesi (7 Aralık 2026)
+
+### Referans tasarım
+- Tasarım dalı `design/panorama-ekran-katalogu`, `PANORAMA_TASARIM/09_LOJISTIK/LOJ-009_ARAC_YUKLEME`, LOJ-010 işlem kartı ve LOJ-011 yükleme listeleri.
+- LOJ-009 liste filtreleri: araç, şoför, rut, sevk tarihi, durum; kolonlar kod, araç yükleme, araç, şoför, rut, sevk tarihi, durum.
+- LOJ-009 liste eylemleri: Yeni, Düzenle, İzle, Yenile, Filtrele/temizle, kolon ayarları, Excel aktar, Yardım, Kapat.
+- LOJ-010 kart alanları: yükleme kodu, araç, şoför, sevk tarihi, kaynak depo, rut, siparişler, ürün toplamları, mevcut stok, yüklenen/eksik miktar, ağırlık/hacim. Kart eylemleri: Kaydet, Kaydet ve Yeni/Kapat, Kopyala, İzle, Yazdır, Dosya Ekle, Geçmiş, Kapat.
+- LOJ-011 ayrı yükleme listesi görünümüdür; aynı temel filtre ve liste eylemlerini gerektirir.
+
+### Mevcut kodla karşılaştırma
+- `VehicleLoadManifest` entity kaydı ve migration 057 yalnız belge numarası benzersizliğini sağlar.
+- `createVehicleLoadManifest` etkin araç/şoför/ana depo, araç içi depo, rota uyumu, ürün ölçüleri, ağırlık-hacim kapasitesi ve FEFO lot tahsisini kontrol ederek **draft** manifesto kaydeder.
+- Bu işlem stok hareketi üretmez; dolayısıyla yükleme onayı/fiilî transfer olarak kullanılamaz.
+- `araclar.jsx`, `dagitim-rutlari.jsx`, `dagitim-rut-duraklari.jsx` RecordScreen tanımlarına yönleniyor. Ayrı LOJ-009/010/011 rotaları ve manifest liste/kart ekranı bulunmuyor.
+- Şartname veri/API eşleştirme tabloları da bu ekranlarda mevcut rota/model/API'yi EKSİK işaretliyor; yeni backend fonksiyonu bu boşluğu henüz tamamlamıyor.
+
+### Uygulama sırası ve zorunlu güvenlik kapıları
+1. Manifesto liste/filtre/detay ve kart API'si; şirket kapsamı, pagination, read/write permissions.
+2. Taslak düzenleme ve yeniden hesaplama: kaynak stok, FEFO/SKT, seri, lot, ürün ölçüleri ve kapasite sunucu tarafında yeniden doğrulanmalı.
+3. Onay/fiilî yükleme: tek transaction içinde manifesto durum kilidi + kaynak depo çıkışı + araç deposu girişi + lot/seri kimliği ve maliyetin korunması. Çift onay idempotent reddedilmeli; kısmi yazım imkânsız olmalı.
+4. Siparişten yükleme ve sipariş satırı tahsislerinin fazla yüklemeyi engellemesi.
+5. Teslimat/eksik teslimat/başarısız teslimat, araçtan iade ve araç dönüş sayımı; farklar gerekçeli, izlenebilir ve ters kayıtla düzeltilebilir olmalı.
+6. LOJ-009/010/011 görsel ve işlev kabulü: gerçek uygulama, gerçek API, rol/durum kombinasyonları ve 1366×768, 1440×900, 1920×1080 ekran görüntüleri.
+
+### Kabul durumu
+- Backend draft manifesto birimi: mevcut testler kapsamında kısmi.
+- Manifesto liste/kart UI: NOT_RUN / henüz yok.
+- Fiilî stok transferi/onay: EKSİK.
+- Araç dönüş mutabakatı: EKSİK.
+- Panorama gerçek ekran görsel karşılaştırması: NOT_RUN.
+- Son genel CI kanıtı B11.15 run 47806454346: 355/355 yerel test, lint, build ve HTTP kabul PASS. Bu sonuç araç yükleme modülünün tamamlandığı anlamına gelmez.
+- Main, canlı DB ve deployment değiştirilmedi.
