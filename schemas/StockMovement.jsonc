@@ -59,7 +59,8 @@
         "production_receipt",
         "production_receipt_reversal",
         "purchase_return_out",
-        "sales_return_reversal_out"
+        "sales_return_reversal_out",
+        "delivery_return_in"
       ]
     },
     "qty": {

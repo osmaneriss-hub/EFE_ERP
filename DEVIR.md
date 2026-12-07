@@ -563,3 +563,7 @@ B11.15 kabul sonucu (7 Aralık 2026 11:05 UTC):
 ## B11.28 ek kontrol — seri numaralı araç yüklemesi
 - Kaynak incelemesinde FEFO tahsisinin seri numarasını manifestoya yazdığı, fakat kesin depo transferi çağrısına aktarmadığı saptandı. Transfer çağrısına seri numarası eklendi; kaynak lot/seri eşleşmesi warehouseTransfer içinde doğrulanıyor.
 - B11.29 için araç dönüşünde eksik/fazla, hasarlı, yakıt ve kilometre kayıtları ayrı ayrı ele alınacak; fiziksel sayım ve onay olmadan otomatik stok düzeltmesi yapılmayacak.
+
+## B11.28 şema kontrolü
+- Araçtan dönen teslim edilmeyen stok hareketinin `delivery_return_in` tipi StockMovement şemasına eklendi.
+- Seri numarası, SKT ve raf konumları WarehouseTransfer şemasına eklendi; seri izlenebilirliği belge doğrulamasında kaybolmuyor.
