@@ -440,3 +440,11 @@ B11.14 CI hata incelemesi (7 Aralık 2026):
 - Tek kök neden: `tests/backup.test.js` içindeki `CURRENT_SCHEMA=56` sabiti, migration 057 eklendiği halde güncellenmemişti. Birden fazla yedek/geri yükleme testi aynı nedenle `57 !== 56` verdi; ayrı ayrı ürün hataları değildi.
 - Düzeltme commit'i `19d0e9a537cbe568d5bceb71564cb3620adc51bc`: sabit 57 yapıldı. Bu düzeltme için yeni Actions run henüz sorguda görünmedi; tekrar CI doğrulaması bekleniyor.
 - Uyarılar: SQLite experimental ve GitHub Actions Node 20 deprecation uyarıları testin başarısızlık nedeni değil. Main/canlı/deploy etkilenmedi.
+
+
+B11.15 CI devam incelemesi (7 Aralık 2026):
+- Run 47804934319'da önceki yedekleme testleri artık geçti. Yeni yerel test aşamasında iki test beklentisi kaldı:
+  1. `tests/product-definitions.test.js`: ürün özellik testi eski şema 56 bekliyordu; güncel migration 057 nedeniyle beklenen değer 57 olmalı. Test beklentisi güncellendi.
+  2. `tests/vehicle-load.test.js`: FEFO tahsis miktarı kayıt modeli tarafından sayısal 12.5 olarak döndürülüyor; test metin "12.500" bekliyordu. Test, gerçek sayısal sözleşmeye göre 12.5 olarak düzeltildi. Üretim hesaplaması değiştirilmedi.
+- İlgili test dosyaları güncellendi. Son commitlerin Actions sonuçları henüz doğrulanmadı; PASS iddiası yok.
+- Lint, üretim derlemesi ve HTTP kabulü önceki run'da PASS. Main/canlı/deploy korunuyor.
