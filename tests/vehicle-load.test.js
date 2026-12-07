@@ -251,6 +251,7 @@ test("vehicle return stock reconciliation transfers verified residual serial lot
  assert.equal(remaining.reduce((sum,row)=>sum+row.qtyM,0n),0n);
  const source=await write(s=>stockLotsRaw(s,{warehouse_id:base.source.id,product_id:base.product.id}));
  assert.equal(source.reduce((sum,row)=>sum+row.qtyM,0n),2002000n);
+ assert.deepEqual(source.map(row=>row.serial_no).filter(Boolean).sort(),["SN-R1","SN-R2"]);
  await assert.rejects(write(s=>reconcileVehicleReturnStock(s,admin,{check_id:check.id,reason:"Tekrar deneme",physical_return_confirmed:true})),/açık stok incelemesi/);
 });
 test("vehicle return stock reconciliation rejects stale balances without writes",async t=>{

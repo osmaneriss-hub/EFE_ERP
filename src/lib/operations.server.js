@@ -61,8 +61,10 @@ export async function warehouseTransfer(sr, input, holdAuthorization) {
     lot_no, expiry_date, serial_no:serial_no||undefined, from_location_id:source?.id,to_location_id:target?.id,from_location_code:source?.code,to_location_code:target?.code,qty:fmt(quantity,3),date,
   });
   await sr.entities.StockMovement.bulkCreate([
-    {...baseMove(product,from,lot_no,expiry_date,doc_no,"warehouse_transfer"),location_id:source?.id,location_code:source?.code,serial_no:serial_no||undefined,movement_type:"transfer_out",qty:-fmt(quantity,3),unit_cost:fmt(cost,6),total_cost:-fmt(total)},
-    {...baseMove(product,to,lot_no,expiry_date,doc_no,"warehouse_transfer"),location_id:target?.id,location_code:target?.code,serial_no:serial_no||undefined,movement_type:"transfer_in",qty:fmt(quantity,3),unit_cost:fmt(cost,6),total_cost:fmt(total)},
+    // Existing serial identity is propagated by traceStockMovement from the latest ledger row.
+    // Supplying serial_no here would be treated as a duplicate serial receipt.
+    {...baseMove(product,from,lot_no,expiry_date,doc_no,"warehouse_transfer"),location_id:source?.id,location_code:source?.code,movement_type:"transfer_out",qty:-fmt(quantity,3),unit_cost:fmt(cost,6),total_cost:-fmt(total)},
+    {...baseMove(product,to,lot_no,expiry_date,doc_no,"warehouse_transfer"),location_id:target?.id,location_code:target?.code,movement_type:"transfer_in",qty:fmt(quantity,3),unit_cost:fmt(cost,6),total_cost:fmt(total)},
   ]);
   return transfer;
 }
