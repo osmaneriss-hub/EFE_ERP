@@ -433,3 +433,10 @@ Kaynak f79e8b470aaca6b15b2d040a952bf71b34b9b617. Sevk anında DeliveryNote'a ara
 
 
 B11.14 devam notu: test fixture stok miktarı, ağırlık kapasitesi sınırını stok yetersizliği hatasından bağımsız sınayacak şekilde 2.000 birime çıkarıldı; yetersiz stok testi 2.001 birim olarak ayrıştırıldı. Son kod/test commit'i `d0174cf76bd9f793c783ed80165fcfdebbcac0fb`. Commit için push-event Actions sorgusunda henüz workflow run dönmedi; yerel test, lint, build, HTTP ve browser sonucu NOT_RUN. Önceki B11.14 devir notu geçerlidir.
+
+
+B11.14 CI hata incelemesi (7 Aralık 2026):
+- GitHub Actions run 47803872646 / Panorama toplu kabul başarısızdı. Lint PASS, üretim derlemesi PASS, HTTP kabulü PASS; yalnız yerel test aşaması FAIL.
+- Tek kök neden: `tests/backup.test.js` içindeki `CURRENT_SCHEMA=56` sabiti, migration 057 eklendiği halde güncellenmemişti. Birden fazla yedek/geri yükleme testi aynı nedenle `57 !== 56` verdi; ayrı ayrı ürün hataları değildi.
+- Düzeltme commit'i `19d0e9a537cbe568d5bceb71564cb3620adc51bc`: sabit 57 yapıldı. Bu düzeltme için yeni Actions run henüz sorguda görünmedi; tekrar CI doğrulaması bekleniyor.
+- Uyarılar: SQLite experimental ve GitHub Actions Node 20 deprecation uyarıları testin başarısızlık nedeni değil. Main/canlı/deploy etkilenmedi.
