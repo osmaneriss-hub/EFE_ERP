@@ -40,7 +40,7 @@ export const routePermissions = {
 
 export const recordPermissions = {
   OrganizationUnit:"system:admin", CatalogDefinition:"system:admin", Vehicle:"system:admin", Driver:"system:admin", DistributionRoute:"system:admin", ProductBarcode:"system:admin", ProductUnit:"system:admin", ProductPrice:"system:admin", ProductAlternative:"system:admin", ProductComposition:"system:admin", ProductAttributeDefinition:"system:admin", ProductAttributeValue:"system:admin", ProductStockReport:"system:admin", ProductMovementReport:"system:admin", ProductPeriodReport:"system:admin", ProductInvoiceSummaryReport:"system:admin", ProductInvoiceLineReport:"system:admin", ProductPartyPerformanceReport:"system:admin", ProductRepresentativePerformanceReport:"system:admin", ProductSalesPeriodReport:"system:admin", Party:"catalog:read", Product:["catalog:read","products:read"],
-  Warehouse:"warehouse:read", StockMovement:"warehouse:read", DeliveryNote:"dispatch:read",
+  Warehouse:"warehouse:read", StockMovement:"warehouse:read", DeliveryNote:"dispatch:read", Personnel:"hr:read",
   SalesOrder:["orders:read","orders:own"], Quote:"quotes:read",
   SalesInvoice:"invoices:read", SalesReturn:"invoices:read", Collection:"collections:read",
   PurchaseOrder:"purchase:read", PurchaseInvoice:"purchase:read", PurchaseReturn:"purchase:read", Account:"ledger:read",
