@@ -24,7 +24,9 @@ export default function VehicleLoadScreen(){
  const [selected,setSelected]=useState(null);
  const [busy,setBusy]=useState(false);
  const [creating,setCreating]=useState(false);
- const [returnForm,setReturnForm]=useState({odometer_km:"",fuel_added_liters:"",fuel_cost:"",return_condition:"good",damage_note:""});\n const [reconcileReason,setReconcileReason]=useState("");\n const [physicalReturnConfirmed,setPhysicalReturnConfirmed]=useState(false);
+ const [returnForm,setReturnForm]=useState({odometer_km:"",fuel_added_liters:"",fuel_cost:"",return_condition:"good",damage_note:""});
+ const [reconcileReason,setReconcileReason]=useState("");
+ const [physicalReturnConfirmed,setPhysicalReturnConfirmed]=useState(false);
  const canCreate=permits(user,"dispatch:write");
  const [actionError,setActionError]=useState("");
  const canConfirm=permits(user,"dispatch:write")&&permits(user,"warehouse:write");
