@@ -430,3 +430,6 @@ Kaynak f79e8b470aaca6b15b2d040a952bf71b34b9b617. Sevk anında DeliveryNote'a ara
 - SQLite migration 057; `VehicleLoadManifest` şirket kapsamlı kayıt modeli. `main`, canlı ve deploy korunur.
 - Açık: Panorama manifest ekranı, yükleme teyidi ile atomik stok transferi, araç içi stok, teslimat bazlı iade/başarısız teslimat dönüşü, araç kapanış mutabakatı ve üç çözünürlük görsel kabulü.
 - Ayrıntı: `DURUM_DEVIR_B11_14.md`.
+
+
+B11.14 devam notu: test fixture stok miktarı, ağırlık kapasitesi sınırını stok yetersizliği hatasından bağımsız sınayacak şekilde 2.000 birime çıkarıldı; yetersiz stok testi 2.001 birim olarak ayrıştırıldı. Son kod/test commit'i `d0174cf76bd9f793c783ed80165fcfdebbcac0fb`. Commit için push-event Actions sorgusunda henüz workflow run dönmedi; yerel test, lint, build, HTTP ve browser sonucu NOT_RUN. Önceki B11.14 devir notu geçerlidir.
