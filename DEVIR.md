@@ -576,3 +576,11 @@ B11.15 kabul sonucu (7 Aralık 2026 11:05 UTC):
 - 0052dc5 CI sonucu: 368 testten 367 PASS / 1 FAIL. Mevcut senaryo eski irsaliyede kısmi teslimat teyidinden sonra kalan teslimatın `delivered` olarak teyit edilmesine izin verilmesini, bu son teyitten sonra üçüncü teyidin reddedilmesini bekliyor.
 - Koruma artık önceki sonuç `partial` ise bir tamamlayıcı teyide izin verir; `delivered` veya `failed` kesin teyidinden sonra tekrar işlemi engeller. Araç manifestolu akışın stok iade kontrolü ayrıca manifestonun durumunu denetlemeye devam eder.
 - Yeni CI sonucu bekleniyor; test çalıştırılmadan PASS beyan edilmeyecek.
+
+
+## B11.29 — araç dönüş kontrolü
+- Commit `e43cf388faac48a7e5749b9d047d56d2477db5c0`: `VehicleReturnCheck` şirket kapsamlı kaydı, 058 benzersiz manifesto indeksi, `recordVehicleReturn` sunucu fonksiyonu ve LOJ-012 dönüş kontrol paneli eklendi.
+- Yükleme kilometresi manifesto snapshot'ına alınır. Yalnız teslimat ve araçtan kaynak depoya iade hareketleri tamamlanmış manifestoda dönüş kaydı açılır. Dönüş kilometresi geriye gidemez; hasar/bakım seçildiyse açıklama zorunludur.
+- Araç deposundaki sıfır dışı lot/seri bakiyesi `review_required` olarak kaydedilir; stok otomatik düzeltilmez. Yakıt tutarı kaydı gider/muhasebe fişi değildir; `expense_posted=false`. Nakit gider bağlantısı, tahsilat ve depozito mutabakatı açık.
+- B11.28 CI regresyonu: kısmi teslimattan sonra bir tamamlayıcı teslimat teyidi mümkün; final teyit sonrası tekrar engellenir.
+- Yeni 057→058 yedek/geri yükleme testi eklendi. CI, lint, build, HTTP ve tarayıcı/Panorama görsel kabulü henüz NOT_RUN.

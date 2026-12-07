@@ -6,7 +6,7 @@ import { join } from "node:path";
 import { DatabaseSync } from "node:sqlite";
 import { openDatabase } from "../src/lib/database.server.js";
 import { createBackup,restoreBackup,verifySqlite } from "../src/lib/backup.server.js";
-const CURRENT_SCHEMA=57;
+const CURRENT_SCHEMA=58;
 function fixture(t, version){
   const dir=mkdtempSync(join(tmpdir(),"efe-safe-backup-"));
   t.after(()=>rmSync(dir,{recursive:true,force:true}));
@@ -496,6 +496,27 @@ test("053 backup upgrades to current schema while preserving records and audit a
     insert(upgraded,"other","ProductAttributeValue","v3",value);
     assert.equal(verifySqlite(saved).schemaVersion,53);
     assert.equal(db.prepare("PRAGMA user_version").get().user_version,53);
+    assert.deepEqual(db.prepare("SELECT * FROM records").all(),before);
+  }finally{upgraded.close();}
+});
+
+test("057 → 058 araç dönüş kontrolü indeksini ekler, eski kayıtları ve şirket izolasyonunu korur",async t=>{
+  const {dir,source,db}=fixture(t,57);
+  const insert=(connection,company,id,data)=>connection.prepare("INSERT INTO records VALUES(?,?,?,?,?,?)")
+    .run(company,"VehicleReturnCheck",id,"2026-12-07","2026-12-07",JSON.stringify(data));
+  insert(db,"demo","old",{manifest_id:"manifest-1",status:"matched"});
+  const before=db.prepare("SELECT * FROM records").all();
+  const saved=join(dir,"v57.sqlite"),restored=join(dir,"v58.sqlite");
+  assert.equal((await createBackup(source,saved)).schemaVersion,57);
+  await restoreBackup(saved,restored);
+  const upgraded=openDatabase(restored);
+  try{
+    assert.equal(upgraded.prepare("PRAGMA user_version").get().user_version,CURRENT_SCHEMA);
+    assert.deepEqual(upgraded.prepare("SELECT * FROM records").all(),before);
+    insert(upgraded,"demo","duplicate",{manifest_id:"manifest-1",status:"review_required"});
+    assert.throws(()=>insert(upgraded,"demo","duplicate-2",{manifest_id:"manifest-1",status:"matched"}),/UNIQUE/);
+    insert(upgraded,"other","other-company",{manifest_id:"manifest-1",status:"matched"});
+    assert.equal(db.prepare("PRAGMA user_version").get().user_version,57);
     assert.deepEqual(db.prepare("SELECT * FROM records").all(),before);
   }finally{upgraded.close();}
 });
