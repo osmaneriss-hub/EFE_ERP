@@ -15,3 +15,12 @@
 - CI run 47883684654: 372 testten 370 PASS / 2 FAIL; lint, build ve HTTP PASS. Kök nedenler: 057→058 testinde mükerrer aynı-şirket kaydının beklenmeden eklenmesi ve ürün özellik regresyonunda eski `user_version=57` beklentisi. İkisi test beklentisi olarak 058'e göre düzeltildi; üretim iş mantığı değişmedi. Yeni CI bekleniyor.
 
 - CI 47884179638 kök nedenleri: şirket izolasyonu testinde `other` şirketinin FK kaydı eksikti; seri stok testinde seri takip protokolüne uymayan genel lot/seri hareketi kullanılmıştı. Testler gerçek şirket ve `SER-<seri>` giriş akışına göre düzeltildi. Üretim kodunda bu iki test hatası nedeniyle değişiklik yapılmadı.
+
+## B11.30 — araç dönüş stok mutabakatı (7 Aralık 2026)
+
+- Araç dönüş kontrolünde fark bulunan lot/seri bakiyeleri için LOJ-013 yetkili teslim alma akışı eklendi. Kullanıcı fiziki teslim teyidi ve en az 10 karakterlik gerekçe vermeden işlem yapılamaz.
+- İşlem öncesi kayıtlı dönüş sayımı ile canlı araç depo bakiyesi lot + SKT + raf + seri + miktar bazında birebir karşılaştırılır. Sayımdan sonra değişen, bloke edilmiş veya negatif bakiyeli stok otomatik aktarılmaz.
+- Yalnız doğrulanmış pozitif bakiyeler kaynak ana depoya normal depo transfer belgeleriyle aktarılır; transfer kimlikleri, kullanıcı, zaman ve gerekçe dönüş kontrolüne yazılır. Tekrar çalıştırma engellenir. Hasarlı/bakım durumundaki araç otomatik hizmete açılmaz.
+- Yakıt tutarı gider/muhasebe kaydı değildir; bu iş kapsamında gider bağlantısı açılmadı.
+- Kaynak commit: 0279f62be2dab8fa2bb4aef6c2897ce4f669fd4d. CI henüz yeni commit için tetiklenmedi; önceki run 47900440620 eski SHA 22806dcc8d1ae141917f871eeae0ab3089945b31 üzerinde QUEUED kaldı. Bu nedenle test kabulü PASS değildir.
+- Gerçek tarayıcı/Panorama üç çözünürlük görsel kabulü NOT_RUN; ekran TAM olarak işaretlenmedi. Main/canlı/deploy korunur.
