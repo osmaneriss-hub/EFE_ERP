@@ -394,7 +394,7 @@ export const deliverOrder = createServerFn({ method: "POST" })
 
 export const confirmDelivery=createServerFn({method:"POST"}).middleware([permissionWrite("dispatch:write")])
   .validator(z.object({id,result:z.enum(["delivered","partial","failed"]),recipient_name:z.string().trim().max(120).optional(),reason:z.string().trim().max(500).optional(),note:z.string().trim().max(500).optional()}))
-  .handler(({data,context})=>confirmDeliveryImpl(sr(context),data.id,data));
+  .handler(({data,context})=>confirmDeliveryImpl(sr(context),data.id,data,context.user));
 
 export const invoiceDispatch=createServerFn({method:"POST"}).middleware([permissionWrite("invoices:post")])
   .validator(z.object({id,...exchangeFields})).handler(({data,context})=>invoiceDelivery(sr(context),data.id,data));
