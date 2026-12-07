@@ -140,6 +140,7 @@ test("sevk anında rota varsayılan araç ve şoförü snapshot olarak irsaliyey
   assert.equal(result.vehicle_id,vehicle.id);assert.equal(result.vehicle_plate_snapshot,"42 TR 042");
   assert.equal(result.driver_id,driver.id);assert.equal(result.driver_name_snapshot,"Rota Şoförü");
   assert.equal(result.route_id,route.id);assert.equal(result.route_code_snapshot,"RUT-TR");
+  assert.equal(result.route_stop_sequence_snapshot,1);assert.equal(result.delivery_address_snapshot.city,"Konya");
   assert.equal(result.delivery_result,"delivered");assert.ok(result.dispatch_at);
   const otherParty=await write(sr=>sr.entities.Party.create({code:"OTHER-ROUTE",legal_name:"Başka müşteri",party_type:"customer",is_active:true}));
   const otherRoute=await write(sr=>saveCatalogMaster(sr,"DistributionRoute",{code:"RUT-OTHER",name:"Diğer müşteri rotası",default_vehicle_id:vehicle.id,default_driver_id:driver.id,is_active:true}));
@@ -151,6 +152,9 @@ test("sevk anında rota varsayılan araç ve şoförü snapshot olarak irsaliyey
   await write(sr=>saveCatalogMaster(sr,"DistributionRouteStop",{route_id:inactiveRoute.id,sequence:1,party_id:party.id,is_active:false},inactiveStop.id));
   const inactiveOrder=await write(sr=>createOrderImpl(sr,admin,{party_id:party.id,lines:[{product_id:product.id,qty:1,unit_price:50,discount_rate:0}]}));
   await assert.rejects(write(sr=>deliverOrderImpl(sr,inactiveOrder.id,undefined,{route_id:inactiveRoute.id})),/en az bir etkin durak/);
+  const emptyRoute=await write(sr=>saveCatalogMaster(sr,"DistributionRoute",{code:"RUT-EMPTY",name:"Boş rota",is_active:true}));
+  const emptyOrder=await write(sr=>createOrderImpl(sr,admin,{party_id:party.id,lines:[{product_id:product.id,qty:1,unit_price:50,discount_rate:0}]}));
+  await assert.rejects(write(sr=>deliverOrderImpl(sr,emptyOrder.id,undefined,{route_id:emptyRoute.id})),/en az bir etkin durak/);
 });
 test("süresi dolmuş ehliyetli sürücü sevk emrine atanamaz",async t=>{
   const {party,product,admin,write,read}=await setup(t);
