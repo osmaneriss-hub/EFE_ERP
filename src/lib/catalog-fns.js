@@ -80,7 +80,7 @@ const masterEntities = {
   DistributionRouteStop:z.object({
     route_id:recordId,sequence:z.number().int().min(1).max(10000),party_id:recordId,address_id:optionalRef,
     address_snapshot:z.object({label:z.string().max(80).optional(),address:z.string().max(500).optional(),city:z.string().max(100).optional(),district:z.string().max(100).optional(),postal_code:z.string().max(20).optional()}).optional(),
-    planned_arrival:z.string().regex(/^([01]\\d|2[0-3]):[0-5]\\d$/).optional(),service_minutes:z.number().int().min(0).max(1440).optional(),
+    planned_arrival:z.string().regex(/^([01]\d|2[0-3]):[0-5]\d$/).optional(),service_minutes:z.number().int().min(0).max(1440).optional(),
     note:smallText,is_active:z.boolean().default(true),
   }),
 
