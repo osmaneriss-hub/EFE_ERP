@@ -25,7 +25,7 @@ const financialEntities = [
   "Account", "CashAccount", "CashMovement", "Cheque", "Collection", "DeliveryNote",
   "EDocument", "ETransformSettings", "Expense", "FixedAsset", "AssetSchedule", "JournalEntry",
   "PurchaseInvoice", "PurchaseReturn", "ForeignMovement", "ForeignValuationBatch", "PurchaseOrder", "Quote", "SalesInvoice", "SalesReturn",
-  "CostCenter", "StockMovement", "Warehouse", "BankStatementLine", "WarehouseLocation", "Project", "CatalogDefinition", "OrganizationUnit",
+  "CostCenter", "StockMovement", "Warehouse", "BankStatementLine", "WarehouseLocation", "Project", "CatalogDefinition", "OrganizationUnit", "Vehicle", "Driver", "DistributionRoute",
 ];
 const masterEntities = {
   Party: z.object({
@@ -57,6 +57,26 @@ const masterEntities = {
   }),
   CatalogDefinition:z.object({code,name,kind:z.enum(["category","subcategory","product_group","brand","responsible","representative","region","party_group","manufacturer","extra_product_group","segment","chain","deposit_return_movement","bank_definition","product_level1","product_level2"]),parent_id:z.union([z.uuid(),z.literal("")]).default(""),is_active:active}),
   Warehouse: z.object({ code, name, kind: z.enum(["main","returns"]), is_active: z.boolean().default(true) }),
+  Vehicle: z.object({
+    code, plate:z.string().trim().min(2).max(20), vehicle_type:z.enum(["truck","van","pickup","motorcycle","other"]),
+    brand:smallText,model:smallText,model_year:z.number().int().min(1950).max(2100).optional(),
+    capacity_kg:balance.optional(),capacity_m3:balance.optional(),distributor_id:optionalRef,default_driver_id:optionalRef,
+    warehouse_id:optionalRef,odometer_km:balance.optional(),status:z.enum(["active","maintenance","out_of_service"]).default("active"),
+    is_active:z.boolean().default(true),
+  }),
+  Driver: z.object({
+    code,full_name:name,personnel_id:optionalRef,phone:smallText,license_class:z.string().trim().max(30).optional(),
+    license_expiry:z.iso.date().optional(),distributor_id:optionalRef,is_active:z.boolean().default(true),
+  }),
+  DistributionRoute: z.object({
+    code,name,distributor_id:optionalRef,region_id:optionalRef,default_vehicle_id:optionalRef,default_driver_id:optionalRef,
+    weekdays:z.array(z.number().int().min(1).max(7)).max(7).optional(),
+    planned_distance_km:balance.optional(),planned_duration_minutes:z.number().int().min(0).max(100000).optional(),
+    stops:z.array(z.object({sequence:z.number().int().min(1),party_id:recordId,party_name:z.string().max(200).optional(),
+      address_id:optionalRef,address_snapshot:z.record(z.string(),z.unknown()).optional(),planned_arrival:z.string().max(10).optional(),
+      service_minutes:z.number().int().min(0).max(1440).optional()})).max(1000).optional(),
+    is_active:z.boolean().default(true),
+  }),
 };
 
 const fields = {
