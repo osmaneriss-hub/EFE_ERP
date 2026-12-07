@@ -73,7 +73,7 @@ export async function saveCatalogMaster(store,entity,data,id){
   }
   if(entity==="Vehicle"){
     merged.plate=String(merged.plate??"").trim().toLocaleUpperCase("tr-TR");
-    const plateKey=value=>String(value??"").replace(/[\\s-]/g,"").toLocaleUpperCase("tr-TR");
+    const plateKey=value=>String(value??"").replace(/[\s-]/g,"").toLocaleUpperCase("tr-TR");
     if((await collection.filter()).some(row=>row.id!==id&&plateKey(row.plate)===plateKey(merged.plate)))throw Error("Araç plakası aynı şirkette zaten kayıtlı.");
     if(merged.distributor_id){const d=await store.entities.OrganizationUnit.get(merged.distributor_id);if(d.kind!=="distributor"||!d.is_active)throw Error("Etkin distribütör seçilmelidir.");}
     if(merged.default_driver_id){const d=await store.entities.Driver.get(merged.default_driver_id);if(!d.is_active)throw Error("Etkin sürücü seçilmelidir.");if(merged.distributor_id&&d.distributor_id&&d.distributor_id!==merged.distributor_id)throw Error("Araç ve şoför aynı distribütöre bağlı olmalıdır.");}
