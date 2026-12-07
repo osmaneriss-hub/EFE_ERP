@@ -9,6 +9,7 @@ import {createVehicleLoadManifest,listVehicleLoadManifests,confirmVehicleLoadMan
 import {issueLots,warehouseByKind,stockLotsRaw} from "../src/lib/stock.server.js";
 
 import {saveCatalogMaster} from "../src/lib/master-data.server.js";
+import {deliverOrderImpl} from "../src/lib/sales-docs.server.js";
 
 
 const admin={id:"load-admin",role:"admin",company_id:"load-a"};
