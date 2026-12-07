@@ -4,7 +4,7 @@ import {mkdtempSync,rmSync} from "node:fs";
 import {tmpdir} from "node:os";
 import {join} from "node:path";
 import {inTransaction,companyStore} from "../src/lib/database.server.js";
-import {createVehicleLoadManifest} from "../src/lib/vehicle-load.server.js";
+import {createVehicleLoadManifest,listVehicleLoadManifests} from "../src/lib/vehicle-load.server.js";
 
 const admin={id:"load-admin",role:"admin",company_id:"load-a"};
 async function fixture(t){
@@ -23,6 +23,22 @@ async function fixture(t){
  });
  return {write,base};
 }
+
+import {listVehicleLoadManifests} from "../src/lib/vehicle-load.server.js";
+test("manifest list is company-scoped, filterable and paginated",async t=>{
+ const {write,base}=await fixture(t);
+ const first=await write(s=>createVehicleLoadManifest(s,admin,{vehicle_id:base.vehicle.id,driver_id:base.driver.id,source_warehouse_id:base.source.id,load_date:"2026-12-06",lines:[{product_id:base.product.id,qty:2}]}));
+ await write(s=>createVehicleLoadManifest(s,admin,{vehicle_id:base.vehicle.id,driver_id:base.driver.id,source_warehouse_id:base.source.id,load_date:"2026-12-07",lines:[{product_id:base.product.id,qty:3}]}));
+ const result=await write(s=>listVehicleLoadManifests(s,{vehicle_id:base.vehicle.id,from:"2026-12-07",limit:1,offset:0}));
+ assert.equal(result.total,1);
+ assert.equal(result.items.length,1);
+ assert.equal(result.items[0].load_date,"2026-12-07");
+ const all=await write(s=>listVehicleLoadManifests(s,{limit:1}));
+ assert.equal(all.total,2);
+ assert.equal(all.items[0].load_date,"2026-12-07");
+ assert.equal(first.status,"draft");
+});
+
 test("manifest snapshots vehicle, driver, route, FEFO stock and exact weight/volume",async t=>{
  const {write,base}=await fixture(t);
  const manifest=await write(s=>createVehicleLoadManifest(s,admin,{vehicle_id:base.vehicle.id,driver_id:base.driver.id,source_warehouse_id:base.source.id,
