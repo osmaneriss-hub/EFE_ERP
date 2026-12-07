@@ -90,3 +90,7 @@ Sıradaki iş: 5934 satış raporunun ödeme tipi, depo, araç, rut, şehir/ilç
 ## B11.8 — 5934 kaynak depo kriteri (7 Aralık 2026)
 
 Kaynak commit: 3a44e63b4aceaff21f5601ec4f0b5beedfefa00b. 5934 satış raporuna kaynak depo kod/ad filtresi eklendi; doğrudan fatura ve kaynak irsaliye stok hareketleri, iade/ters kayıt/iptal kaynak fatura bağlantısı şirket kapsamında doğrulanır. UI, Zod ve sunucu sorgusu güncellendi. CI run 47784664046: 346/346 test, lint, build ve HTTP 1/1 PASS. Kanıt: audit/evidence/PANORAMA_B11_8_TEST.md. Şema 054, migration yok; main/deploy yok. Araç/rut/tahsilat yöntemi ilişkileri henüz doğrulanmadı; ekranın üç çözünürlükte görsel Panorama kabulü NOT_RUN. Ekran TAM değildir.
+
+
+## B11.9 — 5934 tahsilat yöntemi filtresi (7 Aralık 2026)
+Kaynak commit 15996fa668d95a41db897149bd211a92e62aef11; CI run 47785937139: 346/346 yerel PASS, lint/build/HTTP 1/1 PASS. Filtre nakit/banka havalesi-EFT/kart/çek/senet seçeneklerini kesinleşmiş Collection.allocations → SalesInvoice eşleşmesiyle uygular; iptal/dağıtılmamış tahsilat hariç, şirket kapsamı korunur. CSV ve iade/ters/iptal kaynak faturası regresyonları eklendi. Kanıt audit/evidence/PANORAMA_B11_9_TEST.md; artifact 16044347749. Şema 054; migration yok. Main/canlı korunur. Panorama görsel karşılaştırması NOT_RUN; 5934 ekran TAM değildir.
