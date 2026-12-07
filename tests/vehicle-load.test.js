@@ -24,7 +24,6 @@ async function fixture(t){
  return {write,base};
 }
 
-import {listVehicleLoadManifests} from "../src/lib/vehicle-load.server.js";
 test("manifest list is company-scoped, filterable and paginated",async t=>{
  const {write,base}=await fixture(t);
  const first=await write(s=>createVehicleLoadManifest(s,admin,{vehicle_id:base.vehicle.id,driver_id:base.driver.id,source_warehouse_id:base.source.id,load_date:"2026-12-06",lines:[{product_id:base.product.id,qty:2}]}));
