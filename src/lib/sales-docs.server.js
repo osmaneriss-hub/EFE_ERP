@@ -245,6 +245,8 @@ export async function confirmDeliveryImpl(sr,deliveryNoteId,input,user){
         line_cost_total:fmt(costTotal(delivered,cost))};
       returnedByLine.push({product_id:line.product_id,product_name:line.product_name,qty:fmt(returned,3)});
     }
+    const shippedTotal=confirmedLines.reduce((sum,line)=>sum+scaled(line.qty,3),0n);
+    if(result==="partial"&&(returnedQty<=0n||returnedQty>=shippedTotal))throw new Error("Kısmi teslimat için hem teslim edilen hem iade edilen miktar bulunmalıdır; tümü teslim edilemediyse başarısız seçin.");
     const order=await sr.entities.SalesOrder.get(note.order_id);
     const allDelivered=revisedOrderLines.every(line=>scaled(line.delivered_qty??0,3)>=scaled(line.qty,3));
     const anyDelivered=revisedOrderLines.some(line=>scaled(line.delivered_qty??0,3)>0n);
