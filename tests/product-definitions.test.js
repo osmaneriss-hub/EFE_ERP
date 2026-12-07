@@ -134,7 +134,7 @@ test("typed product attributes persist, reject invalid types and preserve audit 
   assert.equal(readMasterGrid(db,b,{...criteria,entity:"ProductAttributeValue",sortKey:"attribute_code"}).total,0);
   assert.throws(()=>readMasterGrid(db,{...a,role:"sales"},q),/yetkisi/);
   assert.ok(cardAuditPage(db,"a",{entity:"Product",record_id:p.id}).rows.some(x=>x.entity==="ProductAttributeValue"&&x.changes.some(c=>c.field==="value_number")));
-  assert.equal(db.prepare("PRAGMA user_version").get().user_version,57);
+  assert.equal(db.prepare("PRAGMA user_version").get().user_version,58);
  });
 });
 
