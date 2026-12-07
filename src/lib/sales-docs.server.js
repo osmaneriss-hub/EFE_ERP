@@ -100,7 +100,7 @@ export async function deliverOrderImpl(sr, orderId, quantities, transport = {}) 
     ...(driver?{driver_id:driver.id,driver_code_snapshot:driver.code,driver_name_snapshot:driver.full_name}:{}),
     ...(route?{route_id:route.id,route_code_snapshot:route.code,route_name_snapshot:route.name}:{}),
     ...(matchedStop?{route_stop_id:matchedStop.id,route_stop_sequence_snapshot:matchedStop.sequence,planned_arrival_snapshot:matchedStop.planned_arrival??"",delivery_address_snapshot:deliveryAddressSnapshot,delivery_address_label_snapshot:deliveryAddressSnapshot.label??"",delivery_city_snapshot:deliveryAddressSnapshot.city??"",delivery_district_snapshot:deliveryAddressSnapshot.district??""}:{}),
-    dispatch_at:new Date().toISOString(),delivery_result:"delivered",
+    dispatch_at:new Date().toISOString(),delivery_result:"in_transit",
   };
   const orderLines=(order.lines??[]).map(line=>({...line}));
   const requested=new Map();
@@ -167,6 +167,23 @@ export async function deliverOrderImpl(sr, orderId, quantities, transport = {}) 
     delivery_no:doc_no, shipment_count:sequence, lines:orderLines,
   });
   return dn;
+}
+
+export async function confirmDeliveryImpl(sr,deliveryNoteId,input){
+  const note=await sr.entities.DeliveryNote.get(deliveryNoteId);
+  if(note.delivery_result==="delivered")throw new Error("Teslimatı tamamlanmış irsaliye yeniden teyit edilemez.");
+  const result=input.result;
+  const recipient=String(input.recipient_name??"").trim();
+  const reason=String(input.reason??"").trim();
+  if(["delivered","partial"].includes(result)&&!recipient)throw new Error("Teslim alan kişi zorunludur.");
+  if(["partial","failed"].includes(result)&&!reason)throw new Error("Kısmi/başarısız teslimat için açıklama zorunludur.");
+  return sr.entities.DeliveryNote.update(deliveryNoteId,{
+    delivery_result:result,
+    delivery_confirmed_at:new Date().toISOString(),
+    delivery_recipient:recipient||undefined,
+    delivery_confirmation_note:String(input.note??"").trim()||undefined,
+    delivery_failure_reason:["partial","failed"].includes(result)?reason:undefined,
+  });
 }
 
 export async function createReturnImpl(sr, input, {posSessionId, allocateRefund} = {}) {
