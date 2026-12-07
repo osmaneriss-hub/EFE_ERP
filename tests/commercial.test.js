@@ -134,7 +134,8 @@ test("sevk anında rota varsayılan araç ve şoförü snapshot olarak irsaliyey
   const driver=await write(sr=>saveCatalogMaster(sr,"Driver",{code:"DRV-TR",full_name:"Rota Şoförü",is_active:true}));
   const vehicle=await write(sr=>saveCatalogMaster(sr,"Vehicle",{code:"AR-TR",plate:"42 TR 042",vehicle_type:"van",default_driver_id:driver.id,status:"active",is_active:true}));
   const route=await write(sr=>saveCatalogMaster(sr,"DistributionRoute",{code:"RUT-TR",name:"Konya Merkez",default_vehicle_id:vehicle.id,default_driver_id:driver.id,is_active:true}));
-  await write(sr=>saveCatalogMaster(sr,"DistributionRouteStop",{route_id:route.id,sequence:1,party_id:party.id,is_active:true}));
+  const deliveryAddress=await write(sr=>sr.entities.PartyAddress.create({party_id:party.id,label:"Merkez",address:"Test Cad. 1",city:"Konya",district:"Selçuklu",is_active:true}));
+  await write(sr=>saveCatalogMaster(sr,"DistributionRouteStop",{route_id:route.id,sequence:1,party_id:party.id,address_id:deliveryAddress.id,is_active:true}));
   const order=await write(sr=>createOrderImpl(sr,admin,{party_id:party.id,lines:[{product_id:product.id,qty:2,unit_price:50,discount_rate:0}]}));
   const result=await write(sr=>deliverOrderImpl(sr,order.id,undefined,{route_id:route.id}));
   assert.equal(result.vehicle_id,vehicle.id);assert.equal(result.vehicle_plate_snapshot,"42 TR 042");
