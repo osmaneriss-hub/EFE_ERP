@@ -541,3 +541,5 @@ B11.15 kabul sonucu (7 Aralık 2026 11:05 UTC):
 - B11.25 CI 47865560861: 363/363 test, lint/build/HTTP PASS.
 - LOJ-010 sipariş seçimi eklendi. Yalnız approved/partially_delivered siparişler listelenir; kalan miktarlar hesaplanıp ürün satırlarına aktarılır. Sunucu sipariş durumu, kalan miktar ve aynı sipariş için açık manifesto tekrarını doğrular; belgeye sipariş/cari snapshot kaydeder.
 - Tek manifesto tek satış siparişiyle sınırlıdır; çoklu sipariş konsolidasyonu ve sipariş satırı bazlı teslimat bağlama sonraki kapsamdır. Yeni CI NOT_RUN. Main/canlı değişmedi.
+
+- B11.26 doğrulama düzeltmesi: sipariş bağlantısı testleri satış siparişi fixture'ını doğrudan izole oluşturur; test fixture'ında bulunmayan cari/satış fiyatı bağımlılığı kullanılmaz. CI run 47866087342 (head 6b531b1) çalışıyor; bu test düzeltme commit'i 44e4445 için ayrıca yeni CI bekleniyor.
