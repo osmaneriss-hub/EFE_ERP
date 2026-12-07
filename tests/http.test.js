@@ -509,7 +509,7 @@ test("Üretim derlemesi: HTTP oturum, yetki, tekrar, izolasyon ve kaynak denetim
   assert.equal(excelBytes.subarray(0,2).toString("ascii"),"PK");
   const groupedExcelResponse=await download(admin,host,{...periodReport,format:"xlsx_grouped"});
   assert.equal(groupedExcelResponse.status,200);
-  assert.match(groupedExcelResponse.headers.get("content-disposition")??"",/-gruplu\\.xlsx/);
+  assert.match(groupedExcelResponse.headers.get("content-disposition")??"",/-gruplu\.xlsx/);
   const groupedExcelBytes=Buffer.from(await groupedExcelResponse.arrayBuffer());
   assert.equal(groupedExcelBytes.subarray(0,2).toString("ascii"),"PK");
   assert.equal((await download(admin,host,{...streamCriteria,entity:"ProductMovementReport",format:"xlsx",columns:[{key:"product_code",label:"Ürün kodu"}]})).status,400);
