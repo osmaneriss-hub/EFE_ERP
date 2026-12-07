@@ -244,13 +244,14 @@ test("vehicle return stock reconciliation transfers verified residual serial lot
  });
  const check=await write(s=>recordVehicleReturnCheck(s,admin,{manifest_id:loaded.id,odometer_km:100,return_condition:"good"}));
  assert.equal(check.status,"review_required");
- const reconciled=await write(s=>reconcileVehicleReturnStock(s,admin,{check_id:check.id,reason:"Fiziki sayım yapıldı ve ana depoya teslim alındı."}));
+ await assert.rejects(write(s=>reconcileVehicleReturnStock(s,admin,{check_id:check.id,reason:"Fiziki sayım yapıldı ve ana depoya teslim alındı.",physical_return_confirmed:false})),/Fiziki stok teslim teyidi zorunludur/);
+ const reconciled=await write(s=>reconcileVehicleReturnStock(s,admin,{check_id:check.id,reason:"Fiziki sayım yapıldı ve ana depoya teslim alındı.",physical_return_confirmed:true}));
  assert.equal(reconciled.status,"matched");assert.equal(reconciled.stock_adjustment_posted,true);assert.equal(reconciled.stock_adjustment_transfers.length,2);
  const remaining=await write(s=>stockLotsRaw(s,{warehouse_id:base.vehicleStock.id,product_id:base.product.id}));
  assert.equal(remaining.reduce((sum,row)=>sum+row.qtyM,0n),0n);
  const source=await write(s=>stockLotsRaw(s,{warehouse_id:base.source.id,product_id:base.product.id}));
  assert.equal(source.reduce((sum,row)=>sum+row.qtyM,0n),2002000n);
- await assert.rejects(write(s=>reconcileVehicleReturnStock(s,admin,{check_id:check.id,reason:"Tekrar deneme"})),/açık stok incelemesi/);
+ await assert.rejects(write(s=>reconcileVehicleReturnStock(s,admin,{check_id:check.id,reason:"Tekrar deneme",physical_return_confirmed:true})),/açık stok incelemesi/);
 });
 test("vehicle return stock reconciliation rejects stale balances without writes",async t=>{
  const {write,base}=await fixture(t);
@@ -262,7 +263,7 @@ test("vehicle return stock reconciliation rejects stale balances without writes"
  await write(s=>s.entities.StockMovement.create({product_id:base.product.id,product_name:base.product.name,warehouse_id:base.vehicleStock.id,warehouse_name:base.vehicleStock.name,lot_no:"EXTRA-STALE",movement_type:"goods_receipt",qty:2,unit_cost:10,total_cost:20,movement_date:"2026-12-07"}));
  const check=await write(s=>recordVehicleReturnCheck(s,admin,{manifest_id:loaded.id,odometer_km:100,return_condition:"good"}));
  await write(s=>s.entities.StockMovement.create({product_id:base.product.id,product_name:base.product.name,warehouse_id:base.vehicleStock.id,warehouse_name:base.vehicleStock.name,lot_no:"EXTRA-STALE",movement_type:"scrap",qty:-1,unit_cost:10,total_cost:-10,movement_date:"2026-12-07"}));
- await assert.rejects(write(s=>reconcileVehicleReturnStock(s,admin,{check_id:check.id,reason:"Fiziki sayım kontrolü yapıldı."})),/sayımından sonra değişmiş/);
+ await assert.rejects(write(s=>reconcileVehicleReturnStock(s,admin,{check_id:check.id,reason:"Fiziki sayım kontrolü yapıldı.",physical_return_confirmed:true})),/sayımından sonra değişmiş/);
  assert.equal((await write(s=>s.entities.VehicleReturnCheck.get(check.id))).stock_adjustment_posted,false);
 });
 test("vehicle return check requires both permissions and rejects decreasing odometer",async t=>{

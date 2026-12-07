@@ -176,6 +176,7 @@ function vehicleStockSnapshot(movements) {
  return [...balances.values()].filter(row=>row.qtyM!==0n).map(({qtyM,...row})=>({...row,qty:fmt(qtyM,3)}));
 }
 export async function reconcileVehicleReturnStock(sr,actor,input){
+ if(input.physical_return_confirmed!==true)throw new Error("Fiziki stok teslim teyidi zorunludur.");
  if(!permits(actor,"dispatch:write")||!permits(actor,"warehouse:write"))throw new Error("Araç dönüş stok mutabakatı için dağıtım ve depo yazma yetkisi gerekli.");
  const check=await sr.entities.VehicleReturnCheck.get(input.check_id);
  if(check.status!=="review_required"||check.stock_adjustment_posted)throw new Error("Yalnız açık stok incelemesi mutabakata alınabilir.");

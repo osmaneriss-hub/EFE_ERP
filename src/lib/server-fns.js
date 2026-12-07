@@ -619,7 +619,7 @@ export const recordVehicleReturn = createServerFn({method:"POST"})
 
 export const reconcileVehicleReturn = createServerFn({method:"POST"})
  .middleware([permissionWrite(["dispatch:write","warehouse:write"])])
- .validator(z.object({check_id:id,reason:z.string().trim().min(10).max(500)}))
+ .validator(z.object({check_id:id,reason:z.string().trim().min(10).max(500),physical_return_confirmed:z.literal(true)}))
  .handler(({data,context})=>reconcileVehicleReturnStock(sr(context),context.user,data));
 
 export const getVehicleLoadOptions = createServerFn({method:"GET"})
