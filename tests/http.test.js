@@ -501,7 +501,7 @@ test("Üretim derlemesi: HTTP oturum, yetki, tekrar, izolasyon ve kaynak denetim
   assert.equal(periodCsvText.split(String.fromCharCode(13,10))[0].replace(String.fromCharCode(65279),""),periodColumns.map(c=>`"${c.label}"`).join(";"));
   assert.equal((await download(sales,host,periodReport)).status,403);
   assert.equal((await download(admin,host,{...periodReport,report_granularity:"week"})).status,400);
-  assert.equal((await download(admin,host,{...periodReport,report_filters:{party_code:"M-PER",product_type:"Hammadde",event_type:"sale",delivery_city:"Konya",delivery_district:"Selçuklu",warehouse:"WH-PER",payment_method:"bank_transfer"}})).status,200);
+  assert.equal((await download(admin,host,{...periodReport,report_filters:{party_code:"M-PER",product_type:"Hammadde",event_type:"sale",delivery_city:"Konya",delivery_district:"Selçuklu",warehouse:"WH-PER",vehicle:"34 ABC 123",driver:"Deneme Şoförü",route:"RUT-KNY",payment_method:"bank_transfer"}})).status,200);
   const excelResponse=await download(admin,host,{...periodReport,format:"xlsx"});
   assert.equal(excelResponse.status,200);
   assert.match(excelResponse.headers.get("content-type")??"",/spreadsheetml/);
@@ -517,6 +517,7 @@ test("Üretim derlemesi: HTTP oturum, yetki, tekrar, izolasyon ve kaynak denetim
   assert.equal((await download(admin,host,{...periodReport,report_filters:{product_type:"INVALID"}})).status,400);
   assert.equal((await download(admin,host,{...periodReport,report_filters:{warehouse:12}})).status,400);
   assert.equal((await download(admin,host,{...periodReport,report_filters:{payment_method:"invalid"}})).status,400);
+  assert.equal((await download(admin,host,{...periodReport,report_filters:{vehicle:12}})).status,400);
   assert.equal((await download(admin,host,{...streamCriteria,entity:"PurchaseOrder",report_filters:{party_code:"M-PER"}})).status,400);
 
   assert.equal((await download(admin,host,{...periodReport,report_group:"product"})).status,200);
