@@ -36,6 +36,7 @@ import { createAssetImpl, depreciateImpl, disposeImpl } from "@/lib/assets.serve
 import { statementImpl } from "@/lib/statement.server";
 
 import { createVehicleLoadManifest as createVehicleLoadManifestImpl, listVehicleLoadManifests, confirmVehicleLoadManifest, recordVehicleReturnWithFuel, reconcileVehicleReturnStock, vehicleLoadOptions } from "./vehicle-load.server.js";
+import { distributionRouteDayPlan } from "./distribution-route-planning.server.js";
 
 const sr = (ctx) => ctx.store;
 const id = z.string().min(1).max(64);
@@ -638,3 +639,9 @@ export const reconcileVehicleReturn = createServerFn({method:"POST"})
 export const getVehicleLoadOptions = createServerFn({method:"GET"})
   .middleware([permissionRead("dispatch:write")])
   .handler(({context})=>vehicleLoadOptions(sr(context)));
+
+
+export const getDistributionRouteDayPlan=createServerFn({method:"GET"})
+  .middleware([permissionRead("dispatch:read")])
+  .validator(z.object({date,route_id:id.optional(),distributor_id:id.optional()}))
+  .handler(({data,context})=>distributionRouteDayPlan(sr(context),data));

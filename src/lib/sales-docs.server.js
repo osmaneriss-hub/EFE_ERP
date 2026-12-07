@@ -259,6 +259,11 @@ export async function confirmDeliveryImpl(sr,deliveryNoteId,input,user,db){
     // Legacy sevklerde araç manifestosu yoktur; teyit kaydı tutulur, stok otomatik değiştirilmez.
   }
   const confirmedAt=new Date().toISOString();
+  if(note.route_stop_id&&["delivered","partial"].includes(result)){
+    const [stop]=await sr.entities.DistributionRouteStop.filter({id:note.route_stop_id});
+    if(stop&&stop.route_id===note.route_id&&stop.party_id===note.party_id&&stop.last_visit_delivery_note_id!==note.id)
+      await sr.entities.DistributionRouteStop.update(stop.id,{last_visit_date:istanbulToday(),last_visit_delivery_note_id:note.id,last_visit_result:result,last_visit_actor_id:user?.id||undefined});
+  }
   const event={id:randomUUID(),result,confirmed_at:confirmedAt,recipient:recipient||undefined,reason:reason||undefined,
     note:String(input.note??"").trim()||undefined,actor_id:user?.id||undefined,returned_qty:fmt(returnedQty,3)};
   const evidence=proof?await sr.entities.DeliveryEvidence.create(proof.record):null;

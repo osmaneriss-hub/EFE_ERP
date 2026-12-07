@@ -7,6 +7,8 @@ import {inTransaction,inSnapshot,companyStore} from "../src/lib/database.server.
 import {saveCatalogMaster} from "../src/lib/master-data.server.js";
 import {readMasterGrid} from "../src/lib/master-grid.server.js";
 import {masterGridScope} from "../src/lib/master-grid.js";
+import {distributionRouteDayPlan} from "../src/lib/distribution-route-planning.server.js";
+import {confirmDeliveryImpl} from "../src/lib/sales-docs.server.js";
 
 const admin={id:"logistics-admin",role:"admin",company_id:"a"};
 const other={id:"other-admin",role:"admin",company_id:"b"};
@@ -65,4 +67,51 @@ test("inactive vehicle and driver cannot be assigned to a distribution route",as
  const vehicle=await write(s=>saveCatalogMaster(s,"Vehicle",{code:"AR-X",plate:"06 XX 006",vehicle_type:"van",status:"out_of_service",is_active:true}));
  await assert.rejects(write(s=>saveCatalogMaster(s,"DistributionRoute",{code:"RUT-X",name:"Hatalı",default_driver_id:driver.id,is_active:true})),/Etkin sürücü/);
  await assert.rejects(write(s=>saveCatalogMaster(s,"DistributionRoute",{code:"RUT-Y",name:"Hatalı",default_vehicle_id:vehicle.id,is_active:true})),/kullanıma uygun araç/);
+});
+
+
+test("route weekday text normalizes to ISO weekdays and validates route validity dates",async t=>{
+ const {write}=await fixture(t);
+ const route=await write(s=>saveCatalogMaster(s,"DistributionRoute",{code:"RUT-DAYS",name:"Haftalık Rota",weekdays:"1, 3; 5",valid_from:"2026-12-01",valid_to:"2027-01-31",is_active:true}));
+ assert.deepEqual(route.weekdays,[1,3,5]);
+ await assert.rejects(write(s=>saveCatalogMaster(s,"DistributionRoute",{code:"RUT-BAD-DAYS",name:"Hatalı",weekdays:"1,8",is_active:true})),/1–7/);
+ await assert.rejects(write(s=>saveCatalogMaster(s,"DistributionRoute",{code:"RUT-BAD-DATE",name:"Hatalı",valid_from:"2027-02-01",valid_to:"2027-01-01",is_active:true})),/önce olamaz/);
+});
+
+test("route day plan applies weekdays, effective dates, visit frequency and open sales orders",async t=>{
+ const {write}=await fixture(t);
+ const setup=await write(async s=>{
+  const party=await s.entities.Party.create({code:"PLAN-C1",legal_name:"Plan Müşterisi",party_type:"customer",is_active:true});
+  const other=await s.entities.Party.create({code:"PLAN-C2",legal_name:"Diğer Müşteri",party_type:"customer",is_active:true});
+  const route=await saveCatalogMaster(s,"DistributionRoute",{code:"PLAN-R1",name:"Pzt Çrş Cum",weekdays:[1,3,5],valid_from:"2026-12-01",valid_to:"2027-01-31",is_active:true});
+  const due=await saveCatalogMaster(s,"DistributionRouteStop",{route_id:route.id,sequence:1,party_id:party.id,visit_frequency_days:7,visit_anchor_date:"2026-12-01",planned_arrival:"09:00",service_minutes:15,is_active:true});
+  await saveCatalogMaster(s,"DistributionRouteStop",{route_id:route.id,sequence:2,party_id:other.id,visit_frequency_days:30,visit_anchor_date:"2026-12-10",is_active:true});
+  const order=await s.entities.SalesOrder.create({doc_no:"PLAN-SO-1",status:"approved",party_id:party.id,party_name:party.legal_name,lines:[{product_id:"P1",product_name:"Test Ürün",qty:10,delivered_qty:4}]});
+  return {route,due,party,order};
+ });
+ const tuesday=await write(s=>distributionRouteDayPlan(s,{date:"2026-12-08"}));
+ assert.equal(tuesday.weekday,2);assert.equal(tuesday.routes.length,0);
+ const wednesday=await write(s=>distributionRouteDayPlan(s,{date:"2026-12-09"}));
+ assert.equal(wednesday.routes.length,1);assert.equal(wednesday.routes[0].stops.length,1);
+ assert.equal(wednesday.routes[0].stops[0].id,setup.due.id);
+ assert.equal(wednesday.routes[0].stops[0].open_orders.length,1);
+ assert.equal(wednesday.routes[0].stops[0].open_orders[0].remaining_qty,6);
+ const sunday=await write(s=>distributionRouteDayPlan(s,{date:"2026-12-13"}));assert.equal(sunday.routes.length,0);
+ await assert.rejects(write(s=>distributionRouteDayPlan(s,{date:"2026-02-30"})),/geçerli/);
+});
+
+test("successful delivery updates route-stop visit history once",async t=>{
+ const {write}=await fixture(t);
+ const setup=await write(async s=>{
+  const party=await s.entities.Party.create({code:"VIS-C1",legal_name:"Ziyaret Müşterisi",party_type:"customer",is_active:true});
+  const route=await saveCatalogMaster(s,"DistributionRoute",{code:"VIS-R1",name:"Ziyaret Rotası",weekdays:[1,2,3,4,5],is_active:true});
+  const stop=await saveCatalogMaster(s,"DistributionRouteStop",{route_id:route.id,sequence:1,party_id:party.id,visit_frequency_days:7,visit_anchor_date:"2026-12-01",is_active:true});
+  const note=await s.entities.DeliveryNote.create({doc_no:"VIS-IRS-1",route_id:route.id,route_stop_id:stop.id,party_id:party.id,lines:[],delivery_history:[]});
+  return {party,route,stop,note};
+ });
+ await write(s=>confirmDeliveryImpl(s,setup.note.id,{result:"delivered",recipient_name:"Teslim alan"},admin));
+ const stop=await write(s=>s.entities.DistributionRouteStop.get(setup.stop.id));
+ assert.match(stop.last_visit_date,/^\d{4}-\d{2}-\d{2}$/);
+ assert.equal(stop.last_visit_delivery_note_id,setup.note.id);
+ assert.equal(stop.last_visit_result,"delivered");
 });

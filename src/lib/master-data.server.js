@@ -95,6 +95,14 @@ export async function saveCatalogMaster(store,entity,data,id){
     if(merged.personnel_id){const p=await store.entities.Personnel.get(merged.personnel_id);if(p.is_active===false)throw Error("Etkin personel kaydı seçilmelidir.");}
   }
   if(entity==="DistributionRoute"){
+    if(merged.weekdays==null)merged.weekdays=[];
+    if(typeof merged.weekdays==="string"){const raw=merged.weekdays.trim();merged.weekdays=raw?raw.split(/[,;\\s]+/).map(Number):[];}
+    if(!Array.isArray(merged.weekdays)||merged.weekdays.some(day=>!Number.isInteger(day)||day<1||day>7)||new Set(merged.weekdays).size!==merged.weekdays.length)throw Error("Rota çalışma günleri 1–7 arasında, tekrar etmeyen günlerden oluşmalıdır.");
+    merged.weekdays=[...merged.weekdays].sort((a,b)=>a-b);
+    const validDate=value=>typeof value==="string"&&/^\d{4}-\d{2}-\d{2}$/.test(value)&&!Number.isNaN(Date.parse(value))&&new Date(value+"T00:00:00.000Z").toISOString().slice(0,10)===value;
+    if(merged.valid_from&&!validDate(merged.valid_from))throw Error("Rota başlangıç tarihi geçersiz.");
+    if(merged.valid_to&&!validDate(merged.valid_to))throw Error("Rota bitiş tarihi geçersiz.");
+    if(merged.valid_from&&merged.valid_to&&merged.valid_from>merged.valid_to)throw Error("Rota bitiş tarihi başlangıç tarihinden önce olamaz.");
     if(merged.distributor_id){const d=await store.entities.OrganizationUnit.get(merged.distributor_id);if(d.kind!=="distributor"||!d.is_active)throw Error("Etkin distribütör seçilmelidir.");}
     if(merged.region_id){const d=await store.entities.CatalogDefinition.get(merged.region_id);if(d.kind!=="region"||!d.is_active)throw Error("Etkin satış bölgesi seçilmelidir.");}
     if(merged.default_vehicle_id){const v=await store.entities.Vehicle.get(merged.default_vehicle_id);if(!v.is_active||v.status!=="active")throw Error("Etkin ve kullanıma uygun araç seçilmelidir.");if(merged.distributor_id&&v.distributor_id&&v.distributor_id!==merged.distributor_id)throw Error("Rut ve araç aynı distribütöre bağlı olmalıdır.");}
@@ -109,6 +117,10 @@ export async function saveCatalogMaster(store,entity,data,id){
     merged.stops=[...(merged.stops??[])].sort((a,b)=>a.sequence-b.sequence);
   }
   if(entity==="DistributionRouteStop"){
+    if(merged.visit_frequency_days!=null&&(!Number.isInteger(merged.visit_frequency_days)||merged.visit_frequency_days<1||merged.visit_frequency_days>365))throw Error("Müşteri ziyaret sıklığı 1–365 gün arasında tam sayı olmalıdır.");
+    const validDate=value=>typeof value==="string"&&/^\d{4}-\d{2}-\d{2}$/.test(value)&&!Number.isNaN(Date.parse(value))&&new Date(value+"T00:00:00.000Z").toISOString().slice(0,10)===value;
+    if(merged.visit_frequency_days&&!validDate(merged.visit_anchor_date))throw Error("Ziyaret sıklığı tanımlandığında ilk ziyaret tarihi zorunludur.");
+    if(merged.visit_anchor_date&&!validDate(merged.visit_anchor_date))throw Error("İlk ziyaret tarihi geçersiz.");
     if(merged.planned_arrival&&!/^([01]\d|2[0-3]):[0-5]\d$/.test(merged.planned_arrival))throw new Error("Planlanan varış saati HH:MM formatında olmalıdır.");
     const route=await store.entities.DistributionRoute.get(merged.route_id);
     if(!route.is_active)throw new Error("Etkin dağıtım rotası seçilmelidir.");

@@ -3,25 +3,106 @@
   "type": "object",
   "description": "Dağıtım rut kartı; durak sırası ve plan pencereleri belge anında kopyalanır.",
   "properties": {
-    "code": {"type":"string","minLength":1,"maxLength":40},
-    "name": {"type":"string","minLength":2,"maxLength":160},
-    "distributor_id": {"type":"string"},
-    "region_id": {"type":"string"},
-    "default_vehicle_id": {"type":"string"},
-    "default_driver_id": {"type":"string"},
-    "weekdays": {"type":"array","items":{"type":"integer","minimum":1,"maximum":7},"uniqueItems":true},
-    "planned_distance_km": {"type":"number","minimum":0},
-    "planned_duration_minutes": {"type":"integer","minimum":0},
-    "stops": {"type":"array","items":{"type":"object","properties":{
-      "sequence":{"type":"integer","minimum":1},
-      "party_id":{"type":"string"},
-      "party_name":{"type":"string"},
-      "address_id":{"type":"string"},
-      "address_snapshot":{"type":"object"},
-      "planned_arrival":{"type":"string"},
-      "service_minutes":{"type":"integer","minimum":0}
-    },"required":["sequence","party_id"]}},
-    "is_active": {"type":"boolean","default":true}
+    "code": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 40
+    },
+    "name": {
+      "type": "string",
+      "minLength": 2,
+      "maxLength": 160
+    },
+    "distributor_id": {
+      "type": "string"
+    },
+    "region_id": {
+      "type": "string"
+    },
+    "default_vehicle_id": {
+      "type": "string"
+    },
+    "default_driver_id": {
+      "type": "string"
+    },
+    "weekdays": {
+      "type": "array",
+      "items": {
+        "type": "integer",
+        "minimum": 1,
+        "maximum": 7
+      },
+      "uniqueItems": true,
+      "description": "ISO weekday numbers: 1 Monday through 7 Sunday; empty means every day."
+    },
+    "planned_distance_km": {
+      "type": "number",
+      "minimum": 0
+    },
+    "planned_duration_minutes": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "stops": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "sequence": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "party_id": {
+            "type": "string"
+          },
+          "party_name": {
+            "type": "string"
+          },
+          "address_id": {
+            "type": "string"
+          },
+          "address_snapshot": {
+            "type": "object"
+          },
+          "planned_arrival": {
+            "type": "string"
+          },
+          "service_minutes": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "visit_frequency_days": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 365
+          },
+          "visit_anchor_date": {
+            "type": "string",
+            "format": "date"
+          }
+        },
+        "required": [
+          "sequence",
+          "party_id"
+        ]
+      }
+    },
+    "is_active": {
+      "type": "boolean",
+      "default": true
+    },
+    "valid_from": {
+      "type": "string",
+      "format": "date"
+    },
+    "valid_to": {
+      "type": "string",
+      "format": "date"
+    }
   },
-  "required":["code","name","is_active"]
+  "required": [
+    "code",
+    "name",
+    "is_active"
+  ]
 }
