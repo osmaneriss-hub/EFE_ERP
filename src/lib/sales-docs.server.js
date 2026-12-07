@@ -72,10 +72,28 @@ export async function convertQuoteImpl(sr, user, quoteId) {
   return order;
 }
 
-export async function deliverOrderImpl(sr, orderId, quantities) {
+export async function deliverOrderImpl(sr, orderId, quantities, transport = {}) {
   const today = istanbulToday();
   const order = await sr.entities.SalesOrder.get(orderId);
   if (!["approved","partially_delivered"].includes(order.status)) throw new Error("Yalnızca açık onaylı sipariş sevk edilebilir.");
+  const route=transport.route_id?await sr.entities.DistributionRoute.get(transport.route_id):null;
+  if(route&&!route.is_active)throw new Error("Etkin dağıtım rotası seçilmelidir.");
+  const vehicleId=transport.vehicle_id||route?.default_vehicle_id;
+  const vehicle=vehicleId?await sr.entities.Vehicle.get(vehicleId):null;
+  if(vehicle&&(!vehicle.is_active||vehicle.status!=="active"))throw new Error("Etkin ve kullanıma uygun araç seçilmelidir.");
+  const driverId=transport.driver_id||route?.default_driver_id||vehicle?.default_driver_id;
+  const driver=driverId?await sr.entities.Driver.get(driverId):null;
+  if(driver&&!driver.is_active)throw new Error("Etkin şoför seçilmelidir.");
+  if(driver?.license_expiry&&driver.license_expiry<today)throw new Error("Ehliyet geçerlilik süresi dolmuş şoför sevke atanamaz.");
+  if(route?.stops?.length&&!route.stops.some(stop=>stop.party_id===order.party_id))throw new Error("Sipariş müşterisi seçilen dağıtım rotasında durak olarak bulunmuyor.");
+  const distributors=[order.distributor_id,route?.distributor_id,vehicle?.distributor_id,driver?.distributor_id].filter(Boolean);
+  if(new Set(distributors).size>1)throw new Error("Sipariş, rota, araç ve şoför aynı distribütör kapsamına ait olmalıdır.");
+  const transportSnapshot={
+    ...(vehicle?{vehicle_id:vehicle.id,vehicle_code_snapshot:vehicle.code,vehicle_plate_snapshot:vehicle.plate}:{}),
+    ...(driver?{driver_id:driver.id,driver_code_snapshot:driver.code,driver_name_snapshot:driver.full_name}:{}),
+    ...(route?{route_id:route.id,route_code_snapshot:route.code,route_name_snapshot:route.name}:{}),
+    dispatch_at:new Date().toISOString(),delivery_result:"delivered",
+  };
   const orderLines=(order.lines??[]).map(line=>({...line}));
   const requested=new Map();
   for(const entry of quantities??[]){
@@ -126,7 +144,7 @@ export async function deliverOrderImpl(sr, orderId, quantities) {
   const dn = await sr.entities.DeliveryNote.create({
     doc_no, delivery_date: today, order_id: order.id, order_no: order.doc_no, shipment_sequence:sequence,
     party_id: order.party_id, party_name: order.party_name, status: "delivered",currency:order.currency,delivery_address_snapshot:order.delivery_address_snapshot,
-    lines, total_qty: fmt(totalQty, 3), note: order.note || undefined,
+    ...transportSnapshot,lines, total_qty: fmt(totalQty, 3), note: order.note || undefined,
   });
   if (moves.length) {
     await sr.entities.StockMovement.bulkCreate(moves.map(({ p, a, cost, total, index }) => ({
