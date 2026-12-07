@@ -97,6 +97,20 @@ export async function saveCatalogMaster(store,entity,data,id){
     }
     merged.stops=[...(merged.stops??[])].sort((a,b)=>a.sequence-b.sequence);
   }
+  if(entity==="DistributionRouteStop"){
+    const route=await store.entities.DistributionRoute.get(merged.route_id);
+    if(!route.is_active)throw new Error("Etkin dağıtım rotası seçilmelidir.");
+    const party=await store.entities.Party.get(merged.party_id);
+    if(!party.is_active||!["customer","both"].includes(party.party_type))throw new Error("Etkin müşteri durağı seçilmelidir.");
+    if(route.distributor_id&&party.distributor_id&&route.distributor_id!==party.distributor_id)throw new Error("Rota ve müşteri durağı aynı distribütör kapsamında olmalıdır.");
+    if(merged.address_id){
+      const address=await store.entities.PartyAddress.get(merged.address_id);
+      if(address.party_id!==party.id||address.is_active===false)throw new Error("Teslimat adresi seçilen etkin müşteriye ait değildir.");
+      merged.address_snapshot={label:address.label,address:address.address,city:address.city,district:address.district,postal_code:address.postal_code};
+    }else merged.address_snapshot=undefined;
+    const sameRoute=await collection.filter({route_id:merged.route_id});
+    if(sameRoute.some(row=>row.id!==id&&row.sequence===merged.sequence))throw new Error("Aynı rotada durak sırası benzersiz olmalıdır.");
+  }
   for(const [field,kind] of Object.entries(masterLinks[entity]??{})){
     if(!merged[field]) continue;
     const def=await store.entities.CatalogDefinition.get(merged[field]);
@@ -133,7 +147,7 @@ export async function saveCatalogMaster(store,entity,data,id){
   }
   const identity=entity==="Product"?await productIdentityPatch(store,data,old):{};
   if(entity==="Product"&&!Object.hasOwn(data,"distributor_id")&&old.distributor_id&&merged.is_active!==false){const d=await store.entities.OrganizationUnit.get(old.distributor_id);if(d.kind!=="distributor"||!d.is_active)throw Error("Etkin distribütör gerekli.");}
-  const record=entity==='Product'?{...data,...identity,...normalizePhysical(data,old),...(data.selling_price!==undefined?{sale_price:data.selling_price}:{})}:["Vehicle","Driver","DistributionRoute"].includes(entity)?merged:data;
+  const record=entity==='Product'?{...data,...identity,...normalizePhysical(data,old),...(data.selling_price!==undefined?{sale_price:data.selling_price}:{})}:["Vehicle","Driver","DistributionRoute","DistributionRouteStop"].includes(entity)?merged:data;
   if (record.safety_stock === "") record.safety_stock = 0;
   if (record.max_stock === "") record.max_stock = null;
   return id?collection.update(id,record):collection.create(record);
