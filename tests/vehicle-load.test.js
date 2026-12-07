@@ -266,6 +266,20 @@ test("vehicle return stock reconciliation rejects stale balances without writes"
  await assert.rejects(write(s=>reconcileVehicleReturnStock(s,admin,{check_id:check.id,reason:"Fiziki sayım kontrolü yapıldı.",physical_return_confirmed:true})),/sayımından sonra değişmiş/);
  assert.equal((await write(s=>s.entities.VehicleReturnCheck.get(check.id))).stock_adjustment_posted,false);
 });
+test("vehicle return stock reconciliation refuses negative vehicle balances without creating transfers",async t=>{
+ const {write,base}=await fixture(t);
+ const order=await write(s=>s.entities.SalesOrder.create({doc_no:"SO-RET-NEG",status:"approved",party_id:"party-test",party_name:"Test",lines:[{product_id:base.product.id,product_name:base.product.name,qty:10,delivered_qty:0,unit_price:10}]}));
+ const draft=await write(s=>createVehicleLoadManifest(s,admin,{vehicle_id:base.vehicle.id,driver_id:base.driver.id,source_warehouse_id:base.source.id,order_id:order.id,lines:[{product_id:base.product.id,qty:10}]}));
+ const loaded=await write(s=>confirmVehicleLoadManifest(s,admin,draft.id));
+ const note=await write(s=>deliverOrderImpl(s,order.id,undefined,{vehicle_load_id:loaded.id}));
+ await write(s=>confirmDeliveryImpl(s,note.id,{result:"failed",reason:"Teslim edilemedi"},admin));
+ await write(s=>s.entities.StockMovement.create({product_id:base.product.id,product_name:base.product.name,warehouse_id:base.vehicleStock.id,warehouse_name:base.vehicleStock.name,lot_no:"NEG-LOT",movement_type:"correction",qty:-1,unit_cost:10,total_cost:-10,movement_date:"2026-12-07"}));
+ const check=await write(s=>recordVehicleReturnCheck(s,admin,{manifest_id:loaded.id,odometer_km:100,return_condition:"good"}));
+ await assert.rejects(write(s=>reconcileVehicleReturnStock(s,admin,{check_id:check.id,reason:"Negatif bakiye kontrolü yapıldı.",physical_return_confirmed:true})),/Negatif stok farkı otomatik aktarılamaz/);
+ assert.equal((await write(s=>s.entities.VehicleReturnCheck.get(check.id))).stock_adjustment_posted,false);
+ const transfers=await write(s=>s.entities.WarehouseTransfer.filter({reference:{$like:"VRC:"+check.id+"%"}}));
+ assert.equal((transfers.items??transfers).length,0);
+});
 test("vehicle return check requires both permissions and rejects decreasing odometer",async t=>{
  const {write,base}=await fixture(t);
  const order=await write(s=>s.entities.SalesOrder.create({doc_no:"SO-RET-AUTH",status:"approved",party_id:"party-test",party_name:"Test",lines:[{product_id:base.product.id,product_name:base.product.name,qty:10,delivered_qty:0,unit_price:10}]}));
