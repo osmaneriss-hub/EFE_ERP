@@ -36,7 +36,7 @@ function query(db,user,criteria){
   default_vehicle_plate:linked("Vehicle","default_vehicle_id","plate"),
   default_driver_name:linked("Driver","default_driver_id","full_name"),
   weekdays_text:"json_extract(r.data,'$.weekdays')",
-  stop_count:"json_array_length(coalesce(json_extract(r.data,'$.stops'),'[]'))",
+  stop_count:"CASE WHEN EXISTS (SELECT 1 FROM records rs WHERE rs.company_id=r.company_id AND rs.entity='DistributionRouteStop' AND json_extract(rs.data,'$.route_id')=r.id AND json_extract(rs.data,'$.is_active')=1) THEN (SELECT count(*) FROM records rs WHERE rs.company_id=r.company_id AND rs.entity='DistributionRouteStop' AND json_extract(rs.data,'$.route_id')=r.id AND json_extract(rs.data,'$.is_active')=1) ELSE json_array_length(coalesce(json_extract(r.data,'$.stops'),'[]')) END",
  }:entity==="DistributionRouteStop"?{
   route_code:linked("DistributionRoute","route_id","code"),
   route_name:linked("DistributionRoute","route_id","name"),
