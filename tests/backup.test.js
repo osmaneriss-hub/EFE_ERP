@@ -6,7 +6,7 @@ import { join } from "node:path";
 import { DatabaseSync } from "node:sqlite";
 import { openDatabase } from "../src/lib/database.server.js";
 import { createBackup,restoreBackup,verifySqlite } from "../src/lib/backup.server.js";
-const CURRENT_SCHEMA=59;
+const CURRENT_SCHEMA=60;
 function fixture(t, version){
   const dir=mkdtempSync(join(tmpdir(),"efe-safe-backup-"));
   t.after(()=>rmSync(dir,{recursive:true,force:true}));
@@ -500,13 +500,13 @@ test("053 backup upgrades to current schema while preserving records and audit a
   }finally{upgraded.close();}
 });
 
-test("057 → 059 araç dönüş ve teslimat kanıtı dosya şemasını yükseltir, şirket izolasyonu ve değişmezliği korur",async t=>{
+test("057 → 060 araç dönüş, teslimat kanıtı ve rota ziyareti şemasını yükseltir, şirket izolasyonu ve değişmezliği korur",async t=>{
   const {dir,source,db}=fixture(t,57);
   const insert=(connection,company,id,data)=>connection.prepare("INSERT INTO records VALUES(?,?,?,?,?,?)")
     .run(company,"VehicleReturnCheck",id,"2026-12-07","2026-12-07",JSON.stringify(data));
   insert(db,"demo","old",{manifest_id:"manifest-1",status:"matched"});
   const before=db.prepare("SELECT * FROM records").all();
-  const saved=join(dir,"v57.sqlite"),restored=join(dir,"v58.sqlite");
+  const saved=join(dir,"v57.sqlite"),restored=join(dir,"v60.sqlite");
   assert.equal((await createBackup(source,saved)).schemaVersion,57);
   await restoreBackup(saved,restored);
   const upgraded=openDatabase(restored);
@@ -514,6 +514,8 @@ test("057 → 059 araç dönüş ve teslimat kanıtı dosya şemasını yükselt
     assert.equal(upgraded.prepare("PRAGMA user_version").get().user_version,CURRENT_SCHEMA);
     assert.deepEqual(upgraded.prepare("SELECT * FROM records").all(),before);
     assert.ok(upgraded.prepare("SELECT name FROM sqlite_master WHERE type='table' AND name='delivery_evidence_files'").get());
+    assert.ok(upgraded.prepare("SELECT name FROM sqlite_master WHERE type='index' AND name='distribution_route_stop_visit_due'").get());
+    assert.ok(upgraded.prepare("SELECT name FROM sqlite_master WHERE type='index' AND name='distribution_route_day_active'").get());
     assert.throws(()=>insert(upgraded,"demo","duplicate",{manifest_id:"manifest-1",status:"review_required"}),/UNIQUE/);
     upgraded.prepare("INSERT INTO delivery_evidence_files VALUES(?,?,?,?,?,?,?,?,?)")
       .run("photo-a","demo","evidence-a","proof.png","image/png",8,"a".repeat(64),Buffer.from("12345678"),"2026-12-08T00:00:00.000Z");
