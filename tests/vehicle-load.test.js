@@ -17,7 +17,7 @@ async function fixture(t){
   const vehicleStock=await s.entities.Warehouse.create({code:"VEH-1",name:"Araç 1 Stok",kind:"main",is_active:true});
   const driver=await s.entities.Driver.create({code:"DRV-1",full_name:"Test Sürücü",is_active:true});
   const vehicle=await s.entities.Vehicle.create({code:"V-1",plate:"42 AB 123",status:"active",is_active:true,capacity_kg:1000,capacity_m3:10,warehouse_id:vehicleStock.id});
-  const product=await s.entities.Product.create({code:"P-1",name:"Koli",unit:"adet",is_active:true,gross_weight_g:1000,width_mm:1000,length_mm:1000,height_mm:1000});
+  const product=await s.entities.Product.create({code:"P-1",name:"Koli",unit:"adet",is_active:true,gross_weight_g:1000,width_mm:100,length_mm:100,height_mm:100});
   await s.entities.StockMovement.create({product_id:product.id,product_name:product.name,warehouse_id:source.id,warehouse_name:source.name,lot_no:"LOT-1",expiry_date:"2027-12-31",movement_type:"goods_receipt",qty:"100",unit_cost:"10",total_cost:"1000",movement_date:"2026-12-07"});
   return {source,vehicleStock,driver,vehicle,product};
  });
