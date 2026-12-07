@@ -188,7 +188,7 @@ export async function deliverOrderImpl(sr, orderId, quantities, transport = {}) 
 
 export async function confirmDeliveryImpl(sr,deliveryNoteId,input,user){
   const note=await sr.entities.DeliveryNote.get(deliveryNoteId);
-  if(note.delivery_confirmed_at)throw new Error("Bu irsaliyenin teslimat teyidi daha önce işlendi.");
+  if(note.loading_id&&note.delivery_confirmed_at)throw new Error("Bu irsaliyenin teslimat teyidi daha önce işlendi.");
   const result=input.result,recipient=String(input.recipient_name??"").trim(),reason=String(input.reason??"").trim();
   if(["delivered","partial"].includes(result)&&!recipient)throw new Error("Teslim alan kişi zorunludur.");
   if(["partial","failed"].includes(result)&&!reason)throw new Error("Kısmi/başarısız teslimat için açıklama zorunludur.");
