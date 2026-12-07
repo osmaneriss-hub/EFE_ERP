@@ -753,3 +753,7 @@ Kaynak 22e8beb771d7a5316adc043eba59500260003b87. URN-045: ürün bazlı kesinle�
 
 ## B10 gerçek kabul ve kalıcı çalışma optimizasyonu — 7 Aralık 2026
 Kaynak 22e8beb771d7a5316adc043eba59500260003b87; run 47714141854/job 146286367205 https://github.com/osmaneriss-hub/EFE_ERP/actions/runs/47714141854. Gerçek log: 343/343 PASS, 0 FAIL/SKIP, test 294 PASS; lint/build/HTTP 1/1 PASS. Panorama gerçek ekranı NOT_RUN; önceki kapsam sınırlamaları geçerli. Kullanıcının yeni kalıcı çalışma ve sohbet kapasitesi optimizasyonu AGENTS.md dosyasına eklendi: 5–6 satır sonuç, tüm teknik ayrıntılar MD, SHA doğrulaması, zorunlu inceleme/test/görsel/kapsam aynı, main ve mevcut işlevler korunur. Bu belge turunda üretim kaynak kodu veya şema değişmez. B11 sonraki iş: iade/iptal olayları, cari/temsilci ürün performansı. Yeni CI gerekmez; B10 gerçek kabul yukarıda. 60/446 kısmi, kesin 0 yeniden sayılmadı.
+
+## B11.7 kabul onarımı — 7 Aralık 2026
+
+Kaynak commit aff454459c2607929e5e9d59722702cbc0396740; GitHub Actions run 47783561992/job 146508106959: 346/346 yerel test PASS, 0 FAIL/SKIP; lint PASS; üretim derlemesi PASS; HTTP kabulü 1/1 PASS. Ankara teslimat şehri raporu ve CSV testindeki net satış beklentisi 40 TL olarak düzeltildi; üretim kodu/şema/migration değişmedi. Kanıt: audit/evidence/PANORAMA_B11_7_TEST.md. Main/canlı korunur, kurulum/deploy yok. 5934 raporunun kalan veri ilişkileri ve üç çözünürlükte gerçek ekran/Panorama görsel kabulü açık; ekran TAM değildir.
