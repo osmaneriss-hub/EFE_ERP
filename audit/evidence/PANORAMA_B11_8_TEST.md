@@ -35,4 +35,10 @@ Job: 146511812821
 
 ## Ek HTTP sözleşme testi — commit 9fe1304c0adc316cb3513d1fa2638e6a574e28fc
 
-Rapor HTTP kabul testine geçerli `warehouse` kriteri ve sayısal tip reddi eklendi. Bu test-only takip commit'i için Actions run 47785229775 başlatıldı; belge güncellemesi sırasında çalışma sürüyordu. B11.8 özellik kodu ve 346 test + lint + build + HTTP 1/1 kabulü, önceki kaynak commit 3a44e63b4aceaff21f5601ec4f0b5beedfefa00b üzerinde zaten PASS'tir. Takip koşusu sonucu alındığında bu kanıt güncellenecektir.
+- HTTP rapor kabulü geçerli `warehouse` kriterini kabul etti.
+- Sayısal tipte `warehouse` kriterini HTTP katmanı 400 ile reddetti.
+- GitHub Actions run 47785229775: success; job 146513692604.
+- 346/346 yerel test PASS; 0 FAIL, 0 SKIP.
+- Lint PASS; üretim derlemesi PASS; HTTP kabulü 1/1 PASS.
+- Artifact: panorama-acceptance-9fe1304c0adc316cb3513d1fa2638e6a574e28fc
+- Artifact SHA256: c0e1071564dea699e201c3a466e41ab4b76b0c4e34ff0ef6a98cb91f7461fc6d
