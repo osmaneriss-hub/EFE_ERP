@@ -326,7 +326,8 @@ test("daily and monthly sales performance groups by event date and reconciles re
  await write(s=>s.entities.SalesReturn.create({doc_no:"PER-R2",return_date:"2026-12-02",reversal_date:"2026-12-03",invoice_id:second.id,invoice_no:second.doc_no,party_id:party.id,party_name:party.legal_name,status:"reversed",lines:[{...line(1,10,6),invoice_line_index:0}]}));
  await write(s=>invoice(s,"PER-CANCEL","2026-12-01","cancelled",2,20,12,{cancel_date:"2026-12-03"}));
  await write(s=>invoice(s,"PER-UNKNOWN","2026-12-01","cancelled",1,10,6));
- await write(s=>s.entities.SalesInvoice.create({doc_no:"FOREIGN-PER",invoice_date:"2026-12-02",status:"posted",party_id:foreignParty.id,party_name:foreignParty.legal_name,representative_snapshot:rep,lines:[{product_id:foreign.id,product_name:foreign.name,qty:999,line_net:999,line_vat:0,line_gross:999,line_cost_total:1}]}),b);
+ const foreignDelivery=await write(s=>s.entities.DeliveryNote.create({doc_no:"IRS-FOREIGN",status:"invoiced",vehicle_plate_snapshot:"34 ABC 123",driver_name_snapshot:"Deneme Şoförü",route_code_snapshot:"RUT-KNY"}),b);
+ await write(s=>s.entities.SalesInvoice.create({doc_no:"FOREIGN-PER",invoice_date:"2026-12-02",status:"posted",party_id:foreignParty.id,party_name:foreignParty.legal_name,representative_snapshot:rep,delivery_note_id:foreignDelivery.id,delivery_note_ids:[foreignDelivery.id],lines:[{product_id:foreign.id,product_name:foreign.name,qty:999,line_net:999,line_vat:0,line_gross:999,line_cost_total:1}]}),b);
  await write(s=>s.entities.Collection.create({doc_no:"TAH-FOREIGN",collection_date:"2026-12-03",party_id:foreignParty.id,party_name:foreignParty.legal_name,method:"card",amount:999,allocations:[{invoice_no:"FOREIGN-PER",amount:999}],unallocated:0,status:"posted"}),b);
  await read(db=>{
   const c={...criteria,entity:"ProductSalesPeriodReport",report_from:"2026-12-01",report_to:"2026-12-31",sortKey:"period_key"};
@@ -381,6 +382,7 @@ test("daily and monthly sales performance groups by event date and reconciles re
   const warehouseExport=masterExportBatches(db,a,{...c,report_filters:{warehouse:"WH-PER"}})(2048);
   assert.equal(warehouseExport.length,1);assert.equal(warehouseExport[0].net_sales_net,100);
   const vehicleRows=readMasterGrid(db,a,{...c,report_filters:{vehicle:"34 ABC 123"}});
+  assert.equal(readMasterGrid(db,b,{...c,report_filters:{vehicle:"34 ABC 123"}}).total,1);
   assert.equal(vehicleRows.total,1);assert.deepEqual([vehicleRows.rows[0].sales_qty,vehicleRows.rows[0].net_sales_net],[10,100]);
   const driverRows=readMasterGrid(db,a,{...c,report_filters:{driver:"Deneme Şoförü"}});
   assert.equal(driverRows.total,1);assert.equal(driverRows.rows[0].net_sales_net,100);
