@@ -1,7 +1,7 @@
 # B11.30 test kanıtı — araç dönüş stok mutabakatı
 
-- Kaynak commit: 0279f62be2dab8fa2bb4aef6c2897ce4f669fd4d
-- CI durumu: NOT_RUN / doğrulanmadı. Run 47900440620, önceki commit 22806dcc8d1ae141917f871eeae0ab3089945b31 için QUEUED kaldı. Yeni commit için Actions run kaydı henüz oluşmadı.
+- Kaynak commit: 9906bb18bd0e19063f0e4fcc87a2cfb7ac5670aa
+- CI durumu: NOT_RUN / doğrulanmadı. Run 47900440620, eski commit 22806dcc8d1ae141917f871eeae0ab3089945b31 üzerinde QUEUED kaldı; son kaynak SHA için Actions run kaydı henüz oluşmadı.
 - Bu belge PASS sonucu iddia etmez.
 
 ## Test kapsamı
