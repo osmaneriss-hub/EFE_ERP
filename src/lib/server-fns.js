@@ -34,6 +34,8 @@ import {
 import { createAssetImpl, depreciateImpl, disposeImpl } from "@/lib/assets.server";
 import { statementImpl } from "@/lib/statement.server";
 
+import { createVehicleLoadManifest as createVehicleLoadManifestImpl } from "./vehicle-load.server.js";
+
 const sr = (ctx) => ctx.store;
 const id = z.string().min(1).max(64);
 const date = z.iso.date();
@@ -578,3 +580,12 @@ export const getPartyStatement = createServerFn({ method: "GET" })
   .middleware([permissionRead("ledger:read")])
   .validator(z.object({ party_id: id, from: date, to: date }).refine(data=>data.from<=data.to,{message:"Başlangıç tarihi bitişten sonra olamaz.",path:["to"]}))
   .handler(({ data, context }) => statementImpl(sr(context), data));
+
+export const createVehicleLoadManifest = createServerFn({ method: "POST" })
+  .middleware([permissionWrite("dispatch:write")])
+  .validator(z.object({
+    vehicle_id: id, driver_id: id, source_warehouse_id: id, route_id: id.optional(),
+    load_date: date.optional(),
+    lines: z.array(z.object({ product_id: id, qty: z.number().positive().max(10000000) })).min(1).max(200),
+  }))
+  .handler(({ data, context }) => createVehicleLoadManifestImpl(sr(context), context.user, data));
