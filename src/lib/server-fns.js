@@ -34,7 +34,7 @@ import {
 import { createAssetImpl, depreciateImpl, disposeImpl } from "@/lib/assets.server";
 import { statementImpl } from "@/lib/statement.server";
 
-import { createVehicleLoadManifest as createVehicleLoadManifestImpl } from "./vehicle-load.server.js";
+import { createVehicleLoadManifest as createVehicleLoadManifestImpl, listVehicleLoadManifests } from "./vehicle-load.server.js";
 
 const sr = (ctx) => ctx.store;
 const id = z.string().min(1).max(64);
@@ -580,6 +580,17 @@ export const getPartyStatement = createServerFn({ method: "GET" })
   .middleware([permissionRead("ledger:read")])
   .validator(z.object({ party_id: id, from: date, to: date }).refine(data=>data.from<=data.to,{message:"Başlangıç tarihi bitişten sonra olamaz.",path:["to"]}))
   .handler(({ data, context }) => statementImpl(sr(context), data));
+
+export const getVehicleLoadManifests = createServerFn({ method: "GET" })
+  .middleware([permissionRead("dispatch:read")])
+  .validator(z.object({
+    vehicle_id:id.optional(), driver_id:id.optional(), route_id:id.optional(),
+    status:z.enum(["draft","loaded","in_transit","completed","cancelled"]).optional(),
+    from:date.optional(), to:date.optional(),
+    offset:z.number().int().min(0).max(1000000).default(0),
+    limit:z.number().int().min(1).max(200).default(50),
+  }).refine(data=>!data.from||!data.to||data.from<=data.to,{message:"Başlangıç tarihi bitişten sonra olamaz.",path:["to"]}))
+  .handler(({data,context})=>listVehicleLoadManifests(sr(context),data));
 
 export const createVehicleLoadManifest = createServerFn({ method: "POST" })
   .middleware([permissionWrite("dispatch:write")])
