@@ -733,3 +733,7 @@ B11.1 yerel 345/345, lint/build PASS; HTTP FAIL (CSV başlığının tırnaklı 
 
 ## B11.3 — Ürün raporları alt ekranı (7 Aralık 2026)
 Ürünler → Ürün Raporları altında “Günlük / aylık satış” görünümü eklendi. Günlük ve aylık dönem anahtarı, cari × temsilci × ürün kırılımı, standart sunucu taraflı arama/sıralama/filtre ve CSV aktarımı hedeflenir. Resmî 5934-Günlük Satış Raporu referansı: https://yardim.univera.com.tr/Help/tr-TR/Rapor_5934.html. Menü ve gerçek ekran görüntüsü doğrulaması CI sonrası tarayıcıda ayrıca yapılacak; şu an DOĞRULANAMADI.
+
+
+## B11.3 kabul — 7 Aralık 2026
+Kaynak 2d640198dd47a80d33c0797da42718e5f7b455f4; run 47721126608/job 146308797885: 346/346 test PASS, 0 FAIL/SKIP; ek HTTP 1/1 PASS; lint/build/HTTP PASS. https://github.com/osmaneriss-hub/EFE_ERP/actions/runs/47721126608 . Günlük/aylık satış raporu kod/test kabulü PASS; Panorama tüm kriterleri ve Excel (Gruplu) henüz KISMİ, gerçek ekran görüntüleri NOT_RUN. Şema 054 aynı; migration yok; main/canlı korunur.

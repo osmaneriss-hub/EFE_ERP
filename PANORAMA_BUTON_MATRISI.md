@@ -392,3 +392,7 @@ B11.1 yerel 345/345, lint/build PASS; HTTP FAIL (CSV başlığının tırnaklı 
 
 ## B11.3 — Günlük / aylık satış raporu kontrolleri
 Başlangıç tarihi, bitiş tarihi, Tarih uygula, Günlük, Aylık; mevcut RecordScreen içindeki sunucu taraflı Yenile, arama, sıralama, gelişmiş filtre, kolon düzeni ve CSV aktarımı. Tarih aralığı olmadan rapor sorgusu engellenir. Yeni günlük/aylık seçenekleri ve CSV kolon kapsamı CI ve tarayıcı kabuline tabidir. Panorama'nın Rapor Açıklama ve Excel (Gruplu) işlevleri henüz birebir karşılanmış sayılmaz.
+
+
+## B11.3 kabul — 7 Aralık 2026
+Kaynak 2d640198dd47a80d33c0797da42718e5f7b455f4; run 47721126608/job 146308797885: 346/346 test PASS, 0 FAIL/SKIP; ek HTTP 1/1 PASS; lint/build/HTTP PASS. https://github.com/osmaneriss-hub/EFE_ERP/actions/runs/47721126608 . Günlük/aylık satış raporu kod/test kabulü PASS; Panorama tüm kriterleri ve Excel (Gruplu) henüz KISMİ, gerçek ekran görüntüleri NOT_RUN. Şema 054 aynı; migration yok; main/canlı korunur.

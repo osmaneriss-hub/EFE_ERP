@@ -495,3 +495,8 @@ Kaynak taban: 245c273bec8c4c2cfdd39fc8b0cd87265be4e964. Yeni ProductSalesPeriodR
 - Excel (Gruplu) yerine CSV; gerçek Excel dosyası/alt toplam/grup başlıkları yok.
 - Ekran görüntüsü ve resmi kılavuz görseli karşılaştırması yapılmadı.
 - Aylık/günlük raporun CI ve HTTP kanıtı bekleniyor.
+
+
+## B11.3 gerçek kabul sonucu — 7 Aralık 2026
+Kaynak commit: 2d640198dd47a80d33c0797da42718e5f7b455f4. GitHub Actions run 47721126608 / job 146308797885: 346 test PASS, 0 FAIL, 0 SKIP; ek HTTP kabulü 1/1 PASS; Lint PASS; Üretim derlemesi PASS; HTTP kabulü PASS. Kanıt: https://github.com/osmaneriss-hub/EFE_ERP/actions/runs/47721126608 . Günlük/aylık ProductSalesPeriodReport kod ve test kabulü başarılıdır. Şema 054 değişmedi, migration yok. Resmî Panorama 5934 referansında bulunan bütün kriterler ve Excel (Gruplu) birebir karşılanmadı; durum KISMİ. Tarayıcı görselleri ve 1366×768, 1440×900, 1920×1080 karşılaştırması NOT_RUN. Main/canlı korunur; kurulum yok.
+Kalan işler: kullanıcı tarafından seçilebilir grup boyutu (tekli/ikili/üçlü), Panorama'nın tüm rapor filtreleri, Excel (Gruplu) karşılığı, rapor açıklaması ve gerçek tarayıcı ekran kanıtları.

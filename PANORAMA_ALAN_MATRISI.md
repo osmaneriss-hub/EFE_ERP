@@ -471,3 +471,7 @@ B11.1 yerel 345/345, lint/build PASS; HTTP FAIL (CSV başlığının tırnaklı 
 
 ## B11.3 — ProductSalesPeriodReport alanları
 Dönem: period_from, period_to, period_key (gün YYYY-MM-DD / ay YYYY-MM / __undated__). Boyutlar: party_code, party_name, representative_id, representative_name, representative_code, representative_status, product_code, product_name, unit. Ticari metrikler: sales_qty, sales_return_qty, sales_return_reversal_qty, sales_cancel_qty, net_sales_qty, sales_net, sales_return_net, sales_return_reversal_net, sales_cancel_net, net_sales_net, sales_cost, sales_return_cost, sales_return_reversal_cost, sales_cancel_cost, net_sales_cost, gross_profit, margin_pct. Denetim sayaçları: sales_invoice_lines, sales_return_lines, sales_return_reversal_lines, sales_cancel_lines, missing_cost_count, missing_amount_count, missing_qty_count, missing_event_date_count, missing_source_count, data_status.
+
+
+## B11.3 kabul — 7 Aralık 2026
+Kaynak 2d640198dd47a80d33c0797da42718e5f7b455f4; run 47721126608/job 146308797885: 346/346 test PASS, 0 FAIL/SKIP; ek HTTP 1/1 PASS; lint/build/HTTP PASS. https://github.com/osmaneriss-hub/EFE_ERP/actions/runs/47721126608 . Günlük/aylık satış raporu kod/test kabulü PASS; Panorama tüm kriterleri ve Excel (Gruplu) henüz KISMİ, gerçek ekran görüntüleri NOT_RUN. Şema 054 aynı; migration yok; main/canlı korunur.

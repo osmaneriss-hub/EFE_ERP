@@ -30,3 +30,15 @@
 
 ## Sonraki adım
 CI sonucunu doğrula; ardından eksik Panorama kriterlerini ve gerçek görsel kabulü tamamla.
+
+## Gerçek kabul sonucu
+- [x] Günlük/aylık satır sayısı ve olay tarihi gruplaması
+- [x] Satış/iade/ters kayıt/iptal mutabakatı
+- [x] Belirsiz tarih satırı ve NULL kârlılık
+- [x] Şirket izolasyonu ve rol reddi
+- [x] CSV kolon/başlık, kolon sınırı ve granularity doğrulaması
+- [x] Lint, üretim derlemesi, HTTP kabulü
+
+Run 47721126608 / job 146308797885: 346/346 test PASS, 0 FAIL/SKIP; ek HTTP 1/1 PASS; lint/build/HTTP PASS. https://github.com/osmaneriss-hub/EFE_ERP/actions/runs/47721126608
+
+Görsel kabul 1366×768, 1440×900, 1920×1080 NOT_RUN. Panorama 5934 tam kriter ve Excel (Gruplu) eşdeğerliği KISMİ.

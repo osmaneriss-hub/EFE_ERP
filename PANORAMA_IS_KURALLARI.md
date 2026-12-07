@@ -394,3 +394,7 @@ B11.1 yerel 345/345, lint/build PASS; HTTP FAIL (CSV başlığının tırnaklı 
 
 ## B11.3 — Günlük / aylık satış mahsuplaşması
 Satış faturası invoice_date; satış iadesi return_date; iptal cancel_date; iade ters kaydı reversal_date dönemine yazılır. İptal ve iade aynı dönem içinde zorunlu olarak mahsuplaştırılmaz; olay hangi gün/ay gerçekleştiyse o dönemde ayrı satır metrikleri olarak görünür. Net mikt/matrah/maliyet işaretli olay toplamıdır. Eksik iptal/ters kayıt tarihi __undated__ grubuna taşınır; net kârlılık güvenilir değilse NULL kalır, sıfır kabul edilmez. Maliyet yalnız kayıttaki line_cost_total; döviz için belge TL karşılığı kullanılır, kur yeniden hesaplanmaz. Brüt kâr net dönem kârı değildir. Şirket kapsamı ve admin rapor izni korunur.
+
+
+## B11.3 kabul — 7 Aralık 2026
+Kaynak 2d640198dd47a80d33c0797da42718e5f7b455f4; run 47721126608/job 146308797885: 346/346 test PASS, 0 FAIL/SKIP; ek HTTP 1/1 PASS; lint/build/HTTP PASS. https://github.com/osmaneriss-hub/EFE_ERP/actions/runs/47721126608 . Günlük/aylık satış raporu kod/test kabulü PASS; Panorama tüm kriterleri ve Excel (Gruplu) henüz KISMİ, gerçek ekran görüntüleri NOT_RUN. Şema 054 aynı; migration yok; main/canlı korunur.
