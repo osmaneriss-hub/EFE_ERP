@@ -39,5 +39,6 @@ export function masterGridScope(user,entity){
  const admin=permits(user,"system:admin"),financial=permits(user,"ledger:read","cash:read","purchase:read");
  const fields=masterGridFields[entity];
  if(["ProductBarcode","ProductUnit","ProductPrice","ProductAlternative","ProductComposition","ProductAttributeDefinition","ProductAttributeValue","ProductStockReport","ProductMovementReport","ProductPeriodReport","ProductInvoiceSummaryReport","ProductInvoiceLineReport","ProductPartyPerformanceReport","ProductRepresentativePerformanceReport","ProductSalesPeriodReport"].includes(entity)&&!admin)throw Error("Ana veri erişim yetkisi gerekli.");
+ if(["Vehicle","Driver","DistributionRoute"].includes(entity)&&!admin)throw new Error("Lojistik ana veri yönetimi için yönetici yetkisi gerekli.");
  return {fields:admin||financial?fields:Object.fromEntries(publicKeys[entity].map(k=>[k,fields[k]])),activeOnly:!admin&&!financial,admin};
 }
