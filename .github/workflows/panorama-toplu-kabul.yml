@@ -14,12 +14,12 @@ on:
       - 'eslint.config.*'
       - '.github/workflows/panorama-toplu-kabul.yml'
   workflow_dispatch:
-  inputs:
-    acceptance_context:
-      description: "Kabul çalıştırma notu (test kapsamını değiştirmez)"
-      required: false
-      type: string
-      default: "Tam kabul"
+    inputs:
+      acceptance_context:
+        description: "Kabul çalıştırma notu (test kapsamını değiştirmez)"
+        required: false
+        type: string
+        default: "Tam kabul"
 
 permissions:
   contents: read
