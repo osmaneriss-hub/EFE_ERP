@@ -34,7 +34,7 @@ import {
 import { createAssetImpl, depreciateImpl, disposeImpl } from "@/lib/assets.server";
 import { statementImpl } from "@/lib/statement.server";
 
-import { createVehicleLoadManifest as createVehicleLoadManifestImpl, listVehicleLoadManifests } from "./vehicle-load.server.js";
+import { createVehicleLoadManifest as createVehicleLoadManifestImpl, listVehicleLoadManifests, confirmVehicleLoadManifest } from "./vehicle-load.server.js";
 
 const sr = (ctx) => ctx.store;
 const id = z.string().min(1).max(64);
@@ -600,3 +600,8 @@ export const createVehicleLoadManifest = createServerFn({ method: "POST" })
     lines: z.array(z.object({ product_id: id, qty: z.number().positive().max(10000000) })).min(1).max(200),
   }))
   .handler(({ data, context }) => createVehicleLoadManifestImpl(sr(context), context.user, data));
+
+export const confirmVehicleLoad = createServerFn({method:"POST"})
+  .middleware([permissionWrite("dispatch:write")])
+  .validator(z.object({id}))
+  .handler(({data,context})=>confirmVehicleLoadManifest(sr(context),context.user,data.id));

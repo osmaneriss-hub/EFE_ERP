@@ -4,7 +4,7 @@ import {mkdtempSync,rmSync} from "node:fs";
 import {tmpdir} from "node:os";
 import {join} from "node:path";
 import {inTransaction,companyStore} from "../src/lib/database.server.js";
-import {createVehicleLoadManifest,listVehicleLoadManifests} from "../src/lib/vehicle-load.server.js";
+import {createVehicleLoadManifest,listVehicleLoadManifests,confirmVehicleLoadManifest} from "../src/lib/vehicle-load.server.js";
 
 const admin={id:"load-admin",role:"admin",company_id:"load-a"};
 async function fixture(t){
@@ -66,3 +66,23 @@ test("manifest rejects inactive resources and insufficient source stock",async t
  await assert.rejects(write(s=>createVehicleLoadManifest(s,admin,{vehicle_id:base.vehicle.id,driver_id:base.driver.id,source_warehouse_id:base.source.id,
   lines:[{product_id:base.product.id,qty:2001}]})),/Yetersiz stok/);
 });
+
+ test("manifest confirmation transfers stock once and preserves company balance",async t=>{
+ const {write,base}=await fixture(t);
+ const draft=await write(s=>createVehicleLoadManifest(s,admin,{vehicle_id:base.vehicle.id,driver_id:base.driver.id,source_warehouse_id:base.source.id,lines:[{product_id:base.product.id,qty:12.5}]}));
+ const loaded=await write(s=>confirmVehicleLoadManifest(s,admin,draft.id));
+ assert.equal(loaded.status,"loaded");assert.equal(loaded.transfers.length,1);
+ const again=await write(s=>confirmVehicleLoadManifest(s,admin,draft.id));assert.deepEqual(again.transfers,loaded.transfers);
+ const moves=await write(s=>s.entities.StockMovement.filter({doc_type:"warehouse_transfer"}));
+ assert.equal(moves.length,2);assert.equal(moves.find(m=>m.warehouse_id===base.source.id).qty,-12.5);assert.equal(moves.find(m=>m.warehouse_id===base.vehicleStock.id).qty,12.5);
+ assert.equal(moves.reduce((sum,m)=>sum+m.total_cost,0),0);
+ });
+ test("confirmation rejects changed capacity and unauthorized actor without stock writes",async t=>{
+ const {write,base}=await fixture(t);
+ const draft=await write(s=>createVehicleLoadManifest(s,admin,{vehicle_id:base.vehicle.id,driver_id:base.driver.id,source_warehouse_id:base.source.id,lines:[{product_id:base.product.id,qty:12.5}]}));
+ await assert.rejects(write(s=>confirmVehicleLoadManifest(s,{...admin,role:"accounting"},draft.id)),/yetkisi/);
+ await write(s=>s.entities.Vehicle.update(base.vehicle.id,{capacity_kg:1}));
+ await assert.rejects(write(s=>confirmVehicleLoadManifest(s,admin,draft.id)),/kapasitesi aşıldı/);
+ assert.equal((await write(s=>s.entities.VehicleLoadManifest.get(draft.id))).status,"draft");
+ assert.equal((await write(s=>s.entities.WarehouseTransfer.filter())).length,0);
+ });

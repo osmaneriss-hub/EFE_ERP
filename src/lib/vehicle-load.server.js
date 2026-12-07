@@ -1,12 +1,14 @@
 import { allocateFefo, stockLotsRaw, istanbulToday, nextNo } from "./stock.server.js";
 import { fmt, scaled } from "./money.server.js";
+import { warehouseTransfer } from "./operations.server.js";
+import { permits } from "./permissions.js";
 
 const positive = (value, label) => {
   if (typeof value !== "number" || !Number.isFinite(value) || value <= 0) throw new Error(label + " pozitif olmalıdır.");
   return value;
 };
 
-export async function createVehicleLoadManifest(sr, actor, input) {
+async function planVehicleLoad(sr, input) {
   const [vehicle, driver, warehouse] = await Promise.all([
     sr.entities.Vehicle.get(input.vehicle_id),
     sr.entities.Driver.get(input.driver_id),
@@ -49,7 +51,7 @@ export async function createVehicleLoadManifest(sr, actor, input) {
     totalCubicMm += unitCubicMm * quantity / 1000n;
     const lots = await stockLotsRaw(sr, { product_id: product.id, warehouse_id: warehouse.id }, { availability: true });
     const allocations = allocateFefo(lots.filter(l => !l.held), product.id, quantity, today, product.name)
-      .map(({ lot, qtyM }) => ({ lot_no: lot.lot_no, expiry_date: lot.expiry_date, qty: fmt(qtyM, 3), serial_no: lot.serial_no ?? null }));
+      .map(({ lot, qtyM }) => ({ lot_no: lot.lot_no, expiry_date: lot.expiry_date, qty: fmt(qtyM, 3), serial_no: lot.serial_no ?? null, location_id: lot.location_id ?? null }));
     normalized.push({ product_id: product.id, product_code: product.code, product_name: product.name,
       unit: product.unit ?? "adet", qty: fmt(quantity, 3), unit_weight_g: product.gross_weight_g,
       width_mm: product.width_mm, length_mm: product.length_mm, height_mm: product.height_mm, allocations });
@@ -58,9 +60,8 @@ export async function createVehicleLoadManifest(sr, actor, input) {
   const totalM3 = Number(totalCubicMm) / 1e9;
   if (totalKg > vehicle.capacity_kg) throw new Error(`Araç ağırlık kapasitesi aşıldı: ${totalKg.toFixed(3)} / ${vehicle.capacity_kg} kg.`);
   if (totalM3 > vehicle.capacity_m3) throw new Error(`Araç hacim kapasitesi aşıldı: ${totalM3.toFixed(3)} / ${vehicle.capacity_m3} m³.`);
-  const docNo = await nextNo(sr, "VehicleLoadManifest", `YKM-${today.slice(0,4)}-`, 6);
-  return sr.entities.VehicleLoadManifest.create({
-    doc_no: docNo, load_date: today, status: "draft", created_by: actor.id,
+  return {
+    load_date: today,
     vehicle_id: vehicle.id, vehicle_code_snapshot: vehicle.code, vehicle_plate_snapshot: vehicle.plate,
     driver_id: driver.id, driver_code_snapshot: driver.code, driver_name_snapshot: driver.full_name,
     route_id: route?.id ?? null, route_code_snapshot: route?.code ?? null, route_name_snapshot: route?.name ?? null,
@@ -69,7 +70,13 @@ export async function createVehicleLoadManifest(sr, actor, input) {
     total_weight_kg: Number(totalKg.toFixed(3)), total_volume_m3: Number(totalM3.toFixed(6)),
     capacity_weight_kg: vehicle.capacity_kg, capacity_volume_m3: vehicle.capacity_m3,
     lines: normalized, line_count: normalized.length,
-  });
+  };
+}
+
+export async function createVehicleLoadManifest(sr, actor, input) {
+  const plan = await planVehicleLoad(sr,input);
+  const doc_no = await nextNo(sr,"VehicleLoadManifest",`YKM-${plan.load_date.slice(0,4)}-`,6);
+  return sr.entities.VehicleLoadManifest.create({...plan,doc_no,status:"draft",created_by:actor.id});
 }
 
 
@@ -85,4 +92,27 @@ export async function listVehicleLoadManifests(sr, filters = {}) {
     (!to || row.load_date <= to)
   ).sort((a, b) => (b.load_date ?? "").localeCompare(a.load_date ?? "") || (b.doc_no ?? "").localeCompare(a.doc_no ?? ""));
   return { items: matched.slice(offset, offset + limit), total: matched.length, offset, limit };
+}
+
+// Call only inside the scoped write transaction. A failed transfer rolls back the whole manifest.
+export async function confirmVehicleLoadManifest(sr, actor, id) {
+  if(!permits(actor,"dispatch:write") || !permits(actor,"warehouse:write")) throw new Error("Yükleme ve depo işlem yetkisi gerekli.");
+  const original=await sr.entities.VehicleLoadManifest.get(id);
+  if(original.status==="loaded") return original;
+  if(original.status!=="draft") throw new Error("Yalnız taslak manifesto yüklenebilir.");
+  if(original.load_date!==istanbulToday()) throw new Error("Fiili yükleme gününün manifestosu gerekli.");
+  const plan=await planVehicleLoad(sr,original);
+  if(plan.vehicle_warehouse_id!==original.vehicle_warehouse_id) throw new Error("Araç deposu değişmiş; yeni manifesto gerekli.");
+  const existing=await stockLotsRaw(sr,{warehouse_id:plan.vehicle_warehouse_id});
+  if(existing.some(l=>l.qtyM!==0n)) throw new Error("Araç deposunda bakiye var; önce araç dönüş mutabakatı gerekli.");
+  const other=await sr.entities.VehicleLoadManifest.filter({vehicle_id:plan.vehicle_id,status:{$in:["loaded","in_transit"]}});
+  if(other.length) throw new Error("Araçta kapanmamış yükleme var.");
+  const transfers=[];
+  for(const [i,line] of plan.lines.entries()) {
+    for(const [j,a] of line.allocations.entries()) {
+      const transfer=await warehouseTransfer(sr,{product_id:line.product_id,from_id:plan.source_warehouse_id,to_id:plan.vehicle_warehouse_id,lot_no:a.lot_no,expiry_date:a.expiry_date??undefined,from_location_id:a.location_id??undefined,qty:a.qty,reference:"YKM:"+id+":"+i+":"+j});
+      transfers.push({id:transfer.id,doc_no:transfer.doc_no,product_id:line.product_id,lot_no:a.lot_no,serial_no:a.serial_no,qty:a.qty});
+    }
+  }
+  return sr.entities.VehicleLoadManifest.update(id,{...plan,status:"loaded",loaded_by:actor.id,loaded_at:new Date().toISOString(),transfers});
 }

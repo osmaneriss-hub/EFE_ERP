@@ -505,3 +505,9 @@ B11.15 kabul sonucu (7 Aralık 2026 11:05 UTC):
 ## B11.19 — CI düzeltmesi
 - Run 47807919634: yerel test ve lint FAIL; tests/vehicle-load.test.js satır 27 mükerrer listVehicleLoadManifests importu nedeniyle SyntaxError. HTTP testi geçti. Üretim davranışı değiştirilmeden mükerrer import kaldırıldı: `88cb6735fb09cc7df8f6f4b57d5e5ba4d6062a53`.
 - Yeni CI ve gerçek Panorama görsel kabulü doğrulanmadı. Manifesto düzenleme/onay, gerçek stok transferi ve dönüş mutabakatı açık. Main ve canlı sistem değiştirilmedi.
+
+## B11.20 — araç yükleme fiili transfer adayı
+- Önceki B11.19 CI 47829450794: 356/356, lint, build, HTTP PASS.
+- Taslak planı tekrar kullanılabilir hale getirildi; fiili onayda güncel FEFO, kapasite, araç/depo ilişkisi yeniden doğrulanır. Raf kimliği tahsise eklenir.
+- Onay dispatch:write VE warehouse:write gerektirir; mevcut warehouseTransfer fonksiyonu ile aynı transaction içinde lot bazlı giriş/çıkış, maliyet ve denetim izi. Tekrar onay ikinci hareket üretmez. Boş araç deposu ve aynı gün manifesto şartı geçici koruma; kapanmamış yükleme engellenir.
+- Yeni testler: transfer, tekrar onay, maliyet dengesi, yetki ve kapasite değişimi. CI NOT_RUN; UI onayı, gerçek araç stoğu satış izolasyonu, iade/kapanış ve Panorama görsel kabulü açık. Main/canlı değişmedi.
