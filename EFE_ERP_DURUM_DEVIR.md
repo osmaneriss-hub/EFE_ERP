@@ -448,3 +448,8 @@ Sıradaki B11.4: Panorama'nın "Gruplama" kriterini kullanıcı seçimine aç (�
 ## B11.4 — seçilebilir gruplama adayı (7 Aralık 2026)
 ProductSalesPeriodReport için dönem×boyut gruplama seçenekleri: detail, product, customer, representative, customer_product, representative_product, customer_representative. Seçilmeyen boyutlar toplu etiketle sunulur; aynı grup parametresi grid ve CSV sorgusuna aktarılır. Parametre yalnız yeni rapor entity'sinde geçerlidir. B11.3 önceki kabul: 346/346 PASS, lint/build/HTTP PASS (run 47721126608). B11.4 yeni CI NOT_RUN. Şema 054 değişmedi, migration yok. Panorama 5934'ün diğer filtreleri, Excel (Gruplu) ve görsel eşdeğerlik henüz TAM değil. Main/canlı korunur.
 Sıradaki: B11.4 CI sonucunu doğrula; başarısızsa düzelt; başarılıysa 5934 raporunun eksik filtreleri ve gerçek görsel kabuline geç.
+
+
+## B11.4 gerçek kabul sonucu — 7 Aralık 2026
+Kaynak commit: 734a2b24e0d27b2590ad36811683379bb2f62f36. GitHub Actions run 47721869156 / job 146311124527: 346 test PASS, 0 FAIL, 0 SKIP; ek HTTP kabulü 1/1 PASS; Lint PASS; Üretim derlemesi PASS; HTTP kabulü PASS. Kanıt: https://github.com/osmaneriss-hub/EFE_ERP/actions/runs/47721869156 . Günlük/aylık raporun yedi gruplama seçeneği ve CSV/rol kontrolleri CI kabulünden geçti. Şema 054 değişmedi, migration yok. Panorama'nın tüm filtreleri ve Excel (Gruplu) eşdeğerliği KISMİ; gerçek tarayıcı görüntüleri ve 1366×768, 1440×900, 1920×1080 karşılaştırması NOT_RUN. Main/canlı korunur; kurulum yok.
+Sıradaki etap: Panorama 5934 raporunun kalan filtreleri (distribütör, depo, araç, rut, ödeme/belge kriterleri), gerçek Excel (Gruplu) dışa aktarımı ve ekran görüntüsü kabulü. Bunlar tamamlanmadan rapor TAM sayılmaz.

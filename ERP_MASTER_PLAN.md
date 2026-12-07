@@ -264,3 +264,7 @@ Kaynak 2d640198dd47a80d33c0797da42718e5f7b455f4; run 47721126608/job 14630879788
 
 ## B11.4 — seçilebilir gruplama (7 Aralık 2026)
 ProductSalesPeriodReport dönem×boyut gruplama seçenekleri: detail, product, customer, representative, customer_product, representative_product, customer_representative. Seçilmeyen boyutlar açık toplu etiketle gösterilir; grid ve CSV aynı parametreyi kullanır. Sadece bu rapor entity'sinde kabul edilir. B11.3 önceki CI 346/346 PASS, lint/build/HTTP PASS (47721126608). B11.4 yeni CI NOT_RUN. Şema 054 değişmedi; migration yok. Panorama'nın tüm filtreleri, Excel (Gruplu) ve gerçek görsel kabul KISMİ/NOT_RUN. Main/canlı korunur.
+
+
+## B11.4 kabul — 7 Aralık 2026
+Kaynak 734a2b24e0d27b2590ad36811683379bb2f62f36; run 47721869156/job 146311124527: 346/346 test PASS, 0 FAIL/SKIP; ek HTTP 1/1 PASS; lint/build/HTTP PASS. https://github.com/osmaneriss-hub/EFE_ERP/actions/runs/47721869156 . Günlük/aylık raporun yedi gruplama seçeneği ve CSV/rol kontrolleri kabul edildi. Panorama'nın bütün kriterleri ve Excel (Gruplu) eşdeğerliği KISMİ; gerçek ekran görüntüleri NOT_RUN. Şema 054 aynı; migration yok; main/canlı korunur.

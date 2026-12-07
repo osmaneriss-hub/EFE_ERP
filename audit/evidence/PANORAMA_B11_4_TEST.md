@@ -19,3 +19,15 @@ B11.3 commit ee3cf73c96152f0af7e06f14eb89e31423cd46e1; run 47721126608/job 14630
 - [ ] Lint/build/HTTP kabulü
 
 B11.4 CI NOT_RUN. Şema 054; migration yok. Görsel kabul ve Panorama 5934 tam eşdeğerliği NOT_RUN/KISMİ.
+
+## Gerçek kabul sonucu
+- [x] Ürün grubu farklı müşterileri birleştirir
+- [x] Cari gruplamasında ürün/temsilci toplu gösterimi
+- [x] Temsilci×ürün gruplamasında carilerin birleştirilmesi
+- [x] Geçersiz grup ve yanlış entity reddi
+- [x] HTTP CSV aynı grup parametresini taşır
+- [x] Lint/build/HTTP kabulü
+
+Run 47721869156 / job 146311124527: 346/346 PASS, 0 FAIL/SKIP; ek HTTP 1/1 PASS; lint/build/HTTP PASS. https://github.com/osmaneriss-hub/EFE_ERP/actions/runs/47721869156
+
+Görsel kabul 1366×768, 1440×900, 1920×1080 NOT_RUN. Panorama 5934'ün tüm kriterleri ve Excel (Gruplu) eşdeğerliği KISMİ.

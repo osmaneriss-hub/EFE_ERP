@@ -466,3 +466,8 @@ Kaynak commit: 2d640198dd47a80d33c0797da42718e5f7b455f4. GitHub Actions run 4772
 
 ## B11.4 — seçilebilir gruplama (7 Aralık 2026)
 5934 Günlük Satış Raporu resmî kılavuzundaki "Gruplama" kriterine karşılık ProductSalesPeriodReport'e seçim eklendi: detay (cari×temsilci×ürün), yalnız ürün, yalnız cari, yalnız temsilci, cari×ürün, temsilci×ürün, cari×temsilci. Seçilmeyen boyutlar "Tüm cariler/temsilciler/ürünler" olarak sunulur; dönem anahtarı her zaman korunur. Aynı filtre ve gruplama CSV aktarımına taşınır. Parametre yalnız bu raporda kabul edilir; geçersiz değer ve diğer entity kullanımı reddedilir. B11.3 taban kabulü 346/346 PASS; B11.4 yeni CI NOT_RUN. Resmî referans: https://yardim.univera.com.tr/Help/tr-TR/Rapor_5934.html. Excel (Gruplu), diğer Panorama kriterlerinin tümü ve gerçek ekran görüntüsü hâlâ KISMİ/NOT_RUN.
+
+
+## B11.4 gerçek kabul sonucu — 7 Aralık 2026
+Kaynak commit: 734a2b24e0d27b2590ad36811683379bb2f62f36. GitHub Actions run 47721869156 / job 146311124527: 346 test PASS, 0 FAIL, 0 SKIP; ek HTTP kabulü 1/1 PASS; Lint PASS; Üretim derlemesi PASS; HTTP kabulü PASS. Kanıt: https://github.com/osmaneriss-hub/EFE_ERP/actions/runs/47721869156 . Günlük/aylık raporun yedi gruplama seçeneği ve CSV/rol kontrolleri CI kabulünden geçti. Şema 054 değişmedi, migration yok. Panorama'nın tüm filtreleri ve Excel (Gruplu) eşdeğerliği KISMİ; gerçek tarayıcı görüntüleri ve 1366×768, 1440×900, 1920×1080 karşılaştırması NOT_RUN. Main/canlı korunur; kurulum yok.
+5934'teki Gruplama kriterinin temel dimension seti B11.4 ile seçilebilir oldu. Diğer kriterler ve Excel (Gruplu) için KISMİ kalır.
