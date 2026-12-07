@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useMemo, useState } from "react";
 import { useQuery } from "@tanstack/react-query";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -6,7 +6,9 @@ import { createVehicleLoadManifest,getVehicleLoadOptions } from "@/lib/server-fn
 const blank=()=>({vehicle_id:"",driver_id:"",route_id:"",source_warehouse_id:"",load_date:new Date().toLocaleDateString("sv-SE",{timeZone:"Europe/Istanbul"})});
 const line=()=>({key:crypto.randomUUID(),product_id:"",qty:""});
 function Select({label,value,onChange,rows,display,required=true}){
- return <label className="grid gap-1 text-xs">{label}<select className="h-9 rounded border bg-background px-2" value={value} onChange={e=>onChange(e.target.value)} required={required}><option value="">Seçiniz</option>{rows.map(row=><option key={row.id} value={row.id}>{display(row)}</option>)}</select></label>;
+ const [search,setSearch]=useState("");
+ const filtered=useMemo(()=>{const q=search.trim().toLocaleLowerCase("tr-TR");return q?rows.filter(row=>display(row).toLocaleLowerCase("tr-TR").includes(q)):rows;},[rows,search,display]);
+ return <label className="grid gap-1 text-xs">{label}<Input aria-label={label+" ara"} placeholder="Kod veya ad ara…" value={search} onChange={e=>setSearch(e.target.value)}/><select className="h-9 rounded border bg-background px-2" value={value} onChange={e=>{onChange(e.target.value);setSearch("");}} required={required}><option value="">Seçiniz ({filtered.length})</option>{filtered.map(row=><option key={row.id} value={row.id}>{display(row)}</option>)}</select>{search&&filtered.length===0&&<span className="text-muted-foreground">Eşleşen kayıt yok.</span>}</label>;
 }
 export default function VehicleLoadForm({user,onClose,onSaved}){
  const [data,setData]=useState(blank);const [lines,setLines]=useState(()=>[line()]);const [busy,setBusy]=useState(false);const [error,setError]=useState("");

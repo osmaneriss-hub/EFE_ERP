@@ -531,3 +531,8 @@ B11.15 kabul sonucu (7 Aralık 2026 11:05 UTC):
 - B11.23 CI 47835821465: 362/362 yerel, lint/build/HTTP PASS.
 - dispatch:write korumalı şirket kapsamlı ana veri seçenekleri; aktif araç/şoför/rut/ürün ve merkez depo seçimi. LOJ-010 yeni kartta çoklu ürün satırı, miktar, kapasite bilgisi, taslak kaydetme ve yeni/kapat işlemleri. Sunucu FEFO ve kapasite kontrolü korunur.
 - Seçenekler regresyon testi eklendi. Büyük katalog için aramalı/sayfalı rehber, taslak düzenleme, siparişten yükleme, dönüş ve görsel kabul açık. Kaydet seçeneği kayıt sonrası kartı kapatıp detay seçer. Yeni CI NOT_RUN. Main/canlı değişmedi.
+
+## B11.25 — araç yükleme ana veri rehberleri
+- B11.24 CI 47865040147: 363/363 yerel test, lint, üretim derlemesi ve HTTP kabul PASS.
+- LOJ-010 araç, şoför, rota, kaynak depo ve ürün seçim alanlarına Türkçe büyük/küçük harf uyumlu anlık arama eklendi; kod/ad eşleşmesi ve boş sonuç mesajı var. Ana veri kaynağı ve sunucu doğrulamaları değişmedi.
+- Büyük hacimli kataloglarda sunucu tarafı arama/sayfalama sonraki aşama; sipariş bağlantısı, taslak düzenleme, teslimat/iade ve Panorama gerçek ekran karşılaştırması açık. Yeni CI NOT_RUN. Main/canlı değişmedi.
