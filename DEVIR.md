@@ -567,3 +567,7 @@ B11.15 kabul sonucu (7 Aralık 2026 11:05 UTC):
 ## B11.28 şema kontrolü
 - Araçtan dönen teslim edilmeyen stok hareketinin `delivery_return_in` tipi StockMovement şemasına eklendi.
 - Seri numarası, SKT ve raf konumları WarehouseTransfer şemasına eklendi; seri izlenebilirliği belge doğrulamasında kaybolmuyor.
+
+## CI regresyon düzeltmesi
+- 7 Aralık CI: 368 testten 367 PASS / 1 FAIL. `commercial.test.js` legacy irsaliyede ikinci teslimat teyidinin reddedilmesini bekliyordu. Tek-sefer teyit koruması manifestolu ve eski irsaliyeler için ortak hale getirildi; stok iade/transfer mantığı yalnız manifestolu akışta kalır.
+- Lint, üretim derlemesi ve HTTP kabulü PASS; yerel testteki tek regresyon giderilmek üzere commit edildi. Yeni CI sonucu bekleniyor.
