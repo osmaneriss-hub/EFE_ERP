@@ -4586,8 +4586,12 @@ test("teslimat kanıtı imza ve GPS verisini değiştirilemez şirket kapsamlı 
   const second=await write(sr=>confirmDeliveryImpl(sr,note.id,{result:"delivered",recipient_name:"Teslim Alan",evidence:{latitude:37.872,longitude:32.485,accuracy_m:12}},{id:"driver-user"}));
   const all=await read(sr=>sr.entities.DeliveryEvidence.filter({delivery_note_id:note.id}));
   assert.equal(all.length,2);
-  assert.equal(all[0].signature_sha256,first[0].signature_sha256);
-  assert.equal(second.delivery_history[1].evidence_id,all[1].id);
+  assert.equal(all.find(row=>row.id===first[0].id).signature_sha256,first[0].signature_sha256);
+  const secondEvidence=all.find(row=>row.id===second.delivery_history[1].evidence_id);
+  assert.ok(secondEvidence);
+  assert.equal(secondEvidence.evidence_type,"location");
+  await assert.rejects(write(sr=>sr.entities.DeliveryEvidence.update(first[0].id,{signer_name:"Değiştirildi"})),/değiştirilemez/);
+  await assert.rejects(write(sr=>sr.entities.DeliveryEvidence.delete(first[0].id)),/değiştirilemez/);
   const other=await user("b","admin","other-company@b.test");
   assert.equal((await read(sr=>sr.entities.DeliveryEvidence.filter({delivery_note_id:note.id}),other)).length,0);
   await assert.rejects(write(sr=>confirmDeliveryImpl(sr,note.id,{result:"delivered",recipient_name:"Teslim Alan",evidence:{latitude:91,longitude:32,accuracy_m:10}},{id:"driver-user"})),/yeniden teyit edilemez/);
@@ -4599,6 +4603,6 @@ test("teslimat kanıtında imza koordinatları ve GPS doğruluğu güvenli sın�
   const note=await write(sr=>sr.entities.DeliveryNote.create({doc_no:"IRS-KANIT-2",status:"delivered",delivery_result:"in_transit"}));
   await assert.rejects(write(sr=>confirmDeliveryImpl(sr,note.id,{result:"delivered",recipient_name:"Teslim Alan",evidence:{latitude:37,accuracy_m:10}},{id:"driver-user"})),/GPS koordinatları/);
   await assert.rejects(write(sr=>confirmDeliveryImpl(sr,note.id,{result:"delivered",recipient_name:"Teslim Alan",evidence:{latitude:37,longitude:32,accuracy_m:1001}},{id:"driver-user"})),/GPS doğruluğu/);
-  await assert.rejects(write(sr=>confirmDeliveryImpl(sr,note.id,{result:"delivered",recipient_name:"Teslim Alan",evidence:{signer_name:"Teslim Alan",signature_strokes:[[{x:1.2,y:0.5},{x:0.2,y:0.5}]]}},{id:"driver-user"})),/imza koordinatları/);
+  await assert.rejects(write(sr=>confirmDeliveryImpl(sr,note.id,{result:"delivered",recipient_name:"Teslim Alan",evidence:{signer_name:"Teslim Alan",signature_strokes:[[{x:1.2,y:0.5},{x:0.2,y:0.5}]]}},{id:"driver-user"})),/İmza koordinatları/);
   assert.equal((await read(sr=>sr.entities.DeliveryEvidence.filter({delivery_note_id:note.id}))).length,0);
 });

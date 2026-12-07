@@ -118,7 +118,8 @@ export function companyStore(db, user, { writable = false } = {}) {
     function rawGet(id) {
       return db.prepare("SELECT * FROM records WHERE company_id=? AND entity=? AND id=?").get(company, entity, id);
     }
-    function guardWrite() {
+    function guardWrite(action) {
+      if (entity === "DeliveryEvidence" && action !== "create") throw new Error("Teslimat kanıtı kayıtları değiştirilemez ve silinemez.");
       if (!writable) throw new Error("Bu işlem salt okunur.");
     }
     function audit(id, action, before, after, date) {
@@ -148,7 +149,7 @@ export function companyStore(db, user, { writable = false } = {}) {
         .get(company, data[key])) throw new Error("Kapalı döneme işlem kaydedilemez.");
     }
     async function create(data) {
-      guardWrite();
+      guardWrite("create");
       checkPostingDate(data);
       const id = randomUUID();
       const now = new Date().toISOString();
@@ -159,7 +160,7 @@ export function companyStore(db, user, { writable = false } = {}) {
       return get(id);
     }
     async function update(id, patch) {
-      guardWrite();
+      guardWrite("update");
       const old = rawGet(id);
       if (!old) throw new Error("Kayıt bulunamadı.");
       const now = new Date().toISOString();
@@ -175,7 +176,7 @@ export function companyStore(db, user, { writable = false } = {}) {
       bulkUpdate: (rows) => Promise.all(rows.map(({ id, data, ...patch }) => update(id, data ?? patch))),
       updateMany: async (where, { $set }) => Promise.all((await filter(where)).map(({ id }) => update(id, $set))),
       async delete(id) {
-        guardWrite();
+        guardWrite("delete");
         const old = rawGet(id);
         if (!old) throw new Error("Kayıt bulunamadı.");
         db.prepare("DELETE FROM records WHERE company_id=? AND entity=? AND id=?").run(company, entity, id);
