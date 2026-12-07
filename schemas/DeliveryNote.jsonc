@@ -131,6 +131,7 @@
           "qty": {
             "type": "number"
           },
+          "shipped_qty": {"type":"number"},
           "unit_price": {
             "type": "number"
           },
@@ -142,6 +143,8 @@
             "items": {
               "type": "object",
               "properties": {
+                "serial_no": {"type":"string"},
+                "location_id": {"type":"string"},
                 "lot_no": {
                   "type": "string"
                 },
