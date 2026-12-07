@@ -106,7 +106,6 @@ test("Ekstre CSV tekrarında çift kayıt yok ve kısmi hata geri alınır",asyn
 
 test("Raf transferi ve FEFO sevk stok hareketinde konumu korur",async t=>{
   const {party,product,admin,write,read}=await setup(t);
-  const {addWarehouseLocation}=await import("../src/lib/location.server.js");
   const {warehouseTransfer}=await import("../src/lib/operations.server.js");
   const {createOrderImpl}=await import("../src/lib/sales.server.js");
   const {deliverOrderImpl}=await import("../src/lib/sales-docs.server.js");
