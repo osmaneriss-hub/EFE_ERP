@@ -25,7 +25,7 @@ const financialEntities = [
   "Account", "CashAccount", "CashMovement", "Cheque", "Collection", "DeliveryNote",
   "EDocument", "ETransformSettings", "Expense", "FixedAsset", "AssetSchedule", "JournalEntry",
   "PurchaseInvoice", "PurchaseReturn", "ForeignMovement", "ForeignValuationBatch", "PurchaseOrder", "Quote", "SalesInvoice", "SalesReturn",
-  "CostCenter", "StockMovement", "Warehouse", "BankStatementLine", "WarehouseLocation", "Project", "CatalogDefinition", "OrganizationUnit", "Vehicle", "Driver", "DistributionRoute",
+  "CostCenter", "StockMovement", "Warehouse", "BankStatementLine", "WarehouseLocation", "Project", "CatalogDefinition", "OrganizationUnit", "Vehicle", "Driver", "DistributionRoute", "Personnel",
 ];
 const masterEntities = {
   Party: z.object({
