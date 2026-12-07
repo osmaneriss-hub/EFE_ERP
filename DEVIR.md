@@ -584,3 +584,5 @@ B11.15 kabul sonucu (7 Aralık 2026 11:05 UTC):
 - Araç deposundaki sıfır dışı lot/seri bakiyesi `review_required` olarak kaydedilir; stok otomatik düzeltilmez. Yakıt tutarı kaydı gider/muhasebe fişi değildir; `expense_posted=false`. Nakit gider bağlantısı, tahsilat ve depozito mutabakatı açık.
 - B11.28 CI regresyonu: kısmi teslimattan sonra bir tamamlayıcı teslimat teyidi mümkün; final teyit sonrası tekrar engellenir.
 - Yeni 057→058 yedek/geri yükleme testi eklendi. CI, lint, build, HTTP ve tarayıcı/Panorama görsel kabulü henüz NOT_RUN.
+
+- CI 47882576004: 368 testten 367 PASS / 1 FAIL; tek fark, üçüncü teslimat teyidi testinin beklediği `yeniden teyit edilemez` hata metniydi. İş kuralı doğruydu; hata metni test/işlem diliyle uyumlu hale getirildi. Yeni CI bekleniyor.
