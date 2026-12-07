@@ -387,3 +387,7 @@ Sıradaki iş: 5934 satış raporunun ödeme tipi, depo, araç, rut, şehir/ilç
 ## B11.8 — 5934 kaynak depo kriteri (7 Aralık 2026)
 
 Kaynak commit: 3a44e63b4aceaff21f5601ec4f0b5beedfefa00b. 5934 satış raporuna kaynak depo kod/ad filtresi eklendi; doğrudan fatura ve kaynak irsaliye stok hareketleri, iade/ters kayıt/iptal kaynak fatura bağlantısı şirket kapsamında doğrulanır. UI, Zod ve sunucu sorgusu güncellendi. CI run 47784664046: 346/346 test, lint, build ve HTTP 1/1 PASS. Kanıt: audit/evidence/PANORAMA_B11_8_TEST.md. Şema 054, migration yok; main/deploy yok. Araç/rut/tahsilat yöntemi ilişkileri henüz doğrulanmadı; ekranın üç çözünürlükte görsel Panorama kabulü NOT_RUN. Ekran TAM değildir.
+
+### Ek HTTP sözleşme testi — 7 Aralık 2026
+
+Commit `9fe1304c0adc316cb3513d1fa2638e6a574e28fc`, run 47785229775: 5934 raporunun HTTP kabulüne `warehouse` kriterinin kabulü ve geçersiz sayısal tipin reddi eklendi. Bu takip koşusu son devir anında IN_PROGRESS. B11.8 özellik kodunun önceki tam kabulü commit 3a44e63b4aceaff21f5601ec4f0b5beedfefa00b üzerinde 346/346 test, lint, build ve HTTP 1/1 PASS'tir. Yeni HTTP takip koşusunun sonucu alınmadan son commit için PASS beyanı verilmez.
