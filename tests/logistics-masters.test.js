@@ -32,6 +32,13 @@ test("vehicle, driver and route masters enforce company-scoped references and no
  await assert.rejects(write(s=>saveCatalogMaster(s,"Driver",{code:"drv-01",full_name:"Mükerrer",is_active:true})),/kodu/);
  const route=await write(s=>saveCatalogMaster(s,"DistributionRoute",{code:"RUT-01",name:"Konya Merkez",distributor_id:setup.distributor.id,default_vehicle_id:vehicle.id,default_driver_id:driver.id,weekdays:[1,3,5],planned_distance_km:45,planned_duration_minutes:240,stops:[{sequence:2,party_id:setup.party.id},{sequence:1,party_id:setup.party.id}],is_active:true}));
  assert.deepEqual(route.stops.map(x=>x.sequence),[1,2]);
+ const address=await write(s=>s.entities.PartyAddress.create({party_id:setup.party.id,label:"Merkez teslimat",address:"Test Cad. 1",city:"Konya",district:"Selçuklu",is_active:true}));
+ const stop=await write(s=>saveCatalogMaster(s,"DistributionRouteStop",{route_id:route.id,sequence:1,party_id:setup.party.id,address_id:address.id,planned_arrival:"09:30",service_minutes:15,note:"Sabah teslimatı",is_active:true}));
+ assert.deepEqual([stop.sequence,stop.address_snapshot.label,stop.address_snapshot.city,stop.planned_arrival],[1,"Merkez teslimat","Konya","09:30"]);
+ await assert.rejects(write(s=>saveCatalogMaster(s,"DistributionRouteStop",{route_id:route.id,sequence:1,party_id:setup.party.id,is_active:true})),/sırası benzersiz/);
+ const otherParty=await write(s=>s.entities.Party.create({code:"LOG-C2",legal_name:"İkinci Rota Müşterisi",party_type:"customer",is_active:true}));
+ const otherAddress=await write(s=>s.entities.PartyAddress.create({party_id:otherParty.id,label:"Başka adres",address:"Başka Cad. 2",is_active:true}));
+ await assert.rejects(write(s=>saveCatalogMaster(s,"DistributionRouteStop",{route_id:route.id,sequence:3,party_id:setup.party.id,address_id:otherAddress.id,is_active:true})),/adres.*ait değildir/);
  await assert.rejects(write(s=>saveCatalogMaster(s,"DistributionRoute",{code:"RUT-02",name:"Hatalı Rut",stops:[{sequence:1,party_id:setup.party.id},{sequence:1,party_id:setup.party.id}],is_active:true})),/sıra numaraları/);
  await assert.rejects(write(s=>saveCatalogMaster(s,"Vehicle",{code:"AR-03",plate:"42 X 1",vehicle_type:"truck",default_driver_id:"00000000-0000-4000-8000-000000000000",is_active:true})),/bulunamadı/);
  const foreignDriver=await write(s=>saveCatalogMaster(s,"Driver",{code:"DRV-01",full_name:"Diğer şirket şoförü",is_active:true}),other);
@@ -40,9 +47,12 @@ test("vehicle, driver and route masters enforce company-scoped references and no
   const vehicles=readMasterGrid(db,admin,{entity:"Vehicle",limit:50,offset:0});
   assert.equal(vehicles.total,1);
   assert.deepEqual([vehicles.rows[0].plate,vehicles.rows[0].default_driver_name,vehicles.rows[0].warehouse_name],["34 ABC 123","Deneme Şoförü","Araç Deposu"]);
+  const stops=readMasterGrid(db,admin,{entity:"DistributionRouteStop",limit:50,offset:0});
+  assert.equal(stops.total,1);
+  assert.deepEqual([stops.rows[0].route_code,stops.rows[0].party_code,stops.rows[0].address_label,stops.rows[0].sequence],["RUT-01","LOG-C","Merkez teslimat",1]);
   const routes=readMasterGrid(db,admin,{entity:"DistributionRoute",limit:50,offset:0});
   assert.equal(routes.total,1);
-  assert.deepEqual([routes.rows[0].default_vehicle_plate,routes.rows[0].default_driver_name,routes.rows[0].stop_count],["34 ABC 123","Deneme Şoförü",2]);
+  assert.deepEqual([routes.rows[0].default_vehicle_plate,routes.rows[0].default_driver_name,routes.rows[0].stop_count],["34 ABC 123","Deneme Şoförü",1]);
   assert.equal(readMasterGrid(db,other,{entity:"Vehicle",limit:50,offset:0}).total,0);
  });
 });
