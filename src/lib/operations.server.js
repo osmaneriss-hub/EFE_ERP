@@ -30,7 +30,7 @@ export async function transferHeldStock(sr,user,{id,reason,...input}) {
 }
 
 export async function warehouseTransfer(sr, input, holdAuthorization) {
-  const {product_id,from_id,to_id,lot_no,expiry_date,qty,reference,from_location_id,to_location_id} = input;
+  const {product_id,from_id,to_id,lot_no,expiry_date,serial_no,qty,reference,from_location_id,to_location_id} = input;
   if (from_id===to_id && (from_location_id??null)===(to_location_id??null)) throw new Error("Çıkış ve giriş konumu farklı olmalı.");
   const [product,from,to] = await Promise.all([activeProduct(sr,product_id),sr.entities.Warehouse.get(from_id),activeWarehouse(sr,to_id)]);
   if(!from.is_active||!["main","returns"].includes(from.kind)) throw new Error("Etkin ana depo veya iade deposu gerekli.");
@@ -58,11 +58,11 @@ export async function warehouseTransfer(sr, input, holdAuthorization) {
   const doc_no=await nextNo(sr,"WarehouseTransfer",`TRF-${date.slice(0,4)}-`,6);
   const transfer=await sr.entities.WarehouseTransfer.create({
     ...holdAuthorization,doc_no,reference,return_release_reason:from.kind==="returns"?input.release_reason.trim():undefined,product_id,product_name:product.name,from_id,to_id,from_name:from.name,to_name:to.name,
-    lot_no, expiry_date, from_location_id:source?.id,to_location_id:target?.id,from_location_code:source?.code,to_location_code:target?.code,qty:fmt(quantity,3),date,
+    lot_no, expiry_date, serial_no:serial_no||undefined, from_location_id:source?.id,to_location_id:target?.id,from_location_code:source?.code,to_location_code:target?.code,qty:fmt(quantity,3),date,
   });
   await sr.entities.StockMovement.bulkCreate([
-    {...baseMove(product,from,lot_no,expiry_date,doc_no,"warehouse_transfer"),location_id:source?.id,location_code:source?.code,movement_type:"transfer_out",qty:-fmt(quantity,3),unit_cost:fmt(cost,6),total_cost:-fmt(total)},
-    {...baseMove(product,to,lot_no,expiry_date,doc_no,"warehouse_transfer"),location_id:target?.id,location_code:target?.code,movement_type:"transfer_in",qty:fmt(quantity,3),unit_cost:fmt(cost,6),total_cost:fmt(total)},
+    {...baseMove(product,from,lot_no,expiry_date,doc_no,"warehouse_transfer"),location_id:source?.id,location_code:source?.code,serial_no:serial_no||undefined,movement_type:"transfer_out",qty:-fmt(quantity,3),unit_cost:fmt(cost,6),total_cost:-fmt(total)},
+    {...baseMove(product,to,lot_no,expiry_date,doc_no,"warehouse_transfer"),location_id:target?.id,location_code:target?.code,serial_no:serial_no||undefined,movement_type:"transfer_in",qty:fmt(quantity,3),unit_cost:fmt(cost,6),total_cost:fmt(total)},
   ]);
   return transfer;
 }

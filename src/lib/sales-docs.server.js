@@ -11,6 +11,7 @@ import {
   istanbulToday, addDays, nextNo, warehouseByKind, issueLots, stockLotsRaw, avgCost, allocateFefo, costTotal,
 } from "./stock.server.js";
 import { postJournal } from "./accounting.server.js";
+import { warehouseTransfer } from "./operations.server.js";
 import { createOrderImpl } from "./sales.server.js";
 
 const items = (r) => r.items ?? r;
@@ -147,7 +148,7 @@ export async function deliverOrderImpl(sr, orderId, quantities, transport = {}) 
     lines.push({
       product_id: l.product_id, product_name: l.product_name, order_line_index:index, qty:fmt(qty,3), line_cost_total:fmt(costTotal(qty,cost)),
       unit_price: l.unit_price, unit_cost: fmt(cost, 6), ...inheritComposition(l), ...(l.sales_unit_snapshot?{sales_unit_snapshot:l.sales_unit_snapshot}:{}),
-      lots: alloc.map((a) => ({ lot_no: a.lot.lot_no, expiry_date: a.lot.expiry_date || undefined, qty: fmt(a.qtyM, 3) })),
+      lots: alloc.map((a) => ({ lot_no: a.lot.lot_no, expiry_date: a.lot.expiry_date || undefined, serial_no:a.lot.serial_no??undefined, location_id:a.lot.location_id??undefined, qty: fmt(a.qtyM, 3) })),
     });
   }
   if(!lines.length) throw new Error("Pozitif sevk miktarı gerekli.");
@@ -187,27 +188,78 @@ export async function deliverOrderImpl(sr, orderId, quantities, transport = {}) 
 
 export async function confirmDeliveryImpl(sr,deliveryNoteId,input,user){
   const note=await sr.entities.DeliveryNote.get(deliveryNoteId);
-  if(note.delivery_result==="delivered")throw new Error("Teslimatı tamamlanmış irsaliye yeniden teyit edilemez.");
-  const result=input.result;
-  const recipient=String(input.recipient_name??"").trim();
-  const reason=String(input.reason??"").trim();
+  if(note.delivery_confirmed_at)throw new Error("Bu irsaliyenin teslimat teyidi daha önce işlendi.");
+  const result=input.result,recipient=String(input.recipient_name??"").trim(),reason=String(input.reason??"").trim();
   if(["delivered","partial"].includes(result)&&!recipient)throw new Error("Teslim alan kişi zorunludur.");
   if(["partial","failed"].includes(result)&&!reason)throw new Error("Kısmi/başarısız teslimat için açıklama zorunludur.");
+  let confirmedLines=note.lines??[],returnedQty=0n;
+  if(note.loading_id){
+    const manifest=await sr.entities.VehicleLoadManifest.get(note.loading_id);
+    if(manifest.status!=="in_transit"||manifest.dispatch_note_id!==note.id)throw new Error("Araç yüklemesi bu irsaliye için dönüş mutabakatına uygun değil.");
+    const supplied=input.delivered_lines??[];
+    const requested=new Map();
+    for(const line of supplied){if(!Number.isInteger(line.line_index)||!confirmedLines[line.line_index]||requested.has(line.line_index))throw new Error("Teslimat miktarı satırı geçersiz veya yinelenmiş.");requested.set(line.line_index,scaled(line.qty,3));}
+    if(result==="partial"&&supplied.length!==confirmedLines.length)throw new Error("Kısmi teslimatta her irsaliye satırı için teslim edilen miktar girilmelidir.");
+    if(result!=="partial"&&supplied.length)throw new Error("Satır bazlı miktarlar yalnız kısmi teslimatta gönderilebilir.");
+    const source=await sr.entities.Warehouse.get(manifest.source_warehouse_id);
+    const vehicleWarehouse=await sr.entities.Warehouse.get(manifest.vehicle_warehouse_id);
+    const revisedOrderLines=(await sr.entities.SalesOrder.get(note.order_id)).lines.map(line=>({...line}));
+    const returnedByLine=[];
+    for(let index=0;index<confirmedLines.length;index++){
+      const line=confirmedLines[index],shipped=scaled(line.qty,3);
+      const delivered=result==="delivered"?shipped:result==="failed"?0n:(requested.get(index)??-1n);
+      if(delivered<0n||delivered>shipped)throw new Error("Teslim edilen miktar sevk miktarını aşamaz.");
+      const returned=shipped-delivered;returnedQty+=returned;
+      const allocations=(line.lots??[]).map(lot=>({...lot,qtyM:scaled(lot.qty,3)}));
+      const allocated=allocations.reduce((sum,lot)=>sum+lot.qtyM,0n);
+      if(allocated!==shipped)throw new Error("İrsaliye lot tahsisi sevk miktarıyla uyuşmuyor; manuel mutabakat gerekli.");
+      let left=returned;
+      for(let i=allocations.length-1;i>=0&&left>0n;i--){
+        const lot=allocations[i],take=lot.qtyM<left?lot.qtyM:left;
+        if(!take)continue;
+        if(lot.serial_no&&take!==1000n)throw new Error("Seri numaralı ürün kısmi iadesi yapılamaz; seri bazlı teyit gerekli.");
+        const cost=scaled(line.unit_cost,6),total=costTotal(take,cost);
+        await sr.entities.StockMovement.create({
+          movement_date:istanbulToday(),product_id:line.product_id,product_name:line.product_name,
+          warehouse_id:vehicleWarehouse.id,warehouse_name:vehicleWarehouse.name,lot_no:lot.lot_no,
+          expiry_date:lot.expiry_date||undefined,serial_no:lot.serial_no||undefined,location_id:lot.location_id||undefined,
+          movement_type:"delivery_return_in",qty:fmt(take,3),unit_cost:fmt(cost,6),total_cost:fmt(total),
+          doc_type:"delivery_return",doc_no:note.doc_no,source_delivery_note_id:note.id,
+        });
+        await warehouseTransfer(sr,{product_id:line.product_id,from_id:vehicleWarehouse.id,to_id:source.id,
+          lot_no:lot.lot_no,expiry_date:lot.expiry_date||undefined,serial_no:lot.serial_no||undefined,
+          from_location_id:lot.location_id||undefined,qty:fmt(take,3),
+          reference:"DELIVERY_RETURN:"+note.id+":"+index+":"+i});
+        lot.qtyM-=take;left-=take;
+      }
+      if(left!==0n)throw new Error("İade miktarı irsaliye lotlarıyla karşılanamıyor.");
+      const orderIndex=line.order_line_index;
+      if(orderIndex!=null&&revisedOrderLines[orderIndex]){
+        const current=scaled(revisedOrderLines[orderIndex].delivered_qty??0,3);
+        if(current<returned)throw new Error("Sipariş sevk bakiyesi mutabakatı negatif olamaz.");
+        revisedOrderLines[orderIndex].delivered_qty=fmt(current-returned,3);
+      }
+      const kept=allocations.filter(lot=>lot.qtyM>0n).map(({qtyM,...lot})=>({...lot,qty:fmt(qtyM,3)}));
+      confirmedLines[index]={...line,shipped_qty:line.qty,qty:fmt(delivered,3),lots:kept,
+        line_cost_total:fmt(costTotal(delivered,cost))};
+      returnedByLine.push({product_id:line.product_id,product_name:line.product_name,qty:fmt(returned,3)});
+    }
+    const order=await sr.entities.SalesOrder.get(note.order_id);
+    const allDelivered=revisedOrderLines.every(line=>scaled(line.delivered_qty??0,3)>=scaled(line.qty,3));
+    const anyDelivered=revisedOrderLines.some(line=>scaled(line.delivered_qty??0,3)>0n);
+    await sr.entities.SalesOrder.update(order.id,{lines:revisedOrderLines,status:allDelivered?"delivered":anyDelivered?"partially_delivered":"approved"});
+    await sr.entities.VehicleLoadManifest.update(manifest.id,{status:"completed",returned_at:new Date().toISOString(),
+      returned_by:user?.id||undefined,return_delivery_note_id:note.id,return_qty:fmt(returnedQty,3),return_lines:returnedByLine});
+  }else if(result!=="delivered"){
+    // Legacy sevklerde araç manifestosu yoktur; teyit kaydı tutulur, stok otomatik değiştirilmez.
+  }
   const confirmedAt=new Date().toISOString();
-  const event={
-    id:randomUUID(),result,confirmed_at:confirmedAt,
-    recipient:recipient||undefined,reason:reason||undefined,
-    note:String(input.note??"").trim()||undefined,actor_id:user?.id||undefined,
-  };
+  const event={id:randomUUID(),result,confirmed_at:confirmedAt,recipient:recipient||undefined,reason:reason||undefined,
+    note:String(input.note??"").trim()||undefined,actor_id:user?.id||undefined,returned_qty:fmt(returnedQty,3)};
   const history=[...(note.delivery_history??[]),event].slice(-1000);
-  return sr.entities.DeliveryNote.update(deliveryNoteId,{
-    delivery_result:result,
-    delivery_confirmed_at:confirmedAt,
-    delivery_recipient:recipient||undefined,
-    delivery_confirmation_note:String(input.note??"").trim()||undefined,
-    delivery_failure_reason:["partial","failed"].includes(result)?reason:undefined,
-    delivery_history:history,
-  });
+  return sr.entities.DeliveryNote.update(deliveryNoteId,{lines:confirmedLines,delivery_result:result,delivery_confirmed_at:confirmedAt,
+    delivery_recipient:recipient||undefined,delivery_confirmation_note:String(input.note??"").trim()||undefined,
+    delivery_failure_reason:["partial","failed"].includes(result)?reason:undefined,delivery_return_qty:fmt(returnedQty,3),delivery_history:history});
 }
 
 export async function createReturnImpl(sr, input, {posSessionId, allocateRefund} = {}) {

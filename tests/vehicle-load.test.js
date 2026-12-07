@@ -9,7 +9,7 @@ import {createVehicleLoadManifest,listVehicleLoadManifests,confirmVehicleLoadMan
 import {issueLots,warehouseByKind,stockLotsRaw} from "../src/lib/stock.server.js";
 
 import {saveCatalogMaster} from "../src/lib/master-data.server.js";
-import {deliverOrderImpl} from "../src/lib/sales-docs.server.js";
+import {deliverOrderImpl,confirmDeliveryImpl} from "../src/lib/sales-docs.server.js";
 
 
 const admin={id:"load-admin",role:"admin",company_id:"load-a"};
@@ -169,3 +169,18 @@ test("manifest rejects inactive resources and insufficient source stock",async t
   const mainLots=await write(s=>stockLotsRaw(s,{warehouse_id:base.source.id}));
   assert.equal(mainLots.find(l=>l.product_id===base.product.id).qtyM,1987500n);
  });
+
+test("failed vehicle delivery returns all stock to source and restores order balance",async t=>{
+ const {write,base}=await fixture(t);
+ const order=await write(s=>s.entities.SalesOrder.create({doc_no:"SO-FAIL-1",status:"approved",party_id:"party-test",party_name:"Test",lines:[{product_id:base.product.id,product_name:base.product.name,qty:10,delivered_qty:0,unit_price:10}]}));
+ const draft=await write(s=>createVehicleLoadManifest(s,admin,{vehicle_id:base.vehicle.id,driver_id:base.driver.id,source_warehouse_id:base.source.id,order_id:order.id,lines:[{product_id:base.product.id,qty:10}]}));
+ const loaded=await write(s=>confirmVehicleLoadManifest(s,admin,draft.id));
+ const note=await write(s=>deliverOrderImpl(s,order.id,undefined,{vehicle_load_id:loaded.id}));
+ await write(s=>confirmDeliveryImpl(s,note.id,{result:"failed",reason:"Müşteri adreste yok"},admin));
+ const manifest=await write(s=>s.entities.VehicleLoadManifest.get(loaded.id));
+ assert.equal(manifest.status,"completed");assert.equal(manifest.return_qty,10);
+ const orderAfter=await write(s=>s.entities.SalesOrder.get(order.id));
+ assert.equal(orderAfter.status,"approved");assert.equal(orderAfter.lines[0].delivered_qty,0);
+ const lots=await write(s=>stockLotsRaw(s,{warehouse_id:base.source.id,product_id:base.product.id}));
+ assert.equal(lots.reduce((n,l)=>n+l.qtyM,0n),2000000n);
+});

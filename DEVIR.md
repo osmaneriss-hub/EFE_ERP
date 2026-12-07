@@ -548,3 +548,9 @@ B11.15 kabul sonucu (7 Aralık 2026 11:05 UTC):
 - B11.26 test düzeltmeli CI 47866204278: success.
 - Siparişe bağlı, yüklemesi kesinleşmiş manifesto üzerinden araçtan sevk eklendi. Sunucu manifestonun loaded durumunu, sipariş/araç/şoför eşleşmesini doğrular; stok tahsisi yalnız ilgili araç deposundan yapılır. İrsaliyeye yükleme belge bağlantısı ve snapshot yazılır; manifesto in_transit olur.
 - Araçtan sevk regresyonu: araç deposu sale_issue hareketi ve merkez depo bakiyesinin değişmemesi doğrulanır. Yeni CI NOT_RUN. Teslimat teyidi/kısmi/başarısız akışın araç mutabakatına bağlanması, iade ve görsel kabul açık. Main/canlı değişmedi.
+
+## B11.28 — teslimat teyidi ve araç dönüş mutabakatı
+- B11.27 CI import eksikliği saptandı; regresyon testi importu düzeltildi, yeni CI bekleniyor.
+- Araç manifestolu sevklerde teslim teyidi tek seferlik hale getirildi. Başarısız teslimatta tüm sevk miktarı, kısmi teslimatta teslim edilmeyen miktar orijinal lot/seri referanslarıyla araç deposundan kaynak depoya transfer edilir; siparişin fiili teslim bakiyesi geri alınır ve manifesto tamamlanır. İrsaliye yalnız fiilen teslim edilen miktarı faturalanabilir bırakır.
+- Legacy manifestosuz irsaliyelerde teyit stok hareketi yapmaz; mevcut davranış korunur. Seri numaralı ürünlerde kısmi seri birim bölünmesine izin verilmez.
+- CI yeni commit için bekleniyor; canlı/main değişmedi. Panorama görsel kabulü ve gerçek senaryo testi açık.
