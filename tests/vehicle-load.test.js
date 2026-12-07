@@ -4,7 +4,7 @@ import {mkdtempSync,rmSync} from "node:fs";
 import {tmpdir} from "node:os";
 import {join} from "node:path";
 import {inTransaction,companyStore} from "../src/lib/database.server.js";
-import {createVehicleLoadManifest,listVehicleLoadManifests,confirmVehicleLoadManifest,vehicleLoadOptions} from "../src/lib/vehicle-load.server.js";
+import {createVehicleLoadManifest,listVehicleLoadManifests,confirmVehicleLoadManifest,recordVehicleReturnCheck,vehicleLoadOptions} from "../src/lib/vehicle-load.server.js";
 
 import {issueLots,warehouseByKind,stockLotsRaw} from "../src/lib/stock.server.js";
 
@@ -200,4 +200,40 @@ test("partial vehicle delivery returns only undelivered lot quantity and bills d
  assert.equal(lots.reduce((n,l)=>n+l.qtyM,0n),1996000n);
  const vehicleLots=await write(s=>stockLotsRaw(s,{warehouse_id:base.vehicleStock.id,product_id:base.product.id}));
  assert.equal(vehicleLots.reduce((n,l)=>n+l.qtyM,0n),0n);
+});
+
+test("completed vehicle manifest records return odometer/fuel and blocks duplicate return checks",async t=>{
+ const {write,base}=await fixture(t);
+ const order=await write(s=>s.entities.SalesOrder.create({doc_no:"SO-RET-CHECK",status:"approved",party_id:"party-test",party_name:"Test",lines:[{product_id:base.product.id,product_name:base.product.name,qty:10,delivered_qty:0,unit_price:10}]}));
+ const draft=await write(s=>createVehicleLoadManifest(s,admin,{vehicle_id:base.vehicle.id,driver_id:base.driver.id,source_warehouse_id:base.source.id,order_id:order.id,lines:[{product_id:base.product.id,qty:10}]}));
+ const loaded=await write(s=>confirmVehicleLoadManifest(s,admin,draft.id));
+ const note=await write(s=>deliverOrderImpl(s,order.id,undefined,{vehicle_load_id:loaded.id}));
+ await write(s=>confirmDeliveryImpl(s,note.id,{result:"failed",reason:"Müşteri kapalı"},admin));
+ const check=await write(s=>recordVehicleReturnCheck(s,admin,{manifest_id:loaded.id,odometer_km:1250,fuel_added_liters:18.5,fuel_cost:950,return_condition:"good"}));
+ assert.equal(check.status,"matched");assert.equal(check.distance_km,1250);assert.equal(check.fuel_added_liters,18.5);
+ assert.equal((await write(s=>s.entities.Vehicle.get(base.vehicle.id))).odometer_km,1250);
+ await assert.rejects(write(s=>recordVehicleReturnCheck(s,admin,{manifest_id:loaded.id,odometer_km:1260,return_condition:"good"})),/daha önce kaydedilmiş/);
+});
+test("vehicle return check flags residual vehicle stock and leaves it unchanged for review",async t=>{
+ const {write,base}=await fixture(t);
+ const order=await write(s=>s.entities.SalesOrder.create({doc_no:"SO-RET-VAR",status:"approved",party_id:"party-test",party_name:"Test",lines:[{product_id:base.product.id,product_name:base.product.name,qty:10,delivered_qty:0,unit_price:10}]}));
+ const draft=await write(s=>createVehicleLoadManifest(s,admin,{vehicle_id:base.vehicle.id,driver_id:base.driver.id,source_warehouse_id:base.source.id,order_id:order.id,lines:[{product_id:base.product.id,qty:10}]}));
+ const loaded=await write(s=>confirmVehicleLoadManifest(s,admin,draft.id));
+ const note=await write(s=>deliverOrderImpl(s,order.id,undefined,{vehicle_load_id:loaded.id}));
+ await write(s=>confirmDeliveryImpl(s,note.id,{result:"failed",reason:"Teslim edilemedi"},admin));
+ await write(s=>s.entities.StockMovement.create({product_id:base.product.id,product_name:base.product.name,warehouse_id:base.vehicleStock.id,warehouse_name:base.vehicleStock.name,lot_no:"EXTRA",movement_type:"goods_receipt",qty:2,unit_cost:10,total_cost:20,movement_date:"2026-12-07"}));
+ const check=await write(s=>recordVehicleReturnCheck(s,admin,{manifest_id:loaded.id,odometer_km:100,return_condition:"damaged",damage_note:"Sağ kapıda hasar"}));
+ assert.equal(check.status,"review_required");assert.equal(check.unexpected_stock_line_count,1);assert.equal(check.stock_adjustment_posted,false);
+ const remaining=await write(s=>stockLotsRaw(s,{warehouse_id:base.vehicleStock.id,product_id:base.product.id}));
+ assert.equal(remaining.reduce((n,l)=>n+l.qtyM,0n),2000n);
+});
+test("vehicle return check requires both permissions and rejects decreasing odometer",async t=>{
+ const {write,base}=await fixture(t);
+ const order=await write(s=>s.entities.SalesOrder.create({doc_no:"SO-RET-AUTH",status:"approved",party_id:"party-test",party_name:"Test",lines:[{product_id:base.product.id,product_name:base.product.name,qty:10,delivered_qty:0,unit_price:10}]}));
+ const draft=await write(s=>createVehicleLoadManifest(s,admin,{vehicle_id:base.vehicle.id,driver_id:base.driver.id,source_warehouse_id:base.source.id,order_id:order.id,lines:[{product_id:base.product.id,qty:10}]}));
+ const loaded=await write(s=>confirmVehicleLoadManifest(s,admin,draft.id));
+ const note=await write(s=>deliverOrderImpl(s,order.id,undefined,{vehicle_load_id:loaded.id}));
+ await write(s=>confirmDeliveryImpl(s,note.id,{result:"failed",reason:"Kapalı"},admin));
+ await assert.rejects(write(s=>recordVehicleReturnCheck(s,{id:"no-wh",role:"operator",company_id:"load-a"},{manifest_id:loaded.id,odometer_km:100,return_condition:"good"})),/yetkisi gerekli/);
+ await assert.rejects(write(s=>recordVehicleReturnCheck(s,admin,{manifest_id:loaded.id,odometer_km:-1,return_condition:"good"})),/başlangıç kilometresinden düşük/);
 });

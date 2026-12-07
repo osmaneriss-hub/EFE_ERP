@@ -76,6 +76,7 @@ async function planVehicleLoad(sr, input) {
   return {
     load_date: today,
     vehicle_id: vehicle.id, vehicle_code_snapshot: vehicle.code, vehicle_plate_snapshot: vehicle.plate,
+    odometer_start_km: Number.isFinite(vehicle.odometer_km) ? vehicle.odometer_km : null,
     driver_id: driver.id, driver_code_snapshot: driver.code, driver_name_snapshot: driver.full_name,
     route_id: route?.id ?? null, route_code_snapshot: route?.code ?? null, route_name_snapshot: route?.name ?? null,
     source_warehouse_id: warehouse.id, source_warehouse_name_snapshot: warehouse.name,
@@ -105,7 +106,10 @@ export async function listVehicleLoadManifests(sr, filters = {}) {
     (!from || row.load_date >= from) &&
     (!to || row.load_date <= to)
   ).sort((a, b) => (b.load_date ?? "").localeCompare(a.load_date ?? "") || (b.doc_no ?? "").localeCompare(a.doc_no ?? ""));
-  return { items: matched.slice(offset, offset + limit), total: matched.length, offset, limit };
+  const page=matched.slice(offset,offset+limit);
+  const checks=await sr.entities.VehicleReturnCheck.filter({manifest_id:{$in:page.map(row=>row.id)}});
+  const byManifest=new Map(checks.map(row=>[row.manifest_id,row]));
+  return { items: page.map(row=>({...row,return_check:byManifest.get(row.id)??null})), total: matched.length, offset, limit };
 }
 
 // Call only inside the scoped write transaction. A failed transfer rolls back the whole manifest.
@@ -129,6 +133,40 @@ export async function confirmVehicleLoadManifest(sr, actor, id) {
     }
   }
   return sr.entities.VehicleLoadManifest.update(id,{...plan,status:"loaded",loaded_by:actor.id,loaded_at:new Date().toISOString(),transfers});
+}
+
+export async function recordVehicleReturnCheck(sr,actor,input){
+  if(!permits(actor,"dispatch:write")||!permits(actor,"warehouse:write"))throw new Error("Araç dönüş mutabakatı için dağıtım ve depo yazma yetkisi gerekli.");
+  const manifest=await sr.entities.VehicleLoadManifest.get(input.manifest_id);
+  if(manifest.status!=="completed")throw new Error("Araç dönüş sayımı yalnız teslimat ve stok dönüşü tamamlanmış manifestoda yapılabilir.");
+  if(manifest.return_check_id)throw new Error("Bu manifesto için araç dönüş sayımı daha önce kaydedilmiş.");
+  const vehicle=await sr.entities.Vehicle.get(manifest.vehicle_id);
+  const start=Number.isFinite(manifest.odometer_start_km)?manifest.odometer_start_km:(Number.isFinite(vehicle.odometer_km)?vehicle.odometer_km:0);
+  if(input.odometer_km<start)throw new Error("Dönüş kilometresi yükleme başlangıç kilometresinden düşük olamaz.");
+  if(input.fuel_added_liters!=null&&input.fuel_added_liters<0)throw new Error("Yakıt miktarı negatif olamaz.");
+  if(input.fuel_cost!=null&&input.fuel_cost<0)throw new Error("Yakıt tutarı negatif olamaz.");
+  if(input.return_condition!=="good"&&!input.damage_note?.trim())throw new Error("Hasar veya bakım durumu için açıklama zorunludur.");
+  const lots=await stockLotsRaw(sr,{warehouse_id:manifest.vehicle_warehouse_id});
+  const actual=lots.filter(row=>row.qtyM!==0n).map(row=>({
+    product_id:row.product_id,product_name:row.product_name,lot_no:row.lot_no,
+    serial_no:row.serial_no??null,expiry_date:row.expiry_date??null,
+    location_id:row.location_id??null,qty:fmt(row.qtyM,3),
+  }));
+  const status=actual.length?"review_required":"matched";
+  const check=await sr.entities.VehicleReturnCheck.create({
+    manifest_id:manifest.id,manifest_no:manifest.doc_no,vehicle_id:vehicle.id,
+    vehicle_plate_snapshot:manifest.vehicle_plate_snapshot,driver_id:manifest.driver_id,
+    driver_name_snapshot:manifest.driver_name_snapshot,return_date:input.return_date??istanbulToday(),
+    odometer_start_km:start,odometer_return_km:input.odometer_km,
+    distance_km:input.odometer_km-start,fuel_added_liters:input.fuel_added_liters??null,
+    fuel_cost:input.fuel_cost??null,return_condition:input.return_condition,
+    damage_note:input.damage_note?.trim()||null,actual_stock_lines:actual,
+    unexpected_stock_line_count:actual.length,status,recorded_by:actor.id,
+    stock_adjustment_posted:false,expense_posted:false,
+  });
+  await sr.entities.Vehicle.update(vehicle.id,{odometer_km:input.odometer_km});
+  await sr.entities.VehicleLoadManifest.update(manifest.id,{return_check_id:check.id,return_check_status:status});
+  return check;
 }
 
 export async function vehicleLoadOptions(sr) {

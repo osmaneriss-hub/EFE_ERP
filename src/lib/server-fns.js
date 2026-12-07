@@ -34,7 +34,7 @@ import {
 import { createAssetImpl, depreciateImpl, disposeImpl } from "@/lib/assets.server";
 import { statementImpl } from "@/lib/statement.server";
 
-import { createVehicleLoadManifest as createVehicleLoadManifestImpl, listVehicleLoadManifests, confirmVehicleLoadManifest, vehicleLoadOptions } from "./vehicle-load.server.js";
+import { createVehicleLoadManifest as createVehicleLoadManifestImpl, listVehicleLoadManifests, confirmVehicleLoadManifest, recordVehicleReturnCheck, vehicleLoadOptions } from "./vehicle-load.server.js";
 
 const sr = (ctx) => ctx.store;
 const id = z.string().min(1).max(64);
@@ -605,6 +605,17 @@ export const confirmVehicleLoad = createServerFn({method:"POST"})
   .middleware([permissionWrite("dispatch:write")])
   .validator(z.object({id}))
   .handler(({data,context})=>confirmVehicleLoadManifest(sr(context),context.user,data.id));
+
+export const recordVehicleReturn = createServerFn({method:"POST"})
+  .middleware([permissionWrite(["dispatch:write","warehouse:write"])])
+  .validator(z.object({
+    manifest_id:id,return_date:date.optional(),odometer_km:z.number().min(0).max(10000000),
+    fuel_added_liters:z.number().min(0).max(100000).optional(),
+    fuel_cost:z.number().min(0).max(1000000000).optional(),
+    return_condition:z.enum(["good","damaged","maintenance"]),
+    damage_note:z.string().trim().max(2000).optional(),
+  }))
+  .handler(({data,context})=>recordVehicleReturnCheck(sr(context),context.user,data));
 
 export const getVehicleLoadOptions = createServerFn({method:"GET"})
   .middleware([permissionRead("dispatch:write")])
