@@ -202,7 +202,8 @@ export async function reconcileVehicleReturnStock(sr,actor,input){
  await sr.entities.VehicleLoadManifest.update(manifest.id,{return_check_status:"matched"});
  return updated;
 }
-\nexport async function vehicleLoadOptions(sr) {
+
+export async function vehicleLoadOptions(sr) {
   const [vehicles,drivers,routes,warehouses,products]=await Promise.all(["Vehicle","Driver","DistributionRoute","Warehouse","Product"].map(entity=>sr.entities[entity].filter()));
   const excluded=new Set(vehicles.map(row=>row.warehouse_id).filter(Boolean));
   const activeWarehouses=new Set(warehouses.filter(row=>row.is_active&&row.kind==="main").map(row=>row.id));
