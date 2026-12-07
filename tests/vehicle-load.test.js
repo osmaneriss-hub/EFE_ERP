@@ -18,7 +18,7 @@ async function fixture(t){
   const driver=await s.entities.Driver.create({code:"DRV-1",full_name:"Test Sürücü",is_active:true});
   const vehicle=await s.entities.Vehicle.create({code:"V-1",plate:"42 AB 123",status:"active",is_active:true,capacity_kg:1000,capacity_m3:10,warehouse_id:vehicleStock.id});
   const product=await s.entities.Product.create({code:"P-1",name:"Koli",unit:"adet",is_active:true,gross_weight_g:1000,width_mm:100,length_mm:100,height_mm:100});
-  await s.entities.StockMovement.create({product_id:product.id,product_name:product.name,warehouse_id:source.id,warehouse_name:source.name,lot_no:"LOT-1",expiry_date:"2027-12-31",movement_type:"goods_receipt",qty:"100",unit_cost:"10",total_cost:"1000",movement_date:"2026-12-07"});
+  await s.entities.StockMovement.create({product_id:product.id,product_name:product.name,warehouse_id:source.id,warehouse_name:source.name,lot_no:"LOT-1",expiry_date:"2027-12-31",movement_type:"goods_receipt",qty:"2000",unit_cost:"10",total_cost:"1000",movement_date:"2026-12-07"});
   return {source,vehicleStock,driver,vehicle,product};
  });
  return {write,base};
@@ -49,5 +49,5 @@ test("manifest rejects inactive resources and insufficient source stock",async t
   lines:[{product_id:base.product.id,qty:1}]})),/etkin sürücü/);
  await write(s=>s.entities.Driver.update(base.driver.id,{is_active:true}));
  await assert.rejects(write(s=>createVehicleLoadManifest(s,admin,{vehicle_id:base.vehicle.id,driver_id:base.driver.id,source_warehouse_id:base.source.id,
-  lines:[{product_id:base.product.id,qty:101}]})),/Yetersiz stok/);
+  lines:[{product_id:base.product.id,qty:2001}]})),/Yetersiz stok/);
 });
