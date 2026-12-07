@@ -452,3 +452,8 @@ B11 gerçek kabul 345/345 PASS; B11.1 yeni CI NOT_RUN. Kanıt: audit/evidence/PA
 
 ## B11.2 — 7 Aralık 2026
 B11.1 yerel 345/345, lint/build PASS; HTTP FAIL (CSV başlığının tırnaklı biçimi test beklentisiyle uyuşmadı). B11.2 test beklentisi ve hareket defteri tarih/CSV regresyonu güncellendi; üretim kaynak kodu, menü, ekran, alan, yetki ve iş kuralı değişmedi. Yeni CI ve görsel kabul NOT_RUN. Önceki kapsam sınırlamaları geçerli. Kanıt: audit/evidence/PANORAMA_B11_2_TEST.md.
+
+
+## B11.3 — 5934 Günlük Satış Raporu referans incelemesi (7 Aralık 2026)
+Resmî referans: https://yardim.univera.com.tr/Help/tr-TR/Rapor_5934.html (5934-Günlük Satış Raporu; incelendi 7.12.2026). Kılavuz; Yenile, Rapor Göster, Filtre, Filtreleri Temizle, Rapor Açıklama, Excel ve Excel (Gruplu) işlemlerini; başlangıç/bitiş tarihi, ay, gruplama, artan/azalan sıralama, cari, satış temsilcisi, ürün, distribütör, depo, araç, belge türü/durumu ve diğer çok sayıda kriteri belgeliyor.
+EFE karşılığı: ProductSalesPeriodReport günlük/aylık seçimli; cari × belge anı temsilcisi × ürün grupları; satış, iade, iade ters kaydı, iptal, net miktar/matrah/maliyet/brüt kâr/marj ve veri kalite sayaçları; CSV aktarım adayı. Olay tarihi esas alınır, tarihi belirsiz kayıtlar ayrı gruptadır. Panorama kapsamı TAM değildir: dağıtıcı/depo/araç/rut/ödeme/şube ve özel filtrelerin tümü, grup seçimi ve gerçek Excel (Gruplu) dışa aktarımı bu ekran için henüz doğrulanmadı. Görsel karşılaştırma NOT_RUN.

@@ -29,9 +29,10 @@ function query(db,user,criteria){
   const value=periodReport&&Object.hasOwn(periodProjection,key)?periodProjection[key]:stockReport&&Object.hasOwn(stockProjection,key)?stockProjection[key]:movementReport&&Object.hasOwn(movementProjection,key)?movementProjection[key]:child&&Object.hasOwn(childProjection,key)?childProjection[key]:entity==="Product"&&key==="distributor_name"?`(SELECT json_extract(d.data,'$.name') FROM records d WHERE d.company_id=r.company_id AND d.entity='OrganizationUnit' AND json_extract(d.data,'$.kind')='distributor' AND d.id=json_extract(r.data,'$.distributor_id'))`:link?`(SELECT json_extract(d.data,'$.name') FROM records d WHERE d.company_id=r.company_id AND d.entity='CatalogDefinition' AND d.id=json_extract(r.data,'$.${link}'))`:`json_extract(r.data,'$.${key}')`;
   return value+" AS "+quote(key);
  });
- const invoiceReport=["ProductInvoiceSummaryReport","ProductInvoiceLineReport","ProductPartyPerformanceReport","ProductRepresentativePerformanceReport"].includes(entity);
+ const invoiceReport=["ProductInvoiceSummaryReport","ProductInvoiceLineReport","ProductPartyPerformanceReport","ProductRepresentativePerformanceReport","ProductSalesPeriodReport"].includes(entity);
  const fixed=[],fixedParams=[];
  if((periodReport||invoiceReport)&&(!criteria.report_from||!criteria.report_to))throw Error("Dönem raporu için iki tarih gerekli.");
+ if(criteria.report_granularity!==undefined&&(entity!=="ProductSalesPeriodReport"||!["day","month"].includes(criteria.report_granularity)))throw Error("Satış raporu periyodu geçersiz.");
  if(criteria.report_from!==undefined||criteria.report_to!==undefined){
   if(!(movementReport||periodReport||invoiceReport)||!admin)throw Error("Rapor tarih kapsamı geçersiz.");
   const from=criteria.report_from,to=criteria.report_to;

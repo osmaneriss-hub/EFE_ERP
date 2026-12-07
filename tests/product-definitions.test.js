@@ -278,3 +278,45 @@ test("customer and representative product reports preserve source assignment and
   assert.throws(()=>readMasterGrid(db,{...a,role:"sales"},{...c,entity:"ProductRepresentativePerformanceReport",sortKey:"representative_name"}),/yetkisi/);
  });
 });
+
+
+test("daily and monthly sales performance groups by event date and reconciles returns reversals cancellations and missing dates",async t=>{
+ const {product,write,read}=await fixture(t);
+ const party=await write(s=>s.entities.Party.create({code:"M-PER",legal_name:"Dönem müşterisi",party_type:"customer",is_active:true}));
+ const foreignParty=await write(s=>s.entities.Party.create({code:"M-FOREIGN",legal_name:"Yabancı müşteri",party_type:"customer",is_active:true}),b);
+ const p=await product("PERIOD-P"),foreign=await product("FOREIGN-P",{},b);
+ const rep={representative_id:"rep-period",representative_name:"Dönem temsilcisi",captured_on:"2026-12-01"};
+ const line=(qty,net,cost)=>({product_id:p.id,product_name:p.name,qty,line_net:net,line_vat:net*.2,line_gross:net*1.2,line_cost_total:cost});
+ const invoice=(s,doc,date,status,qty,net,cost,patch={})=>s.entities.SalesInvoice.create({doc_no:doc,invoice_date:date,status,party_id:party.id,party_name:party.legal_name,representative_snapshot:rep,lines:[line(qty,net,cost)],...patch});
+ const first=await write(s=>invoice(s,"PER-1","2026-12-01","posted",10,100,60));
+ const second=await write(s=>invoice(s,"PER-2","2026-12-02","posted",5,50,30));
+ await write(s=>s.entities.SalesReturn.create({doc_no:"PER-R1",return_date:"2026-12-02",invoice_id:second.id,invoice_no:second.doc_no,party_id:party.id,party_name:party.legal_name,status:"posted",lines:[{...line(1,10,6),invoice_line_index:0}]}));
+ await write(s=>s.entities.SalesReturn.create({doc_no:"PER-R2",return_date:"2026-12-02",reversal_date:"2026-12-03",invoice_id:second.id,invoice_no:second.doc_no,party_id:party.id,party_name:party.legal_name,status:"reversed",lines:[{...line(1,10,6),invoice_line_index:0}]}));
+ await write(s=>invoice(s,"PER-CANCEL","2026-12-01","cancelled",2,20,12,{cancel_date:"2026-12-03"}));
+ await write(s=>invoice(s,"PER-UNKNOWN","2026-12-01","cancelled",1,10,6));
+ await write(s=>s.entities.SalesInvoice.create({doc_no:"FOREIGN-PER",invoice_date:"2026-12-02",status:"posted",party_id:foreignParty.id,party_name:foreignParty.legal_name,representative_snapshot:rep,lines:[{product_id:foreign.id,product_name:foreign.name,qty:999,line_net:999,line_vat:0,line_gross:999,line_cost_total:1}]}),b);
+ await read(db=>{
+  const c={...criteria,entity:"ProductSalesPeriodReport",report_from:"2026-12-01",report_to:"2026-12-31",sortKey:"period_key"};
+  const monthly=readMasterGrid(db,a,{...c,report_granularity:"month"});
+  assert.equal(monthly.total,2);
+  const dec=monthly.rows.find(x=>x.period_key==="2026-12");
+  assert.deepEqual([dec.party_code,dec.representative_name,dec.product_code,dec.sales_qty,dec.sales_return_qty,dec.sales_return_reversal_qty,dec.sales_cancel_qty,dec.net_sales_qty,dec.net_sales_net,dec.net_sales_cost,dec.gross_profit,dec.margin_pct],["M-PER","Dönem temsilcisi","PERIOD-P",17,2,1,2,14,140,84,56,40]);
+  const unknown=monthly.rows.find(x=>x.period_key==="__undated__");
+  assert(unknown);assert.equal(unknown.missing_event_date_count,1);assert.equal(unknown.net_sales_net,null);assert.match(unknown.data_status,/Tarih belirsiz/);
+  const daily=readMasterGrid(db,a,{...c,report_granularity:"day"});
+  assert.equal(daily.total,4);
+  const day1=daily.rows.find(x=>x.period_key==="2026-12-01");
+  const day2=daily.rows.find(x=>x.period_key==="2026-12-02");
+  const day3=daily.rows.find(x=>x.period_key==="2026-12-03");
+  assert.deepEqual([day1.sales_qty,day1.net_sales_net,day1.gross_profit],[12,120,48]);
+  assert.deepEqual([day2.sales_qty,day2.sales_return_qty,day2.net_sales_qty,day2.net_sales_net,day2.gross_profit],[5,2,3,30,12]);
+  assert.deepEqual([day3.sales_return_reversal_qty,day3.sales_cancel_qty,day3.net_sales_qty,day3.net_sales_net,day3.gross_profit],[1,2,-1,-10,-4]);
+  const exported=masterExportBatches(db,a,{...c,report_granularity:"day"})(2048);
+  assert.equal(exported.length,4);assert.deepEqual(exported.map(x=>x.period_key),daily.rows.map(x=>x.period_key));
+  assert.equal(readMasterGrid(db,b,{...c,report_granularity:"month"}).total,1);
+  assert.equal(readMasterGrid(db,b,{...c,report_granularity:"month"}).rows[0].product_code,"FOREIGN-P");
+  assert.throws(()=>readMasterGrid(db,{...a,role:"sales"},{...c,report_granularity:"month"}),/yetkisi/);
+  assert.throws(()=>readMasterGrid(db,a,{...c,report_granularity:"week"}),/periyodu/);
+  assert.throws(()=>readMasterGrid(db,a,{...c,report_granularity:"day",report_to:"2026-02-30"}),/tarih/);
+ });
+});

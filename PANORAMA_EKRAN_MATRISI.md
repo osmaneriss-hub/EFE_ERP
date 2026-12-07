@@ -632,3 +632,7 @@ B11 gerçek kabul 345/345 PASS; B11.1 yeni CI NOT_RUN. Kanıt: audit/evidence/PA
 
 ## B11.2 — 7 Aralık 2026
 B11.1 yerel 345/345, lint/build PASS; HTTP FAIL (CSV başlığının tırnaklı biçimi test beklentisiyle uyuşmadı). B11.2 test beklentisi ve hareket defteri tarih/CSV regresyonu güncellendi; üretim kaynak kodu, menü, ekran, alan, yetki ve iş kuralı değişmedi. Yeni CI ve görsel kabul NOT_RUN. Önceki kapsam sınırlamaları geçerli. Kanıt: audit/evidence/PANORAMA_B11_2_TEST.md.
+
+
+## B11.3 — Günlük / aylık satış kırılımı
+Ekran ID: ProductSalesPeriodReport. Tarih aralığı zorunlu; günlük/aylık gruplama seçimi; cari, belge anı temsilcisi ve ürün bazında satır; satış/iade/ters kayıt/iptal/net satış miktarı, TL matrah, kayıtlı maliyet, brüt kâr ve marj; eksik tarih/kaynak/maliyet/tutar/miktar uyarıları; sunucu taraflı filtre/sıralama/sayfalama ve CSV. Durum KISMİ: kod ve test adayı eklendi, CI bekleniyor; Panorama'nın tüm kriter/Excel gruplama özellikleri ve 1366×768, 1440×900, 1920×1080 gerçek ekran eşleşmesi NOT_RUN.

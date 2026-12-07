@@ -390,3 +390,7 @@ B11 gerçek kabul 345/345 PASS; B11.1 yeni CI NOT_RUN. Kanıt: audit/evidence/PA
 
 ## B11.2 — 7 Aralık 2026
 B11.1 yerel 345/345, lint/build PASS; HTTP FAIL (CSV başlığının tırnaklı biçimi test beklentisiyle uyuşmadı). B11.2 test beklentisi ve hareket defteri tarih/CSV regresyonu güncellendi; üretim kaynak kodu, menü, ekran, alan, yetki ve iş kuralı değişmedi. Yeni CI ve görsel kabul NOT_RUN. Önceki kapsam sınırlamaları geçerli. Kanıt: audit/evidence/PANORAMA_B11_2_TEST.md.
+
+
+## B11.3 — Günlük / aylık satış mahsuplaşması
+Satış faturası invoice_date; satış iadesi return_date; iptal cancel_date; iade ters kaydı reversal_date dönemine yazılır. İptal ve iade aynı dönem içinde zorunlu olarak mahsuplaştırılmaz; olay hangi gün/ay gerçekleştiyse o dönemde ayrı satır metrikleri olarak görünür. Net mikt/matrah/maliyet işaretli olay toplamıdır. Eksik iptal/ters kayıt tarihi __undated__ grubuna taşınır; net kârlılık güvenilir değilse NULL kalır, sıfır kabul edilmez. Maliyet yalnız kayıttaki line_cost_total; döviz için belge TL karşılığı kullanılır, kur yeniden hesaplanmaz. Brüt kâr net dönem kârı değildir. Şirket kapsamı ve admin rapor izni korunur.

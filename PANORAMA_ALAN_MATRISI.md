@@ -467,3 +467,7 @@ B11 gerçek kabul 345/345 PASS; B11.1 yeni CI NOT_RUN. Kanıt: audit/evidence/PA
 
 ## B11.2 — 7 Aralık 2026
 B11.1 yerel 345/345, lint/build PASS; HTTP FAIL (CSV başlığının tırnaklı biçimi test beklentisiyle uyuşmadı). B11.2 test beklentisi ve hareket defteri tarih/CSV regresyonu güncellendi; üretim kaynak kodu, menü, ekran, alan, yetki ve iş kuralı değişmedi. Yeni CI ve görsel kabul NOT_RUN. Önceki kapsam sınırlamaları geçerli. Kanıt: audit/evidence/PANORAMA_B11_2_TEST.md.
+
+
+## B11.3 — ProductSalesPeriodReport alanları
+Dönem: period_from, period_to, period_key (gün YYYY-MM-DD / ay YYYY-MM / __undated__). Boyutlar: party_code, party_name, representative_id, representative_name, representative_code, representative_status, product_code, product_name, unit. Ticari metrikler: sales_qty, sales_return_qty, sales_return_reversal_qty, sales_cancel_qty, net_sales_qty, sales_net, sales_return_net, sales_return_reversal_net, sales_cancel_net, net_sales_net, sales_cost, sales_return_cost, sales_return_reversal_cost, sales_cancel_cost, net_sales_cost, gross_profit, margin_pct. Denetim sayaçları: sales_invoice_lines, sales_return_lines, sales_return_reversal_lines, sales_cancel_lines, missing_cost_count, missing_amount_count, missing_qty_count, missing_event_date_count, missing_source_count, data_status.

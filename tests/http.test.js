@@ -492,6 +492,16 @@ test("Üretim derlemesi: HTTP oturum, yetki, tekrar, izolasyon ve kaynak denetim
   assert.equal((await download(admin,host,{...wideReport,columns:[...reportColumns,{key:"private_data",label:"Gizli"}]})).status,400);
   assert.equal((await download(admin,host,{...wideReport,columns:[...reportColumns,reportColumns[0]]})).status,400);
   assert.equal((await download(admin,host,{...streamCriteria,columns:reportColumns})).status,400);
+  const periodColumns=Object.keys(masterGridFields.ProductSalesPeriodReport).map(key=>({key,label:key}));
+  assert(periodColumns.length>32);
+  const periodReport={...streamCriteria,entity:"ProductSalesPeriodReport",report_from:"2026-01-01",report_to:"2026-12-31",report_granularity:"day",columns:periodColumns};
+  const periodCsv=await download(admin,host,periodReport);
+  assert.equal(periodCsv.status,200);
+  const periodCsvText=await periodCsv.text();
+  assert.equal(periodCsvText.split(String.fromCharCode(13,10))[0].replace(String.fromCharCode(65279),""),periodColumns.map(c=>`"${c.label}"`).join(";"));
+  assert.equal((await download(sales,host,periodReport)).status,403);
+  assert.equal((await download(admin,host,{...periodReport,report_granularity:"week"})).status,400);
+  assert.equal((await download(admin,host,{...streamCriteria,entity:"PurchaseOrder",columns:periodColumns})).status,400);
   assert.equal((await rpc("localAiHealth",{method:"GET",cookie:sales})).status,403);
   const csvPayload = await wholeGrid.text();
   assert.match(csvPayload, /Kabul tedarikçisi/);

@@ -729,3 +729,7 @@ B11 gerçek kabul 345/345 PASS; B11.1 yeni CI NOT_RUN. Kanıt: audit/evidence/PA
 
 ## B11.2 — 7 Aralık 2026
 B11.1 yerel 345/345, lint/build PASS; HTTP FAIL (CSV başlığının tırnaklı biçimi test beklentisiyle uyuşmadı). B11.2 test beklentisi ve hareket defteri tarih/CSV regresyonu güncellendi; üretim kaynak kodu, menü, ekran, alan, yetki ve iş kuralı değişmedi. Yeni CI ve görsel kabul NOT_RUN. Önceki kapsam sınırlamaları geçerli. Kanıt: audit/evidence/PANORAMA_B11_2_TEST.md.
+
+
+## B11.3 — Ürün raporları alt ekranı (7 Aralık 2026)
+Ürünler → Ürün Raporları altında “Günlük / aylık satış” görünümü eklendi. Günlük ve aylık dönem anahtarı, cari × temsilci × ürün kırılımı, standart sunucu taraflı arama/sıralama/filtre ve CSV aktarımı hedeflenir. Resmî 5934-Günlük Satış Raporu referansı: https://yardim.univera.com.tr/Help/tr-TR/Rapor_5934.html. Menü ve gerçek ekran görüntüsü doğrulaması CI sonrası tarayıcıda ayrıca yapılacak; şu an DOĞRULANAMADI.

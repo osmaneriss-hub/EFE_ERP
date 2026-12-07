@@ -351,3 +351,7 @@ B11 taban 5ed49e745e858974a72bf39ed64d387a29a95a03 gerçek kabul 345/345 PASS, l
 
 ## B11.2 — 7 Aralık 2026
 B11.1 gerçek kabul 345/345 yerel, lint/build PASS, HTTP FAIL (tırnaklı CSV başlığı beklentisi). B11.2 HTTP beklentisi ve hareket defteri tarih/CSV regresyon kontrolleri güncellendi. Üretim kodu/şema 054 değişmedi. Yeni kabul NOT_RUN; görsel/Panorama eşleşmesi DOĞRULANAMADI. Main ve canlı veri korunur, ara kurulum yok. Sonraki iş: yeni CI, dönemsel satış ve gruplandırılmış performans. Kanıt: audit/evidence/PANORAMA_B11_2_TEST.md.
+
+
+## B11.3 — 7 Aralık 2026
+Günlük/aylık satış raporu adayı: ProductSalesPeriodReport. Cari × belge anı temsilcisi × ürün boyutları; satış/iade/iade ters kaydı/iptal ayrı metrikleri; net satış, kayıtlı maliyet, brüt kâr ve veri kalite sayaçları. Günlük/aylık gruplama; __undated__ ayrı. B11.2 taban kabulü 345/345 PASS, run 47719254772. B11.3 yeni CI NOT_RUN. Şema 054 değişmedi. Panorama 5934 referansındaki çoklu kriter ve Excel (Gruplu) kapsamı eksik, görsel doğrulama NOT_RUN. Main ve canlı korunur; kurulum gerekmez. Kanıt: audit/evidence/PANORAMA_B11_3_TEST.md.

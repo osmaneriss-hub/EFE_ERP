@@ -173,21 +173,22 @@ function productSummary(){
  status("a")+" data_status,p.data raw FROM records p LEFT JOIN (SELECT product_id,"+aggregates("e",true)+
  " FROM events e GROUP BY product_id) a ON a.product_id=p.id WHERE p.company_id=? AND p.entity='Product'";
 }
-function groupedReport(entity){
+function groupedReport(entity,granularity="month"){
+ const byPeriod=entity==="ProductSalesPeriodReport";
  const byParty=entity==="ProductPartyPerformanceReport";
- const key=byParty?"coalesce(e.party_id,'__missing_party__')||':'||coalesce(e.product_id,'__missing_product__')":
- "coalesce(e.representative_id,'__legacy__')||':'||coalesce(e.product_id,'__missing_product__')";
- const groupBy=byParty?"e.party_id,e.product_id":"e.representative_id,e.product_id";
- const grouped="SELECT "+key+" id,max(e.created_date) created_date,max(e.updated_date) updated_date,e.product_id,max(e.product_name) product_name,"+
+ const periodKey="CASE WHEN e.missing_event_date>0 OR efe_period_date(e.event_date)=0 THEN '__undated__' ELSE substr(e.event_date,1,"+(granularity==="day"?10:7)+") END";
+ const key=byPeriod?periodKey+"||':'||coalesce(e.party_id,'__missing_party__')||':'||coalesce(e.representative_id,'__legacy__')||':'||coalesce(e.product_id,'__missing_product__')":byParty?"coalesce(e.party_id,'__missing_party__')||':'||coalesce(e.product_id,'__missing_product__')":"coalesce(e.representative_id,'__legacy__')||':'||coalesce(e.product_id,'__missing_product__')";
+ const groupBy=byPeriod?periodKey+",e.party_id,e.representative_id,e.product_id":byParty?"e.party_id,e.product_id":"e.representative_id,e.product_id";
+ const grouped="SELECT "+key+" id,"+(byPeriod?periodKey+" period_key,":"")+"max(e.created_date) created_date,max(e.updated_date) updated_date,e.product_id,max(e.product_name) product_name,"+
  "max(e.party_id) party_id,max(e.party_name) party_name,max(e.representative_id) representative_id,"+
  "max(e.representative_name) representative_name,max(e.representative_status) representative_status,"+
- aggregates("e",false)+(byParty?",count(distinct e.representative_id) representative_history_count":",count(distinct e.party_id) customer_count")+
+ aggregates("e",false)+(byParty?",count(distinct e.representative_id) representative_history_count":byPeriod?"":",count(distinct e.party_id) customer_count")+
  " FROM events e WHERE e.event_type IN "+salesRows+" AND e.product_id IS NOT NULL GROUP BY "+groupBy;
  const nSales="coalesce(g.missing_sales_amount_count,0)+coalesce(g.missing_event_date_count,0)";
  const nCost="coalesce(g.missing_sales_cost_count,0)+coalesce(g.missing_event_date_count,0)";
  const nQty="coalesce(g.missing_sales_qty_count,0)+coalesce(g.missing_event_date_count,0)";
  const profitMissing="("+nSales+")+("+nCost+")";
- return "SELECT ? period_from,? period_to,g.id,g.created_date,g.updated_date,g.party_id,json_extract(c.data,'$.code') party_code,g.party_name,"+
+ return "SELECT ? period_from,? period_to,"+(byPeriod?"g.period_key,":"")+"g.id,g.created_date,g.updated_date,g.party_id,json_extract(c.data,'$.code') party_code,g.party_name,"+
  "g.representative_id,g.representative_name,json_extract(rep.data,'$.code') representative_code,g.representative_status,"+
  "g.product_id,json_extract(p.data,'$.code') product_code,coalesce(json_extract(p.data,'$.name'),g.product_name) product_name,json_extract(p.data,'$.unit') unit,"+
  quantity("g","sales_qty_m","coalesce(g.missing_sales_qty_count,0)")+" sales_qty,"+
@@ -211,13 +212,13 @@ function groupedReport(entity){
  "coalesce(g.sales_return_reversal_lines,0) sales_return_reversal_lines,coalesce(g.sales_cancel_lines,0) sales_cancel_lines,"+
  "coalesce(g.missing_sales_cost_count,0) missing_cost_count,coalesce(g.missing_sales_amount_count,0) missing_amount_count,"+
  "coalesce(g.missing_sales_qty_count,0) missing_qty_count,coalesce(g.missing_event_date_count,0) missing_event_date_count,"+
- "coalesce(g.missing_source_count,0) missing_source_count,"+status("g")+" data_status,"+
- (byParty?"coalesce(g.representative_history_count,0) representative_history_count":"coalesce(g.customer_count,0) customer_count")+
+ "coalesce(g.missing_source_count,0) missing_source_count,"+status("g")+" data_status"+
+ (byParty?",coalesce(g.representative_history_count,0) representative_history_count":byPeriod?"":",coalesce(g.customer_count,0) customer_count")+
  ",'{}' raw FROM ("+grouped+") g LEFT JOIN records p ON p.company_id=? AND p.entity='Product' AND p.id=g.product_id "+
  "LEFT JOIN records c ON c.company_id=? AND c.entity='Party' AND c.id=g.party_id "+
  "LEFT JOIN records rep ON rep.company_id=? AND rep.entity='CatalogDefinition' AND rep.id=g.representative_id AND json_extract(rep.data,'$.kind')='representative'";
 }
-export function invoiceReportSource(db,user,{entity,report_from:from,report_to:to}){
+export function invoiceReportSource(db,user,{entity,report_from:from,report_to:to,report_granularity="month"}){
  registerPeriodStockFunctions(db);
  db.function("efe_invoice_margin",{deterministic:true,useBigIntArguments:true},(net,cost)=>net===null||cost===null||net<=0n?null:fmt(divRound((net-cost)*10000n,net),2));
  const built=buildEvents(user,from,to),baseParams=[...built.params,from,to];
@@ -243,8 +244,8 @@ export function invoiceReportSource(db,user,{entity,report_from:from,report_to:t
    "LEFT JOIN records c ON c.company_id=? AND c.entity='Party' AND c.id=e.party_id "+
    "LEFT JOIN records rep ON rep.company_id=? AND rep.entity='CatalogDefinition' AND rep.id=e.representative_id AND json_extract(rep.data,'$.kind')='representative'"};
  }
- if(entity==="ProductPartyPerformanceReport"||entity==="ProductRepresentativePerformanceReport"){
-  return {params:[...baseParams,user.company_id,user.company_id,user.company_id],sql:built.cte+" "+groupedReport(entity)};
+ if(entity==="ProductPartyPerformanceReport"||entity==="ProductRepresentativePerformanceReport"||entity==="ProductSalesPeriodReport"){
+  return {params:[...baseParams,user.company_id,user.company_id,user.company_id],sql:built.cte+" "+groupedReport(entity,report_granularity)};
  }
  return {params:[...baseParams,user.company_id],sql:built.cte+" "+productSummary()};
 }
