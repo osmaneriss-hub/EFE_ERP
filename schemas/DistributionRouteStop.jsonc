@@ -7,6 +7,7 @@
     "sequence":{"type":"integer","minimum":1},
     "party_id":{"type":"string"},
     "address_id":{"type":"string"},
+    "address_snapshot":{"type":"object","properties":{"label":{"type":"string"},"address":{"type":"string"},"city":{"type":"string"},"district":{"type":"string"},"postal_code":{"type":"string"}}},
     "planned_arrival":{"type":"string","maxLength":10},
     "service_minutes":{"type":"integer","minimum":0},
     "note":{"type":"string","maxLength":300},
