@@ -927,3 +927,17 @@ Tam test paketi, lint, üretim derlemesi, HTTP kabulü; 1366×768, 1440×900, 19
 - Run 47905783411 failed before job creation because the new `workflow_dispatch` block was accidentally at YAML top level instead of nested under `on:`.
 - Indentation corrected. The next workflow run must be inspected before claiming acceptance.
 - Source code SHA remains 67547ec3cfd83d65f958cdb17bbf5f94a059f39f; current commit changes workflow configuration only.
+
+## B11.30 kabul sonucu — 7 Aralık 2026
+
+- Kaynak SHA: 67547ec3cfd83d65f958cdb17bbf5f94a059f39f
+- GitHub Actions run: 47905726372 — SUCCESS.
+- Yerel test paketi: 375 PASS, 0 FAIL.
+- Lint: PASS.
+- Üretim derlemesi: PASS.
+- HTTP kabulü (oturum, yetki, tekrar, izolasyon ve kaynak denetimi): 1 PASS, 0 FAIL.
+- Kabul artifact: `panorama-acceptance-67547ec3cfd83d65f958cdb17bbf5f94a059f39f` (artifact ID 16097397877).
+- Kapsanan kritik regresyon: araç dönüş stok mutabakatı, seri numaralarının transfer sırasında korunması ve negatif stokta aktarımın reddi.
+- Bu PASS, kaynak/otomatik kabul kanıtıdır; gerçek tarayıcıda 1366×768, 1440×900, 1920×1080 ekran kontrolü ve Panorama ile görsel/işlevsel ekran karşılaştırması henüz yapılmadı. Ekran TAM olarak işaretlenmedi.
+- Son dal başı (belge/CI yapılandırma güncellemeleri dahil): 9925ed4bf5c9052ca35550cd3e490e39eff09a2e. Kaynak kabul edilen SHA yukarıdaki 67547... commitidir.
+- Main, canlı ve deploy değiştirilmedi.
