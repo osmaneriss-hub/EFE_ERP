@@ -6,7 +6,7 @@ import { join } from "node:path";
 import { DatabaseSync } from "node:sqlite";
 import { openDatabase } from "../src/lib/database.server.js";
 import { createBackup,restoreBackup,verifySqlite } from "../src/lib/backup.server.js";
-const CURRENT_SCHEMA=56;
+const CURRENT_SCHEMA=57;
 function fixture(t, version){
   const dir=mkdtempSync(join(tmpdir(),"efe-safe-backup-"));
   t.after(()=>rmSync(dir,{recursive:true,force:true}));
