@@ -21,7 +21,7 @@ async function planVehicleLoad(sr, input) {
   if ((await vehicleWarehouseIds(sr)).has(warehouse.id)) throw new Error("Araç deposu merkez kaynak depo olamaz.");
   if (!vehicle.warehouse_id) throw new Error("Araç kartında araç içi stok deposu tanımlanmalıdır.");
   const vehicleWarehouse = await sr.entities.Warehouse.get(vehicle.warehouse_id);
-  if (!vehicleWarehouse.is_active || vehicleWarehouse.id === warehouse.id) throw new Error("Etkin ve kaynak depodan farklı araç içi depo gerekli.");
+  if (!vehicleWarehouse.is_active || vehicleWarehouse.kind !== "main" || vehicleWarehouse.id === warehouse.id) throw new Error("Etkin ve kaynak depodan farklı araç içi depo gerekli.");
   if ((await sr.entities.Vehicle.filter({warehouse_id:vehicleWarehouse.id})).some(row=>row.id!==vehicle.id)) throw new Error("Araç deposu başka araca da bağlı; ayrı depo gerekli.");
   let route = null;
   if (input.route_id) {

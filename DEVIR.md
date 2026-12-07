@@ -521,3 +521,8 @@ B11.15 kabul sonucu (7 Aralık 2026 11:05 UTC):
 - B11.21 CI 47832461366: 360/360 yerel test; lint, build, HTTP PASS.
 - Araç ana veri kaydında depo değişikliği: eski depo bakiyesi veya açık manifesto varsa engellenir; bakiyeli depo araç deposuna atanamaz; etkin ana depo ve benzersiz araç bağlantısı zorunlu. Regresyon testi eklendi.
 - Yeni CI NOT_RUN. Araçtan satış, doğrudan stok işlemleri, iade/kapanış ve Panorama görsel kabulü açık. Main ve canlı sistem değişmedi.
+
+## B11.23 — yükleme onayı ekran bağlantısı
+- Mevcut LOJ-009/011 liste detayına çift yetkili fiili onay, kullanıcı teyidi, işlem hatası ve tekrar tıklama koruması; kesinleşmiş transfer belgeleri tablosu eklendi. Sunucu yetkisi ve transaction korunur.
+- Araç hedef deposunun main türü planlama aşamasında doğrulanır; taslak sonrasında bloke edilen lotun onayda reddedilmesi testi eklendi.
+- B11.22 CI 47835432626 son sorguda in_progress; B11.23 CI NOT_RUN. Görsel kabul, siparişten yükleme, kart oluşturma/düzenleme, araç iade/kapanış açık. Main/canlı değişmedi.

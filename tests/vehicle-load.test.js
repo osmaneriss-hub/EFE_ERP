@@ -119,3 +119,12 @@ test("manifest rejects inactive resources and insufficient source stock",async t
  await assert.rejects(write(s=>saveCatalogMaster(s,"Vehicle",{warehouse_id:null},base.vehicle.id)),/stok veya açık yükleme/);
  assert.equal((await write(s=>s.entities.Vehicle.get(base.vehicle.id))).warehouse_id,base.vehicleStock.id);
  });
+
+ test("confirmation refuses held stock added after draft",async t=>{
+ const {write,base}=await fixture(t);
+ const draft=await write(s=>createVehicleLoadManifest(s,admin,{vehicle_id:base.vehicle.id,driver_id:base.driver.id,source_warehouse_id:base.source.id,lines:[{product_id:base.product.id,qty:1}]}));
+ await write(s=>s.entities.StockHold.create({product_id:base.product.id,lot_no:"LOT-1",status:"active"}));
+ await assert.rejects(write(s=>confirmVehicleLoadManifest(s,admin,draft.id)),/Yetersiz stok/);
+ assert.equal((await write(s=>s.entities.VehicleLoadManifest.get(draft.id))).status,"draft");
+ assert.equal((await write(s=>s.entities.WarehouseTransfer.filter())).length,0);
+ });
