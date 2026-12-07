@@ -852,3 +852,7 @@ Commit `9fe1304c0adc316cb3513d1fa2638e6a574e28fc`, run 47785229775: geçerli `wa
 
 ## B11.9 — 5934 tahsilat yöntemi filtresi (7 Aralık 2026)
 Kaynak commit 15996fa668d95a41db897149bd211a92e62aef11; CI run 47785937139: 346/346 yerel PASS, lint/build/HTTP 1/1 PASS. Filtre nakit/banka havalesi-EFT/kart/çek/senet seçeneklerini kesinleşmiş Collection.allocations → SalesInvoice eşleşmesiyle uygular; iptal/dağıtılmamış tahsilat hariç, şirket kapsamı korunur. CSV ve iade/ters/iptal kaynak faturası regresyonları eklendi. Kanıt audit/evidence/PANORAMA_B11_9_TEST.md; artifact 16044347749. Şema 054; migration yok. Main/canlı korunur. Panorama görsel karşılaştırması NOT_RUN; 5934 ekran TAM değildir.
+
+
+## B11.10 — 7 Aralık 2026: lojistik ana veri temeli
+Vehicle, Driver, DistributionRoute; migration 055. Şirket kapsamlı kod/plaka tekilliği, aktif/şirket içi referans ve rut durak doğrulaması. CI 47788611483: 349/349 PASS, lint/build/HTTP 1/1 PASS. Kanıt audit/evidence/PANORAMA_B11_10_TEST.md. Main/canlı/deploy korunur. Görsel kabul NOT_RUN; sevk belgesi bağlantısı ve 5934 lojistik filtreleri açık.
