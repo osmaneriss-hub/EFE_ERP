@@ -98,6 +98,7 @@ export async function saveCatalogMaster(store,entity,data,id){
     merged.stops=[...(merged.stops??[])].sort((a,b)=>a.sequence-b.sequence);
   }
   if(entity==="DistributionRouteStop"){
+    if(merged.planned_arrival&&!/^([01]\d|2[0-3]):[0-5]\d$/.test(merged.planned_arrival))throw new Error("Planlanan varış saati HH:MM formatında olmalıdır.");
     const route=await store.entities.DistributionRoute.get(merged.route_id);
     if(!route.is_active)throw new Error("Etkin dağıtım rotası seçilmelidir.");
     const party=await store.entities.Party.get(merged.party_id);
