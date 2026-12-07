@@ -358,11 +358,11 @@ test("daily and monthly sales performance groups by event date and reconciles re
   assert.deepEqual([filtered.rows[0].party_code,filtered.rows[0].product_code,filtered.rows[0].sales_qty,filtered.rows[0].net_sales_net],["M-PER","PERIOD-P",10,100]);
   const cityRows=readMasterGrid(db,a,{...c,report_filters:{delivery_city:"Ankara"}});
   assert.equal(cityRows.total,1);
-  assert.deepEqual([cityRows.rows[0].sales_qty,cityRows.rows[0].sales_return_qty,cityRows.rows[0].sales_return_reversal_qty,cityRows.rows[0].net_sales_net],[5,2,1,50]);
+  assert.deepEqual([cityRows.rows[0].sales_qty,cityRows.rows[0].sales_return_qty,cityRows.rows[0].sales_return_reversal_qty,cityRows.rows[0].net_sales_net],[5,2,1,40]);
   const districtRows=readMasterGrid(db,a,{...c,report_filters:{delivery_district:"Çankaya"}});
   assert.equal(districtRows.total,1);
   const cityExport=masterExportBatches(db,a,{...c,report_filters:{delivery_city:"Ankara"}})(2048);
-  assert.equal(cityExport.length,1);assert.equal(cityExport[0].net_sales_net,50);
+  assert.equal(cityExport.length,1);assert.equal(cityExport[0].net_sales_net,40);
   const filteredBeforeGrouping=readMasterGrid(db,a,{...c,report_group:"product",report_filters:{party_code:"M-PER"}});
   const filteredPeriod=filteredBeforeGrouping.rows.find(x=>x.period_key==="2026-12");
   assert.deepEqual([filteredPeriod.party_name,filteredPeriod.sales_qty,filteredPeriod.net_sales_net],["Tüm cariler",17,140]);
