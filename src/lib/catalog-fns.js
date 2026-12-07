@@ -125,6 +125,7 @@ export const listRecords = createServerFn({ method: "GET" })
     }
     const result = await store.filter({}, { sort, limit, offset });
     if(entity==="Vehicle") return result.map(row=>({...row,name:row.plate+" · "+row.code}));
+    if(entity==="PartyAddress") return result.map(row=>({...row,name:row.label}));
     if(entity==="Driver") return permits(user,"hr:read")?result.map(row=>({...row,name:row.full_name})):result.map(({id,code,full_name,is_active,distributor_id})=>({id,code,full_name,name:full_name,is_active,distributor_id}));
     if (entity === "SalesInvoice" && !permits(user,"edoc:read","ledger:read","cash:write")) {
       return result.map(({billing_party: _private,...invoice})=>invoice);
