@@ -34,7 +34,7 @@ import {
 import { createAssetImpl, depreciateImpl, disposeImpl } from "@/lib/assets.server";
 import { statementImpl } from "@/lib/statement.server";
 
-import { createVehicleLoadManifest as createVehicleLoadManifestImpl, listVehicleLoadManifests, confirmVehicleLoadManifest, recordVehicleReturnCheck, vehicleLoadOptions } from "./vehicle-load.server.js";
+import { createVehicleLoadManifest as createVehicleLoadManifestImpl, listVehicleLoadManifests, confirmVehicleLoadManifest, recordVehicleReturnCheck, reconcileVehicleReturnStock, vehicleLoadOptions } from "./vehicle-load.server.js";
 
 const sr = (ctx) => ctx.store;
 const id = z.string().min(1).max(64);
@@ -616,6 +616,11 @@ export const recordVehicleReturn = createServerFn({method:"POST"})
     damage_note:z.string().trim().max(2000).optional(),
   }))
   .handler(({data,context})=>recordVehicleReturnCheck(sr(context),context.user,data));
+
+export const reconcileVehicleReturn = createServerFn({method:"POST"})
+ .middleware([permissionWrite(["dispatch:write","warehouse:write"])])
+ .validator(z.object({check_id:id,reason:z.string().trim().min(10).max(500)}))
+ .handler(({data,context})=>reconcileVehicleReturnStock(sr(context),context.user,data));
 
 export const getVehicleLoadOptions = createServerFn({method:"GET"})
   .middleware([permissionRead("dispatch:write")])

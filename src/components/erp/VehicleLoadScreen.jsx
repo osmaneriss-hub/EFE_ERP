@@ -7,7 +7,7 @@ import VehicleLoadForm from "./VehicleLoadForm";
 import StatusBadge from "@/components/StatusBadge";
 import { useAuth } from "@/lib/AuthContext";
 import { permits } from "@/lib/permissions";
-import { getVehicleLoadManifests, confirmVehicleLoad, deliverOrder, recordVehicleReturn } from "@/lib/server-fns";
+import { getVehicleLoadManifests, confirmVehicleLoad, deliverOrder, recordVehicleReturn, reconcileVehicleReturn } from "@/lib/server-fns";
 
 const PAGE_SIZE=50;
 const statusLabels={draft:"Taslak",loaded:"Yüklendi",in_transit:"Dağıtımda",completed:"Tamamlandı",cancelled:"İptal"};
@@ -24,7 +24,7 @@ export default function VehicleLoadScreen(){
  const [selected,setSelected]=useState(null);
  const [busy,setBusy]=useState(false);
  const [creating,setCreating]=useState(false);
- const [returnForm,setReturnForm]=useState({odometer_km:"",fuel_added_liters:"",fuel_cost:"",return_condition:"good",damage_note:""});
+ const [returnForm,setReturnForm]=useState({odometer_km:"",fuel_added_liters:"",fuel_cost:"",return_condition:"good",damage_note:""});\n const [reconcileReason,setReconcileReason]=useState("");\n const [physicalReturnConfirmed,setPhysicalReturnConfirmed]=useState(false);
  const canCreate=permits(user,"dispatch:write");
  const [actionError,setActionError]=useState("");
  const canConfirm=permits(user,"dispatch:write")&&permits(user,"warehouse:write");
@@ -90,7 +90,14 @@ export default function VehicleLoadScreen(){
     <label className="col-span-2 grid gap-1 text-xs md:col-span-2">Hasar / bakım açıklaması<Input maxLength={2000} value={returnForm.damage_note} onChange={e=>setReturnForm(v=>({...v,damage_note:e.target.value}))}/></label>
     <div className="col-span-full flex items-center justify-between"><span className="text-xs text-muted-foreground">Araç deposu fiili stokla karşılaştırılır. Fark varsa stok düzeltmesi yapılmaz; incelemeye alınır.</span><Button size="sm" disabled={busy||!returnForm.odometer_km}>Dönüş sayımını kaydet</Button></div>
    </form>}
-   {row.return_check&&<section className="rounded border p-2"><strong>LOJ-012 · Dönüş mutabakatı</strong><div className="grid grid-cols-2 gap-2 text-xs md:grid-cols-5"><span>Durum: {row.return_check.status==="matched"?"Stok eşleşti":"İnceleme gerekli"}</span><span>Başlangıç km: {row.return_check.odometer_start_km}</span><span>Dönüş km: {row.return_check.odometer_return_km}</span><span>Mesafe: {row.return_check.distance_km} km</span><span>Yakıt: {row.return_check.fuel_added_liters??"—"} L</span><span>Yakıt tutarı: {row.return_check.fuel_cost??"—"} TL</span><span>Beklenmeyen stok satırı: {row.return_check.unexpected_stock_line_count}</span><span>Araç durumu: {row.return_check.return_condition}</span></div>{row.return_check.damage_note&&<p className="text-xs">Açıklama: {row.return_check.damage_note}</p>}{row.return_check.actual_stock_lines?.length>0&&<p className="text-xs text-destructive">Araç deposunda kalan stok bulundu; otomatik düzeltme yapılmadı. Depo mutabakatı ve yetkili onay gerekiyor.</p>}</section>}
+   {row.return_check?.status==="review_required"&&canConfirm&&!row.return_check.stock_adjustment_posted&&<form className="grid gap-2 rounded border border-amber-500/40 p-2" onSubmit={async e=>{e.preventDefault();if(busy||!physicalReturnConfirmed)return;setBusy(true);setActionError("");try{await reconcileVehicleReturn({data:{check_id:row.return_check.id,reason:reconcileReason}});setReconcileReason("");setPhysicalReturnConfirmed(false);await reload();}catch(e){setActionError(e.message);}finally{setBusy(false);}}}>
+    <strong className="text-sm">LOJ-013 · Araçta kalan stoğu ana depoya teslim al</strong>
+    <p className="text-xs text-muted-foreground">Sistem, kayıtlı lot/seri bakiyesini yeniden kontrol eder. Yalnız sayım anıyla aynı, bloke edilmemiş pozitif stok transfer edilir; fark veya negatif bakiye varsa işlem durur.</p>
+    <label className="grid gap-1 text-xs">Teslim alma / mutabakat gerekçesi<Input minLength={10} maxLength={500} required value={reconcileReason} onChange={e=>setReconcileReason(e.target.value)}/></label>
+    <label className="flex items-start gap-2 text-xs"><input type="checkbox" checked={physicalReturnConfirmed} onChange={e=>setPhysicalReturnConfirmed(e.target.checked)}/> Araçtaki listelenen stokların fiziken ana depoya teslim edildiğini ve miktarlarını kontrol ettiğimi onaylıyorum.</label>
+    <div><Button size="sm" disabled={busy||!physicalReturnConfirmed||reconcileReason.trim().length<10}>{busy?"Mutabakat yapılıyor…":"Stokları ana depoya aktar ve mutabakatı kapat"}</Button></div>
+   </form>}
+   {row.return_check&&<section className="rounded border p-2"><strong>LOJ-012 · Dönüş mutabakatı</strong><div className="grid grid-cols-2 gap-2 text-xs md:grid-cols-5"><span>Durum: {row.return_check.status==="matched"?(row.return_check.stock_adjustment_posted?"Stok ana depoya teslim alındı":"Stok eşleşti"):"İnceleme gerekli"}</span><span>Başlangıç km: {row.return_check.odometer_start_km}</span><span>Dönüş km: {row.return_check.odometer_return_km}</span><span>Mesafe: {row.return_check.distance_km} km</span><span>Yakıt: {row.return_check.fuel_added_liters??"—"} L</span><span>Yakıt tutarı: {row.return_check.fuel_cost??"—"} TL</span><span>Beklenmeyen stok satırı: {row.return_check.unexpected_stock_line_count}</span><span>Araç durumu: {row.return_check.return_condition}</span></div>{row.return_check.damage_note&&<p className="text-xs">Açıklama: {row.return_check.damage_note}</p>}{row.return_check.stock_adjustment_reason&&<p className="text-xs">Stok mutabakat gerekçesi: {row.return_check.stock_adjustment_reason}</p>}{row.return_check.stock_adjustment_transfers?.length>0&&<p className="text-xs">Ana depoya teslim transferleri: {row.return_check.stock_adjustment_transfers.map(item=>item.doc_no).join(", ")}</p>}{row.return_check.actual_stock_lines?.length>0&&<p className="text-xs text-destructive">Araç deposunda kalan stok bulundu; otomatik düzeltme yapılmadı. Depo mutabakatı ve yetkili onay gerekiyor.</p>}</section>}
    <p className="text-xs text-muted-foreground">{row.status==="draft"?"Taslak ön tahsistir. Onay sırasında stok ve kapasite yeniden kontrol edilir.":"Kesinleşmiş yükleme kaydı; transfer belgeleri aşağıdadır."}</p>
    {row.transfers?.length>0&&<div className="overflow-x-auto"><Table><TableHeader><TableRow>{["Transfer belgesi","Lot","Seri","Miktar"].map(label=><TableHead key={label}>{label}</TableHead>)}</TableRow></TableHeader><TableBody>{row.transfers.map(tr=><TableRow key={tr.id}><TableCell>{tr.doc_no}</TableCell><TableCell>{tr.lot_no}</TableCell><TableCell>{tr.serial_no??"—"}</TableCell><TableCell>{tr.qty}</TableCell></TableRow>)}</TableBody></Table></div>}
   </section>)}

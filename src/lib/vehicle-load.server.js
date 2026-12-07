@@ -147,14 +147,7 @@ export async function recordVehicleReturnCheck(sr,actor,input){
   if(input.fuel_cost!=null&&input.fuel_cost<0)throw new Error("Yakıt tutarı negatif olamaz.");
   if(input.return_condition!=="good"&&!input.damage_note?.trim())throw new Error("Hasar veya bakım durumu için açıklama zorunludur.");
   const movementResult=await sr.entities.StockMovement.filter({warehouse_id:manifest.vehicle_warehouse_id});
-  const movements=movementResult.items??movementResult;
-  const balances=new Map();
-  for(const movement of movements){
-    const key=JSON.stringify([movement.product_id,movement.lot_no,movement.expiry_date??"",movement.location_id??"",movement.serial_no??""]);
-    const row=balances.get(key)??{product_id:movement.product_id,product_name:movement.product_name,lot_no:movement.lot_no,serial_no:movement.serial_no??null,expiry_date:movement.expiry_date??null,location_id:movement.location_id??null,qtyM:0n};
-    row.qtyM+=scaled(movement.qty,3);balances.set(key,row);
-  }
-  const actual=[...balances.values()].filter(row=>row.qtyM!==0n).map(({qtyM,...row})=>({...row,qty:fmt(qtyM,3)}));
+  const actual=vehicleStockSnapshot(movementResult.items??movementResult);
   const status=actual.length?"review_required":"matched";
   const check=await sr.entities.VehicleReturnCheck.create({
     manifest_id:manifest.id,manifest_no:manifest.doc_no,vehicle_id:vehicle.id,
@@ -172,7 +165,43 @@ export async function recordVehicleReturnCheck(sr,actor,input){
   return check;
 }
 
-export async function vehicleLoadOptions(sr) {
+
+function vehicleStockSnapshot(movements) {
+ const balances=new Map();
+ for(const movement of movements){
+  const key=JSON.stringify([movement.product_id,movement.lot_no,movement.expiry_date??"",movement.location_id??"",movement.serial_no??""]);
+  const row=balances.get(key)??{product_id:movement.product_id,product_name:movement.product_name,lot_no:movement.lot_no,serial_no:movement.serial_no??null,expiry_date:movement.expiry_date??null,location_id:movement.location_id??null,qtyM:0n};
+  row.qtyM+=scaled(movement.qty,3);balances.set(key,row);
+ }
+ return [...balances.values()].filter(row=>row.qtyM!==0n).map(({qtyM,...row})=>({...row,qty:fmt(qtyM,3)}));
+}
+export async function reconcileVehicleReturnStock(sr,actor,input){
+ if(!permits(actor,"dispatch:write")||!permits(actor,"warehouse:write"))throw new Error("Araç dönüş stok mutabakatı için dağıtım ve depo yazma yetkisi gerekli.");
+ const check=await sr.entities.VehicleReturnCheck.get(input.check_id);
+ if(check.status!=="review_required"||check.stock_adjustment_posted)throw new Error("Yalnız açık stok incelemesi mutabakata alınabilir.");
+ const manifest=await sr.entities.VehicleLoadManifest.get(check.manifest_id);
+ if(manifest.status!=="completed"||manifest.return_check_id!==check.id)throw new Error("Dönüş kontrolü tamamlanmış manifestoya bağlı değil.");
+ const movementsResult=await sr.entities.StockMovement.filter({warehouse_id:manifest.vehicle_warehouse_id});
+ const current=vehicleStockSnapshot(movementsResult.items??movementsResult);
+ const keyOf=row=>JSON.stringify([row.product_id,row.lot_no,row.expiry_date??"",row.location_id??"",row.serial_no??""]);
+ const saved=new Map((check.actual_stock_lines??[]).map(row=>[keyOf(row),scaled(row.qty,3)]));
+ const live=new Map(current.map(row=>[keyOf(row),scaled(row.qty,3)]));
+ if(saved.size!==live.size||[...saved].some(([key,qty])=>live.get(key)!==qty))throw new Error("Araç deposu dönüş sayımından sonra değişmiş; yeni sayım alınmadan aktarım yapılamaz.");
+ if(!current.length)throw new Error("Araç deposunda aktarılacak stok farkı bulunmuyor.");
+ if(current.some(row=>scaled(row.qty,3)<0n))throw new Error("Negatif stok farkı otomatik aktarılamaz; manuel inceleme gerekli.");
+ const transfers=[];
+ for(const [index,row] of current.entries()){
+  const available=await stockLotsRaw(sr,{warehouse_id:manifest.vehicle_warehouse_id,product_id:row.product_id,lot_no:row.lot_no},{availability:true});
+  const lot=available.find(item=>(item.expiry_date??"")===(row.expiry_date??"")&&(item.location_id??"")===(row.location_id??"")&&(item.serial_no??"")===(row.serial_no??""));
+  if(!lot||lot.held||lot.qtyM!==scaled(row.qty,3))throw new Error("Stok lotu bloke edilmiş veya sayım miktarıyla uyuşmuyor: "+row.lot_no);
+  const transfer=await warehouseTransfer(sr,{product_id:row.product_id,from_id:manifest.vehicle_warehouse_id,to_id:manifest.source_warehouse_id,lot_no:row.lot_no,expiry_date:row.expiry_date??undefined,serial_no:row.serial_no??undefined,from_location_id:row.location_id??undefined,qty:row.qty,reference:"VRC:"+check.id+":"+index});
+  transfers.push({id:transfer.id,doc_no:transfer.doc_no,product_id:row.product_id,lot_no:row.lot_no,serial_no:row.serial_no,qty:row.qty});
+ }
+ const updated=await sr.entities.VehicleReturnCheck.update(check.id,{status:"matched",stock_adjustment_posted:true,stock_adjustment_reason:input.reason.trim(),stock_adjustment_by:actor.id,stock_adjustment_at:new Date().toISOString(),stock_adjustment_transfers:transfers});
+ await sr.entities.VehicleLoadManifest.update(manifest.id,{return_check_status:"matched"});
+ return updated;
+}
+\nexport async function vehicleLoadOptions(sr) {
   const [vehicles,drivers,routes,warehouses,products]=await Promise.all(["Vehicle","Driver","DistributionRoute","Warehouse","Product"].map(entity=>sr.entities[entity].filter()));
   const excluded=new Set(vehicles.map(row=>row.warehouse_id).filter(Boolean));
   const activeWarehouses=new Set(warehouses.filter(row=>row.is_active&&row.kind==="main").map(row=>row.id));

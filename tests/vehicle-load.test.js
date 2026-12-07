@@ -231,6 +231,40 @@ test("vehicle return check flags residual vehicle stock and leaves it unchanged 
  const remaining=await write(s=>stockLotsRaw(s,{warehouse_id:base.vehicleStock.id,product_id:base.product.id}));
  assert.equal(remaining.reduce((n,l)=>n+l.qtyM,0n),2000n);
 });
+test("vehicle return stock reconciliation transfers verified residual serial lots to source with audit and blocks duplicates",async t=>{
+ const {write,base}=await fixture(t);
+ const order=await write(s=>s.entities.SalesOrder.create({doc_no:"SO-RET-RECON",status:"approved",party_id:"party-test",party_name:"Test",lines:[{product_id:base.product.id,product_name:base.product.name,qty:10,delivered_qty:0,unit_price:10}]}));
+ const draft=await write(s=>createVehicleLoadManifest(s,admin,{vehicle_id:base.vehicle.id,driver_id:base.driver.id,source_warehouse_id:base.source.id,order_id:order.id,lines:[{product_id:base.product.id,qty:10}]}));
+ const loaded=await write(s=>confirmVehicleLoadManifest(s,admin,draft.id));
+ const note=await write(s=>deliverOrderImpl(s,order.id,undefined,{vehicle_load_id:loaded.id}));
+ await write(s=>confirmDeliveryImpl(s,note.id,{result:"failed",reason:"Teslim edilemedi"},admin));
+ await write(async s=>{
+  await s.entities.Product.update(base.product.id,{serial_required:true});
+  for(const serial_no of ["SN-R1","SN-R2"])await s.entities.StockMovement.create({product_id:base.product.id,product_name:base.product.name,warehouse_id:base.vehicleStock.id,warehouse_name:base.vehicleStock.name,lot_no:"SER-"+serial_no,serial_no,movement_type:"goods_receipt",qty:1,unit_cost:10,total_cost:10,movement_date:"2026-12-07"});
+ });
+ const check=await write(s=>recordVehicleReturnCheck(s,admin,{manifest_id:loaded.id,odometer_km:100,return_condition:"good"}));
+ assert.equal(check.status,"review_required");
+ const reconciled=await write(s=>reconcileVehicleReturnStock(s,admin,{check_id:check.id,reason:"Fiziki sayım yapıldı ve ana depoya teslim alındı."}));
+ assert.equal(reconciled.status,"matched");assert.equal(reconciled.stock_adjustment_posted,true);assert.equal(reconciled.stock_adjustment_transfers.length,2);
+ const remaining=await write(s=>stockLotsRaw(s,{warehouse_id:base.vehicleStock.id,product_id:base.product.id}));
+ assert.equal(remaining.reduce((sum,row)=>sum+row.qtyM,0n),0n);
+ const source=await write(s=>stockLotsRaw(s,{warehouse_id:base.source.id,product_id:base.product.id}));
+ assert.equal(source.reduce((sum,row)=>sum+row.qtyM,0n),2002000n);
+ await assert.rejects(write(s=>reconcileVehicleReturnStock(s,admin,{check_id:check.id,reason:"Tekrar deneme"})),/açık stok incelemesi/);
+});
+test("vehicle return stock reconciliation rejects stale balances without writes",async t=>{
+ const {write,base}=await fixture(t);
+ const order=await write(s=>s.entities.SalesOrder.create({doc_no:"SO-RET-STALE",status:"approved",party_id:"party-test",party_name:"Test",lines:[{product_id:base.product.id,product_name:base.product.name,qty:10,delivered_qty:0,unit_price:10}]}));
+ const draft=await write(s=>createVehicleLoadManifest(s,admin,{vehicle_id:base.vehicle.id,driver_id:base.driver.id,source_warehouse_id:base.source.id,order_id:order.id,lines:[{product_id:base.product.id,qty:10}]}));
+ const loaded=await write(s=>confirmVehicleLoadManifest(s,admin,draft.id));
+ const note=await write(s=>deliverOrderImpl(s,order.id,undefined,{vehicle_load_id:loaded.id}));
+ await write(s=>confirmDeliveryImpl(s,note.id,{result:"failed",reason:"Teslim edilemedi"},admin));
+ await write(s=>s.entities.StockMovement.create({product_id:base.product.id,product_name:base.product.name,warehouse_id:base.vehicleStock.id,warehouse_name:base.vehicleStock.name,lot_no:"EXTRA-STALE",movement_type:"goods_receipt",qty:2,unit_cost:10,total_cost:20,movement_date:"2026-12-07"}));
+ const check=await write(s=>recordVehicleReturnCheck(s,admin,{manifest_id:loaded.id,odometer_km:100,return_condition:"good"}));
+ await write(s=>s.entities.StockMovement.create({product_id:base.product.id,product_name:base.product.name,warehouse_id:base.vehicleStock.id,warehouse_name:base.vehicleStock.name,lot_no:"EXTRA-STALE",movement_type:"scrap",qty:-1,unit_cost:10,total_cost:-10,movement_date:"2026-12-07"}));
+ await assert.rejects(write(s=>reconcileVehicleReturnStock(s,admin,{check_id:check.id,reason:"Fiziki sayım kontrolü yapıldı."})),/sayımından sonra değişmiş/);
+ assert.equal((await write(s=>s.entities.VehicleReturnCheck.get(check.id))).stock_adjustment_posted,false);
+});
 test("vehicle return check requires both permissions and rejects decreasing odometer",async t=>{
  const {write,base}=await fixture(t);
  const order=await write(s=>s.entities.SalesOrder.create({doc_no:"SO-RET-AUTH",status:"approved",party_id:"party-test",party_name:"Test",lines:[{product_id:base.product.id,product_name:base.product.name,qty:10,delivered_qty:0,unit_price:10}]}));
