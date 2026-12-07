@@ -4606,3 +4606,26 @@ test("teslimat kanıtında imza koordinatları ve GPS doğruluğu güvenli sın�
   await assert.rejects(write(sr=>confirmDeliveryImpl(sr,note.id,{result:"delivered",recipient_name:"Teslim Alan",evidence:{signer_name:"Teslim Alan",signature_strokes:[[{x:1.2,y:0.5},{x:0.2,y:0.5}]]}},{id:"driver-user"})),/İmza koordinatları/);
   assert.equal((await read(sr=>sr.entities.DeliveryEvidence.filter({delivery_note_id:note.id}))).length,0);
 });
+
+
+test("teslimat fotoğrafı şirket kapsamlı BLOB deposunda doğrulanmış içerik özetiyle saklanır",async t=>{
+  const {admin,write,read,user}=await setup(t);
+  const {confirmDeliveryImpl}=await import("../src/lib/sales-docs.server.js");
+  const {readDeliveryEvidencePhoto}=await import("../src/lib/delivery-proof.js");
+  const note=await write(sr=>sr.entities.DeliveryNote.create({doc_no:"IRS-FOTO-1",status:"delivered",delivery_result:"in_transit"}));
+  const png="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAwMCAO+jv7sAAAAASUVORK5CYII=";
+  const result=await write((sr,db)=>confirmDeliveryImpl(sr,note.id,{result:"delivered",recipient_name:"Teslim Alan",evidence:{photo_data_url:png,photo_file_name:"teslim.png"}},admin,db));
+  const [evidence]=await read(sr=>sr.entities.DeliveryEvidence.filter({delivery_note_id:note.id}));
+  assert.equal(evidence.evidence_type,"photo");
+  assert.equal(evidence.delivery_doc_no,"IRS-FOTO-1");
+  assert.equal(result.delivery_history[0].evidence_id,evidence.id);
+  const stored=await read((sr,db)=>readDeliveryEvidencePhoto(db,"a",evidence.photo_file_id));
+  assert.equal(stored.data_url,png);
+  assert.equal(stored.file_name,"teslim.png");
+  assert.equal(stored.mime_type,"image/png");
+  const other=await user("b","admin","photo-other@b.test");
+  await assert.rejects(read((sr,db)=>readDeliveryEvidencePhoto(db,other.company_id,evidence.photo_file_id),other),/bulunamadı/);
+  const badNote=await write(sr=>sr.entities.DeliveryNote.create({doc_no:"IRS-FOTO-2",status:"delivered",delivery_result:"in_transit"}));
+  await assert.rejects(write((sr,db)=>confirmDeliveryImpl(sr,badNote.id,{result:"delivered",recipient_name:"Teslim Alan",evidence:{photo_data_url:"data:image/png;base64,AAAA"}},admin,db)),/içeriği bildirilen/);
+  assert.equal((await read(sr=>sr.entities.DeliveryEvidence.filter({delivery_note_id:badNote.id}))).length,0);
+});

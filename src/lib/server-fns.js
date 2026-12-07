@@ -12,6 +12,7 @@ import { z } from "zod";
 import { settleForeignInvoice } from "./foreign-settlement.server.js";
 import { reverseSalesReturn } from "./sales-return-correction.server.js";
 import { permits } from "./permissions.js";
+import { readDeliveryEvidencePhoto } from "./delivery-proof.js";
 import { permissionRead, permissionWrite } from "@/lib/auth-middleware";
 import { createOrderImpl, invoiceOrderImpl, cancelInvoiceImpl } from "@/lib/sales.server";
 import { createCollectionImpl, postStockImpl, dashboardImpl } from "@/lib/finance.server";
@@ -394,6 +395,10 @@ export const deliverOrder = createServerFn({ method: "POST" })
     return deliverOrderImpl(sr(context), data.id,data.lines,data).then((d) => ({ doc_no: d.doc_no }));
   });
 
+export const getDeliveryEvidencePhoto=createServerFn({method:"GET"}).middleware([permissionRead("dispatch:read")])
+  .validator(z.object({id}))
+  .handler(({data,context})=>readDeliveryEvidencePhoto(context.db,context.user.company_id,data.id));
+
 export const getDeliveryEvidence=createServerFn({method:"GET"}).middleware([permissionRead("dispatch:read")])
   .validator(z.object({id}))
   .handler(async({data,context})=>{
@@ -402,8 +407,8 @@ export const getDeliveryEvidence=createServerFn({method:"GET"}).middleware([perm
   });
 
 export const confirmDelivery=createServerFn({method:"POST"}).middleware([permissionWrite("dispatch:write")])
-  .validator(z.object({id,result:z.enum(["delivered","partial","failed"]),recipient_name:z.string().trim().max(120).optional(),reason:z.string().trim().max(500).optional(),note:z.string().trim().max(500).optional(),delivered_lines:z.array(z.object({line_index:z.number().int().min(0).max(99),qty:z.number().min(0).max(1e7)})).max(100).optional(),evidence:z.object({signer_name:z.string().trim().min(2).max(120).optional(),signature_strokes:z.array(z.array(z.object({x:z.number().min(0).max(1),y:z.number().min(0).max(1)}).strict()).min(2).max(100)).max(20).optional(),latitude:z.number().min(-90).max(90).optional(),longitude:z.number().min(-180).max(180).optional(),accuracy_m:z.number().min(0).max(1000).optional()}).strict().optional()}))
-  .handler(({data,context})=>confirmDeliveryImpl(sr(context),data.id,data,context.user));
+  .validator(z.object({id,result:z.enum(["delivered","partial","failed"]),recipient_name:z.string().trim().max(120).optional(),reason:z.string().trim().max(500).optional(),note:z.string().trim().max(500).optional(),delivered_lines:z.array(z.object({line_index:z.number().int().min(0).max(99),qty:z.number().min(0).max(1e7)})).max(100).optional(),evidence:z.object({signer_name:z.string().trim().min(2).max(120).optional(),signature_strokes:z.array(z.array(z.object({x:z.number().min(0).max(1),y:z.number().min(0).max(1)}).strict()).min(2).max(100)).max(20).optional(),latitude:z.number().min(-90).max(90).optional(),longitude:z.number().min(-180).max(180).optional(),accuracy_m:z.number().min(0).max(1000).optional(),photo_data_url:z.string().max(1_400_000).optional(),photo_file_name:z.string().trim().max(160).optional()}).strict().optional()}))
+  .handler(({data,context})=>confirmDeliveryImpl(sr(context),data.id,data,context.user,context.db));
 
 export const invoiceDispatch=createServerFn({method:"POST"}).middleware([permissionWrite("invoices:post")])
   .validator(z.object({id,...exchangeFields})).handler(({data,context})=>invoiceDelivery(sr(context),data.id,data));
