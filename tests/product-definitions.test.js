@@ -318,12 +318,16 @@ test("daily and monthly sales performance groups by event date and reconciles re
  await write(s=>s.entities.Party.update(party.id,{party_group_id:partyGroup.id,region_id:region.id}));
  const first=await write(s=>invoice(s,"PER-1","2026-12-01","posted",10,100,60,{invoice_type:"e_invoice",delivery_address_snapshot:{city:"Konya",district:"Selçuklu"},delivery_note_ids:[firstDelivery.id]}));
  const second=await write(s=>invoice(s,"PER-2","2026-12-02","posted",5,50,30,{delivery_address_snapshot:{city:"Ankara",district:"Çankaya"},delivery_note_ids:[secondDelivery.id]}));
+ await write(s=>s.entities.Collection.create({doc_no:"TAH-PER-1",collection_date:"2026-12-03",party_id:party.id,party_name:party.legal_name,method:"bank_transfer",amount:100,allocations:[{invoice_id:first.id,invoice_no:first.doc_no,amount:100}],unallocated:0,status:"posted"}));
+ await write(s=>s.entities.Collection.create({doc_no:"TAH-PER-2",collection_date:"2026-12-03",party_id:party.id,party_name:party.legal_name,method:"cash",amount:40,allocations:[{invoice_id:second.id,invoice_no:second.doc_no,amount:40}],unallocated:0,status:"posted"}));
+ await write(s=>s.entities.Collection.create({doc_no:"TAH-CANCEL",collection_date:"2026-12-03",party_id:party.id,party_name:party.legal_name,method:"card",amount:100,allocations:[{invoice_id:first.id,invoice_no:first.doc_no,amount:100}],unallocated:0,status:"cancelled"}));
  await write(st=>st.entities.SalesInvoice.create({doc_no:"PER-3",invoice_date:"2026-12-02",status:"posted",party_id:party2.id,party_name:party2.legal_name,representative_snapshot:rep,lines:[{product_id:p.id,product_name:p.name,qty:3,line_net:30,line_vat:6,line_gross:36,line_cost_total:18}]}));
  await write(s=>s.entities.SalesReturn.create({doc_no:"PER-R1",return_date:"2026-12-02",invoice_id:second.id,invoice_no:second.doc_no,party_id:party.id,party_name:party.legal_name,status:"posted",lines:[{...line(1,10,6),invoice_line_index:0}]}));
  await write(s=>s.entities.SalesReturn.create({doc_no:"PER-R2",return_date:"2026-12-02",reversal_date:"2026-12-03",invoice_id:second.id,invoice_no:second.doc_no,party_id:party.id,party_name:party.legal_name,status:"reversed",lines:[{...line(1,10,6),invoice_line_index:0}]}));
  await write(s=>invoice(s,"PER-CANCEL","2026-12-01","cancelled",2,20,12,{cancel_date:"2026-12-03"}));
  await write(s=>invoice(s,"PER-UNKNOWN","2026-12-01","cancelled",1,10,6));
  await write(s=>s.entities.SalesInvoice.create({doc_no:"FOREIGN-PER",invoice_date:"2026-12-02",status:"posted",party_id:foreignParty.id,party_name:foreignParty.legal_name,representative_snapshot:rep,lines:[{product_id:foreign.id,product_name:foreign.name,qty:999,line_net:999,line_vat:0,line_gross:999,line_cost_total:1}]}),b);
+ await write(s=>s.entities.Collection.create({doc_no:"TAH-FOREIGN",collection_date:"2026-12-03",party_id:foreignParty.id,party_name:foreignParty.legal_name,method:"card",amount:999,allocations:[{invoice_no:"FOREIGN-PER",amount:999}],unallocated:0,status:"posted"}),b);
  await read(db=>{
   const c={...criteria,entity:"ProductSalesPeriodReport",report_from:"2026-12-01",report_to:"2026-12-31",sortKey:"period_key"};
   const monthly=readMasterGrid(db,a,{...c,report_granularity:"month"});
@@ -376,6 +380,16 @@ test("daily and monthly sales performance groups by event date and reconciles re
   assert.equal(readMasterGrid(db,b,{...c,report_filters:{warehouse:"WH-PER"}}).total,0);
   const warehouseExport=masterExportBatches(db,a,{...c,report_filters:{warehouse:"WH-PER"}})(2048);
   assert.equal(warehouseExport.length,1);assert.equal(warehouseExport[0].net_sales_net,100);
+  const bankTransferRows=readMasterGrid(db,a,{...c,report_filters:{payment_method:"bank_transfer"}});
+  assert.equal(bankTransferRows.total,1);
+  assert.deepEqual([bankTransferRows.rows[0].sales_qty,bankTransferRows.rows[0].net_sales_net],[10,100]);
+  const cashRows=readMasterGrid(db,a,{...c,report_filters:{payment_method:"cash"}});
+  assert.equal(cashRows.total,1);
+  assert.deepEqual([cashRows.rows[0].sales_qty,cashRows.rows[0].sales_return_qty,cashRows.rows[0].sales_return_reversal_qty,cashRows.rows[0].net_sales_net],[5,2,1,40]);
+  assert.equal(readMasterGrid(db,a,{...c,report_filters:{payment_method:"card"}}).total,0);
+  assert.equal(readMasterGrid(db,b,{...c,report_filters:{payment_method:"card"}}).total,1);
+  const paymentExport=masterExportBatches(db,a,{...c,report_filters:{payment_method:"bank_transfer"}})(2048);
+  assert.equal(paymentExport.length,1);assert.equal(paymentExport[0].net_sales_net,100);
   const cityExport=masterExportBatches(db,a,{...c,report_filters:{delivery_city:"Ankara"}})(2048);
   assert.equal(cityExport.length,1);assert.equal(cityExport[0].net_sales_net,40);
   const filteredBeforeGrouping=readMasterGrid(db,a,{...c,report_group:"product",report_filters:{party_code:"M-PER"}});
