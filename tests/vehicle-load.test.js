@@ -8,6 +8,8 @@ import {createVehicleLoadManifest,listVehicleLoadManifests,confirmVehicleLoadMan
 
 import {issueLots,warehouseByKind} from "../src/lib/stock.server.js";
 
+import {saveCatalogMaster} from "../src/lib/master-data.server.js";
+
 const admin={id:"load-admin",role:"admin",company_id:"load-a"};
 async function fixture(t){
  const dir=mkdtempSync(join(tmpdir(),"efe-load-")),path=join(dir,"fixture.sqlite");
@@ -106,4 +108,14 @@ test("manifest rejects inactive resources and insufficient source stock",async t
  await assert.rejects(write(s=>createVehicleLoadManifest(s,admin,input)),/başka araca/);
  await write(s=>s.entities.Vehicle.update(other.id,{warehouse_id:null}));
  await assert.rejects(write(s=>createVehicleLoadManifest(s,admin,{...input,source_warehouse_id:base.vehicleStock.id})),/merkez kaynak/);
+ });
+
+ test("vehicle master prevents shared or stocked warehouse assignment and detachment with open load",async t=>{
+ const {write,base}=await fixture(t);
+ await assert.rejects(write(s=>saveCatalogMaster(s,"Vehicle",{code:"NEW",plate:"42 ZZ 999",warehouse_id:base.vehicleStock.id})),/başka araca bağlı/);
+ await assert.rejects(write(s=>saveCatalogMaster(s,"Vehicle",{code:"NEW",plate:"42 ZZ 999",warehouse_id:base.source.id})),/Bakiyeli depo/);
+ const draft=await write(s=>createVehicleLoadManifest(s,admin,{vehicle_id:base.vehicle.id,driver_id:base.driver.id,source_warehouse_id:base.source.id,lines:[{product_id:base.product.id,qty:1}]}));
+ await write(s=>confirmVehicleLoadManifest(s,admin,draft.id));
+ await assert.rejects(write(s=>saveCatalogMaster(s,"Vehicle",{warehouse_id:null},base.vehicle.id)),/stok veya açık yükleme/);
+ assert.equal((await write(s=>s.entities.Vehicle.get(base.vehicle.id))).warehouse_id,base.vehicleStock.id);
  });

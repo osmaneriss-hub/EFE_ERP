@@ -77,7 +77,18 @@ export async function saveCatalogMaster(store,entity,data,id){
     if((await collection.filter()).some(row=>row.id!==id&&plateKey(row.plate)===plateKey(merged.plate)))throw Error("Araç plakası aynı şirkette zaten kayıtlı.");
     if(merged.distributor_id){const d=await store.entities.OrganizationUnit.get(merged.distributor_id);if(d.kind!=="distributor"||!d.is_active)throw Error("Etkin distribütör seçilmelidir.");}
     if(merged.default_driver_id){const d=await store.entities.Driver.get(merged.default_driver_id);if(!d.is_active)throw Error("Etkin sürücü seçilmelidir.");if(merged.distributor_id&&d.distributor_id&&d.distributor_id!==merged.distributor_id)throw Error("Araç ve şoför aynı distribütöre bağlı olmalıdır.");}
-    if(merged.warehouse_id){const w=await store.entities.Warehouse.get(merged.warehouse_id);if(!w.is_active)throw Error("Etkin araç deposu seçilmelidir.");}
+    if((old.warehouse_id??null)!==(merged.warehouse_id??null)){
+      if(old.warehouse_id){
+        const open=await store.entities.VehicleLoadManifest.filter({vehicle_id:id,status:{$in:["loaded","in_transit"]}});
+        if(open.length||(await stockLotsRaw(store,{warehouse_id:old.warehouse_id})).length)throw Error("Araç deposunda stok veya açık yükleme varken depo bağlantısı değiştirilemez.");
+      }
+      if(merged.warehouse_id&&(await stockLotsRaw(store,{warehouse_id:merged.warehouse_id})).length)throw Error("Bakiyeli depo araç deposuna dönüştürülemez.");
+    }
+    if(merged.warehouse_id){
+      const w=await store.entities.Warehouse.get(merged.warehouse_id);
+      if(!w.is_active||w.kind!=="main")throw Error("Etkin ana araç deposu seçilmelidir.");
+      if((await collection.filter({warehouse_id:merged.warehouse_id})).some(row=>row.id!==id))throw Error("Araç deposu başka araca bağlı.");
+    }
   }
   if(entity==="Driver"){
     if(merged.distributor_id){const d=await store.entities.OrganizationUnit.get(merged.distributor_id);if(d.kind!=="distributor"||!d.is_active)throw Error("Etkin distribütör seçilmelidir.");}
