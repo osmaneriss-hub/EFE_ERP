@@ -757,3 +757,7 @@ Kaynak 22e8beb771d7a5316adc043eba59500260003b87; run 47714141854/job 14628636720
 ## B11.7 kabul onarımı — 7 Aralık 2026
 
 Kaynak commit aff454459c2607929e5e9d59722702cbc0396740; GitHub Actions run 47783561992/job 146508106959: 346/346 yerel test PASS, 0 FAIL/SKIP; lint PASS; üretim derlemesi PASS; HTTP kabulü 1/1 PASS. Ankara teslimat şehri raporu ve CSV testindeki net satış beklentisi 40 TL olarak düzeltildi; üretim kodu/şema/migration değişmedi. Kanıt: audit/evidence/PANORAMA_B11_7_TEST.md. Main/canlı korunur, kurulum/deploy yok. 5934 raporunun kalan veri ilişkileri ve üç çözünürlükte gerçek ekran/Panorama görsel kabulü açık; ekran TAM değildir.
+
+## B11.8 — 5934 kaynak depo kriteri (7 Aralık 2026)
+
+Kaynak commit: 3a44e63b4aceaff21f5601ec4f0b5beedfefa00b. 5934 satış raporuna kaynak depo kod/ad filtresi eklendi; doğrudan fatura ve kaynak irsaliye stok hareketleri, iade/ters kayıt/iptal kaynak fatura bağlantısı şirket kapsamında doğrulanır. UI, Zod ve sunucu sorgusu güncellendi. CI run 47784664046: 346/346 test, lint, build ve HTTP 1/1 PASS. Kanıt: audit/evidence/PANORAMA_B11_8_TEST.md. Şema 054, migration yok; main/deploy yok. Araç/rut/tahsilat yöntemi ilişkileri henüz doğrulanmadı; ekranın üç çözünürlükte görsel Panorama kabulü NOT_RUN. Ekran TAM değildir.
