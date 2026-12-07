@@ -6,6 +6,8 @@ import {join} from "node:path";
 import {inTransaction,companyStore} from "../src/lib/database.server.js";
 import {createVehicleLoadManifest,listVehicleLoadManifests,confirmVehicleLoadManifest} from "../src/lib/vehicle-load.server.js";
 
+import {issueLots,warehouseByKind} from "../src/lib/stock.server.js";
+
 const admin={id:"load-admin",role:"admin",company_id:"load-a"};
 async function fixture(t){
  const dir=mkdtempSync(join(tmpdir(),"efe-load-")),path=join(dir,"fixture.sqlite");
@@ -85,4 +87,23 @@ test("manifest rejects inactive resources and insufficient source stock",async t
  await assert.rejects(write(s=>confirmVehicleLoadManifest(s,admin,draft.id)),/kapasitesi aşıldı/);
  assert.equal((await write(s=>s.entities.VehicleLoadManifest.get(draft.id))).status,"draft");
  assert.equal((await write(s=>s.entities.WarehouseTransfer.filter())).length,0);
+ });
+
+ test("vehicle warehouse is excluded from central sale allocation even after vehicle deactivation",async t=>{
+ const {write,base}=await fixture(t);
+ const draft=await write(s=>createVehicleLoadManifest(s,admin,{vehicle_id:base.vehicle.id,driver_id:base.driver.id,source_warehouse_id:base.source.id,lines:[{product_id:base.product.id,qty:12.5}]}));
+ await write(s=>confirmVehicleLoadManifest(s,admin,draft.id));
+ await write(s=>s.entities.Vehicle.update(base.vehicle.id,{is_active:false}));
+ const lots=await write(s=>issueLots(s));
+ assert.equal(lots.some(l=>l.warehouse_id===base.vehicleStock.id),false);
+ assert.equal(lots.find(l=>l.warehouse_id===base.source.id).qtyM,1987500n);
+ assert.equal((await write(s=>warehouseByKind(s,"main"))).id,base.source.id);
+ });
+ test("vehicle loading rejects shared vehicle depot and vehicle depot as source",async t=>{
+ const {write,base}=await fixture(t);
+ const other=await write(s=>s.entities.Vehicle.create({code:"V-2",plate:"42 ZZ 999",is_active:true,status:"active",warehouse_id:base.vehicleStock.id}));
+ const input={vehicle_id:base.vehicle.id,driver_id:base.driver.id,source_warehouse_id:base.source.id,lines:[{product_id:base.product.id,qty:1}]};
+ await assert.rejects(write(s=>createVehicleLoadManifest(s,admin,input)),/başka araca/);
+ await write(s=>s.entities.Vehicle.update(other.id,{warehouse_id:null}));
+ await assert.rejects(write(s=>createVehicleLoadManifest(s,admin,{...input,source_warehouse_id:base.vehicleStock.id})),/merkez kaynak/);
  });

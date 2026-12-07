@@ -17,9 +17,15 @@ export async function nextNo(sr, entity, prefix, pad, field = "doc_no") {
   return prefix + String(n + 1).padStart(pad, "0");
 }
 
+export async function vehicleWarehouseIds(sr) {
+  const vehicles=await sr.entities.Vehicle.filter();
+  return new Set(vehicles.map(v=>v.warehouse_id).filter(Boolean));
+}
+
 export async function warehouseByKind(sr, kind) {
-  const r = await sr.entities.Warehouse.filter({ kind, is_active: true }, { sort: "created_date", limit: 1 });
-  const w = (r.items ?? r)[0];
+  const r = await sr.entities.Warehouse.filter({ kind, is_active: true }, { sort: "created_date" });
+  const excluded = kind==="main" ? await vehicleWarehouseIds(sr) : new Set();
+  const w = (r.items ?? r).find(row=>!excluded.has(row.id));
   if (!w) throw new Error(kind === "main" ? "Ana depo tanımlı değil." : "İade deposu tanımlı değil.");
   return w;
 }
@@ -53,7 +59,8 @@ export function lotsForClient(rows) {
 // Böylece birden fazla (yinelenen) ana depo kaydı sahte "Yetersiz stok" hatası üretmez.
 export async function issueLots(sr) {
   const res = await sr.entities.Warehouse.filter({ kind: "main", is_active: true });
-  const ids = (res.items ?? res).map((w) => w.id);
+  const excluded=await vehicleWarehouseIds(sr);
+  const ids = (res.items ?? res).map((w) => w.id).filter(id=>!excluded.has(id));
   if (!ids.length) throw new Error("Ana depo tanımlı değil. Depoları hazırlayın.");
   return (await stockLotsRaw(sr,{warehouse_id:{$in:ids}},{availability:true})).filter(row=>!row.held);
 }

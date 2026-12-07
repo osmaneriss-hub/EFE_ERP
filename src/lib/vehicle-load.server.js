@@ -1,4 +1,4 @@
-import { allocateFefo, stockLotsRaw, istanbulToday, nextNo } from "./stock.server.js";
+import { allocateFefo, stockLotsRaw, istanbulToday, nextNo, vehicleWarehouseIds } from "./stock.server.js";
 import { fmt, scaled } from "./money.server.js";
 import { warehouseTransfer } from "./operations.server.js";
 import { permits } from "./permissions.js";
@@ -18,9 +18,11 @@ async function planVehicleLoad(sr, input) {
   if (!driver.is_active) throw new Error("Yükleme için etkin sürücü gerekli.");
   if (vehicle.distributor_id && driver.distributor_id && vehicle.distributor_id !== driver.distributor_id) throw new Error("Araç ve sürücü aynı distribütöre bağlı olmalıdır.");
   if (!warehouse.is_active || warehouse.kind !== "main") throw new Error("Etkin ana kaynak depo seçilmelidir.");
+  if ((await vehicleWarehouseIds(sr)).has(warehouse.id)) throw new Error("Araç deposu merkez kaynak depo olamaz.");
   if (!vehicle.warehouse_id) throw new Error("Araç kartında araç içi stok deposu tanımlanmalıdır.");
   const vehicleWarehouse = await sr.entities.Warehouse.get(vehicle.warehouse_id);
   if (!vehicleWarehouse.is_active || vehicleWarehouse.id === warehouse.id) throw new Error("Etkin ve kaynak depodan farklı araç içi depo gerekli.");
+  if ((await sr.entities.Vehicle.filter({warehouse_id:vehicleWarehouse.id})).some(row=>row.id!==vehicle.id)) throw new Error("Araç deposu başka araca da bağlı; ayrı depo gerekli.");
   let route = null;
   if (input.route_id) {
     route = await sr.entities.DistributionRoute.get(input.route_id);

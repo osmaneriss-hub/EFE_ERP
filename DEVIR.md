@@ -511,3 +511,8 @@ B11.15 kabul sonucu (7 Aralık 2026 11:05 UTC):
 - Taslak planı tekrar kullanılabilir hale getirildi; fiili onayda güncel FEFO, kapasite, araç/depo ilişkisi yeniden doğrulanır. Raf kimliği tahsise eklenir.
 - Onay dispatch:write VE warehouse:write gerektirir; mevcut warehouseTransfer fonksiyonu ile aynı transaction içinde lot bazlı giriş/çıkış, maliyet ve denetim izi. Tekrar onay ikinci hareket üretmez. Boş araç deposu ve aynı gün manifesto şartı geçici koruma; kapanmamış yükleme engellenir.
 - Yeni testler: transfer, tekrar onay, maliyet dengesi, yetki ve kapasite değişimi. CI NOT_RUN; UI onayı, gerçek araç stoğu satış izolasyonu, iade/kapanış ve Panorama görsel kabulü açık. Main/canlı değişmedi.
+
+## B11.21 — araç depo tahsis izolasyonu
+- B11.20 CI 47830316924: 358/358 yerel, lint/build/HTTP PASS.
+- issueLots ve warehouseByKind(main) araç kartına bağlı depoları (pasif araç dahil) merkez stok tahsisinden çıkarır. Araç yükleme kaynağı araç deposu olamaz, ortak araç deposu reddedilir. İki regresyon testi eklendi.
+- Bu kısmi izolasyondur: doğrudan depo seçen diğer stok işlemleri, araç-depo bağlantısının değiştirilmesi, araçtan satış/iade/kapanış ve UI onayı ayrı açık işlerdir. Yeni CI ve görsel kabul NOT_RUN. Main/canlı değişmedi.
