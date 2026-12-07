@@ -184,3 +184,20 @@ test("failed vehicle delivery returns all stock to source and restores order bal
  const lots=await write(s=>stockLotsRaw(s,{warehouse_id:base.source.id,product_id:base.product.id}));
  assert.equal(lots.reduce((n,l)=>n+l.qtyM,0n),2000000n);
 });
+
+test("partial vehicle delivery returns only undelivered lot quantity and bills delivered balance",async t=>{
+ const {write,base}=await fixture(t);
+ const order=await write(s=>s.entities.SalesOrder.create({doc_no:"SO-PART-1",status:"approved",party_id:"party-test",party_name:"Test",lines:[{product_id:base.product.id,product_name:base.product.name,qty:10,delivered_qty:0,unit_price:10}]}));
+ const draft=await write(s=>createVehicleLoadManifest(s,admin,{vehicle_id:base.vehicle.id,driver_id:base.driver.id,source_warehouse_id:base.source.id,order_id:order.id,lines:[{product_id:base.product.id,qty:10}]}));
+ const loaded=await write(s=>confirmVehicleLoadManifest(s,admin,draft.id));
+ const note=await write(s=>deliverOrderImpl(s,order.id,undefined,{vehicle_load_id:loaded.id}));
+ await write(s=>confirmDeliveryImpl(s,note.id,{result:"partial",recipient_name:"Teslim alan",reason:"6 birim teslim alınmadı",delivered_lines:[{line_index:0,qty:4}]},admin));
+ const saved=await write(s=>s.entities.DeliveryNote.get(note.id));
+ assert.equal(saved.lines[0].shipped_qty,10);assert.equal(saved.lines[0].qty,4);assert.equal(saved.delivery_return_qty,6);
+ const orderAfter=await write(s=>s.entities.SalesOrder.get(order.id));
+ assert.equal(orderAfter.lines[0].delivered_qty,4);assert.equal(orderAfter.status,"partially_delivered");
+ const lots=await write(s=>stockLotsRaw(s,{warehouse_id:base.source.id,product_id:base.product.id}));
+ assert.equal(lots.reduce((n,l)=>n+l.qtyM,0n),1996000n);
+ const vehicleLots=await write(s=>stockLotsRaw(s,{warehouse_id:base.vehicleStock.id,product_id:base.product.id}));
+ assert.equal(vehicleLots.reduce((n,l)=>n+l.qtyM,0n),0n);
+});
