@@ -173,17 +173,43 @@ function productSummary(){
  status("a")+" data_status,p.data raw FROM records p LEFT JOIN (SELECT product_id,"+aggregates("e",true)+
  " FROM events e GROUP BY product_id) a ON a.product_id=p.id WHERE p.company_id=? AND p.entity='Product'";
 }
-function groupedReport(entity,granularity="month"){
+function groupedReport(entity,granularity="month",grouping="detail"){
  const byPeriod=entity==="ProductSalesPeriodReport";
  const byParty=entity==="ProductPartyPerformanceReport";
  const periodKey="CASE WHEN e.missing_event_date>0 OR efe_period_date(e.event_date)=0 THEN '__undated__' ELSE substr(e.event_date,1,"+(granularity==="day"?10:7)+") END";
- const key=byPeriod?periodKey+"||':'||coalesce(e.party_id,'__missing_party__')||':'||coalesce(e.representative_id,'__legacy__')||':'||coalesce(e.product_id,'__missing_product__')":byParty?"coalesce(e.party_id,'__missing_party__')||':'||coalesce(e.product_id,'__missing_product__')":"coalesce(e.representative_id,'__legacy__')||':'||coalesce(e.product_id,'__missing_product__')";
- const groupBy=byPeriod?periodKey+",e.party_id,e.representative_id,e.product_id":byParty?"e.party_id,e.product_id":"e.representative_id,e.product_id";
- const grouped="SELECT "+key+" id,"+(byPeriod?periodKey+" period_key,":"")+"max(e.created_date) created_date,max(e.updated_date) updated_date,e.product_id,max(e.product_name) product_name,"+
- "max(e.party_id) party_id,max(e.party_name) party_name,max(e.representative_id) representative_id,"+
- "max(e.representative_name) representative_name,max(e.representative_status) representative_status,"+
- aggregates("e",false)+(byParty?",count(distinct e.representative_id) representative_history_count":byPeriod?"":",count(distinct e.party_id) customer_count")+
- " FROM events e WHERE e.event_type IN "+salesRows+" AND e.product_id IS NOT NULL GROUP BY "+groupBy;
+ let grouped;
+ if(byPeriod){
+  const dimensions={
+   detail:{party:true,representative:true,product:true},
+   product:{party:false,representative:false,product:true},
+   customer:{party:true,representative:false,product:false},
+   representative:{party:false,representative:true,product:false},
+   customer_product:{party:true,representative:false,product:true},
+   representative_product:{party:false,representative:true,product:true},
+   customer_representative:{party:true,representative:true,product:false},
+  }[grouping];
+  if(!dimensions)throw Error("Satış raporu gruplaması geçersiz.");
+  const groupParts=[periodKey];
+  if(dimensions.party)groupParts.push("coalesce(e.party_id,'__missing_party__')");
+  if(dimensions.representative)groupParts.push("coalesce(e.representative_id,'__legacy__')");
+  if(dimensions.product)groupParts.push("coalesce(e.product_id,'__missing_product__')");
+  const key=groupParts.join("||':'||");
+  grouped="SELECT "+key+" id,"+periodKey+" period_key,max(e.created_date) created_date,max(e.updated_date) updated_date,"+
+   (dimensions.party?"max(e.party_id)":"NULL")+" party_id,"+(dimensions.party?"max(e.party_name)":"'Tüm cariler'")+" party_name,"+
+   (dimensions.representative?"max(e.representative_id)":"'__all_representatives__'")+" representative_id,"+
+   (dimensions.representative?"max(e.representative_name)":"'Tüm temsilciler'")+" representative_name,"+
+   (dimensions.representative?"max(e.representative_status)":"'Toplu temsilci grubu'")+" representative_status,"+
+   (dimensions.product?"e.product_id":"NULL")+" product_id,"+(dimensions.product?"max(e.product_name)":"'Tüm ürünler'")+" product_name,"+
+   aggregates("e",false)+" FROM events e WHERE e.event_type IN "+salesRows+" AND e.product_id IS NOT NULL GROUP BY "+groupParts.join(",");
+ }else{
+  const key=byParty?"coalesce(e.party_id,'__missing_party__')||':'||coalesce(e.product_id,'__missing_product__')":"coalesce(e.representative_id,'__legacy__')||':'||coalesce(e.product_id,'__missing_product__')";
+  const groupBy=byParty?"e.party_id,e.product_id":"e.representative_id,e.product_id";
+  grouped="SELECT "+key+" id,max(e.created_date) created_date,max(e.updated_date) updated_date,e.product_id,max(e.product_name) product_name,"+
+   "max(e.party_id) party_id,max(e.party_name) party_name,max(e.representative_id) representative_id,"+
+   "max(e.representative_name) representative_name,max(e.representative_status) representative_status,"+
+   aggregates("e",false)+(byParty?",count(distinct e.representative_id) representative_history_count":",count(distinct e.party_id) customer_count")+
+   " FROM events e WHERE e.event_type IN "+salesRows+" AND e.product_id IS NOT NULL GROUP BY "+groupBy;
+ }
  const nSales="coalesce(g.missing_sales_amount_count,0)+coalesce(g.missing_event_date_count,0)";
  const nCost="coalesce(g.missing_sales_cost_count,0)+coalesce(g.missing_event_date_count,0)";
  const nQty="coalesce(g.missing_sales_qty_count,0)+coalesce(g.missing_event_date_count,0)";
@@ -218,7 +244,7 @@ function groupedReport(entity,granularity="month"){
  "LEFT JOIN records c ON c.company_id=? AND c.entity='Party' AND c.id=g.party_id "+
  "LEFT JOIN records rep ON rep.company_id=? AND rep.entity='CatalogDefinition' AND rep.id=g.representative_id AND json_extract(rep.data,'$.kind')='representative'";
 }
-export function invoiceReportSource(db,user,{entity,report_from:from,report_to:to,report_granularity="month"}){
+export function invoiceReportSource(db,user,{entity,report_from:from,report_to:to,report_granularity="month",report_group="detail"}){
  registerPeriodStockFunctions(db);
  db.function("efe_invoice_margin",{deterministic:true,useBigIntArguments:true},(net,cost)=>net===null||cost===null||net<=0n?null:fmt(divRound((net-cost)*10000n,net),2));
  const built=buildEvents(user,from,to),baseParams=[...built.params,from,to];
@@ -245,7 +271,7 @@ export function invoiceReportSource(db,user,{entity,report_from:from,report_to:t
    "LEFT JOIN records rep ON rep.company_id=? AND rep.entity='CatalogDefinition' AND rep.id=e.representative_id AND json_extract(rep.data,'$.kind')='representative'"};
  }
  if(entity==="ProductPartyPerformanceReport"||entity==="ProductRepresentativePerformanceReport"||entity==="ProductSalesPeriodReport"){
-  return {params:[...baseParams,user.company_id,user.company_id,user.company_id],sql:built.cte+" "+groupedReport(entity,report_granularity)};
+  return {params:[...baseParams,user.company_id,user.company_id,user.company_id],sql:built.cte+" "+groupedReport(entity,report_granularity,report_group)};
  }
  return {params:[...baseParams,user.company_id],sql:built.cte+" "+productSummary()};
 }

@@ -443,3 +443,8 @@ Sıradaki işlem: B11.3 CI sonucunu incele; hata varsa düzelt; PASS sonrası ta
 ## B11.3 gerçek kabul sonucu — 7 Aralık 2026
 Kaynak commit: 2d640198dd47a80d33c0797da42718e5f7b455f4. GitHub Actions run 47721126608 / job 146308797885: 346 test PASS, 0 FAIL, 0 SKIP; ek HTTP kabulü 1/1 PASS; Lint PASS; Üretim derlemesi PASS; HTTP kabulü PASS. Kanıt: https://github.com/osmaneriss-hub/EFE_ERP/actions/runs/47721126608 . Günlük/aylık ProductSalesPeriodReport kod ve test kabulü başarılıdır. Şema 054 değişmedi, migration yok. Resmî Panorama 5934 referansında bulunan bütün kriterler ve Excel (Gruplu) birebir karşılanmadı; durum KISMİ. Tarayıcı görselleri ve 1366×768, 1440×900, 1920×1080 karşılaştırması NOT_RUN. Main/canlı korunur; kurulum yok.
 Sıradaki B11.4: Panorama'nın "Gruplama" kriterini kullanıcı seçimine aç (ürün, cari, temsilci ve birleşik boyutlar); şirket/rol ve CSV güvenliğini koru. Ardından tarayıcı görsel kabulini yap.
+
+
+## B11.4 — seçilebilir gruplama adayı (7 Aralık 2026)
+ProductSalesPeriodReport için dönem×boyut gruplama seçenekleri: detail, product, customer, representative, customer_product, representative_product, customer_representative. Seçilmeyen boyutlar toplu etiketle sunulur; aynı grup parametresi grid ve CSV sorgusuna aktarılır. Parametre yalnız yeni rapor entity'sinde geçerlidir. B11.3 önceki kabul: 346/346 PASS, lint/build/HTTP PASS (run 47721126608). B11.4 yeni CI NOT_RUN. Şema 054 değişmedi, migration yok. Panorama 5934'ün diğer filtreleri, Excel (Gruplu) ve görsel eşdeğerlik henüz TAM değil. Main/canlı korunur.
+Sıradaki: B11.4 CI sonucunu doğrula; başarısızsa düzelt; başarılıysa 5934 raporunun eksik filtreleri ve gerçek görsel kabuline geç.
