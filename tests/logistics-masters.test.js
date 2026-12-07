@@ -35,6 +35,7 @@ test("vehicle, driver and route masters enforce company-scoped references and no
  const address=await write(s=>s.entities.PartyAddress.create({party_id:setup.party.id,label:"Merkez teslimat",address:"Test Cad. 1",city:"Konya",district:"Selçuklu",is_active:true}));
  const stop=await write(s=>saveCatalogMaster(s,"DistributionRouteStop",{route_id:route.id,sequence:1,party_id:setup.party.id,address_id:address.id,planned_arrival:"09:30",service_minutes:15,note:"Sabah teslimatı",is_active:true}));
  assert.deepEqual([stop.sequence,stop.address_snapshot.label,stop.address_snapshot.city,stop.planned_arrival],[1,"Merkez teslimat","Konya","09:30"]);
+ await assert.rejects(write(s=>saveCatalogMaster(s,"DistributionRouteStop",{route_id:route.id,sequence:2,party_id:setup.party.id,planned_arrival:"25:90",is_active:true})),/Invalid|geçerli|format/i);
  await assert.rejects(write(s=>saveCatalogMaster(s,"DistributionRouteStop",{route_id:route.id,sequence:1,party_id:setup.party.id,is_active:true})),/sırası benzersiz/);
  const otherParty=await write(s=>s.entities.Party.create({code:"LOG-C2",legal_name:"İkinci Rota Müşterisi",party_type:"customer",is_active:true}));
  const otherAddress=await write(s=>s.entities.PartyAddress.create({party_id:otherParty.id,label:"Başka adres",address:"Başka Cad. 2",is_active:true}));
