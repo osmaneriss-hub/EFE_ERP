@@ -37,6 +37,14 @@ function query(db,user,criteria){
   default_driver_name:linked("Driver","default_driver_id","full_name"),
   weekdays_text:"json_extract(r.data,'$.weekdays')",
   stop_count:"json_array_length(coalesce(json_extract(r.data,'$.stops'),'[]'))",
+ }:entity==="DistributionRouteStop"?{
+  route_code:linked("DistributionRoute","route_id","code"),
+  route_name:linked("DistributionRoute","route_id","name"),
+  party_code:linked("Party","party_id","code"),
+  party_name:linked("Party","party_id","legal_name"),
+  address_label:"json_extract(r.data,'$.address_snapshot.label')",
+  address_city:"json_extract(r.data,'$.address_snapshot.city')",
+  address_district:"json_extract(r.data,'$.address_snapshot.district')",
  }: {};
  const projection=Object.keys(fields).map(key=>{
   const link=definitionNames[entity]?.[key];
