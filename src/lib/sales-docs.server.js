@@ -1,3 +1,4 @@
+import { randomUUID } from "node:crypto";
 import { serialKey } from "./stock-serial.server.js";
 import { representativeSnapshot } from "./representatives.server.js";
 import {confirmedSalesPrice} from "./product-trade.server.js";
@@ -169,7 +170,7 @@ export async function deliverOrderImpl(sr, orderId, quantities, transport = {}) 
   return dn;
 }
 
-export async function confirmDeliveryImpl(sr,deliveryNoteId,input){
+export async function confirmDeliveryImpl(sr,deliveryNoteId,input,user){
   const note=await sr.entities.DeliveryNote.get(deliveryNoteId);
   if(note.delivery_result==="delivered")throw new Error("Teslimatı tamamlanmış irsaliye yeniden teyit edilemez.");
   const result=input.result;
@@ -177,12 +178,20 @@ export async function confirmDeliveryImpl(sr,deliveryNoteId,input){
   const reason=String(input.reason??"").trim();
   if(["delivered","partial"].includes(result)&&!recipient)throw new Error("Teslim alan kişi zorunludur.");
   if(["partial","failed"].includes(result)&&!reason)throw new Error("Kısmi/başarısız teslimat için açıklama zorunludur.");
+  const confirmedAt=new Date().toISOString();
+  const event={
+    id:randomUUID(),result,confirmed_at:confirmedAt,
+    recipient:recipient||undefined,reason:reason||undefined,
+    note:String(input.note??"").trim()||undefined,actor_id:user?.id||undefined,
+  };
+  const history=[...(note.delivery_history??[]),event].slice(-1000);
   return sr.entities.DeliveryNote.update(deliveryNoteId,{
     delivery_result:result,
-    delivery_confirmed_at:new Date().toISOString(),
+    delivery_confirmed_at:confirmedAt,
     delivery_recipient:recipient||undefined,
     delivery_confirmation_note:String(input.note??"").trim()||undefined,
     delivery_failure_reason:["partial","failed"].includes(result)?reason:undefined,
+    delivery_history:history,
   });
 }
 
