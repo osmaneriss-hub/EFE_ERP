@@ -9,7 +9,7 @@ export const masterGridFields={
  Vehicle:{...text("code plate vehicle_type brand model status distributor_name default_driver_name warehouse_name"),...number("model_year capacity_kg capacity_m3 odometer_km"),...flag("is_active")},
  Driver:{...text("code full_name phone license_class license_expiry distributor_name"),...flag("is_active")},
  DistributionRoute:{...text("code name distributor_name region_name default_vehicle_plate default_driver_name weekdays_text"),...number("planned_distance_km planned_duration_minutes stop_count"),...flag("is_active")},
- DistributionRouteStop:{...text("route_code route_name sequence party_code party_name address_label address_city address_district planned_arrival note"),...number("service_minutes"),...flag("is_active")},
+ DistributionRouteStop:{...text("route_code route_name party_code party_name address_label address_city address_district planned_arrival note"),...number("sequence service_minutes"),...flag("is_active")},
  ProductBarcode:{...text("product_code product_name barcode unit_name"),...flag("is_active")},
  ProductUnit:{...text("product_code product_name unit contained_name packaging_type"),...number("factor contained_count width_mm length_mm height_mm gross_weight_g net_weight_g content_ml"),...flag("is_active")},
  ProductPrice:{...text("product_code product_name name party_name unit_name currency valid_from valid_to"),...number("min_qty unit_price discount_rate"),...flag("is_active")},
