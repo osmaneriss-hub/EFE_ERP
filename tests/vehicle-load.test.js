@@ -1,0 +1,53 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import {mkdtempSync,rmSync} from "node:fs";
+import {tmpdir} from "node:os";
+import {join} from "node:path";
+import {inTransaction,companyStore} from "../src/lib/database.server.js";
+import {createVehicleLoadManifest} from "../src/lib/vehicle-load.server.js";
+
+const admin={id:"load-admin",role:"admin",company_id:"load-a"};
+async function fixture(t){
+ const dir=mkdtempSync(join(tmpdir(),"efe-load-")),path=join(dir,"fixture.sqlite");
+ t.after(()=>rmSync(dir,{recursive:true,force:true}));
+ await inTransaction(db=>{db.prepare("INSERT INTO companies VALUES(?,?)").run("load-a","A");},path);
+ const write=fn=>inTransaction(db=>fn(companyStore(db,admin,{writable:true})),path);
+ const base=await write(async s=>{
+  const source=await s.entities.Warehouse.create({code:"MAIN",name:"Ana Depo",kind:"main",is_active:true});
+  const vehicleStock=await s.entities.Warehouse.create({code:"VEH-1",name:"Araç 1 Stok",kind:"main",is_active:true});
+  const driver=await s.entities.Driver.create({code:"DRV-1",full_name:"Test Sürücü",is_active:true});
+  const vehicle=await s.entities.Vehicle.create({code:"V-1",plate:"42 AB 123",status:"active",is_active:true,capacity_kg:1000,capacity_m3:10,warehouse_id:vehicleStock.id});
+  const product=await s.entities.Product.create({code:"P-1",name:"Koli",unit:"adet",is_active:true,gross_weight_g:1000,width_mm:1000,length_mm:1000,height_mm:1000});
+  await s.entities.StockMovement.create({product_id:product.id,product_name:product.name,warehouse_id:source.id,warehouse_name:source.name,lot_no:"LOT-1",expiry_date:"2027-12-31",movement_type:"goods_receipt",qty:"100",unit_cost:"10",total_cost:"1000",movement_date:"2026-12-07"});
+  return {source,vehicleStock,driver,vehicle,product};
+ });
+ return {write,base};
+}
+test("manifest snapshots vehicle, driver, route, FEFO stock and exact weight/volume",async t=>{
+ const {write,base}=await fixture(t);
+ const manifest=await write(s=>createVehicleLoadManifest(s,admin,{vehicle_id:base.vehicle.id,driver_id:base.driver.id,source_warehouse_id:base.source.id,
+  lines:[{product_id:base.product.id,qty:12.5}]}));
+ assert.equal(manifest.status,"draft");
+ assert.equal(manifest.vehicle_plate_snapshot,"42 AB 123");
+ assert.equal(manifest.driver_name_snapshot,"Test Sürücü");
+ assert.equal(manifest.total_weight_kg,12.5);
+ assert.equal(manifest.total_volume_m3,0.0125);
+ assert.deepEqual(manifest.lines[0].allocations.map(x=>[x.lot_no,x.qty]),[["LOT-1","12.500"]]);
+});
+test("manifest rejects over-capacity loads and products without physical dimensions",async t=>{
+ const {write,base}=await fixture(t);
+ await assert.rejects(write(s=>createVehicleLoadManifest(s,admin,{vehicle_id:base.vehicle.id,driver_id:base.driver.id,source_warehouse_id:base.source.id,
+  lines:[{product_id:base.product.id,qty:1001}]})),/ağırlık kapasitesi aşıldı/);
+ const bad=await write(s=>s.entities.Product.create({code:"P-2",name:"Eksik ölçülü",is_active:true,gross_weight_g:500}));
+ await assert.rejects(write(s=>createVehicleLoadManifest(s,admin,{vehicle_id:base.vehicle.id,driver_id:base.driver.id,source_warehouse_id:base.source.id,
+  lines:[{product_id:bad.id,qty:1}]})),/en, boy ve yükseklik/);
+});
+test("manifest rejects inactive resources and insufficient source stock",async t=>{
+ const {write,base}=await fixture(t);
+ await write(s=>s.entities.Driver.update(base.driver.id,{is_active:false}));
+ await assert.rejects(write(s=>createVehicleLoadManifest(s,admin,{vehicle_id:base.vehicle.id,driver_id:base.driver.id,source_warehouse_id:base.source.id,
+  lines:[{product_id:base.product.id,qty:1}]})),/etkin sürücü/);
+ await write(s=>s.entities.Driver.update(base.driver.id,{is_active:true}));
+ await assert.rejects(write(s=>createVehicleLoadManifest(s,admin,{vehicle_id:base.vehicle.id,driver_id:base.driver.id,source_warehouse_id:base.source.id,
+  lines:[{product_id:base.product.id,qty:101}]})),/Yetersiz stok/);
+});
