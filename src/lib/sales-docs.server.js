@@ -8,7 +8,7 @@ import { recordCash } from "./cash.server.js";
 import { scaled, fmt, lineAmounts, lineToRecord, divRound } from "./money.server.js";
 import {cumulativePortion} from "./sales-partition.js";
 import {
-  istanbulToday, addDays, nextNo, warehouseByKind, issueLots, avgCost, allocateFefo, costTotal,
+  istanbulToday, addDays, nextNo, warehouseByKind, issueLots, stockLotsRaw, avgCost, allocateFefo, costTotal,
 } from "./stock.server.js";
 import { postJournal } from "./accounting.server.js";
 import { createOrderImpl } from "./sales.server.js";
@@ -76,6 +76,14 @@ export async function convertQuoteImpl(sr, user, quoteId) {
 export async function deliverOrderImpl(sr, orderId, quantities, transport = {}) {
   const today = istanbulToday();
   const order = await sr.entities.SalesOrder.get(orderId);
+  const vehicleLoad=transport.vehicle_load_id?await sr.entities.VehicleLoadManifest.get(transport.vehicle_load_id):null;
+  if(vehicleLoad){
+    if(vehicleLoad.status!=="loaded")throw new Error("Yalnız yüklenmiş ve henüz sefere çıkmamış manifesto sevk edilebilir.");
+    if(vehicleLoad.order_id!==order.id)throw new Error("Manifesto seçilen satış siparişine bağlı değil.");
+    if(vehicleLoad.vehicle_id!==transport.vehicle_id&&transport.vehicle_id)throw new Error("Sevk aracı manifesto aracıyla uyuşmuyor.");
+    if(vehicleLoad.driver_id!==transport.driver_id&&transport.driver_id)throw new Error("Sevk şoförü manifesto şoförüyle uyuşmuyor.");
+    transport={...transport,vehicle_id:vehicleLoad.vehicle_id,driver_id:vehicleLoad.driver_id,route_id:vehicleLoad.route_id};
+  }
   if (!["approved","partially_delivered"].includes(order.status)) throw new Error("Yalnızca açık onaylı sipariş sevk edilebilir.");
   const route=transport.route_id?await sr.entities.DistributionRoute.get(transport.route_id):null;
   if(route&&!route.is_active)throw new Error("Etkin dağıtım rotası seçilmelidir.");
@@ -110,7 +118,9 @@ export async function deliverOrderImpl(sr, orderId, quantities, transport = {}) 
     requested.set(entry.line_index,scaled(entry.qty,3));
   }
   const sequence=(order.shipment_count??0)+1;
-  const lots = await issueLots(sr);
+  const lots = vehicleLoad
+    ? (await stockLotsRaw(sr,{warehouse_id:vehicleLoad.vehicle_warehouse_id},{availability:true})).filter(row=>!row.held)
+    : await issueLots(sr);
   const doc_no = await nextNo(sr, "DeliveryNote", `IRS-${today.slice(0, 4)}-`, 6);
   const moves = [];
   const lines = [];
@@ -153,7 +163,9 @@ export async function deliverOrderImpl(sr, orderId, quantities, transport = {}) 
   const dn = await sr.entities.DeliveryNote.create({
     doc_no, delivery_date: today, order_id: order.id, order_no: order.doc_no, shipment_sequence:sequence,
     party_id: order.party_id, party_name: order.party_name, status: "delivered",currency:order.currency,delivery_address_snapshot:order.delivery_address_snapshot,
-    ...transportSnapshot,lines, total_qty: fmt(totalQty, 3), note: order.note || undefined,
+    ...transportSnapshot,
+    ...(vehicleLoad?{loading_id:vehicleLoad.id,loading_no_snapshot:vehicleLoad.doc_no}:{}),
+    lines, total_qty: fmt(totalQty, 3), note: order.note || undefined,
   });
   if (moves.length) {
     await sr.entities.StockMovement.bulkCreate(moves.map(({ p, a, cost, total, index }) => ({
@@ -163,6 +175,9 @@ export async function deliverOrderImpl(sr, orderId, quantities, transport = {}) 
       total_cost: -fmt(total), doc_type: "delivery_note", doc_no, order_line_index:index,
     })));
   }
+  if(vehicleLoad) await sr.entities.VehicleLoadManifest.update(vehicleLoad.id,{
+    status:"in_transit",dispatch_note_id:dn.id,dispatch_note_no:dn.doc_no,dispatched_at:new Date().toISOString(),
+  });
   await sr.entities.SalesOrder.update(order.id, {
     status:orderLines.every(l=>scaled(l.delivered_qty,3)===scaled(l.qty,3))?"delivered":"partially_delivered",
     delivery_no:doc_no, shipment_count:sequence, lines:orderLines,

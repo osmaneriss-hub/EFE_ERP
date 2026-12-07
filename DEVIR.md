@@ -543,3 +543,8 @@ B11.15 kabul sonucu (7 Aralık 2026 11:05 UTC):
 - Tek manifesto tek satış siparişiyle sınırlıdır; çoklu sipariş konsolidasyonu ve sipariş satırı bazlı teslimat bağlama sonraki kapsamdır. Yeni CI NOT_RUN. Main/canlı değişmedi.
 
 - B11.26 doğrulama düzeltmesi: sipariş bağlantısı testleri satış siparişi fixture'ını doğrudan izole oluşturur; test fixture'ında bulunmayan cari/satış fiyatı bağımlılığı kullanılmaz. CI run 47866087342 (head 6b531b1) çalışıyor; bu test düzeltme commit'i 44e4445 için ayrıca yeni CI bekleniyor.
+
+## B11.27 — araç deposundan satış sevki
+- B11.26 test düzeltmeli CI 47866204278: success.
+- Siparişe bağlı, yüklemesi kesinleşmiş manifesto üzerinden araçtan sevk eklendi. Sunucu manifestonun loaded durumunu, sipariş/araç/şoför eşleşmesini doğrular; stok tahsisi yalnız ilgili araç deposundan yapılır. İrsaliyeye yükleme belge bağlantısı ve snapshot yazılır; manifesto in_transit olur.
+- Araçtan sevk regresyonu: araç deposu sale_issue hareketi ve merkez depo bakiyesinin değişmemesi doğrulanır. Yeni CI NOT_RUN. Teslimat teyidi/kısmi/başarısız akışın araç mutabakatına bağlanması, iade ve görsel kabul açık. Main/canlı değişmedi.

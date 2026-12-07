@@ -7,7 +7,7 @@ import VehicleLoadForm from "./VehicleLoadForm";
 import StatusBadge from "@/components/StatusBadge";
 import { useAuth } from "@/lib/AuthContext";
 import { permits } from "@/lib/permissions";
-import { getVehicleLoadManifests, confirmVehicleLoad } from "@/lib/server-fns";
+import { getVehicleLoadManifests, confirmVehicleLoad, deliverOrder } from "@/lib/server-fns";
 
 const PAGE_SIZE=50;
 const statusLabels={draft:"Taslak",loaded:"Yüklendi",in_transit:"Dağıtımda",completed:"Tamamlandı",cancelled:"İptal"};
@@ -35,6 +35,13 @@ export default function VehicleLoadScreen(){
  const rows=query.data?.items??[];
  const pages=Math.max(1,Math.ceil((query.data?.total??0)/PAGE_SIZE));
  const reload=()=>client.invalidateQueries({queryKey:["vehicle-load-manifests"]});
+ async function dispatch(row){
+  if(busy||!canConfirm||row.status!=="loaded"||!row.order_id)return;
+  if(!window.confirm(row.doc_no+" manifestosundaki ürünler araç deposundan satış siparişine sevk edilsin mi?"))return;
+  setBusy(true);setActionError("");
+  try{await deliverOrder({data:{id:row.order_id,vehicle_load_id:row.id}});await reload();await client.invalidateQueries({queryKey:["record-list"]});await client.invalidateQueries({queryKey:["record-computed"]});}
+  catch(e){setActionError(e.message);}finally{setBusy(false);}
+ }
  async function confirm(row){
   if(busy||!canConfirm||row.status!=="draft")return;
   if(!window.confirm(row.doc_no+" belgesinin fiili depo transferi onaylansın mı? Lot tahsisi güncel stok üzerinden yeniden hesaplanacaktır."))return;
@@ -69,7 +76,7 @@ export default function VehicleLoadScreen(){
   </section>
   <footer className="flex items-center justify-between text-xs"><span>Gösterilen {rows.length} / {query.data?.total??0}</span><div className="flex gap-2"><Button size="sm" variant="outline" disabled={page===0} onClick={()=>setPage(page-1)}>Önceki</Button><Button size="sm" variant="outline" disabled={page+1>=pages} onClick={()=>setPage(page+1)}>Sonraki</Button></div></footer>
   {selected&&rows.filter(r=>r.id===selected).map(row=><section key={row.id} className="grid gap-2 rounded border bg-card p-3">
-   <header className="flex items-center justify-between"><strong>{row.doc_no} · Yükleme detayı</strong><div className="flex gap-2">{canConfirm&&row.status==="draft"&&<Button size="sm" disabled={busy||query.isFetching} onClick={()=>confirm(row)}>{busy?"İşleniyor…":"Yüklemeyi onayla"}</Button>}<Button size="sm" variant="outline" onClick={()=>setSelected(null)}>Kapat</Button></div></header>
+   <header className="flex items-center justify-between"><strong>{row.doc_no} · Yükleme detayı</strong><div className="flex gap-2">{canConfirm&&row.status==="draft"&&<Button size="sm" disabled={busy||query.isFetching} onClick={()=>confirm(row)}>{busy?"İşleniyor…":"Yüklemeyi onayla"}</Button>}{canConfirm&&row.status==="loaded"&&row.order_id&&<Button size="sm" disabled={busy||query.isFetching} onClick={()=>dispatch(row)}>{busy?"İşleniyor…":"Araçtan sevk et"}</Button>}<Button size="sm" variant="outline" onClick={()=>setSelected(null)}>Kapat</Button></div></header>
    <div className="grid grid-cols-2 gap-2 md:grid-cols-4"><span>Araç: {row.vehicle_plate_snapshot}</span><span>Şoför: {row.driver_name_snapshot}</span><span>Kaynak: {row.source_warehouse_name_snapshot}</span><span>Araç deposu: {row.vehicle_warehouse_name_snapshot}</span><span>Ağırlık: {row.total_weight_kg} / {row.capacity_weight_kg} kg</span><span>Hacim: {row.total_volume_m3} / {row.capacity_volume_m3} m³</span><span>Durum: {statusLabels[row.status]??row.status}</span><span>Satır sayısı: {row.line_count}</span></div>
    <div className="overflow-x-auto"><Table><TableHeader><TableRow>{["Ürün kodu","Ürün","Miktar","Ağırlık g","Ölçüler mm","FEFO lot tahsisi"].map(v=><TableHead key={v}>{v}</TableHead>)}</TableRow></TableHeader><TableBody>{(row.lines??[]).map(line=><TableRow key={line.product_id}><TableCell>{line.product_code}</TableCell><TableCell>{line.product_name}</TableCell><TableCell>{line.qty} {line.unit}</TableCell><TableCell>{line.unit_weight_g}</TableCell><TableCell>{line.width_mm}×{line.length_mm}×{line.height_mm}</TableCell><TableCell>{(line.allocations??[]).map(a=>[a.lot_no,a.expiry_date,a.serial_no,a.qty].filter(Boolean).join(" / ")).join("; ")}</TableCell></TableRow>)}</TableBody></Table></div>
    <p className="text-xs text-muted-foreground">{row.status==="draft"?"Taslak ön tahsistir. Onay sırasında stok ve kapasite yeniden kontrol edilir.":"Kesinleşmiş yükleme kaydı; transfer belgeleri aşağıdadır."}</p>

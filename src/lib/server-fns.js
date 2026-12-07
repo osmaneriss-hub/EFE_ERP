@@ -389,7 +389,7 @@ export const quoteAction = createServerFn({ method: "POST" })
 
 export const deliverOrder = createServerFn({ method: "POST" })
   .middleware([permissionWrite("dispatch:write")])
-  .validator(z.object({id,lines:z.array(z.object({line_index:z.number().int().min(0).max(99),qty:z.number().min(.001).max(1e7)})).min(1).max(100).optional(),vehicle_id:id.optional(),driver_id:id.optional(),route_id:id.optional()}))
+  .validator(z.object({id,lines:z.array(z.object({line_index:z.number().int().min(0).max(99),qty:z.number().min(.001).max(1e7)})).min(1).max(100).optional(),vehicle_id:id.optional(),driver_id:id.optional(),route_id:id.optional(),vehicle_load_id:id.optional()}))
   .handler(({ data, context }) => {
     return deliverOrderImpl(sr(context), data.id,data.lines,data).then((d) => ({ doc_no: d.doc_no }));
   });

@@ -6,7 +6,7 @@ import {join} from "node:path";
 import {inTransaction,companyStore} from "../src/lib/database.server.js";
 import {createVehicleLoadManifest,listVehicleLoadManifests,confirmVehicleLoadManifest,vehicleLoadOptions} from "../src/lib/vehicle-load.server.js";
 
-import {issueLots,warehouseByKind} from "../src/lib/stock.server.js";
+import {issueLots,warehouseByKind,stockLotsRaw} from "../src/lib/stock.server.js";
 
 import {saveCatalogMaster} from "../src/lib/master-data.server.js";
 
@@ -151,4 +151,20 @@ test("manifest rejects inactive resources and insufficient source stock",async t
  const {write,base}=await fixture(t);
  const order=await write(s=>s.entities.SalesOrder.create({doc_no:"SO-TEST-2",status:"approved",party_id:"party-test",party_name:"Test Müşteri",lines:[{product_id:base.product.id,product_name:base.product.name,qty:100,delivered_qty:0}]}));
  await assert.rejects(write(s=>createVehicleLoadManifest(s,admin,{vehicle_id:base.vehicle.id,driver_id:base.driver.id,source_warehouse_id:base.source.id,order_id:order.id,lines:[{product_id:base.product.id,qty:99}]})),/kalan miktarlarıyla eşleşmiyor/);
+ });
+
+ test("order-linked loaded manifesto dispatches only from vehicle stock and links delivery note",async t=>{
+  const {write,base}=await fixture(t);
+  const order=await write(s=>s.entities.SalesOrder.create({doc_no:"SO-DSP-1",status:"approved",party_id:"party-test",party_name:"Test Müşteri",lines:[{product_id:base.product.id,product_name:base.product.name,qty:12.5,delivered_qty:0,unit_price:10}]}));
+  const draft=await write(s=>createVehicleLoadManifest(s,admin,{vehicle_id:base.vehicle.id,driver_id:base.driver.id,source_warehouse_id:base.source.id,order_id:order.id,lines:[{product_id:base.product.id,qty:12.5}]}));
+  const loaded=await write(s=>confirmVehicleLoadManifest(s,admin,draft.id));
+  const note=await write(s=>deliverOrderImpl(s,order.id,undefined,{vehicle_load_id:loaded.id}));
+  assert.equal(note.loading_id,loaded.id);assert.equal(note.loading_no_snapshot,loaded.doc_no);
+  assert.equal(note.vehicle_id,base.vehicle.id);
+  const updated=await write(s=>s.entities.VehicleLoadManifest.get(loaded.id));
+  assert.equal(updated.status,"in_transit");assert.equal(updated.dispatch_note_id,note.id);
+  const moves=await write(s=>s.entities.StockMovement.filter({doc_no:note.doc_no,movement_type:"sale_issue"}));
+  assert.equal(moves.length,1);assert.equal(moves[0].warehouse_id,base.vehicleStock.id);assert.equal(moves[0].qty,-12.5);
+  const mainLots=await write(s=>stockLotsRaw(s,{warehouse_id:base.source.id}));
+  assert.equal(mainLots.find(l=>l.product_id===base.product.id).qtyM,1987500n);
  });
