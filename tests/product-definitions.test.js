@@ -1,4 +1,6 @@
 import test from "node:test";
+import {inflateRawSync} from "node:zlib";
+import {productSalesGroupedWorkbook} from "../src/lib/product-sales-xlsx.server.js";
 import {saveAttributeDefinition,saveAttributeValue,productAttributePage} from "../src/lib/product-attributes.server.js";
 import assert from "node:assert/strict";
 import {mkdtempSync,rmSync} from "node:fs";
@@ -19,6 +21,18 @@ async function fixture(t){
  return {write,def,product,read:fn=>inSnapshot(fn,path)};
 }
 const criteria={search:"",filterKey:"",filterValue:"",sortKey:"code",descending:false,offset:0,limit:50};
+function unzipLocalEntries(buffer){
+ const files={};let offset=0;
+ while(offset+30<=buffer.length&&buffer.readUInt32LE(offset)===0x04034b50){
+  const method=buffer.readUInt16LE(offset+8),compressedSize=buffer.readUInt32LE(offset+18),nameLength=buffer.readUInt16LE(offset+26),extraLength=buffer.readUInt16LE(offset+28);
+  const name=buffer.subarray(offset+30,offset+30+nameLength).toString("utf8"),start=offset+30+nameLength+extraLength;
+  const packed=buffer.subarray(start,start+compressedSize);
+  files[name]=(method===8?inflateRawSync(packed):packed).toString("utf8");
+  offset=start+compressedSize;
+ }
+ return files;
+}
+
 test("level groups enforce parent type, company, duplicate code and linked product protection",async t=>{
  const {write,def,product}=await fixture(t);
  const x=await def("product_level1","L1"),y=await def("product_level1","L2"),foreign=await def("product_level1","FX","",b);
@@ -345,6 +359,17 @@ test("daily and monthly sales performance groups by event date and reconciles re
   const filteredBeforeGrouping=readMasterGrid(db,a,{...c,report_group:"product",report_filters:{party_code:"M-PER"}});
   const filteredPeriod=filteredBeforeGrouping.rows.find(x=>x.period_key==="2026-12");
   assert.deepEqual([filteredPeriod.party_name,filteredPeriod.sales_qty,filteredPeriod.net_sales_net],["Tüm cariler",17,140]);
+  const workbook=productSalesGroupedWorkbook(db,a,{...c,report_group:"product",report_filters:{party_code:"M-PER"}},[
+   {key:"period_key",label:"Dönem"},{key:"party_name",label:"Cari"},{key:"product_code",label:"Ürün kodu"},
+   {key:"sales_qty",label:"Satış miktarı"},{key:"net_sales_net",label:"Net satış TL"},{key:"gross_profit",label:"Brüt kâr TL"}
+  ]);
+  assert.equal(workbook.subarray(0,2).toString("ascii"),"PK");
+  const workbookFiles=unzipLocalEntries(workbook);
+  assert.match(workbookFiles["xl/workbook.xml"],/name="Detay"/);
+  assert.match(workbookFiles["xl/workbook.xml"],/name="Gruplu"/);
+  assert.match(workbookFiles["xl/worksheets/sheet2.xml"],/ALT TOPLAM/);
+  assert.match(workbookFiles["xl/worksheets/sheet2.xml"],/<v>140<\/v>/);
+
   assert.throws(()=>readMasterGrid(db,a,{...c,sortKey:"code",report_filters:{party_code:"M-PER"},entity:"ProductInvoiceSummaryReport"}),/filtre kapsamı/);
   assert.throws(()=>readMasterGrid(db,a,{...c,report_group:"invalid"}),/gruplaması/);
   assert.throws(()=>readMasterGrid(db,{...a,role:"sales"},{...c,report_granularity:"month"}),/yetkisi/);

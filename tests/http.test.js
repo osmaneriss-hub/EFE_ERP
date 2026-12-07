@@ -502,6 +502,13 @@ test("Üretim derlemesi: HTTP oturum, yetki, tekrar, izolasyon ve kaynak denetim
   assert.equal((await download(sales,host,periodReport)).status,403);
   assert.equal((await download(admin,host,{...periodReport,report_granularity:"week"})).status,400);
   assert.equal((await download(admin,host,{...periodReport,report_filters:{party_code:"M-PER",product_type:"Hammadde",event_type:"sale"}})).status,200);
+  const excelResponse=await download(admin,host,{...periodReport,format:"xlsx"});
+  assert.equal(excelResponse.status,200);
+  assert.match(excelResponse.headers.get("content-type")??"",/spreadsheetml/);
+  const excelBytes=Buffer.from(await excelResponse.arrayBuffer());
+  assert.equal(excelBytes.subarray(0,2).toString("ascii"),"PK");
+  assert.equal((await download(admin,host,{...streamCriteria,entity:"ProductMovementReport",format:"xlsx",columns:[{key:"product_code",label:"Ürün kodu"}]})).status,400);
+
   assert.equal((await download(admin,host,{...periodReport,report_filters:{product_type:"INVALID"}})).status,400);
   assert.equal((await download(admin,host,{...streamCriteria,entity:"PurchaseOrder",report_filters:{party_code:"M-PER"}})).status,400);
 
