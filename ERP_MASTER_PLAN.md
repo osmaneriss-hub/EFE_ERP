@@ -367,3 +367,7 @@ Kaynak f79e8b470aaca6b15b2d040a952bf71b34b9b617. Sevk anında DeliveryNote'a ara
 - CI run 47907890394 — SUCCESS; kaynak SHA 64993c7c05c214e273c2ee46992b60c9042e1bad. Yerel testler 376 PASS / 0 FAIL; Lint PASS; üretim derlemesi PASS; HTTP kabulü 1 PASS / 0 FAIL.
 - Artifact: `panorama-acceptance-64993c7c05c214e273c2ee46992b60c9042e1bad`, ID 16099338556.
 - Gerçek tarayıcı 1366×768, 1440×900, 1920×1080 ekran testleri ve Panorama ile görsel/işlevsel karşılaştırma henüz yapılmadı; ekran TAM olarak işaretlenmedi. Main/canlı/deploy korunur.
+
+
+## B11.32 — teslimat kanıtı altyapısı (8 Aralık 2026)
+Kaynak SHA `573145e5e95bf1db91e23c29b945ef8f71f899a4`; branch `development/panorama-ilk-toplu`; SQLite şema 059. İrsaliye teslimat teyidine bağlı, actor/zaman damgalı ve değiştirilemez DeliveryEvidence kaydı; imza çizgisi SHA-256 özeti; sınırları doğrulanmış cihaz bildirimi GPS; JPEG/PNG/WebP içerik doğrulaması ve 1 MiB sınırı; şirket kapsamlı BLOB saklama/okuma; dosya UPDATE/DELETE trigger koruması eklendi. Fotoğraf ve kanıt metadatası aynı transaction'da yazılır. CI run 47922863094 SUCCESS: 379/379 test PASS, lint/build PASS, HTTP 1/1 PASS. Artifact ID 16103609803; SHA-256 `6596f2493eacc713b51acce840f333d50905a626cbec2b96ce34e92892d1472b`. Kanıt `audit/evidence/PANORAMA_B11_32_TEST.md`; devir `DURUM_DEVIR_B11_32.md`. Chrome/Panorama görsel kabulü yapılmadı; teslimat ekranı TAM değildir. UI kanıt yakalama/geçmiş ekranı, cihaz izinleri ve sevkiyat→teslimat→araç dönüş/stok mutabakatı uçtan uca kabulü açık. Main/canlı/deploy korunur.
