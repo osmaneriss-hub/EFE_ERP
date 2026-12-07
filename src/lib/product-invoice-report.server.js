@@ -201,6 +201,10 @@ function reportEventSource(user,filters={}){
  }
  if(f.delivery_city)contains("ev.delivery_city",f.delivery_city);
  if(f.delivery_district)contains("ev.delivery_district",f.delivery_district);
+ if(f.warehouse){
+  where.push("EXISTS (SELECT 1 FROM records inv JOIN records sm ON sm.company_id=inv.company_id AND sm.entity='StockMovement' AND json_extract(sm.data,'$.product_id')=ev.product_id JOIN records wh ON wh.company_id=sm.company_id AND wh.entity='Warehouse' AND wh.id=json_extract(sm.data,'$.warehouse_id') WHERE inv.company_id=fp.company_id AND inv.entity='SalesInvoice' AND json_extract(inv.data,'$.doc_no')=ev.source_doc_no AND ( (json_extract(sm.data,'$.doc_type')='sales_invoice' AND json_extract(sm.data,'$.doc_no')=json_extract(inv.data,'$.doc_no')) OR (json_extract(sm.data,'$.doc_type')='delivery_note' AND json_extract(sm.data,'$.doc_no') IN (SELECT json_extract(dn.data,'$.doc_no') FROM records dn WHERE dn.company_id=inv.company_id AND dn.entity='DeliveryNote' AND (dn.id=json_extract(inv.data,'$.delivery_note_id') OR dn.id IN (SELECT value FROM json_each(inv.data,'$.delivery_note_ids'))))) ) AND (instr(efe_master_fold(coalesce(json_extract(wh.data,'$.code'),'')),efe_master_fold(?))>0 OR instr(efe_master_fold(coalesce(json_extract(wh.data,'$.name'),'')),efe_master_fold(?))>0))");
+  params.push(f.warehouse.trim(),f.warehouse.trim());
+ }
  if(f.event_type)exact("ev.event_type",f.event_type);
  if(f.document_status)exact("ev.document_status",f.document_status);
  if(f.invoice_type)contains("ev.invoice_type",f.invoice_type);
