@@ -178,10 +178,11 @@ test("delivery confirmation records recipient and delivery outcome",async t=>{
   const {confirmDeliveryImpl}=await import("../src/lib/sales-docs.server.js");
   const note=await write(sr=>sr.entities.DeliveryNote.create({doc_no:"IRS-TEYIT-1",status:"delivered",delivery_result:"in_transit"}));
   await assert.rejects(write(sr=>confirmDeliveryImpl(sr,note.id,{result:"delivered",recipient_name:""})),/Teslim alan kişi/);
-  const partial=await write(sr=>confirmDeliveryImpl(sr,note.id,{result:"partial",recipient_name:"Depo Yetkilisi",reason:"2 koli eksik",note:"Kalanı sonraki sevkte"}));
+  const partial=await write(sr=>confirmDeliveryImpl(sr,note.id,{result:"partial",recipient_name:"Depo Yetkilisi",reason:"2 koli eksik",note:"Kalanı sonraki sevkte"},{id:"delivery-user"}));
   assert.deepEqual([partial.delivery_result,partial.delivery_recipient,partial.delivery_failure_reason,partial.delivery_confirmation_note],["partial","Depo Yetkilisi","2 koli eksik","Kalanı sonraki sevkte"]);
-  const delivered=await write(sr=>confirmDeliveryImpl(sr,note.id,{result:"delivered",recipient_name:"Depo Yetkilisi"}));
-  assert.equal(delivered.delivery_result,"delivered");assert.ok(delivered.delivery_confirmed_at);
+  assert.equal(partial.delivery_history.length,1);assert.equal(partial.delivery_history[0].actor_id,"delivery-user");
+  const delivered=await write(sr=>confirmDeliveryImpl(sr,note.id,{result:"delivered",recipient_name:"Depo Yetkilisi"},{id:"delivery-user"}));
+  assert.equal(delivered.delivery_result,"delivered");assert.ok(delivered.delivery_confirmed_at);assert.equal(delivered.delivery_history.length,2);
   await assert.rejects(write(sr=>confirmDeliveryImpl(sr,note.id,{result:"failed",reason:"Kapalı"})),/yeniden teyit edilemez/);
 });
 test("Satış analizi iadeyi doğru düşer ve müşteri/ay kırılımında aynı toplamı verir",async t=>{
