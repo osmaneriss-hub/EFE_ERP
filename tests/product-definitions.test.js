@@ -339,8 +339,6 @@ test("daily and monthly sales performance groups by event date and reconciles re
   const byRepProduct=readMasterGrid(db,a,{...c,report_granularity:"month",report_group:"representative_product"});
   const repMonth=byRepProduct.rows.find(x=>x.period_key==="2026-12");
   assert.deepEqual([repMonth.party_name,repMonth.representative_name,repMonth.product_code,repMonth.sales_qty,repMonth.net_sales_net],["Tüm cariler","Dönem temsilcisi","PERIOD-P",20,170]);
-  const filterCases={party_code:"M-PER",party_type:"customer",party_group:"GRP-1",region:"Konya",representative:"Dönem temsilcisi",product_code:"PERIOD-P",product_type:"Hammadde",category:"İçecek",brand:"BR-1",distributor:"DIST-1",event_type:"sale",document_status:"posted",invoice_type:"e_invoice",doc_no:"PER-1",source_doc_no:"PER-1"};
-  console.log("B11_5_FILTER_COUNTS",JSON.stringify(Object.entries(filterCases).map(([key,value])=>[key,readMasterGrid(db,a,{...c,report_filters:{[key]:value}}).total])));
   const filtered=readMasterGrid(db,a,{...c,report_granularity:"month",report_filters:{party_code:"M-PER",party_type:"customer",party_group:"GRP-1",region:"Konya",representative:"Dönem temsilcisi",product_code:"PERIOD-P",product_type:"Hammadde",category:"İçecek",brand:"BR-1",distributor:"DIST-1",event_type:"sale",document_status:"posted",invoice_type:"e_invoice",doc_no:"PER-1",source_doc_no:"PER-1"}});
   assert.equal(filtered.total,1);
   assert.deepEqual([filtered.rows[0].party_code,filtered.rows[0].product_code,filtered.rows[0].sales_qty,filtered.rows[0].net_sales_net],["M-PER","PERIOD-P",10,100]);

@@ -305,7 +305,7 @@ export function invoiceReportSource(db,user,{entity,report_from:from,report_to:t
  }
  if(entity==="ProductPartyPerformanceReport"||entity==="ProductRepresentativePerformanceReport"||entity==="ProductSalesPeriodReport"){
   const filtered=entity==="ProductSalesPeriodReport"?reportEventSource(user,report_filters):{sql:"SELECT ev.* FROM events ev",params:[]};
-  return {params:[...built.params,...filtered.params,from,to,user.company_id,user.company_id,user.company_id],sql:built.cte+" "+groupedReport(entity,report_granularity,report_group,filtered.sql)};
+  return {params:[...built.params,from,to,...filtered.params,user.company_id,user.company_id,user.company_id],sql:built.cte+" "+groupedReport(entity,report_granularity,report_group,filtered.sql)};
  }
  return {params:[...baseParams,user.company_id],sql:built.cte+" "+productSummary()};
 }
