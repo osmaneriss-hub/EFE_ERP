@@ -345,7 +345,7 @@ test("daily and monthly sales performance groups by event date and reconciles re
   const filteredBeforeGrouping=readMasterGrid(db,a,{...c,report_group:"product",report_filters:{party_code:"M-PER"}});
   const filteredPeriod=filteredBeforeGrouping.rows.find(x=>x.period_key==="2026-12");
   assert.deepEqual([filteredPeriod.party_name,filteredPeriod.sales_qty,filteredPeriod.net_sales_net],["Tüm cariler",17,140]);
-  assert.throws(()=>readMasterGrid(db,a,{...c,report_filters:{party_code:"M-PER"},entity:"ProductInvoiceSummaryReport"}),/filtre kapsamı/);
+  assert.throws(()=>readMasterGrid(db,a,{...c,sortKey:"code",report_filters:{party_code:"M-PER"},entity:"ProductInvoiceSummaryReport"}),/filtre kapsamı/);
   assert.throws(()=>readMasterGrid(db,a,{...c,report_group:"invalid"}),/gruplaması/);
   assert.throws(()=>readMasterGrid(db,{...a,role:"sales"},{...c,report_granularity:"month"}),/yetkisi/);
   assert.throws(()=>readMasterGrid(db,a,{...c,report_granularity:"week"}),/periyodu/);
