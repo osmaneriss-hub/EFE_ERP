@@ -1,0 +1,16 @@
+{
+  "name":"DistributionRouteStop",
+  "type":"object",
+  "description":"Dağıtım rotasının sıralı müşteri/durak planı.",
+  "properties":{
+    "route_id":{"type":"string"},
+    "sequence":{"type":"integer","minimum":1},
+    "party_id":{"type":"string"},
+    "address_id":{"type":"string"},
+    "planned_arrival":{"type":"string","maxLength":10},
+    "service_minutes":{"type":"integer","minimum":0},
+    "note":{"type":"string","maxLength":300},
+    "is_active":{"type":"boolean","default":true}
+  },
+  "required":["route_id","sequence","party_id","is_active"]
+}
