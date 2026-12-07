@@ -88,14 +88,17 @@ export async function deliverOrderImpl(sr, orderId, quantities, transport = {}) 
   const allRouteStops=route?await sr.entities.DistributionRouteStop.filter({route_id:route.id}):[];
   const relationalStops=allRouteStops.filter(stop=>stop.is_active);
   if(allRouteStops.length&&!relationalStops.length)throw new Error("Dağıtım rotasında en az bir etkin durak bulunmalıdır.");
-  const plannedStops=allRouteStops.length?relationalStops:(route?.stops??[]);
-  if(plannedStops.length&&!plannedStops.some(stop=>stop.party_id===order.party_id))throw new Error("Sipariş müşterisi seçilen dağıtım rotasında durak olarak bulunmuyor.");
+  const plannedStops=(allRouteStops.length?relationalStops:(route?.stops??[])).slice().sort((a,b)=>a.sequence-b.sequence);
+  if(route&&!plannedStops.length)throw new Error("Dağıtım rotasında en az bir etkin durak tanımlanmalıdır.");
+  const matchedStop=plannedStops.find(stop=>stop.party_id===order.party_id);
+  if(route&&!matchedStop)throw new Error("Sipariş müşterisi seçilen dağıtım rotasında durak olarak bulunmuyor.");
   const distributors=[order.distributor_id,route?.distributor_id,vehicle?.distributor_id,driver?.distributor_id].filter(Boolean);
   if(new Set(distributors).size>1)throw new Error("Sipariş, rota, araç ve şoför aynı distribütör kapsamına ait olmalıdır.");
   const transportSnapshot={
     ...(vehicle?{vehicle_id:vehicle.id,vehicle_code_snapshot:vehicle.code,vehicle_plate_snapshot:vehicle.plate}:{}),
     ...(driver?{driver_id:driver.id,driver_code_snapshot:driver.code,driver_name_snapshot:driver.full_name}:{}),
     ...(route?{route_id:route.id,route_code_snapshot:route.code,route_name_snapshot:route.name}:{}),
+    ...(matchedStop?{route_stop_id:matchedStop.id,route_stop_sequence_snapshot:matchedStop.sequence,planned_arrival_snapshot:matchedStop.planned_arrival??"",delivery_address_snapshot:matchedStop.address_snapshot??{}}:{}),
     dispatch_at:new Date().toISOString(),delivery_result:"delivered",
   };
   const orderLines=(order.lines??[]).map(line=>({...line}));
