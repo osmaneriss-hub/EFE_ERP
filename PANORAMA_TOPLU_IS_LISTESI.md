@@ -791,3 +791,11 @@ Kaynak f79e8b470aaca6b15b2d040a952bf71b34b9b617. Sevk anında DeliveryNote'a ara
 - Teyit olayları zaman damgası, sonuç, teslim alan, açıklama ve authenticated actor_id ile geçmiş dizisine eklenir; delivered terminaldir.
 - CI run 47801629858: 352/352 test PASS, lint PASS, üretim derlemesi PASS, HTTP 1/1 PASS. Kanıt `audit/evidence/PANORAMA_B11_13_TEST.md`, devir `DURUM_DEVIR_B11_13.md`.
 - Açık: teslimat fotoğraf/imza/konum kanıtı, başarısız teslimat için araç/depoya iade ve araç dönüş mutabakatı, ayrı geçmiş ekranı. Main/canlı/deploy değişmedi; Panorama görsel kabulü NOT_RUN.
+
+
+## B11.16 — lojistik araç yükleme ekranı eşleştirmesi (7 Aralık 2026)
+- LOJ-009 Araç Yükleme, LOJ-010 Araç Yükleme İşlem Kartı ve LOJ-011 Yükleme Listeleri tasarım şartnamesiyle mevcut kod karşılaştırıldı.
+- Mevcut backend yalnız draft manifesto ve FEFO ön tahsisi yapıyor; fiilî stok transferi/onay ve ayrı liste/kart ekranı yok.
+- Sıralı geliştirme: liste/kart API+UI → taslak düzenleme → atomik/idempotent lot-seri transfer → sipariş/teslimat → iade/araç dönüş mutabakatı → üç çözünürlükte görsel kabul.
+- Kabul durumları: backend draft KISMİ; UI, transfer ve mutabakat EKSİK; görsel kabul NOT_RUN. B11.15 genel CI PASS'i bu ekranlar için görsel kabul değildir.
+- Ayrıntılı devir: `DURUM_DEVIR_B11_16_LOJISTIK_ESLESTIRME.md`.
