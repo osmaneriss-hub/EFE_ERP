@@ -1,0 +1,22 @@
+{
+  "name": "Vehicle",
+  "type": "object",
+  "description": "Dağıtım aracı kartı; şirket kapsamında benzersiz plaka.",
+  "properties": {
+    "code": {"type":"string","minLength":1,"maxLength":40},
+    "plate": {"type":"string","minLength":2,"maxLength":20},
+    "vehicle_type": {"type":"string","enum":["truck","van","pickup","motorcycle","other"]},
+    "brand": {"type":"string","maxLength":80},
+    "model": {"type":"string","maxLength":80},
+    "model_year": {"type":"integer","minimum":1950,"maximum":2100},
+    "capacity_kg": {"type":"number","minimum":0},
+    "capacity_m3": {"type":"number","minimum":0},
+    "distributor_id": {"type":"string"},
+    "default_driver_id": {"type":"string"},
+    "warehouse_id": {"type":"string"},
+    "odometer_km": {"type":"number","minimum":0},
+    "status": {"type":"string","enum":["active","maintenance","out_of_service"],"default":"active"},
+    "is_active": {"type":"boolean","default":true}
+  },
+  "required":["code","plate","vehicle_type","is_active"]
+}
