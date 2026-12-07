@@ -205,6 +205,10 @@ function reportEventSource(user,filters={}){
   where.push("EXISTS (SELECT 1 FROM records inv JOIN records sm ON sm.company_id=inv.company_id AND sm.entity='StockMovement' AND json_extract(sm.data,'$.product_id')=ev.product_id JOIN records wh ON wh.company_id=sm.company_id AND wh.entity='Warehouse' AND wh.id=json_extract(sm.data,'$.warehouse_id') WHERE inv.company_id=fp.company_id AND inv.entity='SalesInvoice' AND json_extract(inv.data,'$.doc_no')=ev.source_doc_no AND ( (json_extract(sm.data,'$.doc_type')='sales_invoice' AND json_extract(sm.data,'$.doc_no')=json_extract(inv.data,'$.doc_no')) OR (json_extract(sm.data,'$.doc_type')='delivery_note' AND json_extract(sm.data,'$.doc_no') IN (SELECT json_extract(dn.data,'$.doc_no') FROM records dn WHERE dn.company_id=inv.company_id AND dn.entity='DeliveryNote' AND (dn.id=json_extract(inv.data,'$.delivery_note_id') OR dn.id IN (SELECT value FROM json_each(inv.data,'$.delivery_note_ids'))))) ) AND (instr(efe_master_fold(coalesce(json_extract(wh.data,'$.code'),'')),efe_master_fold(?))>0 OR instr(efe_master_fold(coalesce(json_extract(wh.data,'$.name'),'')),efe_master_fold(?))>0))");
   params.push(f.warehouse.trim(),f.warehouse.trim());
  }
+ if(f.payment_method){
+  where.push("EXISTS (SELECT 1 FROM records inv JOIN records co ON co.company_id=inv.company_id AND co.entity='Collection' AND json_extract(co.data,'$.status')='posted' JOIN json_each(co.data,'$.allocations') al WHERE inv.company_id=fp.company_id AND inv.entity='SalesInvoice' AND json_extract(inv.data,'$.doc_no')=ev.source_doc_no AND (json_extract(al.value,'$.invoice_id')=inv.id OR (json_extract(al.value,'$.invoice_id') IS NULL AND json_extract(al.value,'$.invoice_no')=json_extract(inv.data,'$.doc_no'))) AND json_extract(co.data,'$.method')=?)");
+  params.push(f.payment_method);
+ }
  if(f.event_type)exact("ev.event_type",f.event_type);
  if(f.document_status)exact("ev.document_status",f.document_status);
  if(f.invoice_type)contains("ev.invoice_type",f.invoice_type);
