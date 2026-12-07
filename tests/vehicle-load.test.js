@@ -310,3 +310,24 @@ test("vehicle return check requires both permissions and rejects decreasing odom
  await assert.rejects(write(s=>recordVehicleReturnCheck(s,{id:"no-wh",role:"operator",company_id:"load-a"},{manifest_id:loaded.id,odometer_km:100,return_condition:"good"})),/yetkisi gerekli/);
  await assert.rejects(write(s=>recordVehicleReturnCheck(s,admin,{manifest_id:loaded.id,odometer_km:-1,return_condition:"good"})),/başlangıç kilometresinden düşük/);
 });
+
+
+test("delivery matches the customer's selected address when a route contains multiple stops for that customer",async t=>{
+ const {write,base}=await fixture(t);
+ const result=await write(async s=>{
+  const party=await s.entities.Party.create({code:"MULTI-ADDR",legal_name:"Çok Adresli Müşteri",party_type:"customer",is_active:true});
+  const address1=await s.entities.PartyAddress.create({party_id:party.id,label:"Merkez",address:"Merkez Cad. 1",city:"Konya",district:"Selçuklu",is_active:true});
+  const address2=await s.entities.PartyAddress.create({party_id:party.id,label:"Şube",address:"Şube Sok. 2",city:"Konya",district:"Meram",is_active:true});
+  const route=await saveCatalogMaster(s,"DistributionRoute",{code:"R-MULTI-ADDR",name:"Çok Adresli Rota",is_active:true});
+  const stop1=await saveCatalogMaster(s,"DistributionRouteStop",{route_id:route.id,sequence:1,party_id:party.id,address_id:address1.id,is_active:true});
+  const stop2=await saveCatalogMaster(s,"DistributionRouteStop",{route_id:route.id,sequence:2,party_id:party.id,address_id:address2.id,is_active:true});
+  const order=await s.entities.SalesOrder.create({doc_no:"SO-MULTI-ADDR",status:"approved",party_id:party.id,party_name:party.legal_name,delivery_address_id:address2.id,delivery_address_snapshot:{label:address2.label,address:address2.address,city:address2.city,district:address2.district},lines:[{product_id:base.product.id,product_name:base.product.name,qty:1,delivered_qty:0,unit_price:10}]});
+  const note=await deliverOrderImpl(s,order.id,undefined,{route_id:route.id});
+  const ambiguous=await s.entities.SalesOrder.create({doc_no:"SO-MULTI-AMB",status:"approved",party_id:party.id,party_name:party.legal_name,lines:[{product_id:base.product.id,product_name:base.product.name,qty:1,delivered_qty:0,unit_price:10}]});
+  await assert.rejects(deliverOrderImpl(s,ambiguous.id,undefined,{route_id:route.id}),/teslimat adresi seçilmelidir/);
+  return {note,stop1,stop2,order};
+ });
+ assert.equal(result.note.route_stop_id,result.stop2.id);
+ assert.equal(result.note.route_stop_sequence_snapshot,2);
+ assert.equal(result.note.delivery_address_label_snapshot,"Şube");
+});

@@ -255,6 +255,10 @@
         "representative_name",
         "captured_on"
       ]
+    },
+    "delivery_address_id": {
+      "type": "string",
+      "description": "Siparişin seçilen cari teslimat adresi; rota çoklu adres eşleştirmesinde kullanılır."
     }
   },
   "required": [

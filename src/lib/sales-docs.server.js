@@ -101,8 +101,15 @@ export async function deliverOrderImpl(sr, orderId, quantities, transport = {}) 
   if(allRouteStops.length&&!relationalStops.length)throw new Error("Dağıtım rotasında en az bir etkin durak bulunmalıdır.");
   const plannedStops=(allRouteStops.length?relationalStops:(route?.stops??[])).slice().sort((a,b)=>a.sequence-b.sequence);
   if(route&&!plannedStops.length)throw new Error("Dağıtım rotasında en az bir etkin durak tanımlanmalıdır.");
-  const matchedStop=plannedStops.find(stop=>stop.party_id===order.party_id);
-  if(route&&!matchedStop)throw new Error("Sipariş müşterisi seçilen dağıtım rotasında durak olarak bulunmuyor.");
+  const partyStops=plannedStops.filter(stop=>stop.party_id===order.party_id);
+  let matchedStop=null;
+  if(order.delivery_address_id){
+    const addressMatches=partyStops.filter(stop=>stop.address_id===order.delivery_address_id);
+    if(addressMatches.length>1)throw new Error("Aynı teslimat adresi rotada birden fazla durak olarak tanımlanmış.");
+    matchedStop=addressMatches[0]??(partyStops.length===1&&!partyStops[0].address_id?partyStops[0]:null);
+  }else if(partyStops.length===1)matchedStop=partyStops[0];
+  else if(partyStops.length>1)throw new Error("Müşterinin rotada birden fazla adres durağı var; siparişte teslimat adresi seçilmelidir.");
+  if(route&&!matchedStop)throw new Error("Sipariş müşterisinin seçili teslimat adresi dağıtım rotasında durak olarak bulunmuyor.");
   const distributors=[order.distributor_id,route?.distributor_id,vehicle?.distributor_id,driver?.distributor_id].filter(Boolean);
   if(new Set(distributors).size>1)throw new Error("Sipariş, rota, araç ve şoför aynı distribütör kapsamına ait olmalıdır.");
   const deliveryAddressSnapshot=matchedStop?.address_snapshot??order.delivery_address_snapshot??{};
