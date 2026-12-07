@@ -56,6 +56,7 @@ const GROUPS = [
       { to: "/teklifler", label: "Teklifler", icon: FileSignature },
       { to: "/siparisler", label: "Siparişler", icon: ShoppingCart },
       { to: "/irsaliye", label: "İrsaliyeler", icon: PackageCheck },
+      { to: "/arac-yukleme", label: "Araç yükleme", icon: Truck },
       { to: "/araclar", label: "Araç kartları", icon: Truck },
       { to: "/suruculer", label: "Şoför kartları", icon: Users },
       { to: "/dagitim-rutlari", label: "Dağıtım rotaları", icon: Truck },
