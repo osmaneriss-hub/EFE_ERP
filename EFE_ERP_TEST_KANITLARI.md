@@ -848,3 +848,7 @@ Kaynak commit: 3a44e63b4aceaff21f5601ec4f0b5beedfefa00b. 5934 Günlük/Aylık Sa
 ### Ek HTTP sözleşme testi — 7 Aralık 2026
 
 Commit `9fe1304c0adc316cb3513d1fa2638e6a574e28fc`, run 47785229775: geçerli `warehouse` kriteri HTTP üzerinden kabul edildi; sayısal tip HTTP 400 ile reddedildi. 346/346 test PASS, lint PASS, üretim derlemesi PASS, HTTP 1/1 PASS. Artifact SHA256: `c0e1071564dea699e201c3a466e41ab4b76b0c4e34ff0ef6a98cb91f7461fc6d`. Ayrıntı: audit/evidence/PANORAMA_B11_8_TEST.md.
+
+
+## B11.9 — 5934 tahsilat yöntemi filtresi (7 Aralık 2026)
+Kaynak commit 15996fa668d95a41db897149bd211a92e62aef11; CI run 47785937139: 346/346 yerel PASS, lint/build/HTTP 1/1 PASS. Filtre nakit/banka havalesi-EFT/kart/çek/senet seçeneklerini kesinleşmiş Collection.allocations → SalesInvoice eşleşmesiyle uygular; iptal/dağıtılmamış tahsilat hariç, şirket kapsamı korunur. CSV ve iade/ters/iptal kaynak faturası regresyonları eklendi. Kanıt audit/evidence/PANORAMA_B11_9_TEST.md; artifact 16044347749. Şema 054; migration yok. Main/canlı korunur. Panorama görsel karşılaştırması NOT_RUN; 5934 ekran TAM değildir.
