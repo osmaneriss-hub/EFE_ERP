@@ -22,7 +22,7 @@ import { accountsImpl, createManualJournalImpl, ledgerImpl, mizanImpl } from "@/
 import { syncAccountingImpl } from "@/lib/sync.server";
 import { cashOverviewImpl, chequeActionImpl, createChequeImpl, createExpenseImpl, expenseApprovalAction, recordManualCash, reverseExpense } from "@/lib/cash.server";
 import {
-  createQuoteImpl, quoteActionImpl, convertQuoteImpl, deliverOrderImpl, createReturnImpl, returnInvoicePage, matchLegacyReturnLine,
+  createQuoteImpl, quoteActionImpl, convertQuoteImpl, deliverOrderImpl, confirmDeliveryImpl, createReturnImpl, returnInvoicePage, matchLegacyReturnLine,
 } from "@/lib/sales-docs.server";
 import {
   approvePurchaseContract, proposePurchaseContractPrices, decidePurchaseContractPrices, setPurchaseContractStatus, suspendPurchaseContract, createPurchaseContract, listPurchaseContracts, orderFromPurchaseContract, approvePurchaseOrderImpl, assignPurchaseBudgetImpl, cancelPurchaseOrderImpl, createPurchaseOrderImpl,
@@ -391,6 +391,10 @@ export const deliverOrder = createServerFn({ method: "POST" })
   .handler(({ data, context }) => {
     return deliverOrderImpl(sr(context), data.id,data.lines,data).then((d) => ({ doc_no: d.doc_no }));
   });
+
+export const confirmDelivery=createServerFn({method:"POST"}).middleware([permissionWrite("dispatch:write")])
+  .validator(z.object({id,result:z.enum(["delivered","partial","failed"]),recipient_name:z.string().trim().max(120).optional(),reason:z.string().trim().max(500).optional(),note:z.string().trim().max(500).optional()}))
+  .handler(({data,context})=>confirmDeliveryImpl(sr(context),data.id,data));
 
 export const invoiceDispatch=createServerFn({method:"POST"}).middleware([permissionWrite("invoices:post")])
   .validator(z.object({id,...exchangeFields})).handler(({data,context})=>invoiceDelivery(sr(context),data.id,data));
