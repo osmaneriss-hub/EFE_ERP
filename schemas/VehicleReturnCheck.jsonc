@@ -6,7 +6,7 @@
     "vehicle_plate_snapshot":{"type":"string"},"driver_id":{"type":"string"},"driver_name_snapshot":{"type":"string"},
     "return_date":{"type":"string","format":"date"},"odometer_start_km":{"type":"number","minimum":0},
     "odometer_return_km":{"type":"number","minimum":0},"distance_km":{"type":"number","minimum":0},
-    "fuel_added_liters":{"type":"number","minimum":0},"fuel_cost":{"type":"number","minimum":0},
+    "fuel_added_liters":{"type":"number","minimum":0},"fuel_cost":{"type":"number","minimum":0},"fuel_cash_account_id":{"type":"string"},"fuel_center_id":{"type":"string"},"fuel_expense_id":{"type":"string"},"fuel_expense_no":{"type":"string"},
     "return_condition":{"type":"string","enum":["good","damaged","maintenance"]},
     "damage_note":{"type":"string","maxLength":2000},"actual_stock_lines":{"type":"array","items":{"type":"object"}},
     "unexpected_stock_line_count":{"type":"integer","minimum":0},"status":{"type":"string","enum":["matched","review_required"]},

@@ -2,6 +2,7 @@ import { allocateFefo, stockLotsRaw, istanbulToday, nextNo, vehicleWarehouseIds 
 import { fmt, scaled } from "./money.server.js";
 import { warehouseTransfer } from "./operations.server.js";
 import { permits } from "./permissions.js";
+import { createExpenseImpl } from "./cash.server.js";
 
 const positive = (value, label) => {
   if (typeof value !== "number" || !Number.isFinite(value) || value <= 0) throw new Error(label + " pozitif olmalıdır.");
@@ -175,6 +176,25 @@ function vehicleStockSnapshot(movements) {
  }
  return [...balances.values()].filter(row=>row.qtyM!==0n).map(({qtyM,...row})=>({...row,qty:fmt(qtyM,3)}));
 }
+export async function recordVehicleReturnWithFuel(sr,actor,input){
+ const check=await recordVehicleReturnCheck(sr,actor,input);
+ if(scaled(input.fuel_cost??0,2)<=0n)return check;
+ if(!permits(actor,"cash:write"))throw new Error("Yakıt giderini muhasebeleştirmek için kasa/banka yazma yetkisi gerekli.");
+ if(!input.fuel_cash_account_id)throw new Error("Yakıt gideri için kasa/banka hesabı seçin.");
+ const manifest=await sr.entities.VehicleLoadManifest.get(check.manifest_id);
+ const expense=await createExpenseImpl(sr,{
+  cash_account_id:input.fuel_cash_account_id,center_id:input.fuel_center_id,
+  amount:fmt(scaled(input.fuel_cost,2)),category:"transport",
+  description:"Araç yakıt gideri — "+manifest.vehicle_plate_snapshot,
+  counter_code:"770",expense_date:check.return_date,
+  note:"Araç dönüşü "+manifest.doc_no+" / kontrol "+check.id,
+ },actor);
+ return sr.entities.VehicleReturnCheck.update(check.id,{
+  expense_posted:true,fuel_expense_id:expense.id,fuel_expense_no:expense.doc_no,
+  fuel_cash_account_id:input.fuel_cash_account_id,fuel_center_id:input.fuel_center_id??undefined,
+ });
+}
+
 export async function reconcileVehicleReturnStock(sr,actor,input){
  if(input.physical_return_confirmed!==true)throw new Error("Fiziki stok teslim teyidi zorunludur.");
  if(!permits(actor,"dispatch:write")||!permits(actor,"warehouse:write"))throw new Error("Araç dönüş stok mutabakatı için dağıtım ve depo yazma yetkisi gerekli.");
@@ -204,7 +224,11 @@ export async function reconcileVehicleReturnStock(sr,actor,input){
 }
 
 export async function vehicleLoadOptions(sr) {
-  const [vehicles,drivers,routes,warehouses,products]=await Promise.all(["Vehicle","Driver","DistributionRoute","Warehouse","Product"].map(entity=>sr.entities[entity].filter()));
+  const [vehicles,drivers,routes,warehouses,products,cashAccounts,costCenters,budgetEvents]=await Promise.all([
+    ...["Vehicle","Driver","DistributionRoute","Warehouse","Product"].map(entity=>sr.entities[entity].filter()),
+    sr.entities.CashAccount.filter({is_active:true}),sr.entities.CostCenter.filter({}),sr.entities.ExpenseBudgetPolicy.filter({}),
+  ]);
+  budgetEvents.sort((a,b)=>(b.version??0)-(a.version??0));
   const excluded=new Set(vehicles.map(row=>row.warehouse_id).filter(Boolean));
   const activeWarehouses=new Set(warehouses.filter(row=>row.is_active&&row.kind==="main").map(row=>row.id));
   return {
@@ -213,6 +237,9 @@ export async function vehicleLoadOptions(sr) {
     routes:routes.filter(row=>row.is_active).map(({id,code,name})=>({id,code,name})),
     warehouses:warehouses.filter(row=>activeWarehouses.has(row.id)&&!excluded.has(row.id)).map(({id,code,name})=>({id,code,name})),
     products:products.filter(row=>row.is_active).map(({id,code,name,unit})=>({id,code,name,unit})),
+    cash_accounts:cashAccounts.map(({id,code,name,kind})=>({id,code,name,kind})),
+    cost_centers:costCenters.map(({id,code,name})=>({id,code,name})),
+    expense_budget_enabled:budgetEvents[0]?.enabled??false,
     orders:(await sr.entities.SalesOrder.filter({status:{$in:["approved","partially_delivered"]}})).filter(row=>!(row.lines??[]).every(line=>scaled(line.qty,3)<=scaled(line.delivered_qty??0,3))).map(row=>({id:row.id,doc_no:row.doc_no,party_name:row.party_name,lines:(row.lines??[]).map((line,index)=>({product_id:line.product_id,product_name:line.product_name,qty:fmt(scaled(line.qty,3)-scaled(line.delivered_qty??0,3),3),order_line_index:index})).filter(line=>Number(line.qty)>0)})),
   };
 }

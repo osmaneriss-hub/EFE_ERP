@@ -34,7 +34,7 @@ import {
 import { createAssetImpl, depreciateImpl, disposeImpl } from "@/lib/assets.server";
 import { statementImpl } from "@/lib/statement.server";
 
-import { createVehicleLoadManifest as createVehicleLoadManifestImpl, listVehicleLoadManifests, confirmVehicleLoadManifest, recordVehicleReturnCheck, reconcileVehicleReturnStock, vehicleLoadOptions } from "./vehicle-load.server.js";
+import { createVehicleLoadManifest as createVehicleLoadManifestImpl, listVehicleLoadManifests, confirmVehicleLoadManifest, recordVehicleReturnWithFuel, reconcileVehicleReturnStock, vehicleLoadOptions } from "./vehicle-load.server.js";
 
 const sr = (ctx) => ctx.store;
 const id = z.string().min(1).max(64);
@@ -612,10 +612,11 @@ export const recordVehicleReturn = createServerFn({method:"POST"})
     manifest_id:id,return_date:date.optional(),odometer_km:z.number().min(0).max(10000000),
     fuel_added_liters:z.number().min(0).max(100000).optional(),
     fuel_cost:z.number().min(0).max(1000000000).optional(),
+    fuel_cash_account_id:id.optional(),fuel_center_id:id.optional(),
     return_condition:z.enum(["good","damaged","maintenance"]),
     damage_note:z.string().trim().max(2000).optional(),
   }))
-  .handler(({data,context})=>recordVehicleReturnCheck(sr(context),context.user,data));
+  .handler(({data,context})=>recordVehicleReturnWithFuel(sr(context),context.user,data));
 
 export const reconcileVehicleReturn = createServerFn({method:"POST"})
  .middleware([permissionWrite(["dispatch:write","warehouse:write"])])

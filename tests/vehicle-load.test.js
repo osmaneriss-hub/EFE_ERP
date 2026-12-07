@@ -281,6 +281,25 @@ test("vehicle return stock reconciliation refuses negative vehicle balances with
  const transfers=await write(s=>s.entities.WarehouseTransfer.filter({}));
  assert.equal((transfers.items??transfers).filter(row=>row.reference?.startsWith("VRC:"+check.id+":")).length,0);
 });
+test("vehicle return fuel cost posts one linked expense, cash movement and journal atomically",async t=>{
+ const {write,base}=await fixture(t);
+ const finance=await write(async s=>{
+  await s.entities.Account.create({code:"102",name:"Bankalar",type:"asset",is_active:true});
+  await s.entities.Account.create({code:"770",name:"Genel Yönetim Giderleri",type:"expense",is_active:true});
+  return s.entities.CashAccount.create({code:"BANK-FUEL",name:"Yakıt Bankası",kind:"bank",gl_code:"102",is_active:true});
+ });
+ const order=await write(s=>s.entities.SalesOrder.create({doc_no:"SO-FUEL",status:"approved",party_id:"party-test",party_name:"Test",lines:[{product_id:base.product.id,product_name:base.product.name,qty:10,delivered_qty:0,unit_price:10}]}));
+ const draft=await write(s=>createVehicleLoadManifest(s,admin,{vehicle_id:base.vehicle.id,driver_id:base.driver.id,source_warehouse_id:base.source.id,order_id:order.id,lines:[{product_id:base.product.id,qty:10}]}));
+ const loaded=await write(s=>confirmVehicleLoadManifest(s,admin,draft.id));
+ const note=await write(s=>deliverOrderImpl(s,order.id,undefined,{vehicle_load_id:loaded.id}));
+ await write(s=>confirmDeliveryImpl(s,note.id,{result:"failed",reason:"Teslim edilemedi"},admin));
+ await assert.rejects(write(s=>recordVehicleReturnWithFuel(s,admin,{manifest_id:loaded.id,odometer_km:100,fuel_cost:950,return_condition:"good"})),/kasa\/banka hesabı seçin/);
+ const check=await write(s=>recordVehicleReturnWithFuel(s,admin,{manifest_id:loaded.id,odometer_km:100,fuel_cost:950,fuel_cash_account_id:finance.id,return_condition:"good"}));
+ assert.equal(check.expense_posted,true);assert.ok(check.fuel_expense_id);assert.ok(check.fuel_expense_no);
+ const expense=await write(s=>s.entities.Expense.get(check.fuel_expense_id));assert.equal(expense.amount,950);assert.equal(expense.category,"transport");assert.equal(expense.status,"posted");
+ const cash=await write(s=>s.entities.CashMovement.filter({source:"expense",source_id:expense.id}));assert.equal((cash.items??cash).length,1);assert.equal((cash.items??cash)[0].account_id,finance.id);
+ const journals=await write(s=>s.entities.JournalEntry.filter({source:"expense",source_id:expense.id,status:"posted"}));assert.equal((journals.items??journals).length,1);
+});
 test("vehicle return check requires both permissions and rejects decreasing odometer",async t=>{
  const {write,base}=await fixture(t);
  const order=await write(s=>s.entities.SalesOrder.create({doc_no:"SO-RET-AUTH",status:"approved",party_id:"party-test",party_name:"Test",lines:[{product_id:base.product.id,product_name:base.product.name,qty:10,delivered_qty:0,unit_price:10}]}));
