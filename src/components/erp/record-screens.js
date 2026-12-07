@@ -20,6 +20,11 @@ const choice = (name, label, values, required = true) => ({
   ...field(name, label, "select", required), options: Object.entries(values).map(([value, text]) => ({ value, label: text })),
 });
 const reference = (name, label, entity, required = true) => ({ ...field(name, label, "select", required), entity });
+const transportFields=[
+  {...reference("vehicle_id","Sevk aracı","Vehicle",false),accept:r=>r.is_active&&r.status==="active"},
+  {...reference("driver_id","Şoför","Driver",false),accept:r=>r.is_active},
+  {...reference("route_id","Dağıtım rutı","DistributionRoute",false),accept:r=>r.is_active},
+];
 const definition=(name,label,kind,group)=>({ ...field(name,label,"select",false),clearable:true,group,dependsOn:kind==="subcategory"?"category_id":kind==="product_group"?"subcategory_id":kind==="product_level2"?"product_level1_id":undefined,
   definitionKind:kind });
 const categoryParent={...field("parent_id","Üst kategori","select",false),clearable:true,dependsOn:"kind",
@@ -98,14 +103,14 @@ export const recordScreens = {
     cmd("Reddet",rpc.quoteAction,open("sent"),{action:"reject"}),cmd("Siparişe dönüştür",rpc.quoteAction,open("accepted"),{action:"convert"})] },
   siparisler: { title:"Siparişler",entity:"SalesOrder",columns:[...documents,col("order_date","Sipariş tarihi"),col("promised_date","Termin"),col("delivery_no","Son irsaliye"),col("invoice_no","Fatura")],custom:OrderForm,create:{label:"Yeni sipariş",employee:true},actions:[
     cmd("Onayla",rpc.orderAction,open("pending_approval"),{action:"approve"}),cmd("Reddet",rpc.orderAction,open("pending_approval"),{action:"reject"}),
-    cmd("Kalanı sevk et",rpc.deliverOrder,open("approved","partially_delivered")),
+    {label:"Kalanı sevk et",when:open("approved","partially_delivered"),permission:"dispatch:write",fields:transportFields,run:(row,data)=>rpc.deliverOrder({data:{id:row.id,...data}})},
     {label:"Kısmi sevk",when:open("approved","partially_delivered"),permission:"dispatch:write",fields:row=>[
       {...field("line_index","Sipariş kalemi","select"),options:(row.lines??[]).map((line,i)=>({line,i}))
         .filter(({line})=>line.qty>(line.delivered_qty??0)).map(({line,i})=>({value:String(i),label:line.product_name+" · kalan "+(line.qty-(line.delivered_qty??0))}))},
-      money("qty","Sevk miktarı"),
-    ],run:(row,data)=>rpc.deliverOrder({data:{id:row.id,lines:[{line_index:Number(data.line_index),qty:data.qty,serials:data.serials?.split(",")}]}})},bookInvoice("Faturala",rpc.orderAction,row=>open("approved","delivered")(row)&&row.invoice_mode!=="per_dispatch",{action:"invoice"}),
+      money("qty","Sevk miktarı"),...transportFields,
+    ],run:(row,data)=>rpc.deliverOrder({data:{id:row.id,lines:[{line_index:Number(data.line_index),qty:data.qty}],vehicle_id:data.vehicle_id,driver_id:data.driver_id,route_id:data.route_id}})},bookInvoice("Faturala",rpc.orderAction,row=>open("approved","delivered")(row)&&row.invoice_mode!=="per_dispatch",{action:"invoice"}),
     cmd("İptal",rpc.orderAction,open("pending_approval","approved"),{action:"cancel"})] },
-  irsaliye: { title:"İrsaliyeler",entity:"DeliveryNote",columns:[doc,party,col("delivery_date","Tarih"),col("order_no","Sipariş"),col("shipment_sequence","Sevk sırası"),col("total_qty","Miktar"),status,col("invoice_no","Fatura")],
+  irsaliye: { title:"İrsaliyeler",entity:"DeliveryNote",columns:[doc,party,col("delivery_date","Tarih"),col("order_no","Sipariş"),col("shipment_sequence","Sevk sırası"),col("total_qty","Miktar"),col("vehicle_plate_snapshot","Araç plakası"),col("driver_name_snapshot","Şoför"),col("route_code_snapshot","Dağıtım rutı"),status,col("invoice_no","Fatura")],
     actions:[{...bookInvoice("İrsaliyeyi faturala",rpc.invoiceDispatch,open("delivered")),permission:"invoices:post"},{ label:"e-İrsaliye taslağı",when:open("delivered","invoiced"),run:row=>rpc.createEDoc({data:{delivery_note_id:row.id}}) }] },
   faturalar: { title:"Satış faturaları",entity:"SalesInvoice",columns:[...documents,col("invoice_date","Fatura tarihi"),col("due_date","Vade"),col("paid_amount","Tahsil",true),col("returned_amount","İade",true)],
     actions:[fxSettlement("sale","collections:write"),fxValuation("sale"),action("İptal",rpc.cancelInvoice,[field("reason","İptal nedeni")],open("posted")),
