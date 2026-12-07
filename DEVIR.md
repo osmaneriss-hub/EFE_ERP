@@ -490,3 +490,14 @@ B11.15 kabul sonucu (7 Aralık 2026 11:05 UTC):
 - Panorama gerçek ekran görsel karşılaştırması: NOT_RUN.
 - Son genel CI kanıtı B11.15 run 47806454346: 355/355 yerel test, lint, build ve HTTP kabul PASS. Bu sonuç araç yükleme modülünün tamamlandığı anlamına gelmez.
 - Main, canlı DB ve deployment değiştirilmedi.
+
+
+## B11.17–B11.18 — araç yükleme liste API ve ilk çalışan liste ekranı (7 Aralık 2026)
+
+- `listVehicleLoadManifests`: şirket kapsamlı store üzerinden araç/şoför/rota/durum/tarih filtreleri, toplam kayıt ve offset/limit sayfalaması.
+- `getVehicleLoadManifests`: GET server function; `dispatch:read` middleware, filtre şeması ve başlangıç/bitiş tarihi doğrulaması.
+- `tests/vehicle-load.test.js`: filtre, tarih ve sayfalama testi eklendi.
+- `VehicleLoadScreen.jsx`: manifesto liste tablosu, filtreler, sayfalama ve satır detayında ürün/FEFO tahsis bilgileri. AppShell menüsü, route ve `dispatch:read` route yetkisi eklendi.
+- Bu ilk UI, taslak/ön tahsis okuma ekranıdır; yeni manifesto oluşturma/düzenleme, onay veya stok hareketi yapmaz. ID alanları şimdilik teknik filtrelerdir; Panorama ana veri rehberleri henüz bağlanmadı.
+- Son CI run 47807919634, head `79cc7b0bc17f24ddff9859dbe9444c035cc5f6a4`, bu yazı hazırlanırken **in_progress**; PASS/FAIL sonucu henüz iddia edilmez.
+- Panorama 1366×768, 1440×900 ve 1920×1080 gerçek tarayıcı ekran kanıtı henüz üretilmedi. Main/canlı DB/deployment değişmedi.
