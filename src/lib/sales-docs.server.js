@@ -94,11 +94,12 @@ export async function deliverOrderImpl(sr, orderId, quantities, transport = {}) 
   if(route&&!matchedStop)throw new Error("Sipariş müşterisi seçilen dağıtım rotasında durak olarak bulunmuyor.");
   const distributors=[order.distributor_id,route?.distributor_id,vehicle?.distributor_id,driver?.distributor_id].filter(Boolean);
   if(new Set(distributors).size>1)throw new Error("Sipariş, rota, araç ve şoför aynı distribütör kapsamına ait olmalıdır.");
+  const deliveryAddressSnapshot=matchedStop?.address_snapshot??order.delivery_address_snapshot??{};
   const transportSnapshot={
     ...(vehicle?{vehicle_id:vehicle.id,vehicle_code_snapshot:vehicle.code,vehicle_plate_snapshot:vehicle.plate}:{}),
     ...(driver?{driver_id:driver.id,driver_code_snapshot:driver.code,driver_name_snapshot:driver.full_name}:{}),
     ...(route?{route_id:route.id,route_code_snapshot:route.code,route_name_snapshot:route.name}:{}),
-    ...(matchedStop?{route_stop_id:matchedStop.id,route_stop_sequence_snapshot:matchedStop.sequence,planned_arrival_snapshot:matchedStop.planned_arrival??"",delivery_address_snapshot:matchedStop.address_snapshot??{}}:{}),
+    ...(matchedStop?{route_stop_id:matchedStop.id,route_stop_sequence_snapshot:matchedStop.sequence,planned_arrival_snapshot:matchedStop.planned_arrival??"",delivery_address_snapshot:deliveryAddressSnapshot,delivery_address_label_snapshot:deliveryAddressSnapshot.label??"",delivery_city_snapshot:deliveryAddressSnapshot.city??"",delivery_district_snapshot:deliveryAddressSnapshot.district??""}:{}),
     dispatch_at:new Date().toISOString(),delivery_result:"delivered",
   };
   const orderLines=(order.lines??[]).map(line=>({...line}));
