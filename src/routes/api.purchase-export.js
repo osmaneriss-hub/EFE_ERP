@@ -5,6 +5,7 @@ import { openDatabase } from "../lib/database.server.js";
 import { requestUser, SESSION_COOKIE } from "../lib/session.server.js";
 import { permits, recordPermissions } from "../lib/permissions.js";
 import {productTypes} from "../lib/product-types.js";
+import {productReportFiltersSchema} from "../lib/product-report-filters.js";
 import {masterGridFields,masterGridScope} from "../lib/master-grid.js";
 import { purchaseGridFields } from "../lib/purchase-grid.js";
 import { salesGridFields, salesGridScope } from "../lib/sales-grid.js";
@@ -12,7 +13,7 @@ import { purchaseCsvStream, salesCsvStream, masterCsvStream, reservePurchaseExpo
 
 const input = z.object({
   entity:z.enum([...Object.keys(purchaseGridFields),...Object.keys(salesGridFields),...Object.keys(masterGridFields)]), search:z.string().max(200),filterKey:z.string().max(40),
-  report_from:z.iso.date().optional(),report_to:z.iso.date().optional(),report_granularity:z.enum(["day","month"]).optional(),report_group:z.enum(["detail","product","customer","representative","customer_product","representative_product","customer_representative"]).optional(),organization_kind:z.string().max(40).optional(),definition_kind:z.string().max(40).optional(),product_definition_id:z.uuid().optional(),product_type_scope:z.enum(productTypes).optional(),filterValue:z.string().max(200),sortKey:z.string().max(40),descending:z.boolean(),
+  report_from:z.iso.date().optional(),report_to:z.iso.date().optional(),report_granularity:z.enum(["day","month"]).optional(),report_group:z.enum(["detail","product","customer","representative","customer_product","representative_product","customer_representative"]).optional(),report_filters:productReportFiltersSchema.optional(),organization_kind:z.string().max(40).optional(),definition_kind:z.string().max(40).optional(),product_definition_id:z.uuid().optional(),product_type_scope:z.enum(productTypes).optional(),filterValue:z.string().max(200),sortKey:z.string().max(40),descending:z.boolean(),
   filters:z.array(z.object({field:z.string().max(60),operator:z.enum(["eq","contains","gte","lte"]),value:z.string().trim().min(1).max(150)})).max(5).optional(),
   columns:z.array(z.object({key:z.string().max(40),label:z.string().max(100)})).min(1).max(64),
 });
@@ -54,6 +55,7 @@ export const Route = createFileRoute("/api/purchase-export")({
       // Only the expanded product summary needs more than the historical 32-column cap.
       if(criteria.report_granularity!==undefined&&criteria.entity!=="ProductSalesPeriodReport")throw Error("Satış raporu periyodu geçersiz.");
       if(criteria.report_group!==undefined&&criteria.entity!=="ProductSalesPeriodReport")throw Error("Satış raporu gruplaması geçersiz.");
+      if(criteria.report_filters!==undefined&&criteria.entity!=="ProductSalesPeriodReport")throw Error("Satış raporu filtre kapsamı geçersiz.");
       if(columns.length>32&&!["ProductInvoiceSummaryReport","ProductSalesPeriodReport"].includes(criteria.entity))throw Error("CSV sütun sayısı geçersiz.");
       if((criteria.report_from!==undefined||criteria.report_to!==undefined)&&!["ProductMovementReport","ProductPeriodReport","ProductInvoiceSummaryReport","ProductInvoiceLineReport","ProductPartyPerformanceReport","ProductRepresentativePerformanceReport","ProductSalesPeriodReport"].includes(criteria.entity))throw Error("Rapor tarih kapsamı geçersiz.");
       if(criteria.organization_kind&&criteria.entity!=="OrganizationUnit")throw Error("Organizasyon kapsamı geçersiz.");

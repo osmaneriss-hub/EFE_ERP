@@ -50,7 +50,7 @@ function Cell({ column, row }) {
   return typeof value === "boolean" ? (value ? "Evet" : "Hayır") : String(value);
 }
 
-export function RecordScreen({ title, entity, columns: allColumns, create, actions = [], custom: Custom, read, pageReader, readonly = false, writePermission, organizationKind, definitionKind, productDefinitionId, productTypeScope, reportFrom, reportTo, reportGranularity, reportGroup, disableBulk=false, detailPanels, detailComponent: DetailComponent }) {
+export function RecordScreen({ title, entity, columns: allColumns, create, actions = [], custom: Custom, read, pageReader, readonly = false, writePermission, organizationKind, definitionKind, productDefinitionId, productTypeScope, reportFrom, reportTo, reportGranularity, reportGroup, reportFilters, disableBulk=false, detailPanels, detailComponent: DetailComponent }) {
   const [page, setPage] = useState(0);
   const [search, setSearch] = useState("");
   const [sort,setSort]=useState({key:"",descending:false});
@@ -123,7 +123,7 @@ export function RecordScreen({ title, entity, columns: allColumns, create, actio
     return () => clearTimeout(timer);
   }, [serverGrid, search, filterValue]);
   const waitingForText = serverGrid && (search !== delayedText.search || filterValue !== delayedText.filterValue);
-  const criteria = { entity, ...(reportFrom?{report_from:reportFrom}:{}),...(reportTo?{report_to:reportTo}:{}), ...(reportGranularity?{report_granularity:reportGranularity}:{}), ...(reportGroup?{report_group:reportGroup}:{}), ...(organizationKind?{organization_kind:organizationKind}:{}),...(definitionKind?{definition_kind:definitionKind}:{}),...(productDefinitionId?{product_definition_id:productDefinitionId}:{}),...(productTypeScope?{product_type_scope:productTypeScope}:{}), ...delayedText, filterKey, sortKey: sort.key, descending: sort.descending, ...(masterFields?{filters:advancedFilters}:{}) };
+  const criteria = { entity, ...(reportFrom?{report_from:reportFrom}:{}),...(reportTo?{report_to:reportTo}:{}), ...(reportGranularity?{report_granularity:reportGranularity}:{}), ...(reportGroup?{report_group:reportGroup}:{}), ...(reportFilters?{report_filters:reportFilters}:{}), ...(organizationKind?{organization_kind:organizationKind}:{}),...(definitionKind?{definition_kind:definitionKind}:{}),...(productDefinitionId?{product_definition_id:productDefinitionId}:{}),...(productTypeScope?{product_type_scope:productTypeScope}:{}), ...delayedText, filterKey, sortKey: sort.key, descending: sort.descending, ...(masterFields?{filters:advancedFilters}:{}) };
   const grid = useQuery({
     queryKey: ["purchase-grid", user?.company_id, user?.id, user?.role, criteria, page, size],
     queryFn: () => (pageReader??(masterGrid?listMasterGrid:salesGrid?listSalesGrid:listPurchaseGrid))({ data: { ...criteria, offset: page * size, limit: size } }),

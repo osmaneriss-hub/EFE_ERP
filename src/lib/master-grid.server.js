@@ -34,6 +34,7 @@ function query(db,user,criteria){
  if((periodReport||invoiceReport)&&(!criteria.report_from||!criteria.report_to))throw Error("Dönem raporu için iki tarih gerekli.");
  if(criteria.report_granularity!==undefined&&(entity!=="ProductSalesPeriodReport"||!["day","month"].includes(criteria.report_granularity)))throw Error("Satış raporu periyodu geçersiz.");
  if(criteria.report_group!==undefined&&(entity!=="ProductSalesPeriodReport"||!["detail","product","customer","representative","customer_product","representative_product","customer_representative"].includes(criteria.report_group)))throw Error("Satış raporu gruplaması geçersiz.");
+ if(criteria.report_filters!==undefined&&entity!=="ProductSalesPeriodReport")throw Error("Satış raporu filtre kapsamı geçersiz.");
  if(criteria.report_from!==undefined||criteria.report_to!==undefined){
   if(!(movementReport||periodReport||invoiceReport)||!admin)throw Error("Rapor tarih kapsamı geçersiz.");
   const from=criteria.report_from,to=criteria.report_to;

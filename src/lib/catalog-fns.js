@@ -1,5 +1,6 @@
 import {applicationAreas} from "./product-identity.js";
 import {productTypes} from "./product-types.js";
+import {productReportFiltersSchema} from "./product-report-filters.js";
 import {masterGridFields} from "./master-grid.js";
 import {readMasterGrid} from "./master-grid.server.js";
 import { purchaseGridFields } from "./purchase-grid.js";
@@ -193,7 +194,7 @@ export const getCollectionPreference=createServerFn({method:"GET"}).middleware([
 
 export const listMasterGrid=createServerFn({method:"GET"}).middleware([requireUser]).validator(z.object({
  filters:z.array(z.object({field:z.string().max(60),operator:z.enum(["eq","contains","gte","lte"]),value:z.string().trim().min(1).max(150)})).max(5).optional(),
- entity:z.enum(Object.keys(masterGridFields)),report_from:z.iso.date().optional(),report_to:z.iso.date().optional(),report_granularity:z.enum(["day","month"]).optional(),report_group:z.enum(["detail","product","customer","representative","customer_product","representative_product","customer_representative"]).optional(),definition_kind:z.string().max(40).optional(),product_definition_id:recordId.optional(),product_type_scope:z.enum(productTypes).optional(),search:z.string().max(200).default(""),filterKey:z.string().max(40).default(""),filterValue:z.string().max(200).default(""),sortKey:z.string().max(40).default(""),descending:z.boolean().default(false),limit:z.number().int().min(1).max(500).default(50),offset:z.number().int().nonnegative().max(Number.MAX_SAFE_INTEGER).default(0),
+ entity:z.enum(Object.keys(masterGridFields)),report_from:z.iso.date().optional(),report_to:z.iso.date().optional(),report_granularity:z.enum(["day","month"]).optional(),report_group:z.enum(["detail","product","customer","representative","customer_product","representative_product","customer_representative"]).optional(),report_filters:productReportFiltersSchema.optional(),definition_kind:z.string().max(40).optional(),product_definition_id:recordId.optional(),product_type_scope:z.enum(productTypes).optional(),search:z.string().max(200).default(""),filterKey:z.string().max(40).default(""),filterValue:z.string().max(200).default(""),sortKey:z.string().max(40).default(""),descending:z.boolean().default(false),limit:z.number().int().min(1).max(500).default(50),offset:z.number().int().nonnegative().max(Number.MAX_SAFE_INTEGER).default(0),
 })).handler(({data,context})=>readMasterGrid(context.db,context.user,data));
 
 export const getDepositProductPage=createServerFn({method:"GET"}).middleware([permissionRead("system:admin")]).validator(z.object({search:z.string().max(150).default(""),mode:z.enum(["search","code","barcode"]).default("search"),manufacturer_id:z.string().max(64).optional(),offset:z.number().int().nonnegative().max(Number.MAX_SAFE_INTEGER).default(0)})).handler(async({data,context:{db,user}})=>(await import("./deposit-product-picker.server.js")).depositProductPage(db,user,data));

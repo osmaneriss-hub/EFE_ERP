@@ -10,13 +10,13 @@ const repName="CASE WHEN "+snap+" THEN coalesce(json_extract(i.data,'$.represent
 const repStatus="CASE WHEN "+snap+" THEN CASE WHEN json_extract(i.data,'$.representative_snapshot.representative_id') IS NULL THEN 'Temsilci atanmamış' ELSE 'Belge anı kayıtlı' END ELSE 'Eski / doğrulanmamış belge' END";
 function eventSelect(source,type,date,sign,condition,missingDate="0"){
  return "SELECT doc_id||':"+type+":'||line_index id,created_date,updated_date,'"+type+"' event_type,doc_id,doc_no,source_doc_no,"+
- date+" event_date,party_id,party_name,representative_id,representative_name,representative_status,currency,product_id,product_name,"+
+ date+" event_date,party_id,party_name,representative_id,representative_name,representative_status,invoice_type,document_status,currency,product_id,product_name,"+
  "qty_m,net_c,vat_c,gross_c,cost_c,"+sign+" event_sign,"+missingDate+" missing_event_date,missing_source FROM "+source+" WHERE "+condition;
 }
 function buildEvents(user,from,to){
  const salesInvoice="sales_invoice_lines AS (SELECT i.id doc_id,CAST(j.key AS TEXT) line_index,i.created_date,i.updated_date,"+
  "json_extract(i.data,'$.doc_no') doc_no,json_extract(i.data,'$.doc_no') source_doc_no,json_extract(i.data,'$.invoice_date') invoice_date,"+
- "json_extract(i.data,'$.cancel_date') cancel_date,json_extract(i.data,'$.status') status,json_extract(i.data,'$.party_id') party_id,"+
+ "json_extract(i.data,'$.cancel_date') cancel_date,json_extract(i.data,'$.status') status,json_extract(i.data,'$.invoice_type') invoice_type,json_extract(i.data,'$.status') document_status,json_extract(i.data,'$.party_id') party_id,"+
  "json_extract(i.data,'$.party_name') party_name,"+repId+" representative_id,"+repName+" representative_name,"+repStatus+" representative_status,"+
  "coalesce(json_extract(i.data,'$.currency'),'TRY') currency,json_extract(j.value,'$.product_id') product_id,json_extract(j.value,'$.product_name') product_name,"+
  qty("j.value")+" qty_m,"+amount("j.value","line_net")+" net_c,"+amount("j.value","line_vat")+" vat_c,"+
@@ -25,7 +25,7 @@ function buildEvents(user,from,to){
  "AND json_extract(i.data,'$.status') IN ('posted','cancelled') AND j.type='object')";
  const salesReturn="sales_return_lines AS (SELECT r.id doc_id,CAST(j.key AS TEXT) line_index,r.created_date,r.updated_date,"+
  "json_extract(r.data,'$.doc_no') doc_no,coalesce(json_extract(r.data,'$.invoice_no'),json_extract(i.data,'$.doc_no')) source_doc_no,"+
- "json_extract(r.data,'$.return_date') return_date,json_extract(r.data,'$.reversal_date') reversal_date,json_extract(r.data,'$.status') status,"+
+ "json_extract(r.data,'$.return_date') return_date,json_extract(r.data,'$.reversal_date') reversal_date,json_extract(r.data,'$.status') status,json_extract(i.data,'$.invoice_type') invoice_type,json_extract(r.data,'$.status') document_status,"+
  "json_extract(r.data,'$.party_id') party_id,json_extract(r.data,'$.party_name') party_name,"+
  "CASE WHEN i.id IS NULL THEN '__legacy__' ELSE "+repId+" END representative_id,"+
  "CASE WHEN i.id IS NULL THEN 'Eski / doğrulanmamış belge' ELSE "+repName+" END representative_name,"+
@@ -38,7 +38,7 @@ function buildEvents(user,from,to){
  "AND json_extract(r.data,'$.status') IN ('posted','reversed') AND j.type='object')";
  const purchaseInvoice="purchase_invoice_lines AS (SELECT i.id doc_id,CAST(j.key AS TEXT) line_index,i.created_date,i.updated_date,"+
  "json_extract(i.data,'$.doc_no') doc_no,json_extract(i.data,'$.doc_no') source_doc_no,json_extract(i.data,'$.invoice_date') invoice_date,"+
- "json_extract(i.data,'$.status') status,json_extract(i.data,'$.party_id') party_id,json_extract(i.data,'$.party_name') party_name,"+
+ "json_extract(i.data,'$.status') status,json_extract(i.data,'$.invoice_type') invoice_type,json_extract(i.data,'$.status') document_status,json_extract(i.data,'$.party_id') party_id,json_extract(i.data,'$.party_name') party_name,"+
  "'__not_applicable__' representative_id,'Uygulanmaz' representative_name,'Uygulanmaz' representative_status,coalesce(json_extract(i.data,'$.currency'),'TRY') currency,"+
  "json_extract(j.value,'$.product_id') product_id,json_extract(j.value,'$.product_name') product_name,"+qty("j.value")+" qty_m,"+
  amount("j.value","line_net")+" net_c,"+amount("j.value","line_vat")+" vat_c,"+amount("j.value","line_gross")+" gross_c,NULL cost_c,0 missing_source "+
@@ -47,7 +47,7 @@ function buildEvents(user,from,to){
  const pLine="json_extract(i.data,'$.lines[' || CAST(json_extract(r.data,'$.line_index') AS TEXT) || ']')";
  const purchaseReturn="purchase_return_lines AS (SELECT r.id doc_id,coalesce(CAST(json_extract(r.data,'$.line_index') AS TEXT),'0') line_index,r.created_date,r.updated_date,"+
  "json_extract(r.data,'$.doc_no') doc_no,coalesce(json_extract(r.data,'$.invoice_no'),json_extract(i.data,'$.doc_no')) source_doc_no,"+
- "json_extract(r.data,'$.return_date') return_date,json_extract(r.data,'$.status') status,json_extract(r.data,'$.party_id') party_id,json_extract(r.data,'$.party_name') party_name,"+
+ "json_extract(r.data,'$.return_date') return_date,json_extract(r.data,'$.status') status,json_extract(i.data,'$.invoice_type') invoice_type,json_extract(r.data,'$.status') document_status,json_extract(r.data,'$.party_id') party_id,json_extract(r.data,'$.party_name') party_name,"+
  "'__not_applicable__' representative_id,'Uygulanmaz' representative_name,'Uygulanmaz' representative_status,coalesce(json_extract(i.data,'$.currency'),'TRY') currency,"+
  "json_extract("+pLine+",'$.product_id') product_id,json_extract("+pLine+",'$.product_name') product_name,"+qty("r.data")+" qty_m,"+
  amount("r.data","total_net")+" net_c,"+amount("r.data","total_vat")+" vat_c,"+amount("r.data","total_gross")+" gross_c,NULL cost_c,"+
@@ -55,7 +55,7 @@ function buildEvents(user,from,to){
  "FROM records r LEFT JOIN records i ON i.company_id=r.company_id AND i.entity='PurchaseInvoice' AND i.id=json_extract(r.data,'$.invoice_id') "+
  "WHERE r.company_id=? AND r.entity='PurchaseReturn' AND json_extract(r.data,'$.status')='posted')";
  const issue="SELECT doc_id||':sales_cancel_date_missing:'||line_index id,created_date,updated_date,'sales_cancel_date_missing' event_type,"+
- "doc_id,doc_no,source_doc_no,invoice_date event_date,party_id,party_name,representative_id,representative_name,representative_status,currency,"+
+ "doc_id,doc_no,source_doc_no,invoice_date event_date,party_id,party_name,representative_id,representative_name,representative_status,invoice_type,document_status,currency,"+
  "product_id,product_name,NULL qty_m,NULL net_c,NULL vat_c,NULL gross_c,NULL cost_c,0 event_sign,1 missing_event_date,0 missing_source "+
  "FROM sales_invoice_lines WHERE status='cancelled' AND efe_period_date(cancel_date)=0 AND "+between("invoice_date");
  const events=[
@@ -173,7 +173,40 @@ function productSummary(){
  status("a")+" data_status,p.data raw FROM records p LEFT JOIN (SELECT product_id,"+aggregates("e",true)+
  " FROM events e GROUP BY product_id) a ON a.product_id=p.id WHERE p.company_id=? AND p.entity='Product'";
 }
-function groupedReport(entity,granularity="month",grouping="detail"){
+function reportEventSource(user,filters={}){
+ const active=Object.entries(filters).filter(([,value])=>typeof value==="string"&&value.trim());
+ if(!active.length)return {sql:"SELECT ev.* FROM events ev",params:[]};
+ const where=[],params=[user.company_id,user.company_id];
+ const contains=(expression,value)=>{where.push("instr(efe_master_fold(coalesce("+expression+",'')),efe_master_fold(?))>0");params.push(value.trim());};
+ const exact=(expression,value)=>{where.push(expression+"=?");params.push(value);};
+ const definition=(alias,field,kind,value)=>{
+  where.push("EXISTS (SELECT 1 FROM records d WHERE d.company_id="+alias+".company_id AND d.entity='CatalogDefinition' AND d.id=json_extract("+alias+".data,'$."+field+"') AND json_extract(d.data,'$.kind')='"+kind+"' AND (instr(efe_master_fold(coalesce(json_extract(d.data,'$.code'),'')),efe_master_fold(?))>0 OR instr(efe_master_fold(coalesce(json_extract(d.data,'$.name'),'')),efe_master_fold(?))>0))");
+  params.push(value.trim(),value.trim());
+ };
+ const f=filters;
+ if(f.party_code)contains("json_extract(fc.data,'$.code')",f.party_code);
+ if(f.party_type)exact("json_extract(fc.data,'$.party_type')",f.party_type);
+ for(const [key,field,kind] of [["party_group","party_group_id","party_group"],["segment","segment_id","segment"],["chain","chain_id","chain"],["region","region_id","region"]])if(f[key])definition("fc",field,kind,f[key]);
+ if(f.representative){
+  where.push("(instr(efe_master_fold(coalesce(ev.representative_name,'')),efe_master_fold(?))>0 OR EXISTS (SELECT 1 FROM records d WHERE d.company_id=fp.company_id AND d.entity='CatalogDefinition' AND d.id=ev.representative_id AND json_extract(d.data,'$.kind')='representative' AND (instr(efe_master_fold(coalesce(json_extract(d.data,'$.code'),'')),efe_master_fold(?))>0 OR instr(efe_master_fold(coalesce(json_extract(d.data,'$.name'),'')),efe_master_fold(?))>0)))");
+  params.push(f.representative.trim(),f.representative.trim(),f.representative.trim());
+ }
+ if(f.product_code)contains("json_extract(fp.data,'$.code')",f.product_code);
+ if(f.product_type)exact("json_extract(fp.data,'$.product_type')",f.product_type);
+ for(const [key,field,kind] of [["category","category_id","category"],["subcategory","subcategory_id","subcategory"],["product_group","product_group_id","product_group"],["brand","brand_id","brand"],["manufacturer","manufacturer_id","manufacturer"]])if(f[key])definition("fp",field,kind,f[key]);
+ if(f.distributor){
+  where.push("EXISTS (SELECT 1 FROM records d WHERE d.company_id=fp.company_id AND d.entity='OrganizationUnit' AND d.id=json_extract(fp.data,'$.distributor_id') AND json_extract(d.data,'$.kind')='distributor' AND (instr(efe_master_fold(coalesce(json_extract(d.data,'$.code'),'')),efe_master_fold(?))>0 OR instr(efe_master_fold(coalesce(json_extract(d.data,'$.name'),'')),efe_master_fold(?))>0))");
+  params.push(f.distributor.trim(),f.distributor.trim());
+ }
+ if(f.event_type)exact("ev.event_type",f.event_type);
+ if(f.document_status)exact("ev.document_status",f.document_status);
+ if(f.invoice_type)contains("ev.invoice_type",f.invoice_type);
+ if(f.doc_no)contains("ev.doc_no",f.doc_no);
+ if(f.source_doc_no)contains("ev.source_doc_no",f.source_doc_no);
+ return {sql:"SELECT ev.* FROM events ev LEFT JOIN records fc ON fc.company_id=? AND fc.entity='Party' AND fc.id=ev.party_id LEFT JOIN records fp ON fp.company_id=? AND fp.entity='Product' AND fp.id=ev.product_id WHERE "+where.join(" AND "),params};
+}
+
+function groupedReport(entity,granularity="month",grouping="detail",eventSource="SELECT ev.* FROM events ev"){
  const byPeriod=entity==="ProductSalesPeriodReport";
  const byParty=entity==="ProductPartyPerformanceReport";
  const periodKey="CASE WHEN e.missing_event_date>0 OR efe_period_date(e.event_date)=0 THEN '__undated__' ELSE substr(e.event_date,1,"+(granularity==="day"?10:7)+") END";
@@ -200,7 +233,7 @@ function groupedReport(entity,granularity="month",grouping="detail"){
    (dimensions.representative?"max(e.representative_name)":"'Tüm temsilciler'")+" representative_name,"+
    (dimensions.representative?"max(e.representative_status)":"'Toplu temsilci grubu'")+" representative_status,"+
    (dimensions.product?"e.product_id":"NULL")+" product_id,"+(dimensions.product?"max(e.product_name)":"'Tüm ürünler'")+" product_name,"+
-   aggregates("e",false)+" FROM events e WHERE e.event_type IN "+salesRows+" AND e.product_id IS NOT NULL GROUP BY "+groupParts.join(",");
+   aggregates("e",false)+" FROM ("+eventSource+") e WHERE e.event_type IN "+salesRows+" AND e.product_id IS NOT NULL GROUP BY "+groupParts.join(",");
  }else{
   const key=byParty?"coalesce(e.party_id,'__missing_party__')||':'||coalesce(e.product_id,'__missing_product__')":"coalesce(e.representative_id,'__legacy__')||':'||coalesce(e.product_id,'__missing_product__')";
   const groupBy=byParty?"e.party_id,e.product_id":"e.representative_id,e.product_id";
@@ -208,7 +241,7 @@ function groupedReport(entity,granularity="month",grouping="detail"){
    "max(e.party_id) party_id,max(e.party_name) party_name,max(e.representative_id) representative_id,"+
    "max(e.representative_name) representative_name,max(e.representative_status) representative_status,"+
    aggregates("e",false)+(byParty?",count(distinct e.representative_id) representative_history_count":",count(distinct e.party_id) customer_count")+
-   " FROM events e WHERE e.event_type IN "+salesRows+" AND e.product_id IS NOT NULL GROUP BY "+groupBy;
+   " FROM ("+eventSource+") e WHERE e.event_type IN "+salesRows+" AND e.product_id IS NOT NULL GROUP BY "+groupBy;
  }
  const nSales="coalesce(g.missing_sales_amount_count,0)+coalesce(g.missing_event_date_count,0)";
  const nCost="coalesce(g.missing_sales_cost_count,0)+coalesce(g.missing_event_date_count,0)";
@@ -244,7 +277,7 @@ function groupedReport(entity,granularity="month",grouping="detail"){
  "LEFT JOIN records c ON c.company_id=? AND c.entity='Party' AND c.id=g.party_id "+
  "LEFT JOIN records rep ON rep.company_id=? AND rep.entity='CatalogDefinition' AND rep.id=g.representative_id AND json_extract(rep.data,'$.kind')='representative'";
 }
-export function invoiceReportSource(db,user,{entity,report_from:from,report_to:to,report_granularity="month",report_group="detail"}){
+export function invoiceReportSource(db,user,{entity,report_from:from,report_to:to,report_granularity="month",report_group="detail",report_filters={}}){
  registerPeriodStockFunctions(db);
  db.function("efe_invoice_margin",{deterministic:true,useBigIntArguments:true},(net,cost)=>net===null||cost===null||net<=0n?null:fmt(divRound((net-cost)*10000n,net),2));
  const built=buildEvents(user,from,to),baseParams=[...built.params,from,to];
@@ -271,7 +304,8 @@ export function invoiceReportSource(db,user,{entity,report_from:from,report_to:t
    "LEFT JOIN records rep ON rep.company_id=? AND rep.entity='CatalogDefinition' AND rep.id=e.representative_id AND json_extract(rep.data,'$.kind')='representative'"};
  }
  if(entity==="ProductPartyPerformanceReport"||entity==="ProductRepresentativePerformanceReport"||entity==="ProductSalesPeriodReport"){
-  return {params:[...baseParams,user.company_id,user.company_id,user.company_id],sql:built.cte+" "+groupedReport(entity,report_granularity,report_group)};
+  const filtered=entity==="ProductSalesPeriodReport"?reportEventSource(user,report_filters):{sql:"SELECT ev.* FROM events ev",params:[]};
+  return {params:[...built.params,...filtered.params,from,to,user.company_id,user.company_id,user.company_id],sql:built.cte+" "+groupedReport(entity,report_granularity,report_group,filtered.sql)};
  }
  return {params:[...baseParams,user.company_id],sql:built.cte+" "+productSummary()};
 }
