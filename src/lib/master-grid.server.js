@@ -24,9 +24,23 @@ function query(db,user,criteria){
  const movementProjection={product_code:linked("Product","product_id","code"),current_product_name:linked("Product","product_id","name"),current_unit:linked("Product","product_id","unit")};
  const periodProjection=periodStockProjection(stockProjection);
  if(periodReport)registerPeriodStockFunctions(db);
+ const logisticsProjection=entity==="Vehicle"?{
+  distributor_name:linked("OrganizationUnit","distributor_id","name"," AND json_extract(d.data,'$.kind')='distributor'"),
+  default_driver_name:linked("Driver","default_driver_id","full_name"),
+  warehouse_name:linked("Warehouse","warehouse_id","name"),
+ }:entity==="Driver"?{
+  distributor_name:linked("OrganizationUnit","distributor_id","name"," AND json_extract(d.data,'$.kind')='distributor'"),
+ }:entity==="DistributionRoute"?{
+  distributor_name:linked("OrganizationUnit","distributor_id","name"," AND json_extract(d.data,'$.kind')='distributor'"),
+  region_name:linked("CatalogDefinition","region_id","name"," AND json_extract(d.data,'$.kind')='region'"),
+  default_vehicle_plate:linked("Vehicle","default_vehicle_id","plate"),
+  default_driver_name:linked("Driver","default_driver_id","full_name"),
+  weekdays_text:"json_extract(r.data,'$.weekdays')",
+  stop_count:"json_array_length(coalesce(json_extract(r.data,'$.stops'),'[]'))",
+ }: {};
  const projection=Object.keys(fields).map(key=>{
   const link=definitionNames[entity]?.[key];
-  const value=periodReport&&Object.hasOwn(periodProjection,key)?periodProjection[key]:stockReport&&Object.hasOwn(stockProjection,key)?stockProjection[key]:movementReport&&Object.hasOwn(movementProjection,key)?movementProjection[key]:child&&Object.hasOwn(childProjection,key)?childProjection[key]:entity==="Product"&&key==="distributor_name"?`(SELECT json_extract(d.data,'$.name') FROM records d WHERE d.company_id=r.company_id AND d.entity='OrganizationUnit' AND json_extract(d.data,'$.kind')='distributor' AND d.id=json_extract(r.data,'$.distributor_id'))`:link?`(SELECT json_extract(d.data,'$.name') FROM records d WHERE d.company_id=r.company_id AND d.entity='CatalogDefinition' AND d.id=json_extract(r.data,'$.${link}'))`:`json_extract(r.data,'$.${key}')`;
+  const value=periodReport&&Object.hasOwn(periodProjection,key)?periodProjection[key]:stockReport&&Object.hasOwn(stockProjection,key)?stockProjection[key]:movementReport&&Object.hasOwn(movementProjection,key)?movementProjection[key]:child&&Object.hasOwn(childProjection,key)?childProjection[key]:Object.hasOwn(logisticsProjection,key)?logisticsProjection[key]:entity==="Product"&&key==="distributor_name"?`(SELECT json_extract(d.data,'$.name') FROM records d WHERE d.company_id=r.company_id AND d.entity='OrganizationUnit' AND json_extract(d.data,'$.kind')='distributor' AND d.id=json_extract(r.data,'$.distributor_id'))`:link?`(SELECT json_extract(d.data,'$.name') FROM records d WHERE d.company_id=r.company_id AND d.entity='CatalogDefinition' AND d.id=json_extract(r.data,'$.${link}'))`:`json_extract(r.data,'$.${key}')`;
   return value+" AS "+quote(key);
  });
  const invoiceReport=["ProductInvoiceSummaryReport","ProductInvoiceLineReport","ProductPartyPerformanceReport","ProductRepresentativePerformanceReport","ProductSalesPeriodReport"].includes(entity);
