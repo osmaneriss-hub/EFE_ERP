@@ -36,13 +36,17 @@ test("054 yedeği güncel şemaya yükselir, eski kayıtları ve lojistik indeks
   try{
     assert.equal(upgraded.prepare("PRAGMA user_version").get().user_version,CURRENT_SCHEMA);
     assert.deepEqual(upgraded.prepare("SELECT * FROM records ORDER BY id").all(),before);
-    for(const name of ["vehicle_code_company_unique","vehicle_plate_company_unique","driver_code_company_unique","distribution_route_code_company_unique"])
+    for(const name of ["vehicle_code_company_unique","vehicle_plate_company_unique","driver_code_company_unique","distribution_route_code_company_unique","distribution_route_stop_sequence_unique"])
       assert.equal(upgraded.prepare("SELECT name FROM sqlite_master WHERE type='index' AND name=?").get(name)?.name,name);
     const add=upgraded.prepare("INSERT INTO records VALUES(?,?,?,?,?,?)");
     add.run("demo","Vehicle","v1","2026-01-01","2026-01-01",JSON.stringify({code:"V1",plate:"06 AB 006"}));
     assert.throws(()=>add.run("demo","Vehicle","v2","2026-01-01","2026-01-01",JSON.stringify({code:"V2",plate:"06-AB-006"})),/UNIQUE/);
     upgraded.prepare("INSERT INTO companies VALUES(?,?)").run("other","Diğer şirket");
     add.run("other","Vehicle","v3","2026-01-01","2026-01-01",JSON.stringify({code:"V3",plate:"06 AB 006"}));
+    const addStop=upgraded.prepare("INSERT INTO records VALUES(?,?,?,?,?,?)");
+    addStop.run("demo","DistributionRouteStop","stop-1","2026-01-01","2026-01-01",JSON.stringify({route_id:"route-1",sequence:1}));
+    assert.throws(()=>addStop.run("demo","DistributionRouteStop","stop-2","2026-01-01","2026-01-01",JSON.stringify({route_id:"route-1",sequence:1})),/UNIQUE/);
+    addStop.run("other","DistributionRouteStop","stop-3","2026-01-01","2026-01-01",JSON.stringify({route_id:"route-1",sequence:1}));
   }finally{upgraded.close();}
 });
 test("Yedek açık WAL verisini içerir; ayrı geri yükleme ve üzerine yazmama",async t=>{
