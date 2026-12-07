@@ -141,7 +141,7 @@ test("sevk anında rota varsayılan araç ve şoförü snapshot olarak irsaliyey
   assert.equal(result.vehicle_id,vehicle.id);assert.equal(result.vehicle_plate_snapshot,"42 TR 042");
   assert.equal(result.driver_id,driver.id);assert.equal(result.driver_name_snapshot,"Rota Şoförü");
   assert.equal(result.route_id,route.id);assert.equal(result.route_code_snapshot,"RUT-TR");
-  assert.equal(result.route_stop_sequence_snapshot,1);assert.equal(result.delivery_address_snapshot.city,"Konya");
+  assert.equal(result.route_stop_sequence_snapshot,1);assert.equal(result.delivery_address_snapshot.city,"Konya");assert.equal(result.delivery_city_snapshot,"Konya");assert.equal(result.delivery_address_label_snapshot,"Merkez");
   assert.equal(result.delivery_result,"delivered");assert.ok(result.dispatch_at);
   const otherParty=await write(sr=>sr.entities.Party.create({code:"OTHER-ROUTE",legal_name:"Başka müşteri",party_type:"customer",is_active:true}));
   const otherRoute=await write(sr=>saveCatalogMaster(sr,"DistributionRoute",{code:"RUT-OTHER",name:"Diğer müşteri rotası",default_vehicle_id:vehicle.id,default_driver_id:driver.id,is_active:true}));
