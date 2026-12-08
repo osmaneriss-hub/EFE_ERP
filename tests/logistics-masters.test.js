@@ -115,3 +115,23 @@ test("successful delivery updates route-stop visit history once",async t=>{
  assert.equal(stop.last_visit_delivery_note_id,setup.note.id);
  assert.equal(stop.last_visit_result,"delivered");
 });
+
+test("daily dispatch planning excludes inactive relational stops and never duplicates orders across generic and exact addresses",async t=>{
+ const {write}=await fixture(t);
+ await write(async s=>{
+  const route=await s.entities.DistributionRoute.create({code:"B35",name:"Dispatch",is_active:true,weekdays:[]});
+  const party=await s.entities.Party.create({code:"B35-C",legal_name:"Dispatch customer",party_type:"customer",is_active:true});
+  const generic=await s.entities.DistributionRouteStop.create({route_id:route.id,sequence:1,party_id:party.id,is_active:true});
+  const exact=await s.entities.DistributionRouteStop.create({route_id:route.id,sequence:2,party_id:party.id,address_id:"addr-1",is_active:true});
+  const order=await s.entities.SalesOrder.create({doc_no:"B35-SO",party_id:party.id,status:"approved",delivery_address_snapshot:{id:"addr-1"},lines:[{product_id:"P1",qty:4,delivered_qty:1}]});
+  let plan=await distributionRouteDayPlan(s,{date:"2026-12-09",route_id:route.id});
+  assert.equal(plan.open_order_count,1);
+  assert.equal(plan.routes[0].stops.find(x=>x.id===generic.id).open_order_count,0);
+  assert.equal(plan.routes[0].stops.find(x=>x.id===exact.id).open_orders[0].id,order.id);
+  await s.entities.DistributionRoute.update(route.id,{stops:[{sequence:1,party_id:party.id,is_active:true}]});
+  await s.entities.DistributionRouteStop.update(generic.id,{is_active:false});
+  await s.entities.DistributionRouteStop.update(exact.id,{is_active:false});
+  plan=await distributionRouteDayPlan(s,{date:"2026-12-09",route_id:route.id});
+  assert.equal(plan.route_count,0);
+ });
+});

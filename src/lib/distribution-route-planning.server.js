@@ -7,7 +7,7 @@ export async function distributionRouteDayPlan(sr,{date,route_id,distributor_id}
  if(!validDate(date))throw new Error("Dağıtım planı için geçerli YYYY-AA-GG tarihi gereklidir.");
  const weekday=isoWeekday(date);
  const [allRoutes,allStops,orders]=await Promise.all([
-  sr.entities.DistributionRoute.filter({is_active:true}),sr.entities.DistributionRouteStop.filter({is_active:true}),
+  sr.entities.DistributionRoute.filter({is_active:true}),sr.entities.DistributionRouteStop.filter(),
   sr.entities.SalesOrder.filter({status:{$in:["approved","partially_delivered"]}}),
  ]);
  const stopsByRoute=new Map();for(const stop of allStops){const list=stopsByRoute.get(stop.route_id)??[];list.push(stop);stopsByRoute.set(stop.route_id,list);}
@@ -16,7 +16,7 @@ export async function distributionRouteDayPlan(sr,{date,route_id,distributor_id}
   const remaining=(order.lines??[]).map(line=>({...line,remaining_qty:Number(((Number(line.qty)||0)-(Number(line.delivered_qty)||0)).toFixed(3))})).filter(line=>line.remaining_qty>0);
   if(!remaining.length)continue;
   const list=ordersByParty.get(order.party_id)??[];
-  list.push({id:order.id,doc_no:order.doc_no,delivery_address_id:order.delivery_address_id??null,order_date:order.order_date??null,promised_date:order.promised_date??null,status:order.status,
+  list.push({id:order.id,doc_no:order.doc_no,delivery_address_id:order.delivery_address_id??order.delivery_address_snapshot?.id??null,order_date:order.order_date??null,promised_date:order.promised_date??null,status:order.status,
    remaining_qty:Number(remaining.reduce((sum,line)=>sum+line.remaining_qty,0).toFixed(3)),line_count:remaining.length,lines:remaining});ordersByParty.set(order.party_id,list);
  }
  const result=[];
@@ -24,7 +24,7 @@ export async function distributionRouteDayPlan(sr,{date,route_id,distributor_id}
   if(route_id&&route.id!==route_id)continue;if(distributor_id&&route.distributor_id!==distributor_id)continue;
   if(route.valid_from&&date<route.valid_from)continue;if(route.valid_to&&date>route.valid_to)continue;
   const weekdays=Array.isArray(route.weekdays)?route.weekdays:[];if(weekdays.length&&!weekdays.includes(weekday))continue;
-  const relational=stopsByRoute.get(route.id)??[];const source=relational.length?relational:(route.stops??[]).filter(stop=>stop.is_active!==false);
+  const relational=stopsByRoute.get(route.id)??[];const source=relational.length?relational.filter(stop=>stop.is_active===true):(route.stops??[]).filter(stop=>stop.is_active!==false);
   const due=[];let skipped=0;
   for(const stop of source.slice().sort((a,b)=>(a.sequence??0)-(b.sequence??0))){
    const frequency=stop.visit_frequency_days;let nextVisitDate=null;
@@ -35,8 +35,12 @@ export async function distributionRouteDayPlan(sr,{date,route_id,distributor_id}
     if(date<nextVisitDate){skipped++;continue;}
    }
    const partyOrders=ordersByParty.get(stop.party_id)??[];
-   const partyStopCount=source.filter(candidate=>candidate.party_id===stop.party_id).length;
-   const openOrders=partyOrders.filter(order=>order.delivery_address_id?(!stop.address_id||order.delivery_address_id===stop.address_id):partyStopCount===1);
+   const partyStops=source.filter(candidate=>candidate.party_id===stop.party_id);
+   const openOrders=partyOrders.filter(order=>{
+    if(!order.delivery_address_id)return partyStops.length===1;
+    const exact=partyStops.filter(candidate=>candidate.address_id===order.delivery_address_id);
+    return exact.length===1?exact[0]===stop:exact.length===0&&partyStops.length===1&&!stop.address_id;
+   });
    due.push({id:stop.id??null,route_id:route.id,sequence:stop.sequence,party_id:stop.party_id,party_name:stop.party_name??null,
     address_id:stop.address_id??null,address_snapshot:stop.address_snapshot??null,planned_arrival:stop.planned_arrival??null,
     service_minutes:stop.service_minutes??0,visit_frequency_days:frequency??null,last_visit_date:stop.last_visit_date??null,
