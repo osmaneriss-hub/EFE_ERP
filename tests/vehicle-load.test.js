@@ -4,7 +4,7 @@ import {mkdtempSync,rmSync} from "node:fs";
 import {tmpdir} from "node:os";
 import {join} from "node:path";
 import {inTransaction,companyStore} from "../src/lib/database.server.js";
-import {createVehicleLoadManifest,listVehicleLoadManifests,confirmVehicleLoadManifest,recordVehicleReturnCheck,recordVehicleReturnWithFuel,reconcileVehicleReturnStock,vehicleLoadOptions} from "../src/lib/vehicle-load.server.js";
+import {createVehicleLoadManifest,listVehicleLoadManifests,confirmVehicleLoadManifest,recordVehicleReturnCheck,recordVehicleReturnWithFuel,reconcileVehicleReturnStock,vehicleLoadOptions,prepareRouteVehicleLoad} from "../src/lib/vehicle-load.server.js";
 
 import {issueLots,warehouseByKind,stockLotsRaw} from "../src/lib/stock.server.js";
 
@@ -330,4 +330,29 @@ test("delivery matches the customer's selected address when a route contains mul
  assert.equal(result.note.route_stop_id,result.stop2.id);
  assert.equal(result.note.route_stop_sequence_snapshot,2);
  assert.equal(result.note.delivery_address_label_snapshot,"Şube");
+});
+
+test("route load preview aggregates multiple customers without stock writes and rejects invalid orders",async t=>{
+ const {write,base}=await fixture(t);
+ const data=await write(async s=>{
+  const route=await s.entities.DistributionRoute.create({code:"B36",name:"Route",is_active:true,weekdays:[]});
+  const orders=[];
+  for(let n=1;n<=2;n++){
+   const party=await s.entities.Party.create({code:"B36-C"+n,legal_name:"Customer "+n,party_type:"customer",is_active:true});
+   await s.entities.DistributionRouteStop.create({route_id:route.id,sequence:n,party_id:party.id,is_active:true});
+   orders.push(await s.entities.SalesOrder.create({doc_no:"B36-SO"+n,party_id:party.id,status:"approved",lines:[{product_id:base.product.id,qty:n*5,delivered_qty:n}]}));
+  }
+  return {route,orders};
+ });
+ const input={vehicle_id:base.vehicle.id,driver_id:base.driver.id,source_warehouse_id:base.source.id,route_id:data.route.id,load_date:"2026-12-09",order_ids:data.orders.map(o=>o.id)};
+ const preview=await write(s=>prepareRouteVehicleLoad(s,input));
+ assert.equal(preview.preview_only,true);assert.equal(preview.customer_count,2);assert.equal(preview.order_count,2);
+ assert.equal(preview.lines.length,1);assert.equal(preview.lines[0].qty,12);assert.equal(preview.total_weight_kg,12);
+ assert.deepEqual(preview.orders.map(o=>o.lines[0].qty),[4,8]);
+ assert.equal((await write(s=>s.entities.VehicleLoadManifest.filter())).length,0);
+ assert.equal((await write(s=>s.entities.StockMovement.filter({warehouse_id:base.vehicleStock.id}))).length,0);
+ await assert.rejects(write(s=>prepareRouteVehicleLoad(s,{...input,order_ids:[input.order_ids[0],input.order_ids[0]]})),/farklı sipariş/);
+ await assert.rejects(write(s=>prepareRouteVehicleLoad(s,{...input,order_ids:[input.order_ids[0],"unassigned"]})),/rota duraklarına uygun/);
+ await write(s=>createVehicleLoadManifest(s,admin,{vehicle_id:base.vehicle.id,driver_id:base.driver.id,source_warehouse_id:base.source.id,order_id:input.order_ids[0],lines:[{product_id:base.product.id,qty:4}]}));
+ await assert.rejects(write(s=>prepareRouteVehicleLoad(s,input)),/açık araç yükleme/);
 });

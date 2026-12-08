@@ -35,7 +35,7 @@ import {
 import { createAssetImpl, depreciateImpl, disposeImpl } from "@/lib/assets.server";
 import { statementImpl } from "@/lib/statement.server";
 
-import { createVehicleLoadManifest as createVehicleLoadManifestImpl, listVehicleLoadManifests, confirmVehicleLoadManifest, recordVehicleReturnWithFuel, reconcileVehicleReturnStock, vehicleLoadOptions } from "./vehicle-load.server.js";
+import { createVehicleLoadManifest as createVehicleLoadManifestImpl, listVehicleLoadManifests, confirmVehicleLoadManifest, recordVehicleReturnWithFuel, reconcileVehicleReturnStock, vehicleLoadOptions, prepareRouteVehicleLoad } from "./vehicle-load.server.js";
 import { distributionRouteDayPlan } from "./distribution-route-planning.server.js";
 
 const sr = (ctx) => ctx.store;
@@ -645,3 +645,8 @@ export const getDistributionRouteDayPlan=createServerFn({method:"GET"})
   .middleware([permissionRead("dispatch:read")])
   .validator(z.object({date,route_id:id.optional(),distributor_id:id.optional()}))
   .handler(({data,context})=>distributionRouteDayPlan(sr(context),data));
+
+export const getRouteVehicleLoadPreview=createServerFn({method:"GET"})
+ .middleware([permissionRead("dispatch:write")])
+ .validator(z.object({vehicle_id:id,driver_id:id,source_warehouse_id:id,route_id:id,load_date:date,order_ids:z.array(id).min(1).max(100)}))
+ .handler(({data,context})=>prepareRouteVehicleLoad(sr(context),data));

@@ -3,6 +3,7 @@ import { fmt, scaled } from "./money.server.js";
 import { warehouseTransfer } from "./operations.server.js";
 import { permits } from "./permissions.js";
 import { createExpenseImpl } from "./cash.server.js";
+import { distributionRouteDayPlan } from "./distribution-route-planning.server.js";
 
 const positive = (value, label) => {
   if (typeof value !== "number" || !Number.isFinite(value) || value <= 0) throw new Error(label + " pozitif olmalıdır.");
@@ -87,6 +88,41 @@ async function planVehicleLoad(sr, input) {
     lines: normalized, line_count: normalized.length,
     ...(orderSnapshot?{order_id:orderSnapshot.id,order_no_snapshot:orderSnapshot.doc_no,party_id_snapshot:orderSnapshot.party_id,party_name_snapshot:orderSnapshot.party_name}:{}),
   };
+}
+
+// Read-only preparation: existing single-order manifest dispatch semantics remain unchanged.
+export async function prepareRouteVehicleLoad(sr, input) {
+  const ids=input.order_ids;
+  if(!Array.isArray(ids)||ids.length<1||ids.length>100||new Set(ids).size!==ids.length)throw new Error("1–100 farklı sipariş seçilmelidir.");
+  if(!input.route_id||!input.load_date)throw new Error("Rota ve yükleme tarihi zorunludur.");
+  const day=await distributionRouteDayPlan(sr,{date:input.load_date,route_id:input.route_id});
+  const route=day.routes[0];
+  if(!route)throw new Error("Seçilen tarihte etkin rota planı bulunamadı.");
+  const active=await sr.entities.VehicleLoadManifest.filter({status:{$in:["draft","loaded","in_transit"]}});
+  const selected=new Set(ids);
+  if(active.some(row=>selected.has(row.order_id)||(row.order_ids??[]).some(id=>selected.has(id))))throw new Error("Seçilen siparişin açık araç yükleme manifestosu zaten var.");
+  const assigned=new Map();
+  for(const stop of route.stops)for(const order of stop.open_orders){
+    if(!selected.has(order.id))continue;
+    if(assigned.has(order.id))throw new Error("Sipariş birden fazla rota durağına atanmış.");
+    assigned.set(order.id,{stop,order});
+  }
+  if(assigned.size!==ids.length)throw new Error("Seçilen siparişlerin tamamı günün rota duraklarına uygun olmalıdır.");
+  const totals=new Map(),orders=[];
+  for(const {stop,order} of assigned.values()){
+    const current=await sr.entities.SalesOrder.get(order.id);
+    if(current.distributor_id&&route.distributor_id&&current.distributor_id!==route.distributor_id)throw new Error("Sipariş ve rota distribütörü uyuşmuyor.");
+    const lines=[];
+    for(const [index,line] of (current.lines??[]).entries()){
+      const qty=scaled(line.qty,3)-scaled(line.delivered_qty??0,3);
+      if(qty<=0n)continue;
+      totals.set(line.product_id,(totals.get(line.product_id)??0n)+qty);
+      lines.push({order_line_index:index,product_id:line.product_id,qty:fmt(qty,3)});
+    }
+    orders.push({order_id:order.id,order_no:order.doc_no,party_id:stop.party_id,route_stop_id:stop.id,sequence:stop.sequence,address_id:stop.address_id,lines});
+  }
+  const plan=await planVehicleLoad(sr,{...input,order_id:undefined,lines:[...totals].map(([product_id,qty])=>({product_id,qty:fmt(qty,3)}))});
+  return {...plan,orders,order_count:orders.length,customer_count:new Set(orders.map(o=>o.party_id)).size,preview_only:true};
 }
 
 export async function createVehicleLoadManifest(sr, actor, input) {
