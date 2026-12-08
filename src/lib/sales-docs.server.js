@@ -244,11 +244,20 @@ export async function confirmDeliveryImpl(sr,deliveryNoteId,input,user,db){
       if(allocated!==shipped)throw new Error("İrsaliye lot tahsisi sevk miktarıyla uyuşmuyor; manuel mutabakat gerekli.");
       let left=returned;
       const cost=scaled(line.unit_cost,6);
+      const originalCost=line.line_cost_total==null?costTotal(shipped,cost):scaled(line.line_cost_total,2);
+      if(originalCost<0n)throw new Error("Sevk maliyeti negatif olamaz; manuel mutabakat gerekli.");
+      const keptCost=returned===0n?originalCost:delivered===0n?0n:costTotal(delivered,cost);
+      if(keptCost>originalCost)throw new Error("Teslimat maliyeti kaynak sevk maliyetini aşamaz.");
+      const returnCost=originalCost-keptCost;
+      let assignedReturnCost=0n;
       for(let i=allocations.length-1;i>=0&&left>0n;i--){
         const lot=allocations[i],take=lot.qtyM<left?lot.qtyM:left;
         if(!take)continue;
         if(lot.serial_no&&take!==1000n)throw new Error("Seri numaralı ürün kısmi iadesi yapılamaz; seri bazlı teyit gerekli.");
-        const total=costTotal(take,cost);
+        const cumulative=returned-left+take;
+        const cumulativeCost=cumulative===returned?returnCost:(returnCost*cumulative)/returned;
+        const total=cumulativeCost-assignedReturnCost;
+        assignedReturnCost=cumulativeCost;
         await sr.entities.StockMovement.create({
           movement_date:istanbulToday(),product_id:line.product_id,product_name:line.product_name,
           warehouse_id:vehicleWarehouse.id,warehouse_name:vehicleWarehouse.name,lot_no:lot.lot_no,
@@ -271,7 +280,7 @@ export async function confirmDeliveryImpl(sr,deliveryNoteId,input,user,db){
       }
       const kept=allocations.filter(lot=>lot.qtyM>0n).map(({qtyM,...lot})=>({...lot,qty:fmt(qtyM,3)}));
       confirmedLines[index]={...line,shipped_qty:line.qty,qty:fmt(delivered,3),lots:kept,
-        line_cost_total:fmt(costTotal(delivered,cost))};
+        line_cost_total:fmt(keptCost)};
       returnedByLine.push({product_id:line.product_id,product_name:line.product_name,qty:fmt(returned,3)});
     }
     if(result==="partial"&&(returnedQty<=0n||returnedQty>=shippedTotal))throw new Error("Kısmi teslimat için hem teslim edilen hem iade edilen miktar bulunmalıdır; tümü teslim edilemediyse başarısız seçin.");
@@ -301,7 +310,7 @@ export async function confirmDeliveryImpl(sr,deliveryNoteId,input,user,db){
   if(evidence&&proof.photo)persistDeliveryEvidencePhoto(db,user?.company_id,evidence.id,proof.photo);
   if(evidence)event.evidence_id=evidence.id;
   const history=[...(note.delivery_history??[]),event].slice(-1000);
-  return sr.entities.DeliveryNote.update(deliveryNoteId,{lines:confirmedLines,delivery_result:result,delivery_confirmed_at:confirmedAt,
+  return sr.entities.DeliveryNote.update(deliveryNoteId,{lines:confirmedLines,...(note.loading_id?{total_qty:fmt(confirmedLines.reduce((sum,line)=>sum+scaled(line.qty,3),0n),3)}:{}),delivery_result:result,delivery_confirmed_at:confirmedAt,
     delivery_recipient:recipient||undefined,delivery_confirmation_note:String(input.note??"").trim()||undefined,
     delivery_failure_reason:["partial","failed"].includes(result)?reason:undefined,delivery_return_qty:fmt(returnedQty,3),delivery_history:history});
 }
