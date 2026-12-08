@@ -79,9 +79,21 @@ export async function deliverOrderImpl(sr, orderId, quantities, transport = {}) 
   const today = istanbulToday();
   const order = await sr.entities.SalesOrder.get(orderId);
   const vehicleLoad=transport.vehicle_load_id?await sr.entities.VehicleLoadManifest.get(transport.vehicle_load_id):null;
+  const activeRouteLoads=await sr.entities.VehicleLoadManifest.filter({status:{$in:["draft","loaded","in_transit"]}});
+  if(activeRouteLoads.some(row=>row.id!==vehicleLoad?.id&&(row.order_ids??[]).includes(order.id)))throw new Error("Sipariş açık rota manifestosuna bağlıdır.");
+  const multi=Boolean(vehicleLoad?.order_ids?.length);
+  const assignment=multi?vehicleLoad.orders?.find(row=>row.order_id===order.id):null;
   if(vehicleLoad){
-    if(vehicleLoad.status!=="loaded")throw new Error("Yalnız yüklenmiş ve henüz sefere çıkmamış manifesto sevk edilebilir.");
-    if(vehicleLoad.order_id!==order.id)throw new Error("Manifesto seçilen satış siparişine bağlı değil.");
+    if(multi){
+      if(!transport.route_batch||!assignment||!["loaded","in_transit"].includes(vehicleLoad.status)||(vehicleLoad.dispatches??[]).some(row=>row.order_id===order.id))throw new Error("Rota manifestosu toplu sevk işlemiyle ve yalnız bir kez sevk edilebilir.");
+      const expected=assignment.lines.map(l=>[l.order_line_index,l.product_id,scaled(l.qty,3).toString()]);
+      const current=(order.lines??[]).map((l,i)=>[i,l.product_id,scaled(l.qty,3)-scaled(l.delivered_qty??0,3)]).filter(l=>l[2]>0n).map(l=>[l[0],l[1],l[2].toString()]);
+      const requested=(quantities??[]).map(l=>[l.line_index,scaled(l.qty,3).toString()]);
+      if(JSON.stringify(expected)!==JSON.stringify(current)||JSON.stringify(requested)!==JSON.stringify(expected.map(l=>[l[0],l[2]])))throw new Error("Yüklenen sipariş miktarı değişmiş; sevk mutabakatı gerekli.");
+    }else{
+      if(vehicleLoad.status!=="loaded")throw new Error("Yalnız yüklenmiş ve henüz sefere çıkmamış manifesto sevk edilebilir.");
+      if(vehicleLoad.order_id!==order.id)throw new Error("Manifesto seçilen satış siparişine bağlı değil.");
+    }
     if(vehicleLoad.vehicle_id!==transport.vehicle_id&&transport.vehicle_id)throw new Error("Sevk aracı manifesto aracıyla uyuşmuyor.");
     if(vehicleLoad.driver_id!==transport.driver_id&&transport.driver_id)throw new Error("Sevk şoförü manifesto şoförüyle uyuşmuyor.");
     transport={...transport,vehicle_id:vehicleLoad.vehicle_id,driver_id:vehicleLoad.driver_id,route_id:vehicleLoad.route_id};
@@ -103,13 +115,15 @@ export async function deliverOrderImpl(sr, orderId, quantities, transport = {}) 
   if(route&&!plannedStops.length)throw new Error("Dağıtım rotasında en az bir etkin durak tanımlanmalıdır.");
   const partyStops=plannedStops.filter(stop=>stop.party_id===order.party_id);
   let matchedStop=null;
-  if(order.delivery_address_id){
-    const addressMatches=partyStops.filter(stop=>stop.address_id===order.delivery_address_id);
+  const orderAddress=order.delivery_address_id??order.delivery_address_snapshot?.id;
+  if(orderAddress){
+    const addressMatches=partyStops.filter(stop=>stop.address_id===orderAddress);
     if(addressMatches.length>1)throw new Error("Aynı teslimat adresi rotada birden fazla durak olarak tanımlanmış.");
     matchedStop=addressMatches[0]??(partyStops.length===1&&!partyStops[0].address_id?partyStops[0]:null);
   }else if(partyStops.length===1)matchedStop=partyStops[0];
   else if(partyStops.length>1)throw new Error("Müşterinin rotada birden fazla adres durağı var; siparişte teslimat adresi seçilmelidir.");
   if(route&&!matchedStop)throw new Error("Sipariş müşterisinin seçili teslimat adresi dağıtım rotasında durak olarak bulunmuyor.");
+  if(multi&&(matchedStop?.id!==assignment.route_stop_id||(matchedStop?.address_id??null)!==(assignment.address_id??null)))throw new Error("Yükleme rota durağı değişmiş; sevk mutabakatı gerekli.");
   const distributors=[order.distributor_id,route?.distributor_id,vehicle?.distributor_id,driver?.distributor_id].filter(Boolean);
   if(new Set(distributors).size>1)throw new Error("Sipariş, rota, araç ve şoför aynı distribütör kapsamına ait olmalıdır.");
   const deliveryAddressSnapshot=matchedStop?.address_snapshot??order.delivery_address_snapshot??{};
@@ -184,7 +198,10 @@ export async function deliverOrderImpl(sr, orderId, quantities, transport = {}) 
       total_cost: -fmt(total), doc_type: "delivery_note", doc_no, order_line_index:index,
     })));
   }
-  if(vehicleLoad) await sr.entities.VehicleLoadManifest.update(vehicleLoad.id,{
+  if(vehicleLoad) await sr.entities.VehicleLoadManifest.update(vehicleLoad.id,multi?{
+    status:"in_transit",dispatched_at:vehicleLoad.dispatched_at??new Date().toISOString(),
+    dispatches:[...(vehicleLoad.dispatches??[]),{order_id:order.id,note_id:dn.id,note_no:dn.doc_no,route_stop_id:matchedStop?.id,result:"in_transit"}],
+  }:{
     status:"in_transit",dispatch_note_id:dn.id,dispatch_note_no:dn.doc_no,dispatched_at:new Date().toISOString(),
   });
   await sr.entities.SalesOrder.update(order.id, {
@@ -204,7 +221,9 @@ export async function confirmDeliveryImpl(sr,deliveryNoteId,input,user,db){
   let confirmedLines=note.lines??[],returnedQty=0n;
   if(note.loading_id){
     const manifest=await sr.entities.VehicleLoadManifest.get(note.loading_id);
-    if(manifest.status!=="in_transit"||manifest.dispatch_note_id!==note.id)throw new Error("Araç yüklemesi bu irsaliye için dönüş mutabakatına uygun değil.");
+    const multi=Boolean(manifest.order_ids?.length);
+    const dispatch=multi?manifest.dispatches?.find(row=>row.note_id===note.id&&row.order_id===note.order_id):null;
+    if(manifest.status!=="in_transit"||(multi?(!dispatch||dispatch.result!=="in_transit"):manifest.dispatch_note_id!==note.id))throw new Error("Araç yüklemesi bu irsaliye için dönüş mutabakatına uygun değil.");
     const supplied=input.delivered_lines??[];
     const requested=new Map();
     for(const line of supplied){if(!Number.isInteger(line.line_index)||!confirmedLines[line.line_index]||requested.has(line.line_index))throw new Error("Teslimat miktarı satırı geçersiz veya yinelenmiş.");requested.set(line.line_index,scaled(line.qty,3));}
@@ -260,7 +279,12 @@ export async function confirmDeliveryImpl(sr,deliveryNoteId,input,user,db){
     const allDelivered=revisedOrderLines.every(line=>scaled(line.delivered_qty??0,3)>=scaled(line.qty,3));
     const anyDelivered=revisedOrderLines.some(line=>scaled(line.delivered_qty??0,3)>0n);
     await sr.entities.SalesOrder.update(order.id,{lines:revisedOrderLines,status:allDelivered?"delivered":anyDelivered?"partially_delivered":"approved"});
-    await sr.entities.VehicleLoadManifest.update(manifest.id,{status:"completed",returned_at:new Date().toISOString(),
+    if(multi){
+      const dispatches=manifest.dispatches.map(row=>row.note_id===note.id?{...row,result,confirmed_at:new Date().toISOString(),return_qty:fmt(returnedQty,3)}:row);
+      const done=dispatches.length===manifest.order_ids.length&&dispatches.every(row=>row.result!=="in_transit");
+      const returnLines=[...(manifest.return_lines??[]),...returnedByLine.map(row=>({...row,order_id:note.order_id,delivery_note_id:note.id}))];
+      await sr.entities.VehicleLoadManifest.update(manifest.id,{dispatches,status:done?"completed":"in_transit",return_qty:fmt(scaled(manifest.return_qty??0,3)+returnedQty,3),return_lines:returnLines,...(done?{returned_at:new Date().toISOString(),returned_by:user?.id||undefined}:{})});
+    }else await sr.entities.VehicleLoadManifest.update(manifest.id,{status:"completed",returned_at:new Date().toISOString(),
       returned_by:user?.id||undefined,return_delivery_note_id:note.id,return_qty:fmt(returnedQty,3),return_lines:returnedByLine});
   }else if(result!=="delivered"){
     // Legacy sevklerde araç manifestosu yoktur; teyit kaydı tutulur, stok otomatik değiştirilmez.

@@ -35,7 +35,7 @@ import {
 import { createAssetImpl, depreciateImpl, disposeImpl } from "@/lib/assets.server";
 import { statementImpl } from "@/lib/statement.server";
 
-import { createVehicleLoadManifest as createVehicleLoadManifestImpl, listVehicleLoadManifests, confirmVehicleLoadManifest, recordVehicleReturnWithFuel, reconcileVehicleReturnStock, vehicleLoadOptions, prepareRouteVehicleLoad } from "./vehicle-load.server.js";
+import { createVehicleLoadManifest as createVehicleLoadManifestImpl, listVehicleLoadManifests, confirmVehicleLoadManifest, recordVehicleReturnWithFuel, reconcileVehicleReturnStock, vehicleLoadOptions, prepareRouteVehicleLoad, createRouteVehicleLoadManifest, dispatchRouteVehicleLoad } from "./vehicle-load.server.js";
 import { distributionRouteDayPlan } from "./distribution-route-planning.server.js";
 
 const sr = (ctx) => ctx.store;
@@ -650,3 +650,13 @@ export const getRouteVehicleLoadPreview=createServerFn({method:"GET"})
  .middleware([permissionRead("dispatch:write")])
  .validator(z.object({vehicle_id:id,driver_id:id,source_warehouse_id:id,route_id:id,load_date:date,order_ids:z.array(id).min(1).max(100)}))
  .handler(({data,context})=>prepareRouteVehicleLoad(sr(context),data));
+
+export const createRouteLoadManifest=createServerFn({method:"POST"})
+ .middleware([permissionWrite("dispatch:write")])
+ .validator(z.object({vehicle_id:id,driver_id:id,source_warehouse_id:id,route_id:id,load_date:date,order_ids:z.array(id).min(1).max(100)}))
+ .handler(({data,context})=>createRouteVehicleLoadManifest(sr(context),context.user,data));
+
+export const dispatchRouteLoadManifest=createServerFn({method:"POST"})
+ .middleware([permissionWrite(["dispatch:write","warehouse:write"])])
+ .validator(z.object({id}))
+ .handler(({data,context})=>dispatchRouteVehicleLoad(sr(context),context.user,data.id));

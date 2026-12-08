@@ -4,9 +4,9 @@ import {mkdtempSync,rmSync} from "node:fs";
 import {tmpdir} from "node:os";
 import {join} from "node:path";
 import {inTransaction,companyStore} from "../src/lib/database.server.js";
-import {createVehicleLoadManifest,listVehicleLoadManifests,confirmVehicleLoadManifest,recordVehicleReturnCheck,recordVehicleReturnWithFuel,reconcileVehicleReturnStock,vehicleLoadOptions,prepareRouteVehicleLoad} from "../src/lib/vehicle-load.server.js";
+import {createVehicleLoadManifest,listVehicleLoadManifests,confirmVehicleLoadManifest,recordVehicleReturnCheck,recordVehicleReturnWithFuel,reconcileVehicleReturnStock,vehicleLoadOptions,prepareRouteVehicleLoad,createRouteVehicleLoadManifest,dispatchRouteVehicleLoad} from "../src/lib/vehicle-load.server.js";
 
-import {issueLots,warehouseByKind,stockLotsRaw} from "../src/lib/stock.server.js";
+import {issueLots,warehouseByKind,stockLotsRaw,istanbulToday} from "../src/lib/stock.server.js";
 
 import {saveCatalogMaster} from "../src/lib/master-data.server.js";
 import {deliverOrderImpl,confirmDeliveryImpl} from "../src/lib/sales-docs.server.js";
@@ -355,4 +355,44 @@ test("route load preview aggregates multiple customers without stock writes and 
  await assert.rejects(write(s=>prepareRouteVehicleLoad(s,{...input,order_ids:[input.order_ids[0],"unassigned"]})),/rota duraklarına uygun/);
  await write(s=>createVehicleLoadManifest(s,admin,{vehicle_id:base.vehicle.id,driver_id:base.driver.id,source_warehouse_id:base.source.id,order_id:input.order_ids[0],lines:[{product_id:base.product.id,qty:4}]}));
  await assert.rejects(write(s=>prepareRouteVehicleLoad(s,input)),/açık araç yükleme/);
+});
+
+test("multi-customer manifest loads once, dispatches atomically and closes only after all deliveries",async t=>{
+ const {write,base}=await fixture(t);
+ const setup=await write(async s=>{
+  const route=await s.entities.DistributionRoute.create({code:"B36-LIVE",name:"Rota",is_active:true,weekdays:[]});
+  const orders=[];
+  for(let n=1;n<=2;n++){
+   const party=await s.entities.Party.create({code:"B36-LIVE-"+n,legal_name:"Müşteri "+n,party_type:"customer",is_active:true});
+   await s.entities.DistributionRouteStop.create({route_id:route.id,sequence:n,party_id:party.id,is_active:true});
+   orders.push(await s.entities.SalesOrder.create({doc_no:"B36-LIVE-SO"+n,party_id:party.id,party_name:party.legal_name,status:"approved",lines:[{product_id:base.product.id,product_name:base.product.name,qty:n*5,delivered_qty:0,unit_price:10}]}));
+  }
+  return {route,orders};
+ });
+ const input={vehicle_id:base.vehicle.id,driver_id:base.driver.id,source_warehouse_id:base.source.id,route_id:setup.route.id,load_date:istanbulToday(),order_ids:setup.orders.map(o=>o.id)};
+ const draft=await write(s=>createRouteVehicleLoadManifest(s,admin,input));
+ assert.equal(draft.status,"draft");assert.equal(draft.lines[0].qty,15);
+ await assert.rejects(write(s=>createRouteVehicleLoadManifest(s,admin,input)),/açık araç yükleme/);
+ await assert.rejects(write(s=>deliverOrderImpl(s,setup.orders[0].id)),/açık rota manifestosuna/);
+ const loaded=await write(s=>confirmVehicleLoadManifest(s,admin,draft.id));
+ assert.equal(loaded.transfers.length,1);
+ await assert.rejects(write(s=>deliverOrderImpl(s,setup.orders[0].id,undefined,{vehicle_load_id:draft.id})),/toplu sevk/);
+ const batch=await write(s=>dispatchRouteVehicleLoad(s,admin,draft.id));
+ assert.equal(batch.notes.length,2);assert.equal(batch.manifest.dispatches.length,2);
+ assert.equal(batch.manifest.status,"in_transit");
+ await assert.rejects(write(s=>dispatchRouteVehicleLoad(s,admin,draft.id)),/yüklenmiş rota/);
+ await write(s=>confirmDeliveryImpl(s,batch.notes[0].id,{result:"delivered",recipient_name:"Teslim alan"},admin));
+ assert.equal((await write(s=>s.entities.VehicleLoadManifest.get(draft.id))).status,"in_transit");
+ await write(s=>confirmDeliveryImpl(s,batch.notes[1].id,{result:"partial",recipient_name:"Teslim alan",reason:"Eksik",delivered_lines:[{line_index:0,qty:6}]},admin));
+ const done=await write(s=>s.entities.VehicleLoadManifest.get(draft.id));
+ assert.equal(done.status,"completed");assert.equal(done.return_qty,4);
+ assert.deepEqual(done.dispatches.map(row=>row.result),["delivered","partial"]);
+ const remaining=await write(s=>s.entities.SalesOrder.get(setup.orders[1].id));
+ assert.equal(remaining.status,"partially_delivered");assert.equal(remaining.lines[0].delivered_qty,6);
+ const vehicle=await write(s=>stockLotsRaw(s,{warehouse_id:base.vehicleStock.id}));
+ assert.equal(vehicle.reduce((sum,row)=>sum+row.qtyM,0n),0n);
+ const source=await write(s=>stockLotsRaw(s,{warehouse_id:base.source.id,product_id:base.product.id}));
+ assert.equal(source.reduce((sum,row)=>sum+row.qtyM,0n),1989000n);
+ const check=await write(s=>recordVehicleReturnCheck(s,admin,{manifest_id:draft.id,odometer_km:100,return_condition:"good"}));
+ assert.equal(check.status,"matched");
 });
