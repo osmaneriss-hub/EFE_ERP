@@ -395,4 +395,15 @@ test("multi-customer manifest loads once, dispatches atomically and closes only 
  assert.equal(source.reduce((sum,row)=>sum+row.qtyM,0n),1989000n);
  const check=await write(s=>recordVehicleReturnCheck(s,admin,{manifest_id:draft.id,odometer_km:100,return_condition:"good"}));
  assert.equal(check.status,"matched");
+ // B11.37: verify return cost and quantity against the original shipment.
+ const movements=await write(s=>s.entities.StockMovement.filter({source_delivery_note_id:batch.notes[1].id,movement_type:"delivery_return_in"}));
+ const rows=movements.items??movements;
+ assert.equal(rows.length,1);
+ assert.equal(rows[0].qty,4);
+ const confirmed=await write(s=>s.entities.DeliveryNote.get(batch.notes[1].id));
+ assert.equal(confirmed.lines[0].shipped_qty,10);
+ assert.equal(confirmed.lines[0].qty,6);
+ assert.equal(confirmed.lines[0].line_cost_total+rows[0].total_cost,batch.notes[1].lines[0].line_cost_total);
+ await assert.rejects(write(s=>confirmDeliveryImpl(s,batch.notes[1].id,{result:"failed",reason:"Tekrar teyit"},admin)),/dönüş mutabakatına uygun değil/);
+ assert.equal((await write(s=>s.entities.VehicleLoadManifest.get(draft.id))).return_qty,4);
 });
