@@ -269,3 +269,15 @@ Kaynak 8146bf6f6de7c998265207ef3309b91a656c4347. Vehicle, Driver ve Distribution
 
 ## B11.11 — sevk snapshot ve 5934 lojistik filtreleri (7 Aralık 2026)
 Kaynak f79e8b470aaca6b15b2d040a952bf71b34b9b617. Sevk anında DeliveryNote'a araç/şoför/rut kimlik ve belge anı snapshot alanları yazılır; rota varsayılan araç/şoför uygulanır; aktif kayıt, ehliyet tarihi, müşteri durağı ve distribütör uyumu sunucuda doğrulanır. 5934 raporuna araç plaka/kod, şoför ad/kod, rut kod/ad filtreleri eklendi; iade/ters/iptal olayları kaynak faturanın sevk irsaliyelerini izler; şirket kapsamı ve dışa aktarma korunur. CI 47790697892: 351/351 PASS, lint/build/HTTP 1/1 PASS. Kanıt audit/evidence/PANORAMA_B11_11_TEST.md. Main/canlı/deploy korunur. Açık: rut durak editörü, araç yükleme/araç içi stok/dönüş-kapanış, teslimat kanıtı. Görsel Panorama karşılaştırması NOT_RUN; ekran TAM değildir.
+
+
+# B11.35 — Günlük sevkiyat ve çok müşterili yükleme hazırlığı
+
+Tarih: 8 Aralık 2026. Dal: development/panorama-ilk-toplu. Kaynak: a130ad4645db6e9e3d55e12bab06acc3ab133c30. Şema: 060.
+- 40b4943311da8a35be5525fbb8ebc0d86692202a: pasif ilişkisel durakların gömülü duraklara geri dönüşü ve genel/adresli duraklarda mükerrer sipariş eşleştirmesi engellendi; eski adres snapshot kimliği kullanılır.
+- a130ad4645db6e9e3d55e12bab06acc3ab133c30: prepareRouteVehicleLoad ve getRouteVehicleLoadPreview API. 1–100 farklı sipariş, günün rotası, açık manifesto kontrolü, sabit noktalı ürün toplamları, sipariş/satır/durak bağlantısı, mevcut FEFO ve ağırlık/hacim kapasite doğrulaması. Önizleme stok veya manifesto kaydetmez.
+- Test: iki müşterinin 4 ve 8 birimlik kalan miktarlarının 12 birime birleştirilmesi; kaynak sipariş ilişkilerinin korunması; stok/manifesto yazılmaması; mükerrer, rotaya uygun olmayan ve açık manifestolu sipariş reddi.
+- Önceki CI 48014616317: 384/384 PASS. Son CI 48015012352 / job 147301837069: 385/385 PASS, 0 FAIL; lint/build PASS, HTTP 1/1 PASS. Artifact 16147386094; ZIP SHA256 e848e98448b21d25377129238524ddd9331e17ce5c8e2eec6fad38befbfda533.
+- CI: https://github.com/osmaneriss-hub/EFE_ERP/actions/runs/48015012352
+- Açık: gerçek çok siparişli manifesto kaydı ve fiili yükleme, çok duraklı irsaliye sevki, teslimat/iade ve maliyet mutabakatı. Chrome ve Panorama ekran karşılaştırması NOT_RUN; ekran TAM değildir. Main, canlı veri ve deploy değiştirilmedi; ara kurulum yapılmadı.
+- Sonraki aşama: çok siparişli manifesto veri sözleşmesi ve işlem bütünlüğü; önce mevcut tek siparişli akışı koru, sonra yükleme ve sevk bağlarını aynı transaction içinde güvenli hale getir.

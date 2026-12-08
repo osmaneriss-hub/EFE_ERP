@@ -445,3 +445,7 @@ Kaynak f79e8b470aaca6b15b2d040a952bf71b34b9b617. DeliveryNote'a araç/şoför/ru
 - Teyit olayları zaman damgası, sonuç, teslim alan, açıklama ve authenticated actor_id ile geçmiş dizisine eklenir; delivered terminaldir.
 - CI run 47801629858: 352/352 test PASS, lint PASS, üretim derlemesi PASS, HTTP 1/1 PASS. Kanıt `audit/evidence/PANORAMA_B11_13_TEST.md`, devir `DURUM_DEVIR_B11_13.md`.
 - Açık: teslimat fotoğraf/imza/konum kanıtı, başarısız teslimat için araç/depoya iade ve araç dönüş mutabakatı, ayrı geçmiş ekranı. Main/canlı/deploy değişmedi; Panorama görsel kabulü NOT_RUN.
+
+
+## B11.35 — 8 Aralık 2026, günlük sevkiyat / çok müşterili yükleme hazırlığı
+Kaynak `a130ad4645db6e9e3d55e12bab06acc3ab133c30`. Pasif durağın eski gömülü durağa geri dönüşü ve genel/adresli duraklarda mükerrer sipariş engellendi. Yetkili `getRouteVehicleLoadPreview` API seçili 1–100 farklı siparişi günün uygun rotasına bağlar; kalan miktarları ürün bazında birleştirir, sipariş/satır/durak bağlantısını korur, açık manifestosu olan siparişleri reddeder. FEFO, kaynak stok, araç/sürücü ve kapasite kontrolleri uygulanır. Önizleme stok veya manifesto yazmaz. CI 48015012352 / job 147301837069: 385/385 test, lint, build, HTTP 1/1 PASS; artifact 16147386094, SHA256 `e848e98448b21d25377129238524ddd9331e17ce5c8e2eec6fad38befbfda533`. Önceki düzeltme 40b4943: 384/384 PASS. Şema 060 değişmedi. Main/canlı/deploy korunur. Açık: fiili çok siparişli manifesto, sevk, teslimat, iade/maliyet mutabakatı; Chrome ve Panorama görsel kabulü NOT_RUN. Ekran TAM değildir.

@@ -592,3 +592,7 @@ B11.15 kabul sonucu (7 Aralık 2026 11:05 UTC):
 - CI run 47883684654: 372 testten 370 PASS / 2 FAIL; lint, build ve HTTP PASS. Kök nedenler: 057→058 testinde mükerrer aynı-şirket kaydının beklenmeden eklenmesi ve ürün özellik regresyonunda eski `user_version=57` beklentisi. İkisi test beklentisi olarak 058'e göre düzeltildi; üretim iş mantığı değişmedi. Yeni CI bekleniyor.
 
 - CI 47884179638 kök nedenleri: şirket izolasyonu testinde `other` şirketinin FK kaydı eksikti; seri stok testinde seri takip protokolüne uymayan genel lot/seri hareketi kullanılmıştı. Testler gerçek şirket ve `SER-<seri>` giriş akışına göre düzeltildi. Üretim kodunda bu iki test hatası nedeniyle değişiklik yapılmadı.
+
+
+## B11.35 — 8 Aralık 2026
+Kaynak `a130ad4645db6e9e3d55e12bab06acc3ab133c30`; çok müşterili rota yükleme önizlemesi ve pasif/mükerrer durak koruması. Önizleme stok/manifesto yazmaz. 385/385 PASS, lint/build/HTTP PASS; CI 48015012352. Ayrıntılar `DURUM_DEVIR_B11_35.md` ve `audit/evidence/PANORAMA_B11_35_TEST.md`. Açık: fiili çok siparişli manifesto, sevk, teslimat/iade/maliyet mutabakatı; gerçek Chrome ve Panorama görsel kabulü NOT_RUN. Main/canlı/deploy korunur.
